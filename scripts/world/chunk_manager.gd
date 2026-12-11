@@ -22,9 +22,13 @@ const RESOURCE_SCENE: PackedScene = preload("res://scenes/resource_nodes/world_r
 
 const TILE := 32
 const PAD := 1
+## Montagem de um chunk em passos pequenos (um passo nunca é dividido; o orçamento por quadro decide quantos cabem):
+## QUEUED -> (pinta o chão) -> PAINTED -> (colisão, plano de objetos, decoração) -> OBJECTS -> (cria objetos aos
+## poucos) -> LOADED. O chão aparece antes dos objetos; um chunk só conta como carregado quando está completo.
 const STATE_QUEUED := 0
 const STATE_OBJECTS := 1
 const STATE_LOADED := 2
+const STATE_PAINTED := 3
 
 signal chunk_loaded(chunk: Vector2i)
 signal chunk_unloaded(chunk: Vector2i)
@@ -47,6 +51,8 @@ var _index_chunk: Dictionary = {}     # id da instância -> chunk
 var _globals: Dictionary = {}         # id da instância -> nó
 var _globals_dirty: bool = false
 var _on_resource_changed: Callable
+## Custo médio (móvel) de cada tipo de passo de montagem, medido no próprio aparelho (usado pelo orçamento).
+var _step_cost_us: Dictionary = {STATE_QUEUED: 800.0, STATE_PAINTED: 800.0, STATE_OBJECTS: 400.0}
 
 ## Estatísticas (sobreposição de depuração e relatório de desempenho).
 var stats: Dictionary = {
@@ -148,12 +154,16 @@ func update(view: Rect2, focus: Vector2) -> void:
 	for c in _chunks.keys():
 		if not chunk_rect_px(c).intersects(keep_rect):
 			to_unload.append(c)
+	var u0: int = Time.get_ticks_usec()
 	for c in to_unload:
 		_unload(c)
 	_enforce_limit(focus)
+	stats["max_unload_ms"] = maxf(float(stats.get("max_unload_ms", 0.0)), float(Time.get_ticks_usec() - u0) / 1000.0)
 	_build_with_budget(focus, config.build_budget_ms * 1000.0)
 	if _globals_dirty:
+		var g0: int = Time.get_ticks_usec()
 		refresh_globals()
+		stats["max_globals_ms"] = maxf(float(stats.get("max_globals_ms", 0.0)), float(Time.get_ticks_usec() - g0) / 1000.0)
 	_update_stats()
 	var frame_ms: float = float(Time.get_ticks_usec() - t_start) / 1000.0
 	stats["max_frame_ms"] = maxf(float(stats["max_frame_ms"]), frame_ms)
@@ -173,17 +183,36 @@ func load_area_now(view: Rect2, focus: Vector2) -> void:
 
 func _build_with_budget(focus: Vector2, budget_us: float) -> void:
 	var start: int = Time.get_ticks_usec()
+	var steps: int = 0
 	while true:
 		var c: Variant = _next_to_build(focus)
 		if c == null:
 			return
+		var kind: int = int(_chunks[c]["state"])
+		# o primeiro passo do quadro sempre roda (senão nada andaria); os outros só se o custo médio
+		# daquele tipo de passo ainda couber no orçamento (antes o último passo podia estourar o orçamento)
+		if steps > 0 and float(Time.get_ticks_usec() - start) + _step_estimate_us(kind) > budget_us:
+			return
 		var s0: int = Time.get_ticks_usec()
 		_build_step(c)
-		var step_ms: float = float(Time.get_ticks_usec() - s0) / 1000.0
+		if config.debug_cpu_slowdown > 1.0:   # só em teste de desempenho (imita aparelho lento)
+			OS.delay_usec(int(float(Time.get_ticks_usec() - s0) * (config.debug_cpu_slowdown - 1.0)))
+		var step_us: int = Time.get_ticks_usec() - s0
+		_learn_step_cost(kind, step_us)
+		steps += 1
+		var step_ms: float = float(step_us) / 1000.0
 		stats["last_step_ms"] = step_ms
 		stats["max_step_ms"] = maxf(float(stats["max_step_ms"]), step_ms)
 		if float(Time.get_ticks_usec() - start) >= budget_us:
 			return
+
+
+func _step_estimate_us(kind: int) -> float:
+	return float(_step_cost_us.get(kind, 500.0))
+
+
+func _learn_step_cost(kind: int, us: int) -> void:
+	_step_cost_us[kind] = lerpf(_step_estimate_us(kind), float(us), 0.2)
 
 
 func _next_to_build(focus: Vector2) -> Variant:
@@ -215,7 +244,10 @@ func _build_step(chunk: Vector2i) -> void:
 	var rec: Dictionary = _chunks[chunk]
 	var t0: int = Time.get_ticks_usec()
 	if int(rec["state"]) == STATE_QUEUED:
-		_build_terrain(chunk, rec)
+		_build_paint(chunk, rec)
+		rec["state"] = STATE_PAINTED
+	elif int(rec["state"]) == STATE_PAINTED:
+		_build_plan(chunk, rec)
 		rec["state"] = STATE_OBJECTS
 	else:
 		var plan: Array = rec["plan"]
@@ -241,7 +273,8 @@ func _build_step(chunk: Vector2i) -> void:
 		chunk_loaded.emit(chunk)
 
 
-func _build_terrain(chunk: Vector2i, rec: Dictionary) -> void:
+## Passo 1: pinta o chão (camadas de tiles). O nó do chunk já entra na cena.
+func _build_paint(chunk: Vector2i, rec: Dictionary) -> void:
 	var n: int = chunk_tiles
 	var origin: Vector2i = chunk * n
 	var block: PackedByteArray = src.terrain_block(origin - Vector2i(PAD, PAD), Vector2i(n + PAD * 2, n + PAD * 2))
@@ -262,6 +295,20 @@ func _build_terrain(chunk: Vector2i, rec: Dictionary) -> void:
 	node.add_child(decor)
 	TerrainPainter.paint(origin, n, block, _paint_tables, tiles, {"base": base, "over": over, "paths": paths},
 			src.legacy_tiles, src.def.map_seed)
+	rec["node"] = node
+	rec["block"] = block
+	rec["decor_layer"] = decor
+	terrain_root.add_child(node)
+
+
+## Passo 2: colisão do terreno, plano de objetos (o que nasce onde), decoração e passagens.
+func _build_plan(chunk: Vector2i, rec: Dictionary) -> void:
+	var n: int = chunk_tiles
+	var origin: Vector2i = chunk * n
+	var block: PackedByteArray = rec["block"]
+	var node: Node2D = rec["node"]
+	var decor: TileMapLayer = rec["decor_layer"]
+	var base_px := Vector2(origin * TILE)
 	# colisão do terreno bloqueado (água funda, paredões): retângulos juntados
 	var mask := PackedByteArray()
 	mask.resize(n * n)
@@ -302,8 +349,8 @@ func _build_terrain(chunk: Vector2i, rec: Dictionary) -> void:
 			objects.append({"link": mk})
 	rec["plan"] = objects
 	rec["next"] = 0
-	rec["node"] = node
-	terrain_root.add_child(node)
+	rec.erase("block")
+	rec.erase("decor_layer")
 
 
 func _layer(layer_name: String, pos: Vector2) -> TileMapLayer:

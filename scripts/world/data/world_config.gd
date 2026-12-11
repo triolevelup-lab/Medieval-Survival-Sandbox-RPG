@@ -47,3 +47,6 @@ extends Resource
 @export var debug_overlay_on_start: bool = false
 ## Escreve no log cada chunk carregado/descarregado.
 @export var log_chunk_events: bool = false
+## SÓ PARA TESTES DE DESEMPENHO (benchmark_world.gd): cada passo de montagem de chunk demora N vezes mais,
+## imitando um aparelho mais lento. Deixe 1 no jogo.
+@export_range(1.0, 10.0, 0.5) var debug_cpu_slowdown: float = 1.0
