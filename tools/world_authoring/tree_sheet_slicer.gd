@@ -7,6 +7,8 @@ extends RefCounted
 ## O que sai:
 ##   - um .tres por espécie (ResourceNodeData) com AtlasTextures apontando para a folha (sem copiar a imagem);
 ##   - opcional: a espécie acrescentada aos biomas indicados;
+##   - opcional: a espécie no lugar de uma espécie provisória ("replaces": "pine_tree"), em todos os biomas onde ela
+##     aparece, com o mesmo peso (a provisória sai da lista; o arquivo dela não é apagado);
 ##   - uma imagem de conferência (preview) com a base do tronco, a área do toque e o pé (colisão) de cada célula;
 ##   - um relatório no console (avisos: célula vazia, desenho encostando na borda da célula, tronco não achado...).
 ##
@@ -183,6 +185,7 @@ func _plan_species(sp: Dictionary) -> Dictionary:
 		"footprint": Rect2(-tw / 2, -7, tw, 8),
 		"chips": _chip_colors(h),
 		"biomes": sp.get("biomes", {}),
+		"replaces": str(sp.get("replaces", "")),
 		"borrowed": borrowed,
 	}
 	var line := "%s (%s, %d golpes, %d madeira): base %s na célula %s%s; tronco %d px; desenho %dx%d" % [
@@ -378,6 +381,8 @@ func _save_species(plan: Dictionary, sheet_tex: Texture2D, out_dir: String) -> v
 	var biomes: Dictionary = plan["biomes"]
 	for biome_id in biomes:
 		_add_to_biome(str(biome_id), path, float(biomes[biome_id]))
+	if str(plan["replaces"]) != "":
+		_replace_in_biomes(str(plan["replaces"]), path)
 
 
 func _add_to_biome(biome_id: String, species_path: String, weight: float) -> void:
@@ -407,6 +412,55 @@ func _add_to_biome(biome_id: String, species_path: String, weight: float) -> voi
 		problems.append("Não consegui gravar o bioma %s (erro %d)." % [bpath, err])
 	else:
 		written.append(bpath)
+
+
+## Põe a espécie nova no lugar de `old_id` (resource_id da espécie provisória) em todos os biomas onde ela aparece,
+## com o mesmo peso. Se a nova já estiver no bioma (pelo "biomes" do manifesto), só tira a provisória.
+func _replace_in_biomes(old_id: String, species_path: String) -> void:
+	var sp: Resource = load(species_path)
+	var changed: PackedStringArray = []
+	for f in DirAccess.get_files_at(BIOME_DIR):
+		if not f.ends_with(".tres"):
+			continue
+		var bpath: String = BIOME_DIR + f
+		var bio: Resource = load(bpath)
+		var list: Array = bio.get("tree_species")
+		var weights: PackedFloat32Array = bio.get("tree_weights")
+		while weights.size() < list.size():
+			weights.append(1.0)
+		var new_list: Array = []
+		var new_weights: PackedFloat32Array = []
+		var has_new := false
+		for i in list.size():
+			if list[i] != null and (list[i] as Resource).resource_path == species_path:
+				has_new = true
+		var found := false
+		for i in list.size():
+			var r: Resource = list[i]
+			if r != null and str(r.get("resource_id")) == old_id:
+				found = true
+				if not has_new:
+					new_list.append(sp)
+					new_weights.append(weights[i])
+					has_new = true
+				continue
+			new_list.append(r)
+			new_weights.append(weights[i])
+		if not found:
+			continue
+		list.assign(new_list)  # a propriedade é Array[Resource] tipado: um Array comum seria recusado sem erro
+		bio.set("tree_species", list)
+		bio.set("tree_weights", new_weights)
+		var err: int = ResourceSaver.save(bio, bpath)
+		if err != OK:
+			problems.append("Não consegui gravar o bioma %s (erro %d)." % [bpath, err])
+		else:
+			written.append(bpath)
+			changed.append(f.get_basename())
+	if changed.is_empty():
+		warnings.append("'replaces': nenhum bioma tem a espécie '%s'; nada foi trocado." % old_id)
+	else:
+		report.append("%s ficou no lugar de '%s' em: %s" % [str(sp.get("resource_id")), old_id, ", ".join(changed)])
 
 
 # ---------------------------------------------------------------- imagem de conferência

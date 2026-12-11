@@ -1,5 +1,5 @@
 {
-	"_leia_me": "Copie para tree_sheet.json e ajuste. Células: [coluna, linha] começando em 0. Tamanhos: small (2 golpes, 2 madeiras), medium (3, 3), large (5, 5), giant (8, 8). 'damaged' e 'stump' são opcionais. 'base' (opcional) corrige à mão a base do tronco, em pixels dentro da célula. 'biomes' (opcional) acrescenta a espécie aos biomas com o peso indicado.",
+	"_leia_me": "Copie para tree_sheet.json e ajuste. Células: [coluna, linha] começando em 0. Tamanhos: small (2 golpes, 2 madeiras), medium (3, 3), large (5, 5), giant (8, 8). 'damaged' e 'stump' são opcionais. 'base' (opcional) corrige à mão a base do tronco, em pixels dentro da célula. 'biomes' (opcional) acrescenta a espécie aos biomas com o peso indicado. 'replaces' (opcional) põe a espécie no lugar de uma provisória (pine_tree, snowy_pine_tree, tropical_tree, dry_tree) em todos os biomas onde ela aparece, com o mesmo peso.",
 	"sheet": "res://assets/world/trees/arvores_01.png",
 	"cell_size": [128, 160],
 	"grid": [4, 4],
@@ -18,6 +18,16 @@
 			"damaged": [1, 0],
 			"stump": [2, 0],
 			"biomes": {"temperate_forest": 1.0, "dense_forest": 1.0}
+		},
+		{
+			"id": "pine_large",
+			"name": "Pinheiro",
+			"material": "Pinho",
+			"size": "large",
+			"healthy": [0, 2],
+			"damaged": [1, 2],
+			"stump": [2, 2],
+			"replaces": "pine_tree"
 		},
 		{
 			"id": "ancient_oak",

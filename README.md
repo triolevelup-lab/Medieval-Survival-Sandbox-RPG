@@ -1,4 +1,33 @@
-# Medieval MMORPG 2D — Protótipo 0.7.1
+# Medieval MMORPG 2D — Protótipo 0.8.0
+**World & Environment System.** Mundo grande planejado (as "Terras de Valdora", 384 × 384 tiles), com:
+- chunks que carregam e descarregam sozinhos;
+- 10 biomas e 13 terrenos com transições;
+- árvores e rochas por espécie, com vida e madeira proporcionais ao tamanho;
+- rios e lagos (água funda bloqueia, rasa dá para atravessar);
+- 3 cavernas em mapas separados;
+- copas transparentes;
+- painel de depuração.
+
+O mapa da 0.7.1 continua no mesmo lugar, como "Vale Inicial". Detalhes em `CHANGELOG_080.md` e no relatório
+`docs/080_RELATORIO.md`. Arte que ainda falta: `docs/080_ASSETS_PENDENTES.md`.
+
+**Executado na Godot 4.3** (testes automáticos, ferramentas e capturas de tela num computador Linux). **Não testado
+no Android nem no editor:** o roteiro para o celular está no relatório, seção E5.
+
+Para importar: importe o `project.godot` no Godot Android (4.3+), como nas versões anteriores. Na primeira abertura a
+Godot importa as imagens novas, o que pode levar mais tempo. O nome interno é o mesmo (mesma pasta de save). O mundo
+e o personagem da 0.7.1 continuam valendo: o save do mundo passa para a versão 3 sozinho e guarda uma cópia
+(`world_save_v2_pre080_backup.json`). **Depois disso, não abra o mesmo save com a 0.7.1**, porque ela recomeçaria o
+mundo.
+
+| Ação nova | No celular | No computador |
+|---|---|---|
+| Entrar ou sair de uma caverna | Chegar perto da entrada e tocar nela | Clicar |
+| Painel de depuração (chunks, coordenadas, bioma, desempenho) | Tocar com 3 dedos ao mesmo tempo | F3 |
+
+---
+
+# Medieval MMORPG 2D — Protótipo 0.7.1 (continua valendo)
 **Construção manual com o Martelo de Construção.** Corrige a barra de baixo do modo de construção (CONFIRMAR/CANCELAR não aparecia na 0.7.0). A peça colocada fica **em construção** (andaime) e é terminada a **marteladas**: equipe o **Martelo de Construção** (feito na bancada de trabalho com 1 pedra + 2 gravetos), toque na peça e aperte **CONSTRUIR** (no lugar do HARVEST). O progresso fica salvo no mundo. Detalhes e roteiro de teste em `CHANGELOG_071.md`. **Não testado na Godot nem no Android por mim.**
 
 Para importar: extraia `Projeto_Medieval_Prototipo_071.zip` numa pasta própria e importe o `project.godot` no Godot Android (4.3+), como nas versões anteriores. Mesmo nome interno (mesma pasta de save): o mundo e o personagem da 0.7.0 continuam valendo; peças que estavam pela metade na 0.7.0 aparecem prontas.

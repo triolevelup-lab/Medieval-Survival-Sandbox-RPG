@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.8.0 — World & Environment System
+Mundo grande planejado "Terras de Valdora" (384 × 384 tiles; o mapa da 0.7.1 continua no mesmo lugar, como "Vale Inicial"). Inclui:
+- chunks de 16 × 16 tiles que carregam e descarregam com orçamento de 3 ms por quadro;
+- 10 biomas e 13 terrenos em `.tres`, com transições em grade dupla (junções de 3 ou mais terrenos);
+- árvores e rochas por espécie, com IDs estáveis pela posição, vida e madeira proporcionais ao tamanho e estado salvo em arquivos por região;
+- água funda (bloqueia) e rasa (atravessa), com animação compartilhada;
+- 3 cavernas em mapas separados, com volta para a entrada;
+- copas transparentes e detector de cômodos por grupos de paredes;
+- save do mundo versão 3 no mesmo arquivo (migração automática da 0.7.1, cópia `world_save_v2_pre080_backup.json`, posição do jogador salva);
+- painel de depuração (F3 ou 3 dedos);
+- ferramentas: gerador, recortador da folha de árvores, validador, medidor de desempenho e testes automáticos.
+
+Executado na Godot 4.3 (110 verificações automáticas sem falha); não testado no Android nem no editor. Ver `CHANGELOG_080.md` e `docs/080_RELATORIO.md`.
+
 ## 0.7.1 — Construção manual e Martelo de Construção
 Correção da barra inferior do modo de construção (o nó da barra ficava com tamanho 0 × 0 no canto e a barra saía da tela; agora ocupa a tela inteira, CANCELAR sempre ativo e CONFIRMAR apagado quando a posição é inválida). Novo item Martelo de Construção (ferramenta, ToolType.HAMMER no fim do enum, receita r09 na bancada de trabalho: 1 pedra + 2 gravetos) que aparece no personagem só quando equipado e só nas animações build_. Peças colocadas ficam em construção e são terminadas a marteladas (2 a 4 por peça, `construction_hits_required` em cada `.tres`), com seleção da construção, painel de progresso e botão CONSTRUIR no lugar do HARVEST; a martelada vale no quadro de impacto, personagem parado; peça em construção não bloqueia o jogador nem entra na navegação/conexões/cômodos; progresso salvo no mundo (continua na versão 2). Não testado na Godot nem no Android. Ver `CHANGELOG_071.md`.
 
