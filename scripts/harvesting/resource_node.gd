@@ -65,12 +65,14 @@ func _ready() -> void:
 	collision_mask = 0
 	_visual = $Visual
 	_body_shape = $TrunkShape
-	_select_shape = $SelectArea/SelectShape
-	var area: Area2D = $SelectArea
-	area.collision_layer = 0
-	area.collision_mask = 0
-	area.monitoring = false
-	area.monitorable = false
+	# 0.8.0: a área de seleção é opcional (os recursos gerados pelo mundo não têm: o toque usa select_rect dos dados).
+	_select_shape = get_node_or_null("SelectArea/SelectShape") as CollisionShape2D
+	var area: Area2D = get_node_or_null("SelectArea") as Area2D
+	if area != null:
+		area.collision_layer = 0
+		area.collision_mask = 0
+		area.monitoring = false
+		area.monitorable = false
 	var d := _def()
 	if d == null:
 		push_error("ResourceNode '%s': falta o arquivo de dados (data)." % name)
@@ -80,10 +82,11 @@ func _ready() -> void:
 	var body_shape := RectangleShape2D.new()
 	body_shape.size = d.footprint_rect.size
 	_body_shape.shape = body_shape
-	var select_shape := RectangleShape2D.new()
-	select_shape.size = d.select_rect.size
-	_select_shape.shape = select_shape
-	_select_shape.position = d.select_rect.get_center()
+	if _select_shape != null:
+		var select_shape := RectangleShape2D.new()
+		select_shape.size = d.select_rect.size
+		_select_shape.shape = select_shape
+		_select_shape.position = d.select_rect.get_center()
 	# O material do hit flash é criado só no primeiro golpe (_ensure_material): dezenas de árvores paradas
 	# sem material próprio são desenhadas em lote, o que poupa a GPU do celular.
 	_visual.centered = false
@@ -215,6 +218,25 @@ func set_selected(value: bool) -> void:
 	if _marker != null:
 		_marker.modulate.a = 1.0
 		_marker.queue_redraw()
+
+
+## 0.8.0: transparência da copa (o jogador passou por trás). 1 = normal.
+func set_canopy_alpha(alpha: float) -> void:
+	if _visual != null and not is_equal_approx(_visual.modulate.a, alpha):
+		_visual.modulate.a = alpha
+
+
+func uses_canopy_fade() -> bool:
+	var d := _def()
+	return d != null and d.canopy_fade and not is_exhausted()
+
+
+## 0.8.0: área da imagem (coordenadas globais), usada pela transparência das copas.
+func get_visual_rect() -> Rect2:
+	var d := _def()
+	if d == null:
+		return Rect2()
+	return _global_rect(d.select_rect)
 
 
 func _process(delta: float) -> void:

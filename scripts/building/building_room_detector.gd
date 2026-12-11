@@ -1,7 +1,8 @@
 extends RefCounted
 ## Detecção de cômodos (0.7). Cômodo = região de células cercada por paredes, portas, janelas e arcos
 ## (grupos "wall_*"), em qualquer formato (quadrado, retângulo, L, com divisões internas).
-## Como funciona: pega o retângulo que contém todas as paredes (+1 célula de folga), espalha o "lado de fora"
+## Como funciona: separa as paredes em grupos ligados (0.8.0); para cada grupo pega o retângulo que o contém
+## (+1 célula de folga), espalha o "lado de fora"
 ## a partir da borda desse retângulo sem atravessar paredes, e o que sobrar são cômodos (cada pedaço ligado é um).
 ## Portas abertas ou fechadas contam como parte do contorno: abrir a porta não faz a casa deixar de ser casa.
 ## Também diz quais telhados ficam transparentes para o jogador não sumir embaixo da cobertura.
@@ -17,23 +18,74 @@ func rebuild(grid: Grid, is_boundary: Callable) -> void:
 	room_of.clear()
 	room_cells.clear()
 	var walls: Dictionary = {}
-	var min_c := Vector2i(1 << 20, 1 << 20)
-	var max_c := Vector2i(-(1 << 20), -(1 << 20))
 	for e in grid.edges.keys():
 		var sid: String = str(grid.edges[e])
-		if not bool(is_boundary.call(sid)):
-			continue
-		walls[e] = true
+		if bool(is_boundary.call(sid)):
+			walls[e] = true
+	if walls.is_empty():
+		return
+	# 0.8.0: as paredes são separadas em grupos ligados (paredes que se tocam num canto). Antes era um único
+	# retângulo em volta de TODAS as paredes: com duas casas longe uma da outra no mundo grande ele passava de
+	# MAX_SIDE e nenhum cômodo era detectado (os telhados paravam de ficar transparentes). Um cômodo fechado é
+	# sempre cercado por paredes do mesmo grupo, então procurar grupo a grupo dá o mesmo resultado de antes.
+	var next_id: int = 1
+	for group in _wall_groups(walls):
+		next_id = _rooms_in_group(group, walls, next_id)
+
+
+## Grupos de paredes ligadas pelos vértices (união-busca simples).
+func _wall_groups(walls: Dictionary) -> Array:
+	var parent: Dictionary = {}
+	var vert_owner: Dictionary = {}
+	for e in walls.keys():
+		parent[e] = e
+	for e in walls.keys():
+		for v in Grid.edge_vertices(e):
+			if vert_owner.has(v):
+				_union(parent, e, vert_owner[v])
+			else:
+				vert_owner[v] = e
+	var groups: Dictionary = {}
+	for e in walls.keys():
+		var root: Variant = _find(parent, e)
+		if not groups.has(root):
+			groups[root] = []
+		(groups[root] as Array).append(e)
+	return groups.values()
+
+
+func _find(parent: Dictionary, x: Variant) -> Variant:
+	var r: Variant = x
+	while parent[r] != r:
+		r = parent[r]
+	var c: Variant = x
+	while parent[c] != r:
+		var nxt: Variant = parent[c]
+		parent[c] = r
+		c = nxt
+	return r
+
+
+func _union(parent: Dictionary, a: Variant, b: Variant) -> void:
+	var ra: Variant = _find(parent, a)
+	var rb: Variant = _find(parent, b)
+	if ra != rb:
+		parent[ra] = rb
+
+
+## Cômodos dentro do retângulo de um grupo de paredes (o "lado de fora" se espalha a partir da borda do retângulo).
+func _rooms_in_group(group: Array, walls: Dictionary, next_id: int) -> int:
+	var min_c := Vector2i(1 << 20, 1 << 20)
+	var max_c := Vector2i(-(1 << 20), -(1 << 20))
+	for e in group:
 		for c in Grid.edge_cells(e):
 			var cc: Vector2i = c
 			min_c = Vector2i(mini(min_c.x, cc.x), mini(min_c.y, cc.y))
 			max_c = Vector2i(maxi(max_c.x, cc.x), maxi(max_c.y, cc.y))
-	if walls.is_empty():
-		return
 	min_c -= Vector2i.ONE
 	max_c += Vector2i.ONE
 	if max_c.x - min_c.x > MAX_SIDE or max_c.y - min_c.y > MAX_SIDE:
-		return
+		return next_id
 	var outside: Dictionary = {}
 	var queue: Array = []
 	for x in range(min_c.x, max_c.x + 1):
@@ -54,7 +106,6 @@ func rebuild(grid: Grid, is_boundary: Callable) -> void:
 				continue
 			outside[n] = true
 			queue.append(n)
-	var next_id: int = 1
 	for x in range(min_c.x, max_c.x + 1):
 		for y in range(min_c.y, max_c.y + 1):
 			var start := Vector2i(x, y)
@@ -74,6 +125,7 @@ func rebuild(grid: Grid, is_boundary: Callable) -> void:
 					cells.append(nb)
 			room_cells[next_id] = cells
 			next_id += 1
+	return next_id
 
 
 ## Vizinhos de uma célula que dá para alcançar sem atravessar parede.

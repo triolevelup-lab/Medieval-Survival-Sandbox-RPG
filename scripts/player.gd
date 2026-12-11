@@ -90,6 +90,11 @@ func teleport_to(world_pos: Vector2) -> void:
 	_spawn_position = world_pos
 
 
+## 0.8.0: define só o ponto de renascimento (sem mover o jogador).
+func set_spawn_point(world_pos: Vector2) -> void:
+	_spawn_position = world_pos
+
+
 func set_camera_limits(area: Rect2i) -> void:
 	camera.limit_left = area.position.x
 	camera.limit_top = area.position.y

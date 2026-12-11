@@ -7,7 +7,8 @@ enum Kind { POINT_OF_INTEREST, CAVE_ENTRANCE, CAVE_EXIT, SPAWN }
 @export var marker_id: String = ""
 @export var display_name: String = ""
 @export var kind: Kind = Kind.POINT_OF_INTEREST
-## Tile do mapa (coordenadas do mapa, as mesmas do painel de depuração).
+## Tile do marcador em coordenadas LOCAIS do mapa (pixel da imagem - origin_pixel do mapa). O tile no mundo é
+## local + world_offset do mapa. No mapa principal local = global (o canto do mapa antigo é o tile 0,0).
 @export var tile: Vector2i = Vector2i.ZERO
 ## Para entradas e saídas: o mapa de destino e o marcador de chegada nele.
 @export var target_map_id: String = ""

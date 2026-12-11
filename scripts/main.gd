@@ -106,7 +106,7 @@ func _on_world_dragged(viewport_pos: Vector2) -> void:
 
 
 ## Toque na área de jogo. Prioridade: inimigo (alvo de combate) > bancada > construção em andamento >
-## porta/janela/portão pronto > árvore/pedra > limpar.
+## porta/janela/portão pronto > passagem de caverna (0.8.0) > árvore/pedra > limpar.
 ## Os alvos são independentes: tocar numa árvore NÃO muda o inimigo selecionado.
 ## No modo de posicionamento, o toque só move a prévia. No modo de edição, o toque escolhe uma peça construída.
 func _on_world_tapped(viewport_pos: Vector2) -> void:
@@ -144,6 +144,11 @@ func _on_world_tapped(viewport_pos: Vector2) -> void:
 		if msg != "":
 			Game.notice.emit(msg, "warning")
 		return
+	var link = world.link_at(world_pos)
+	if link != null:
+		_select_construction("")
+		_use_link(link, player)
+		return
 	var resource_node = world.resource_node_at(world_pos)
 	if resource_node != null:
 		_select_construction("")
@@ -152,6 +157,17 @@ func _on_world_tapped(viewport_pos: Vector2) -> void:
 	player.clear_target()
 	player.harvester.clear_interaction_target()
 	_select_construction("")
+
+
+## 0.8.0: entrada/saída de caverna tocada: perto entra; longe, avisa.
+func _use_link(link: Node, player: Node2D) -> void:
+	player.call("face_towards", link.global_position)
+	if not bool(link.call("is_in_reach", player.global_position)):
+		player.call("say", "Chegue mais perto da passagem.")
+		return
+	var reason: String = world.travel_through(link)
+	if reason != "":
+		Game.notice.emit(reason, "warning")
 
 
 ## Bancada tocada: perto abre a janela (de trabalho ou de construção); longe, avisa.

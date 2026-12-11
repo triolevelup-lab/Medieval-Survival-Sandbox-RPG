@@ -1,0 +1,25 @@
+[gd_resource type="Resource" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/data/biome_definition.gd" id="1_def"]
+[ext_resource type="Resource" path="res://data/resources/stone_deposit.tres" id="sp_deposit"]
+[ext_resource type="Resource" path="res://data/world/species/boulder.tres" id="sp_boulder"]
+[ext_resource type="Resource" path="res://data/world/species/small_rock.tres" id="sp_small"]
+
+[resource]
+script = ExtResource("1_def")
+biome_id = "cave"
+display_name = "Caverna"
+map_color = Color(0.360784, 0.290196, 0.227451, 1)
+debug_color = Color(0.360784, 0.290196, 0.227451, 0.35)
+tree_species = Array[Resource]([])
+tree_weights = PackedFloat32Array()
+tree_density = 0
+tree_terrains = PackedStringArray()
+rock_species = Array[Resource]([ExtResource("sp_deposit"), ExtResource("sp_boulder"), ExtResource("sp_small")])
+rock_weights = PackedFloat32Array(3, 2, 2)
+rock_density = 0.1
+rock_terrains = PackedStringArray("cave_floor")
+decor_tiles = Array[Vector2i]([Vector2i(9, 0)])
+decor_weights = PackedFloat32Array(1)
+decor_density = 0.03
+decor_terrains = PackedStringArray("cave_floor")

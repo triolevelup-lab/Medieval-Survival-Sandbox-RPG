@@ -4,6 +4,6 @@ extends Resource
 
 @export var region_id: String = ""
 @export var display_name: String = ""
-## Retângulo em tiles do mapa.
+## Retângulo em tiles LOCAIS do mapa (mesmas coordenadas dos marcadores).
 @export var rect: Rect2i = Rect2i()
 @export var debug_color: Color = Color(1, 1, 1, 0.25)

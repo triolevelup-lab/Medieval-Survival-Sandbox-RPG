@@ -24,8 +24,9 @@ enum Kind { OVERWORLD, CAVE }
 @export_range(1, 16, 1) var density_scale: int = 1
 ## Pixel da imagem de terreno que corresponde ao tile (0, 0) do mapa.
 @export var origin_pixel: Vector2i = Vector2i.ZERO
-## Deslocamento (em pixels de mundo) onde este mapa é montado. A superfície fica em (0, 0); cada caverna fica numa
-## faixa própria, longe (sem nada em comum com a superfície).
+## Deslocamento (em TILES) onde este mapa é montado no espaço do jogo: tile do mundo = tile local + world_offset.
+## A superfície fica em (0, 0); cada caverna fica numa faixa própria, longe (sem nada em comum com a superfície).
+## Use múltiplos de 32 (tamanho das regiões de gravação). Não mude depois de lançado: as posições salvas mudariam.
 @export var world_offset: Vector2i = Vector2i.ZERO
 ## Número fixo que muda a distribuição das árvores e pedras deste mapa (mudar = outra floresta; IDs mudam).
 @export var map_seed: int = 1

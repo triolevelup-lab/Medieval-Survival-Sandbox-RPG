@@ -1,0 +1,28 @@
+[gd_resource type="Resource" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/data/biome_definition.gd" id="1_def"]
+[ext_resource type="Resource" path="res://data/world/species/pine.tres" id="sp_pine"]
+[ext_resource type="Resource" path="res://data/world/species/snowy_pine.tres" id="sp_snowy_pine"]
+[ext_resource type="Resource" path="res://data/resources/oak_tree_map_a.tres" id="sp_oak_a"]
+[ext_resource type="Resource" path="res://data/world/species/boulder.tres" id="sp_boulder"]
+[ext_resource type="Resource" path="res://data/world/species/small_rock.tres" id="sp_small"]
+[ext_resource type="Resource" path="res://data/resources/stone_deposit.tres" id="sp_deposit"]
+
+[resource]
+script = ExtResource("1_def")
+biome_id = "pine_forest"
+display_name = "Pinheiral"
+map_color = Color(0.239216, 0.419608, 0.352941, 1)
+debug_color = Color(0.239216, 0.419608, 0.352941, 0.35)
+tree_species = Array[Resource]([ExtResource("sp_pine"), ExtResource("sp_snowy_pine"), ExtResource("sp_oak_a")])
+tree_weights = PackedFloat32Array(4, 1, 1)
+tree_density = 0.48
+tree_terrains = PackedStringArray("grass", "dark_grass", "snow")
+rock_species = Array[Resource]([ExtResource("sp_boulder"), ExtResource("sp_small"), ExtResource("sp_deposit")])
+rock_weights = PackedFloat32Array(2, 1, 1)
+rock_density = 0.03
+rock_terrains = PackedStringArray("grass", "dark_grass", "snow", "stone_ground")
+decor_tiles = Array[Vector2i]([Vector2i(8, 0), Vector2i(9, 0)])
+decor_weights = PackedFloat32Array(2, 1)
+decor_density = 0.03
+decor_terrains = PackedStringArray("grass", "dark_grass")

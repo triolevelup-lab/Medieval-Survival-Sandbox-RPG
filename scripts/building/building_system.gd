@@ -217,6 +217,16 @@ func _after_change(areas: Array) -> void:
 # ---------------------------------------------------------------- conferência (validação)
 
 func _in_build_area(data: BuildPieceData, c: Vector2i, rot: int) -> bool:
+	# 0.8.0: a área de construção é a do mapa atual (o mundo responde), não mais o tamanho fixo do mapa da 0.7.1.
+	if world != null and world.has_method("is_build_area_cell"):
+		if data.is_edge():
+			for p in Grid.edge_vertices(Grid.edge_for(c, rot)):
+				if not bool(world.call("is_build_area_vertex", p)):
+					return false
+			return true
+		if data.is_vertex():
+			return bool(world.call("is_build_area_vertex", c))
+		return bool(world.call("is_build_area_cell", c))
 	var lo := Vector2i(2, 2)
 	var hi := Vector2i(MapData.WIDTH - 2, MapData.HEIGHT - 2)
 	var pts: Array = []
@@ -274,7 +284,7 @@ func can_place(piece_id: String, c: Vector2i, rot: int, mirror: bool, moving_sid
 	if data.is_cell() and not data.is_roof():
 		check_rect = Rect2(c.x * 32 + 2, c.y * 32 + 2, 28, 28)
 	if check_rect.size != Vector2.ZERO:
-		for n in get_tree().get_nodes_in_group("resource_nodes"):
+		for n in _resource_nodes_near(check_rect):
 			var r: Rect2 = n.call("get_footprint_rect")
 			if r.size != Vector2.ZERO and r.grow(2.0).intersects(check_rect):
 				res["reason"] = "Muito perto de uma árvore ou pedra."
@@ -332,6 +342,19 @@ func can_place(piece_id: String, c: Vector2i, rot: int, mirror: bool, moving_sid
 			return res
 	res["ok"] = true
 	return res
+
+
+## 0.8.0: recursos perto do retângulo (o mundo grande tem centenas; o índice por chunk evita olhar todos).
+func _resource_nodes_near(rect: Rect2) -> Array:
+	if world != null and world.has_method("get_chunk_manager"):
+		var out: Array = []
+		var cm: Node = world.call("get_chunk_manager")
+		if cm != null:
+			for n in cm.call("nodes_near", rect.grow(96.0)):
+				if n.is_in_group("resource_nodes"):
+					out.append(n)
+			return out
+	return get_tree().get_nodes_in_group("resource_nodes")
 
 
 func moving_sid_rect(sid: String) -> Rect2:

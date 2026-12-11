@@ -1,10 +1,20 @@
 extends Node2D
-## Monta o mapa a partir de map_data.gd (TileMapLayer + TileSet), cria limites, os slimes e liga os
-## recursos coletáveis ao estado do mundo. Os recursos são: os 4 carvalhos e os 3 depósitos de pedra colocados
-## em world.tscn e (0.5.1) as 85 árvores da floresta, que ainda são desenhadas pelo mapa de tiles e são
-## convertidas em ResourceNodes assim que o mapa é montado (_convert_map_trees).
-## 0.6: estruturas colocadas pelo jogador (bancada de trabalho): conferência do local, colocação com
-## salvamento imediato, restauração a partir do arquivo do mundo e bloqueio na navegação dos slimes.
+## Mundo do jogo.
+##
+## 0.8.0 (World & Environment): o mapa da 0.7.1 continua exatamente igual, no mesmo lugar (tiles (0,0)-(39,27)),
+## montado a partir de map_data.gd pelas camadas Ground/Objects/Canopy de world.tscn. Em volta dele agora existe
+## um mundo grande (regiões, biomas, rios, lagos, estradas e cavernas), descrito por imagens + arquivos de dados
+## (data/world/) e montado em CHUNKS que carregam e descarregam conforme o jogador anda (chunk_manager.gd).
+## As cavernas são mapas separados, montados em faixas distantes do espaço do jogo (só um mapa fica carregado).
+##
+## O que veio das versões anteriores e continua igual:
+## - os recursos do mapa antigo (4 carvalhos e 3 depósitos de world.tscn + as 85 árvores convertidas na 0.5.1),
+##   com os mesmos IDs e o mesmo registro no arquivo do mundo;
+## - estruturas (0.6) e peças de construção (0.7): mesma gravação, mesma restauração;
+## - a interface pública usada pelo resto do jogo (get_player, resource_node_at, enemy_at, structure_at,
+##   check_placement, place_structure, find_path, is_tile_blocked, player_keeps_space, refresh_navigation...).
+## O que mudou: as paredes invisíveis em volta do mapa antigo saíram (agora dá para sair dele); os limites do
+## mundo são os do mapa atual; a grade de caminhos dos inimigos cobre uma janela em volta do jogador.
 
 const MapData = preload("res://scripts/map_data.gd")
 const MapTrees = preload("res://scripts/world/map_trees.gd")
@@ -13,9 +23,18 @@ const FloatingText = preload("res://scripts/floating_text.gd")
 const WorldStateScript = preload("res://scripts/world/world_state.gd")
 const ItemData = preload("res://scripts/data/item_data.gd")
 const BuildingSystem = preload("res://scripts/building/building_system.gd")
+const WorldConfig = preload("res://scripts/world/data/world_config.gd")
+const MapDefinition = preload("res://scripts/world/data/map_definition.gd")
+const WorldMarker = preload("res://scripts/world/data/world_marker.gd")
+const MapSource = preload("res://scripts/world/map_source.gd")
+const TerrainTileset = preload("res://scripts/world/terrain_tileset.gd")
+const ChunkManager = preload("res://scripts/world/chunk_manager.gd")
+const WorldNavigation = preload("res://scripts/world/world_navigation.gd")
+const WorldLink = preload("res://scripts/world/world_link.gd")
+const WorldDebugOverlay = preload("res://scripts/world/debug/world_debug_overlay.gd")
+const DEFAULT_CONFIG_PATH := "res://data/world/world_config.tres"
+const DECOR_TEXTURE: Texture2D = preload("res://assets/tilesets/medieval_tileset.png")
 
-## Faixa de floresta (em pixels) onde o jogador não entra.
-const EDGE_MARGIN := 64.0
 const WALL_THICKNESS := 64.0
 const SELECT_RADIUS := 26.0
 ## Distância máxima (pixels) entre o jogador e o local onde a estrutura será colocada.
@@ -24,6 +43,8 @@ const PLACE_RANGE := 112.0
 const PLACE_FOOTPRINT := Rect2(-16, -12, 32, 12)
 ## Folga mínima entre a estrutura e troncos/pedras/outras estruturas.
 const PLACE_CLEARANCE := 6.0
+## Tiles de borda do mapa onde não se constrói (igual à margem da 0.7.1).
+const BUILD_EDGE := 2
 
 @onready var ground: TileMapLayer = $Ground
 @onready var objects: TileMapLayer = $Objects
@@ -34,33 +55,67 @@ const PLACE_CLEARANCE := 6.0
 ## Identificador estável deste mundo (vai no arquivo do mundo). Não mude depois de lançar, senão o
 ## progresso dos recursos não é reconhecido. Um mundo futuro (outra seed, outro mapa) usa outro ID.
 @export var world_id: String = "demo_world"
+## 0.8.0: configuração do mundo (mapas, terrenos, biomas, chunks). Vazio = data/world/world_config.tres.
+@export var world_config: Resource
 
-var _nav: AStarGrid2D
-## 0.7: a grade de navegação dos inimigos passou a ter células de 16 px (meio tile). Assim uma parede, que fica
-## na BORDA entre dois tiles, bloqueia só a faixa dela e não os dois tiles inteiros.
+## 0.7: a grade de navegação dos inimigos tem células de 16 px (meio tile). 0.8.0: cobre uma janela em volta do jogador.
 const NAV_CELL := 16
+## Resposta "nenhuma célula livre" de _nearest_free_cell.
+const NO_CELL := Vector2i(1 << 30, 1 << 30)
+var _nav: AStarGrid2D
+var navigation: WorldNavigation
 ## Sistema de construção (0.7): pisos, paredes, portas, janelas, telhados, pilares, cercas.
 var building: BuildingSystem
 var floor_layer: Node2D
 var roof_layer: Node2D
 var _world_state: Node
-## Células da grade de navegação marcadas como sólidas por causa de recursos (para poder desmarcar).
-var _resource_cells: Dictionary = {}
+
+## 0.8.0
+var config: WorldConfig
+var current_map: MapSource
+var chunks: ChunkManager
+var terrain_tiles: TerrainTileset
+var terrain_root: Node2D
+var debug_overlay: Node
+var _sources: Dictionary = {}          # map_id -> MapSource
+var _legacy_solid: Dictionary = {}     # tiles do mapa antigo com objeto sólido (cercas, pedras do cenário...)
+var _bounds: StaticBody2D
+var _ambient: CanvasModulate
+var _fade_layer: CanvasLayer
+var _fade_rect: ColorRect
+var _traveling: bool = false
+var _faded_canopies: Dictionary = {}
+var _canopy_timer: float = 0.0
+var _location_timer: float = 0.0
+var _autosave_timer: float = 0.0
+var _player_extra: Dictionary = {}
+var _nav_dirty: bool = false
 
 
 func _ready() -> void:
+	var cfg: Resource = world_config if world_config != null else load(DEFAULT_CONFIG_PATH)
+	config = cfg as WorldConfig
+	if config == null:
+		push_error("Mundo: configuração do mundo inválida (%s)." % DEFAULT_CONFIG_PATH)
+		return
+	# 1) mapa antigo, exatamente como antes
 	_fill_layer(ground, MapData.GROUND)
 	_fill_layer(objects, MapData.OBJECTS)
 	_fill_layer(canopy, MapData.CANOPY)
 	_convert_map_trees()
-	_build_bounds()
-	_build_navigation()
+	_collect_legacy_solids()
+	# 2) mundo 0.8.0: mapas, terrenos, chunks
+	_setup_world_maps()
 	_create_building_layers()
+	# 3) estado salvo: recursos do mapa antigo, estruturas, construções
 	_setup_world_state()
-	player.teleport_to(_cell_to_feet(MapData.PLAYER_SPAWN))
-	player.set_camera_limits(Rect2i(0, 0, MapData.WIDTH * MapData.TILE_SIZE, MapData.HEIGHT * MapData.TILE_SIZE))
+	# 4) onde o jogador começa (posição salva ou ponto inicial)
+	var start: Dictionary = _start_location()
+	_enter_map(str(start["map_id"]), start["pos"])
 	for cell in MapData.SLIME_SPAWNS:
 		_spawn_slime(cell)
+	chunks.refresh_globals()
+	_setup_debug_overlay()
 
 
 func get_player() -> CharacterBody2D:
@@ -74,11 +129,30 @@ func get_world_notice() -> String:
 	return str(_world_state.get("load_notice"))
 
 
+## 0.8.0: estado do mundo (para testes e depuração).
+func get_world_state() -> Node:
+	return _world_state
+
+
+func get_chunk_manager() -> ChunkManager:
+	return chunks
+
+
+func current_map_id() -> String:
+	return current_map.map_id if current_map != null else ""
+
+
+func get_map_source(map_id: String) -> MapSource:
+	return _sources.get(map_id)
+
+
 ## Recurso coletável tocado (posição de mundo) ou null. Se vários se sobrepõem, vale o da frente.
 ## Recursos esgotados não são selecionáveis.
 func resource_node_at(world_pos: Vector2) -> Node:
 	var best: Node = null
-	for n in get_tree().get_nodes_in_group("resource_nodes"):
+	for n in chunks.nodes_near(Rect2(world_pos - Vector2(96, 32), Vector2(192, 128))):
+		if not n.is_in_group("resource_nodes") or not (n as Node2D).is_visible_in_tree():
+			continue
 		if not n.call("contains_point", world_pos):
 			continue
 		if best == null or n.global_position.y > best.global_position.y:
@@ -91,7 +165,7 @@ func enemy_at(world_pos: Vector2) -> Node:
 	var best: Node = null
 	var best_dist := SELECT_RADIUS
 	for e in get_tree().get_nodes_in_group("enemies"):
-		if e.is_dead:
+		if e.is_dead or not (e as Node2D).is_visible_in_tree():
 			continue
 		var center: Vector2 = e.global_position + Vector2(0, -10)
 		var d: float = center.distance_to(world_pos)
@@ -99,6 +173,14 @@ func enemy_at(world_pos: Vector2) -> Node:
 			best_dist = d
 			best = e
 	return best
+
+
+## 0.8.0: passagem (entrada/saída de caverna) tocada, ou null.
+func link_at(world_pos: Vector2) -> Node:
+	for n in chunks.nodes_near(Rect2(world_pos - Vector2(96, 32), Vector2(192, 128))):
+		if n is WorldLink and n.call("contains_point", world_pos):
+			return n
+	return null
 
 
 ## Atualização 0.5.1: as árvores que eram só desenho do mapa (tiles de Objects + Canopy) viram recursos coletáveis.
@@ -132,22 +214,103 @@ func _convert_map_trees() -> void:
 		push_warning("Árvores do mapa: a conversão não foi completa (veja as linhas '[Árvores do mapa 0.5.1]' no log).")
 
 
-## Cria o estado do mundo (arquivo separado do personagem) e apresenta cada recurso do mapa a ele.
+## 0.8.0: tiles do mapa antigo com colisão (cercas, pedras, placas...). Bloqueiam a navegação como antes.
+func _collect_legacy_solids() -> void:
+	for c in objects.get_used_cells():
+		var cell: Vector2i = c
+		var data: TileData = objects.get_cell_tile_data(cell)
+		if data != null and data.get_collision_polygons_count(0) > 0:
+			_legacy_solid[cell] = true
+
+
+## 0.8.0: lê a configuração, prepara cada mapa, o TileSet dos terrenos e o gerenciador de chunks.
+func _setup_world_maps() -> void:
+	var decor_tiles: Dictionary = {}
+	for b in config.biomes:
+		for t in b.get("decor_tiles"):
+			decor_tiles[t] = true
+	terrain_tiles = TerrainTileset.new()
+	terrain_tiles.build(config.terrains, DECOR_TEXTURE, decor_tiles.keys())
+	for p in terrain_tiles.problems:
+		push_warning("Terrenos 0.8.0: " + str(p))
+	for m in config.maps:
+		var def: MapDefinition = m
+		var src := MapSource.new()
+		src.setup(def, config.terrains, config.biomes)
+		if def.legacy_rect.size != Vector2i.ZERO:
+			src.extra_solid = _legacy_solid
+		_sources[def.map_id] = src
+	# camada dos terrenos: abaixo do mapa antigo (que fica por cima, igual a antes)
+	terrain_root = Node2D.new()
+	terrain_root.name = "Terrain"
+	add_child(terrain_root)
+	move_child(terrain_root, ground.get_index())
+	_ambient = CanvasModulate.new()
+	_ambient.name = "Ambient"
+	add_child(_ambient)
+	_fade_layer = CanvasLayer.new()
+	_fade_layer.name = "MapFade"
+	_fade_layer.layer = 90
+	add_child(_fade_layer)
+	_fade_rect = ColorRect.new()
+	_fade_rect.color = Color(0, 0, 0, 0)
+	_fade_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_fade_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_fade_layer.add_child(_fade_rect)
+	navigation = WorldNavigation.new()
+	_nav = navigation.astar
+	chunks = ChunkManager.new()
+	chunks.name = "Chunks"
+	add_child(chunks)
+
+
+func _setup_debug_overlay() -> void:
+	debug_overlay = WorldDebugOverlay.new()
+	debug_overlay.name = "WorldDebug"
+	add_child(debug_overlay)
+	debug_overlay.call("setup", self, config.debug_overlay_on_start)
+
+
+## Cria o estado do mundo (arquivo separado do personagem) e apresenta cada recurso do mapa antigo a ele.
 func _setup_world_state() -> void:
 	_world_state = WorldStateScript.new()
 	_world_state.name = "WorldState"
 	add_child(_world_state)
 	_world_state.call("setup", world_id)
+	_world_state.connect("before_save", _on_before_world_save)
+	chunks.setup(config, terrain_tiles, terrain_root, entities, _world_state, _on_resource_nav_changed)
+	# Os recursos do mapa antigo continuam gravados na seção "nodes" do arquivo principal (como na 0.7.1).
 	for n in get_tree().get_nodes_in_group("resource_nodes"):
 		_world_state.call("register_node", n)
 		n.connect("became_exhausted", _on_resource_nav_changed)
 		n.connect("restored", _on_resource_nav_changed)
+		chunks.index_add(n)
+		chunks.register_global(n)
 	# 0.6: estruturas são restauradas depois dos recursos e antes da navegação.
 	_restore_structures()
 	# 0.7: peças de construção (grade, estados de portas/janelas, conexões, colisões) e só depois a navegação.
 	building.setup(self, _world_state, entities, floor_layer, roof_layer)
 	building.restore_from_world_state()
-	_refresh_resource_navigation()
+	for sid in building.pieces.keys():
+		chunks.register_global(building.pieces[sid])
+	# 0.8.0: tudo o que for colocado depois (peças, bancadas) também liga/desliga com o chunk.
+	for container in [entities, floor_layer, roof_layer]:
+		(container as Node).child_entered_tree.connect(_on_container_child_entered)
+
+
+func _on_container_child_entered(node: Node) -> void:
+	if node.has_meta("chunk_object") or node is WorldLink:
+		return
+	_register_new_global.call_deferred(node)
+
+
+func _register_new_global(node: Node) -> void:
+	if not is_instance_valid(node) or node.is_queued_for_deletion() or not node.is_inside_tree():
+		return
+	if node.is_in_group("building_pieces") or node.is_in_group("structures"):
+		if node.is_in_group("structures"):
+			chunks.index_add(node as Node2D)
+		chunks.register_global(node as Node2D)
 
 
 ## 0.7: camada dos pisos (logo acima do chão e dos objetos do mapa, abaixo de tudo o que ordena por Y),
@@ -170,14 +333,264 @@ func get_building() -> BuildingSystem:
 	return building
 
 
+# ---------------------------------------------------------------- mapas, chunks e viagem (0.8.0)
+
+## Posição inicial: a salva (se o mapa existe e o lugar é andável) ou o ponto inicial do mapa de início.
+func _start_location() -> Dictionary:
+	var loc: Dictionary = _world_state.call("get_player_location")
+	var map_id: String = str(loc.get("map_id", ""))
+	if map_id != "" and _sources.has(map_id):
+		var pos := Vector2(float(loc.get("x", 0.0)), float(loc.get("y", 0.0)))
+		var src: MapSource = _sources[map_id]
+		var tile: Vector2i = _world_to_cell(pos)
+		if src.contains_tile(tile) and not src.is_tile_blocked(tile):
+			for k in ["return_map", "return_x", "return_y"]:
+				if loc.has(k):
+					_player_extra[k] = loc[k]
+			return {"map_id": map_id, "pos": pos}
+		push_warning("Mundo: posição salva inválida (%s em %s). O jogador volta ao início." % [pos, map_id])
+	var start_id: String = config.start_map_id if _sources.has(config.start_map_id) else str(_sources.keys()[0])
+	var start_src: MapSource = _sources[start_id]
+	return {"map_id": start_id, "pos": _cell_to_feet(start_src.spawn_tile_world())}
+
+
+## Monta o mapa `map_id` com o jogador em `pos` (pixels). Descarrega o mapa anterior.
+func _enter_map(map_id: String, pos: Vector2) -> void:
+	var src: MapSource = _sources[map_id]
+	_clear_canopy_fade()
+	current_map = src
+	chunks.set_map(src)
+	_rebuild_bounds()
+	player.set_camera_limits(Rect2i(src.bounds_px()))
+	_ambient.color = src.def.ambient_color
+	player.teleport_to(pos)
+	player.call("set_spawn_point", _cell_to_feet(src.spawn_tile_world()))
+	var cam: Camera2D = player.get("camera")
+	if cam != null:
+		cam.reset_smoothing()
+	chunks.load_area_now(_view_rect_at(pos), pos)
+	_recenter_navigation(true)
+	_save_player_location(true)
+
+
+func _view_rect() -> Rect2:
+	var cam: Camera2D = player.get("camera")
+	if cam == null or not cam.is_inside_tree():
+		return _view_rect_at(player.global_position)
+	var size: Vector2 = get_viewport().get_visible_rect().size / cam.zoom
+	return Rect2(cam.get_screen_center_position() - size * 0.5, size)
+
+
+func _view_rect_at(pos: Vector2) -> Rect2:
+	var size: Vector2 = get_viewport().get_visible_rect().size
+	var cam: Camera2D = player.get("camera")
+	if cam != null:
+		size /= cam.zoom
+	return Rect2(pos - size * 0.5, size)
+
+
+func _process(delta: float) -> void:
+	if current_map == null or _traveling:
+		return
+	chunks.update(_view_rect(), player.global_position)
+	_recenter_navigation(false)
+	if _nav_dirty:
+		_nav_dirty = false
+		_refresh_resource_navigation()
+	_canopy_timer -= delta
+	if _canopy_timer <= 0.0:
+		_canopy_timer = config.canopy_check_interval
+		_update_canopy_fade()
+	_location_timer -= delta
+	if _location_timer <= 0.0:
+		_location_timer = 1.0
+		_save_player_location(false)
+	if config.player_position_autosave_seconds > 0.0:
+		_autosave_timer += delta
+		if _autosave_timer >= config.player_position_autosave_seconds:
+			_autosave_timer = 0.0
+			if bool(_world_state.call("is_dirty")):
+				_world_state.call("save_now")
+
+
+func _save_player_location(force: bool) -> void:
+	if current_map == null or _world_state == null or bool(player.get("dead")):
+		return
+	var spawn: Vector2 = _cell_to_feet(current_map.spawn_tile_world())
+	var min_move: float = 0.0 if force else config.player_position_min_move
+	_world_state.call("set_player_location", current_map.map_id, player.global_position, spawn, _player_extra, min_move)
+
+
+func _on_before_world_save() -> void:
+	_save_player_location(true)
+
+
+## Usa uma passagem (entrada/saída de caverna). Chamado por main.gd quando o jogador toca nela de perto.
+## Retorna "" se a viagem começou, ou o motivo de não ter começado.
+func travel_through(link: Node) -> String:
+	if _traveling:
+		return "..."
+	var mk: WorldMarker = link.get("marker")
+	if mk == null or not _sources.has(mk.target_map_id):
+		return "Esta passagem ainda não leva a lugar nenhum."
+	var target: MapSource = _sources[mk.target_map_id]
+	var arrival: WorldMarker = target.find_marker(mk.target_marker_id)
+	if arrival == null:
+		return "Esta passagem ainda não leva a lugar nenhum."
+	var pos: Vector2
+	var leaving_to_overworld: bool = arrival.kind == WorldMarker.Kind.CAVE_ENTRANCE
+	if leaving_to_overworld and str(_player_extra.get("return_map", "")) == target.map_id:
+		pos = Vector2(float(_player_extra.get("return_x", 0.0)), float(_player_extra.get("return_y", 0.0)))
+		if target.is_tile_blocked(_world_to_cell(pos)):
+			pos = _arrival_position(target, arrival)
+	else:
+		pos = _arrival_position(target, arrival)
+	if leaving_to_overworld:
+		_player_extra = {}
+	else:
+		# guarda de onde o jogador veio, para voltar exatamente ao mesmo lugar
+		_player_extra = {"return_map": current_map.map_id, "return_x": snappedf(player.global_position.x, 0.5),
+				"return_y": snappedf(player.global_position.y, 0.5)}
+	_travel(target.map_id, pos)
+	return ""
+
+
+func _travel(map_id: String, pos: Vector2) -> void:
+	_traveling = true
+	player.call("clear_target")
+	var harvester: Node = player.get("harvester")
+	if harvester != null:
+		harvester.call("clear_interaction_target")
+	player.velocity = Vector2.ZERO
+	player.process_mode = Node.PROCESS_MODE_DISABLED
+	var tw := create_tween()
+	tw.tween_property(_fade_rect, "color:a", 1.0, 0.25)
+	await tw.finished
+	if _world_state != null:
+		_world_state.call("save_now")
+	_enter_map(map_id, pos)
+	if _world_state != null:
+		_world_state.call("save_now")
+	player.process_mode = Node.PROCESS_MODE_INHERIT
+	var tw2 := create_tween()
+	tw2.tween_property(_fade_rect, "color:a", 0.0, 0.3)
+	await tw2.finished
+	_traveling = false
+	var name_text: String = current_map.def.display_name
+	if name_text != "":
+		Game.notice.emit(name_text, "info")
+
+
+## Lugar de chegada ao lado do marcador: ao sul de uma entrada (fora do morro), ao norte de uma saída.
+func _arrival_position(src: MapSource, m: WorldMarker) -> Vector2:
+	var t: Vector2i = src.marker_world_tile(m)
+	var first: Vector2i = t + (Vector2i(0, 1) if m.kind == WorldMarker.Kind.CAVE_ENTRANCE else Vector2i(0, -1))
+	for radius in 4:
+		for dy in range(-radius, radius + 1):
+			for dx in range(-radius, radius + 1):
+				if maxi(absi(dx), absi(dy)) != radius:
+					continue
+				var c := first + Vector2i(dx, dy)
+				if src.contains_tile(c) and not src.is_tile_blocked(c):
+					return _cell_to_feet(c)
+	return _cell_to_feet(first)
+
+
+func is_traveling() -> bool:
+	return _traveling
+
+
+## Paredes invisíveis em volta do mapa atual (fora dele também há terreno bloqueado; isto é só uma garantia).
+func _rebuild_bounds() -> void:
+	if _bounds != null:
+		_bounds.queue_free()
+	_bounds = StaticBody2D.new()
+	_bounds.name = "Bounds"
+	_bounds.collision_layer = 1
+	_bounds.collision_mask = 0
+	# O coletor ignora estas paredes no teste de caminho livre.
+	_bounds.add_to_group("world_bounds")
+	add_child(_bounds)
+	var inner: Rect2 = current_map.bounds_px()
+	var t := WALL_THICKNESS
+	var walls: Array[Rect2] = [
+		Rect2(inner.position.x - t, inner.position.y - t, inner.size.x + t * 2.0, t),
+		Rect2(inner.position.x - t, inner.end.y, inner.size.x + t * 2.0, t),
+		Rect2(inner.position.x - t, inner.position.y, t, inner.size.y),
+		Rect2(inner.end.x, inner.position.y, t, inner.size.y),
+	]
+	for wall in walls:
+		var shape := CollisionShape2D.new()
+		var rect := RectangleShape2D.new()
+		rect.size = wall.size
+		shape.shape = rect
+		shape.position = wall.get_center()
+		_bounds.add_child(shape)
+
+
+# ---------------------------------------------------------------- copas transparentes (0.8.0)
+
+## Árvore entre a câmera e o jogador (jogador atrás da copa): a copa fica semitransparente.
+func _update_canopy_fade() -> void:
+	var p: Vector2 = player.global_position
+	var body := Rect2(p - Vector2(7, 30), Vector2(14, 30))
+	var now: Dictionary = {}
+	for n in chunks.nodes_near(Rect2(p - Vector2(64, 16), Vector2(128, 112))):
+		if not n.has_method("uses_canopy_fade") or not bool(n.call("uses_canopy_fade")):
+			continue
+		if n.global_position.y <= p.y:
+			continue
+		var r: Rect2 = n.call("get_visual_rect")
+		if r.intersects(body):
+			now[n.get_instance_id()] = n
+	for k in _faded_canopies.keys():
+		if not now.has(k) and is_instance_valid(_faded_canopies[k]):
+			_faded_canopies[k].call("set_canopy_alpha", 1.0)
+	for k in now.keys():
+		now[k].call("set_canopy_alpha", config.canopy_fade_alpha)
+	_faded_canopies = now
+
+
+func _clear_canopy_fade() -> void:
+	for k in _faded_canopies.keys():
+		if is_instance_valid(_faded_canopies[k]):
+			_faded_canopies[k].call("set_canopy_alpha", 1.0)
+	_faded_canopies.clear()
+
+
+# ---------------------------------------------------------------- navegação
+
 ## Atualiza os obstáculos da navegação (recursos, bancadas e construções). Chamado depois de cada mudança.
 func refresh_navigation() -> void:
 	_refresh_resource_navigation()
 
 
-## true se o tile tem obstáculo sólido do mapa (ou é a faixa da borda).
+## true se o tile tem obstáculo sólido do mapa (ou não dá para construir nele: água, paredão, fora do mapa).
 func is_tile_blocked(cell: Vector2i) -> bool:
-	return _is_cell_solid(cell)
+	if _is_cell_solid(cell):
+		return true
+	return current_map != null and not current_map.terrain_buildable(current_map.terrain_at(cell))
+
+
+## 0.8.0: o tile pode receber construção (mapa permite, dentro da área do mapa, terreno permite)?
+func is_build_area_cell(cell: Vector2i) -> bool:
+	if current_map == null or not current_map.def.allows_building:
+		return false
+	if not current_map.bounds_tiles.grow(-BUILD_EDGE).has_point(cell):
+		return false
+	return current_map.terrain_buildable(current_map.terrain_at(cell))
+
+
+## 0.8.0: vértice da grade (canto de tile) dentro da área de construção do mapa.
+func is_build_area_vertex(v: Vector2i) -> bool:
+	if current_map == null or not current_map.def.allows_building:
+		return false
+	var r: Rect2i = current_map.bounds_tiles.grow(-BUILD_EDGE)
+	return v.x >= r.position.x and v.y >= r.position.y and v.x <= r.end.x and v.y <= r.end.y
+
+
+func building_allowed_here() -> bool:
+	return current_map != null and current_map.def.allows_building
 
 
 func _on_resource_nav_changed(_node: Node) -> void:
@@ -186,29 +599,36 @@ func _on_resource_nav_changed(_node: Node) -> void:
 
 ## Recursos em pé e estruturas (0.6) bloqueiam a grade dos inimigos; árvore cortada (sem colisão) libera as células.
 func _refresh_resource_navigation() -> void:
-	if _nav == null:
+	if navigation == null or current_map == null:
 		return
-	for cell in _resource_cells.keys():
-		var old_cell: Vector2i = cell
-		_nav.set_point_solid(old_cell, _nav_base_solid(old_cell))
-	_resource_cells.clear()
-	var blockers: Array = get_tree().get_nodes_in_group("resource_nodes")
-	blockers.append_array(get_tree().get_nodes_in_group("structures"))
-	blockers.append_array(get_tree().get_nodes_in_group("building_pieces"))
-	for n in blockers:
-		if n.is_queued_for_deletion():
-			continue
-		var rect: Rect2 = n.call("get_blocking_rect")
-		if rect.size == Vector2.ZERO:
-			continue
-		var first: Vector2i = _world_to_nav(rect.position)
-		var last: Vector2i = _world_to_nav(rect.end - Vector2(0.01, 0.01))
-		for cx in range(first.x, last.x + 1):
-			for cy in range(first.y, last.y + 1):
-				var c := Vector2i(cx, cy)
-				if _nav.is_in_boundsv(c):
-					_nav.set_point_solid(c, true)
-					_resource_cells[c] = true
+	navigation.refresh_blockers(_blockers_in_window())
+
+
+func _blockers_in_window() -> Array:
+	var rect: Rect2 = navigation.window_px()
+	var out: Array = []
+	for n in chunks.nodes_near(rect):
+		if n.has_method("get_blocking_rect") and (n as Node2D).is_visible_in_tree():
+			out.append(n)
+	if building != null:
+		for sid in building.pieces.keys():
+			var p: Node2D = building.pieces[sid]
+			if is_instance_valid(p) and rect.has_point(p.global_position):
+				out.append(p)
+	return out
+
+
+## Refaz a janela da navegação quando o jogador muda de chunk (ou de mapa).
+func _recenter_navigation(force: bool) -> void:
+	var c: Vector2i = chunks.chunk_of_pos(player.global_position)
+	if force or navigation.needs_rebuild(c, current_map.map_id):
+		navigation.center_chunk = c
+		navigation.rebuild(current_map, c, config.chunk_tiles, config.nav_radius_chunks, [])
+		_refresh_resource_navigation()
+	elif chunks.stats.get("loaded", 0) != navigation.get_meta("loaded_seen", -1):
+		# chunks novos dentro da janela trazem árvores/rochas novas
+		navigation.set_meta("loaded_seen", chunks.stats.get("loaded", 0))
+		_nav_dirty = true
 
 
 # ---------------------------------------------------------------- estruturas colocadas (0.6)
@@ -227,8 +647,11 @@ func _restore_structures() -> void:
 			push_warning("Mundo: estrutura de tipo desconhecido preservada no arquivo: %s (%s)" % [id, str(rec.get("type", ""))])
 			continue
 		var pos: Vector2 = Vector2(float(rec.get("x", 0)), float(rec.get("y", 0)))
-		if _spawn_structure(def, id, pos, int(rec.get("placed_at", 0))) != null:
+		var node: Node2D = _spawn_structure(def, id, pos, int(rec.get("placed_at", 0)))
+		if node != null:
 			restored += 1
+			chunks.index_add(node)
+			chunks.register_global(node)
 	if restored > 0:
 		print("[Mundo 0.6] Estruturas restauradas: %d" % restored)
 
@@ -250,8 +673,10 @@ func _spawn_structure(def: ItemData, id: String, pos: Vector2, placed_at: int) -
 ## Estrutura tocada (posição de mundo) ou null. Se várias se sobrepõem, vale a da frente.
 func structure_at(world_pos: Vector2) -> Node:
 	var best: Node = null
-	for s in get_tree().get_nodes_in_group("structures"):
-		if s.is_queued_for_deletion() or not s.call("contains_point", world_pos):
+	for s in chunks.nodes_near(Rect2(world_pos - Vector2(96, 32), Vector2(192, 128))):
+		if not s.is_in_group("structures") or not (s as Node2D).is_visible_in_tree():
+			continue
+		if not s.call("contains_point", world_pos):
 			continue
 		if best == null or s.global_position.y > best.global_position.y:
 			best = s
@@ -273,8 +698,11 @@ func check_placement(item_id: String, world_pos: Vector2) -> Dictionary:
 	if def == null or not def.is_placeable():
 		result["reason"] = "Este item não pode ser colocado."
 		return result
-	if cell.x < 2 or cell.y < 2 or cell.x >= MapData.WIDTH - 2 or cell.y >= MapData.HEIGHT - 2:
-		result["reason"] = "Fora da área do mapa."
+	if not building_allowed_here():
+		result["reason"] = "Não é possível construir neste lugar."
+		return result
+	if not is_build_area_cell(cell):
+		result["reason"] = "Fora da área do mapa." if not current_map.bounds_tiles.grow(-BUILD_EDGE).has_point(cell) else "Não dá para colocar neste terreno."
 		return result
 	var fp: Rect2 = def.placeable_footprint
 	var foot := Rect2(pos + fp.position, fp.size)
@@ -283,10 +711,10 @@ func check_placement(item_id: String, world_pos: Vector2) -> Dictionary:
 	for tx in range(ta.x, tb.x + 1):
 		for ty in range(ta.y, tb.y + 1):
 			var tc := Vector2i(tx, ty)
-			if tc.x < 2 or tc.y < 2 or tc.x >= MapData.WIDTH - 2 or tc.y >= MapData.HEIGHT - 2:
+			if not current_map.bounds_tiles.grow(-BUILD_EDGE).has_point(tc):
 				result["reason"] = "Fora da área do mapa."
 				return result
-			if objects.get_cell_source_id(tc) != -1 or _is_cell_solid(tc):
+			if objects.get_cell_source_id(tc) != -1 or _is_cell_solid(tc) or not is_build_area_cell(tc):
 				result["reason"] = "Há um obstáculo aqui."
 				return result
 	# 0.7: paredes, pilares e outras construções sólidas
@@ -295,13 +723,16 @@ func check_placement(item_id: String, world_pos: Vector2) -> Dictionary:
 		if br.size != Vector2.ZERO and br.grow(2.0).intersects(foot):
 			result["reason"] = "Há uma construção aqui."
 			return result
-	for n in get_tree().get_nodes_in_group("resource_nodes"):
+	var near: Array = chunks.nodes_near(foot.grow(96.0))
+	for n in near:
+		if not n.is_in_group("resource_nodes"):
+			continue
 		var r: Rect2 = n.call("get_footprint_rect")
 		if r.size != Vector2.ZERO and r.grow(PLACE_CLEARANCE).intersects(foot):
 			result["reason"] = "Muito perto de uma árvore ou pedra."
 			return result
-	for s in get_tree().get_nodes_in_group("structures"):
-		if s.is_queued_for_deletion():
+	for s in near:
+		if not s.is_in_group("structures") or s.is_queued_for_deletion():
 			continue
 		var sr: Rect2 = s.call("get_blocking_rect")
 		if sr.grow(PLACE_CLEARANCE).intersects(foot):
@@ -334,7 +765,7 @@ func _reachable_after_blocking(foot: Rect2) -> bool:
 	if _nav == null:
 		return true
 	var start: Vector2i = _nearest_free_cell(_world_to_nav(player.global_position))
-	if start.x < 0:
+	if start == NO_CELL:
 		return true   # jogador num lugar estranho (preso): não bloqueia por isso
 	var tiles: Array = []
 	var a: Vector2i = _world_to_cell(foot.position)
@@ -442,6 +873,7 @@ func place_structure(item_id: String, world_pos: Vector2) -> Dictionary:
 		_undo_structure(node, id)
 		_world_state.call("save_now")
 		return {"ok": false, "reason": "O item não está mais no inventário."}
+	chunks.index_add(node)
 	_refresh_resource_navigation()
 	return {"ok": true, "reason": ""}
 
@@ -449,6 +881,7 @@ func place_structure(item_id: String, world_pos: Vector2) -> Dictionary:
 func _undo_structure(node: Node, id: String) -> void:
 	_world_state.call("remove_structure", id)
 	if is_instance_valid(node):
+		chunks.index_remove(node)
 		entities.remove_child(node)
 		node.queue_free()
 
@@ -472,6 +905,7 @@ func _spawn_slime(cell: Vector2i) -> void:
 	slime.connect("died", _on_enemy_died)
 	entities.add_child(slime)
 	slime.set_home(_cell_to_feet(cell))
+	chunks.register_global(slime)
 
 
 ## Recompensas de morte: XP e loot, uma vez por vida do inimigo (claim_reward controla isso).
@@ -487,77 +921,28 @@ func _on_enemy_died(enemy: Node) -> void:
 		FloatingText.spawn(entities, enemy_pos + Vector2(0, -40), "+%d XP" % xp, Color(0.62, 0.78, 1.0))
 
 
-func _build_bounds() -> void:
-	var body := StaticBody2D.new()
-	body.name = "Bounds"
-	body.collision_layer = 1
-	body.collision_mask = 0
-	# O coletor ignora estas paredes no teste de caminho livre (as árvores da borda ficam atrás delas).
-	body.add_to_group("world_bounds")
-	add_child(body)
-	var full := Vector2(MapData.WIDTH * MapData.TILE_SIZE, MapData.HEIGHT * MapData.TILE_SIZE)
-	var inner := Rect2(Vector2(EDGE_MARGIN, EDGE_MARGIN), full - Vector2(EDGE_MARGIN, EDGE_MARGIN) * 2.0)
-	var t := WALL_THICKNESS
-	var walls: Array[Rect2] = [
-		Rect2(inner.position.x - t, inner.position.y - t, inner.size.x + t * 2.0, t),
-		Rect2(inner.position.x - t, inner.end.y, inner.size.x + t * 2.0, t),
-		Rect2(inner.position.x - t, inner.position.y, t, inner.size.y),
-		Rect2(inner.end.x, inner.position.y, t, inner.size.y),
-	]
-	for wall in walls:
-		var shape := CollisionShape2D.new()
-		var rect := RectangleShape2D.new()
-		rect.size = wall.size
-		shape.shape = rect
-		shape.position = wall.get_center()
-		body.add_child(shape)
-
-
 # ---------------------------------------------------------------- navegação (A* em grade)
-
-## Grade de navegação: células com tiles que têm colisão (e a faixa de floresta da borda) são sólidas.
-func _build_navigation() -> void:
-	_nav = AStarGrid2D.new()
-	_nav.region = Rect2i(0, 0, MapData.WIDTH * 2, MapData.HEIGHT * 2)
-	_nav.cell_size = Vector2(NAV_CELL, NAV_CELL)
-	_nav.offset = Vector2(NAV_CELL, NAV_CELL) * 0.5
-	_nav.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
-	_nav.default_compute_heuristic = AStarGrid2D.HEURISTIC_OCTILE
-	_nav.default_estimate_heuristic = AStarGrid2D.HEURISTIC_OCTILE
-	_nav.update()
-	for x in MapData.WIDTH * 2:
-		for y in MapData.HEIGHT * 2:
-			var cell := Vector2i(x, y)
-			if _nav_base_solid(cell):
-				_nav.set_point_solid(cell, true)
-
-
-## Célula de navegação (16 px) sólida por causa do mapa: o tile de 32 px que a contém é sólido.
-func _nav_base_solid(nav_cell: Vector2i) -> bool:
-	return _is_cell_solid(Vector2i(floori(nav_cell.x / 2.0), floori(nav_cell.y / 2.0)))
-
 
 func _world_to_nav(p: Vector2) -> Vector2i:
 	return Vector2i(floori(p.x / NAV_CELL), floori(p.y / NAV_CELL))
 
 
+## 0.8.0: o tile bloqueia a passagem? Terreno bloqueado (água funda, paredão), fora do mapa, ou objeto sólido
+## do mapa antigo (antes: também a faixa de floresta da borda, que agora é atravessável entre as árvores).
 func _is_cell_solid(cell: Vector2i) -> bool:
-	if cell.x < 2 or cell.y < 2 or cell.x >= MapData.WIDTH - 2 or cell.y >= MapData.HEIGHT - 2:
+	if current_map == null:
 		return true
-	var data: TileData = objects.get_cell_tile_data(cell)
-	if data == null:
-		return false
-	return data.get_collision_polygons_count(0) > 0
+	return current_map.is_tile_blocked(cell)
 
 
 ## Caminho (lista de pontos de mundo) entre duas posições, desviando de obstáculos sólidos.
-## Retorna uma lista vazia se não houver caminho.
+## Retorna uma lista vazia se não houver caminho (ou se um dos pontos está fora da janela da navegação).
 func find_path(from_world: Vector2, to_world: Vector2) -> PackedVector2Array:
-	if _nav == null:
+	if _nav == null or current_map == null:
 		return PackedVector2Array()
 	var from_cell: Vector2i = _nearest_free_cell(_world_to_nav(from_world))
 	var to_cell: Vector2i = _nearest_free_cell(_world_to_nav(to_world))
-	if from_cell.x < 0 or to_cell.x < 0:
+	if from_cell == NO_CELL or to_cell == NO_CELL:
 		return PackedVector2Array()
 	return _nav.get_point_path(from_cell, to_cell)
 
@@ -566,7 +951,8 @@ func _world_to_cell(p: Vector2) -> Vector2i:
 	return Vector2i(floori(p.x / MapData.TILE_SIZE), floori(p.y / MapData.TILE_SIZE))
 
 
-## Célula de NAVEGAÇÃO livre mais próxima (raio de até 4 células de 16 px).
+## Célula de NAVEGAÇÃO livre mais próxima (raio de até 4 células de 16 px). NO_CELL = nenhuma.
+## 0.8.0: o mundo agora tem coordenadas negativas, por isso "nenhuma" deixou de ser (-1, -1).
 func _nearest_free_cell(cell: Vector2i) -> Vector2i:
 	for radius in 5:
 		for dx in range(-radius, radius + 1):
@@ -576,4 +962,4 @@ func _nearest_free_cell(cell: Vector2i) -> Vector2i:
 				var c := Vector2i(cell.x + dx, cell.y + dy)
 				if _nav.is_in_boundsv(c) and not _nav.is_point_solid(c):
 					return c
-	return Vector2i(-1, -1)
+	return NO_CELL

@@ -1,0 +1,246 @@
+[gd_resource type="Resource" load_steps=30 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/data/map_definition.gd" id="1_map"]
+[ext_resource type="Script" path="res://scripts/world/data/world_marker.gd" id="2_marker"]
+[ext_resource type="Script" path="res://scripts/world/data/world_region.gd" id="3_region"]
+[ext_resource type="Image" path="res://data/world/maps/overworld/terrain.png" id="img_terrain_image"]
+[ext_resource type="Image" path="res://data/world/maps/overworld/biome.png" id="img_biome_image"]
+[ext_resource type="Image" path="res://data/world/maps/overworld/density.png" id="img_density_image"]
+
+[sub_resource type="Resource" id="m_0"]
+script = ExtResource("2_marker")
+marker_id = "spawn"
+display_name = "Início"
+kind = 3
+tile = Vector2i(12, 18)
+target_map_id = ""
+target_marker_id = ""
+poi_type = ""
+clear_radius_tiles = 0
+
+[sub_resource type="Resource" id="m_1"]
+script = ExtResource("2_marker")
+marker_id = "cave_small_entrance"
+display_name = "Gruta do Bosque"
+kind = 1
+tile = Vector2i(-60, -28)
+target_map_id = "cave_small"
+target_marker_id = "exit"
+poi_type = "cave"
+clear_radius_tiles = 3
+
+[sub_resource type="Resource" id="m_2"]
+script = ExtResource("2_marker")
+marker_id = "cave_medium_entrance"
+display_name = "Caverna da Montanha"
+kind = 1
+tile = Vector2i(162, -12)
+target_map_id = "cave_medium"
+target_marker_id = "exit"
+poi_type = "cave"
+clear_radius_tiles = 3
+
+[sub_resource type="Resource" id="m_3"]
+script = ExtResource("2_marker")
+marker_id = "cave_large_entrance"
+display_name = "Cavernas Profundas"
+kind = 1
+tile = Vector2i(-72, 122)
+target_map_id = "cave_large"
+target_marker_id = "exit"
+poi_type = "cave"
+clear_radius_tiles = 3
+
+[sub_resource type="Resource" id="m_4"]
+script = ExtResource("2_marker")
+marker_id = "lago_oeste"
+display_name = "Lago do Oeste"
+kind = 0
+tile = Vector2i(-88, 26)
+target_map_id = ""
+target_marker_id = ""
+poi_type = "lake"
+clear_radius_tiles = 0
+
+[sub_resource type="Resource" id="m_5"]
+script = ExtResource("2_marker")
+marker_id = "lago_sul"
+display_name = "Lago do Sul"
+kind = 0
+tile = Vector2i(42, 112)
+target_map_id = ""
+target_marker_id = ""
+poi_type = "lake"
+clear_radius_tiles = 0
+
+[sub_resource type="Resource" id="m_6"]
+script = ExtResource("2_marker")
+marker_id = "lago_montanha"
+display_name = "Lago da Montanha"
+kind = 0
+tile = Vector2i(146, -56)
+target_map_id = ""
+target_marker_id = ""
+poi_type = "lake"
+clear_radius_tiles = 0
+
+[sub_resource type="Resource" id="m_7"]
+script = ExtResource("2_marker")
+marker_id = "mirante_norte"
+display_name = "Mirante do Norte"
+kind = 0
+tile = Vector2i(14, -138)
+target_map_id = ""
+target_marker_id = ""
+poi_type = "lookout"
+clear_radius_tiles = 0
+
+[sub_resource type="Resource" id="m_8"]
+script = ExtResource("2_marker")
+marker_id = "praia_tropical"
+display_name = "Praia Tropical"
+kind = 0
+tile = Vector2i(120, 174)
+target_map_id = ""
+target_marker_id = ""
+poi_type = "beach"
+clear_radius_tiles = 0
+
+[sub_resource type="Resource" id="m_9"]
+script = ExtResource("2_marker")
+marker_id = "clareira_seca"
+display_name = "Clareira Seca"
+kind = 0
+tile = Vector2i(-102, 142)
+target_map_id = ""
+target_marker_id = ""
+poi_type = "clearing"
+clear_radius_tiles = 0
+
+[sub_resource type="Resource" id="m_10"]
+script = ExtResource("2_marker")
+marker_id = "bosque_denso"
+display_name = "Coração da Floresta"
+kind = 0
+tile = Vector2i(90, -86)
+target_map_id = ""
+target_marker_id = ""
+poi_type = "forest"
+clear_radius_tiles = 0
+
+[sub_resource type="Resource" id="m_11"]
+script = ExtResource("2_marker")
+marker_id = "vau_leste"
+display_name = "Vau"
+kind = 0
+tile = Vector2i(113, 36)
+target_map_id = ""
+target_marker_id = ""
+poi_type = "ford"
+clear_radius_tiles = 2
+
+[sub_resource type="Resource" id="m_12"]
+script = ExtResource("2_marker")
+marker_id = "vau_sul"
+display_name = "Vau"
+kind = 0
+tile = Vector2i(134, 105)
+target_map_id = ""
+target_marker_id = ""
+poi_type = "ford"
+clear_radius_tiles = 2
+
+[sub_resource type="Resource" id="m_13"]
+script = ExtResource("2_marker")
+marker_id = "vau_oeste"
+display_name = "Vau"
+kind = 0
+tile = Vector2i(-122, 37)
+target_map_id = ""
+target_marker_id = ""
+poi_type = "ford"
+clear_radius_tiles = 2
+
+[sub_resource type="Resource" id="r_0"]
+script = ExtResource("3_region")
+region_id = "vale_inicial"
+display_name = "Vale Inicial"
+rect = Rect2i(-24, -22, 88, 72)
+debug_color = Color(1, 0.9, 0.4, 0.25)
+
+[sub_resource type="Resource" id="r_1"]
+script = ExtResource("3_region")
+region_id = "terras_geladas"
+display_name = "Terras Geladas"
+rect = Rect2i(-172, -178, 384, 46)
+debug_color = Color(0.85, 0.95, 1, 0.25)
+
+[sub_resource type="Resource" id="r_2"]
+script = ExtResource("3_region")
+region_id = "pinheiral"
+display_name = "Pinheiral do Norte"
+rect = Rect2i(-132, -132, 160, 54)
+debug_color = Color(0.3, 0.6, 0.5, 0.25)
+
+[sub_resource type="Resource" id="r_3"]
+script = ExtResource("3_region")
+region_id = "floresta_densa"
+display_name = "Floresta Densa"
+rect = Rect2i(28, -132, 96, 94)
+debug_color = Color(0.1, 0.4, 0.1, 0.25)
+
+[sub_resource type="Resource" id="r_4"]
+script = ExtResource("3_region")
+region_id = "montanhas"
+display_name = "Montanhas do Leste"
+rect = Rect2i(124, -132, 88, 174)
+debug_color = Color(0.6, 0.55, 0.5, 0.25)
+
+[sub_resource type="Resource" id="r_5"]
+script = ExtResource("3_region")
+region_id = "bosque_oeste"
+display_name = "Bosque do Oeste"
+rect = Rect2i(-172, -78, 150, 150)
+debug_color = Color(0.3, 0.7, 0.3, 0.25)
+
+[sub_resource type="Resource" id="r_6"]
+script = ExtResource("3_region")
+region_id = "terras_secas"
+display_name = "Terras Secas"
+rect = Rect2i(-172, 72, 170, 134)
+debug_color = Color(0.85, 0.65, 0.35, 0.25)
+
+[sub_resource type="Resource" id="r_7"]
+script = ExtResource("3_region")
+region_id = "costa_tropical"
+display_name = "Costa Tropical"
+rect = Rect2i(58, 92, 154, 114)
+debug_color = Color(0.2, 0.75, 0.55, 0.25)
+
+[sub_resource type="Resource" id="r_8"]
+script = ExtResource("3_region")
+region_id = "planicies"
+display_name = "Planícies"
+rect = Rect2i(-22, -38, 234, 244)
+debug_color = Color(0.8, 0.9, 0.5, 0.25)
+
+[resource]
+script = ExtResource("1_map")
+map_id = "overworld"
+display_name = "Terras de Valdora"
+kind = 0
+origin_pixel = Vector2i(172, 178)
+world_offset = Vector2i(0, 0)
+map_seed = 8080
+default_biome_id = "temperate_forest"
+default_terrain_id = "grass"
+outside_terrain_id = "deep_water"
+ambient_color = Color(1, 1, 1, 1)
+allows_building = true
+legacy_rect = Rect2i(0, 0, 40, 28)
+spawn_tile = Vector2i(12, 18)
+terrain_image = ExtResource("img_terrain_image")
+biome_image = ExtResource("img_biome_image")
+density_image = ExtResource("img_density_image")
+markers = Array[Resource]([SubResource("m_0"), SubResource("m_1"), SubResource("m_2"), SubResource("m_3"), SubResource("m_4"), SubResource("m_5"), SubResource("m_6"), SubResource("m_7"), SubResource("m_8"), SubResource("m_9"), SubResource("m_10"), SubResource("m_11"), SubResource("m_12"), SubResource("m_13")])
+regions = Array[Resource]([SubResource("r_0"), SubResource("r_1"), SubResource("r_2"), SubResource("r_3"), SubResource("r_4"), SubResource("r_5"), SubResource("r_6"), SubResource("r_7"), SubResource("r_8")])

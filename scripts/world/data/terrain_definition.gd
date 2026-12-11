@@ -1,51 +1,62 @@
 extends Resource
-## 0.8.0: um tipo de terreno (grama, terra, areia, neve, água...). Somente dados.
-## Cada terreno é um .tres em res://data/world/terrains/. A cor `map_color` é a cor usada nas imagens de terreno
-## dos mapas (1 pixel = 1 tile). Para acrescentar um terreno: novo .tres + uma cor nova + a folha de tiles.
+## Tipo de terreno do mundo (0.8.0). Somente dados: cor no mapa de terrenos, prioridade de desenho, imagens e regras.
 ##
-## Modos de desenho (autotile):
-## - VARIANTS: tile cheio, escolhe uma das variações (determinístico pela posição). Sem bordas.
-## - CORNER16: grade dual, 16 tiles por cantos (Wang 2-corner), COM transparência fora do terreno. O terreno de
-##   prioridade maior desenha a sua borda por cima dos de prioridade menor. Folha: 4 x 4 tiles, índice da máscara
-##   = NO*1 + NE*2 + SO*4 + SE*8 (1 = o canto é deste terreno), na ordem de leitura (linha a linha).
-##   O tile 15 (cheio) pode ter variações extras em `full_variants`.
-## - EDGE4: tiles por lados (16), opacos, na grade normal. Índice = N*1 + L*2 + S*4 + O*8 (1 = o vizinho daquele
-##   lado NÃO é deste terreno). É o formato da trilha de terra que já existia no tileset (linha 1).
+## O mundo é pintado a partir de uma imagem (1 pixel = 1 tile). A cor do pixel diz qual terreno é aquele tile
+## (map_color). As bordas entre terrenos diferentes são desenhadas numa "grade dupla" (meio tile deslocada):
+## cada célula desenhada olha os 4 tiles dos cantos e empilha os terrenos em ordem de prioridade
+## (o de menor prioridade preenche a célula; os outros desenham só a parte deles por cima).
+## Assim junções de 3 ou 4 terrenos diferentes funcionam sem precisar de um tile para cada combinação.
+##
+## Formato das imagens (o mesmo para a arte definitiva):
+##   full_texture + full_tiles: tiles cheios (32x32) usados no meio do terreno, sorteados de forma fixa por posição.
+##   edge_texture + edge_origin: 16 tiles em linha; o tile da coluna "máscara" tem o terreno só nos cantos marcados
+##     (NO=1, NE=2, SO=4, SE=8). A coluna 15 (todos os cantos) não é usada: o meio usa os tiles cheios.
+##   Modo EDGE4 (caminhos): 16 tiles em linha, coluna = lados onde o vizinho NÃO é o mesmo terreno
+##     (N=1, L=2, S=4, O=8). É o formato da estrada de terra do tileset original.
+##   Animação (água): cada quadro fica deslocado de frame_offset (em tiles) do quadro anterior, na MESMA imagem.
 
-enum Mode { VARIANTS, CORNER16, EDGE4 }
+enum Mode { CORNER16, EDGE4 }
 
 @export var terrain_id: String = ""
 @export var display_name: String = ""
-## Cor deste terreno nas imagens de mapa (sem transparência).
+## Cor exata deste terreno na imagem de terrenos do mapa.
 @export var map_color: Color = Color.BLACK
-## Quem desenha por cima de quem nas divisas (maior = por cima).
+## Ordem de desenho nas bordas: maior = por cima. Também é a ordem usada nas junções de vários terrenos.
 @export var priority: int = 0
-@export var mode: Mode = Mode.VARIANTS
+@export var mode: Mode = Mode.CORNER16
+## Só no modo EDGE4: terreno que fica embaixo (para a grade dupla), por exemplo "grass" sob a estrada.
+@export var base_terrain_id: String = ""
 
-@export_group("Folha de tiles")
-## Imagem com os tiles deste terreno (32 x 32 cada).
-@export var texture: Texture2D
-## Canto (em tiles) do primeiro tile dentro da textura.
-@export var atlas_origin: Vector2i = Vector2i.ZERO
-## VARIANTS: quantos tiles cheios, lado a lado a partir de atlas_origin.
-@export var variant_count: int = 1
-## CORNER16: tiles cheios extras (coordenadas de atlas), sorteados de forma fixa pela posição. Vazio = só o tile 15.
-@export var full_variants: Array[Vector2i] = []
-## Quadros de animação (1 = sem animação). Os quadros ficam lado a lado, cada um deslocado `animation_stride` tiles.
+@export_group("Imagens")
+@export var full_texture: Texture2D
+## Coordenadas (em tiles de 32 px) dos tiles cheios dentro de full_texture.
+@export var full_tiles: Array[Vector2i] = []
+@export var edge_texture: Texture2D
+## Primeiro tile (máscara 0) da linha de bordas dentro de edge_texture.
+@export var edge_origin: Vector2i = Vector2i.ZERO
 @export_range(1, 16, 1) var animation_frames: int = 1
-@export var animation_stride: int = 4
-@export var animation_fps: float = 4.0
+## Deslocamento (em tiles) entre um quadro e o próximo. Os quadros ficam na mesma imagem.
+@export var frame_offset: Vector2i = Vector2i(0, 2)
+@export var animation_fps: float = 3.0
 
 @export_group("Jogo")
-## Bloqueia o jogador e os inimigos (água funda, paredão de rocha, parede de caverna).
+## Bloqueia a passagem (água funda, paredão de pedra, parede de caverna).
 @export var blocks_movement: bool = false
-## Água: 0 = não, 1 = rasa (dá para andar), 2 = funda (bloqueia). Preparado para natação/pesca/barcos no futuro.
+## 0 = seco, 1 = água rasa (dá para andar), 2 = água funda (bloqueia). Preparado para nadar/pescar/barcos no futuro.
 @export_range(0, 2, 1) var water_depth: int = 0
-## Pode receber construções e bancadas.
+## Pode construir em cima.
 @export var allows_building: bool = true
-## Arte provisória (substituir pela arte definitiva). Aparece no relatório de assets pendentes.
-@export var placeholder: bool = false
+
+@export_group("Situação da arte")
+## Tiles cheios provisórios (gerados a partir da arte existente).
+@export var full_placeholder: bool = false
+## Bordas provisórias.
+@export var edge_placeholder: bool = true
 
 
 func is_water() -> bool:
 	return water_depth > 0
+
+
+func is_placeholder() -> bool:
+	return full_placeholder or edge_placeholder

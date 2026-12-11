@@ -1,0 +1,36 @@
+[gd_resource type="Resource" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/data/map_definition.gd" id="1_map"]
+[ext_resource type="Script" path="res://scripts/world/data/world_marker.gd" id="2_marker"]
+[ext_resource type="Script" path="res://scripts/world/data/world_region.gd" id="3_region"]
+[ext_resource type="Image" path="res://data/world/maps/cave_large/terrain.png" id="img_terrain_image"]
+
+[sub_resource type="Resource" id="m_0"]
+script = ExtResource("2_marker")
+marker_id = "exit"
+display_name = "Saída"
+kind = 2
+tile = Vector2i(48, 66)
+target_map_id = "overworld"
+target_marker_id = "cave_large_entrance"
+poi_type = "cave"
+clear_radius_tiles = 3
+
+[resource]
+script = ExtResource("1_map")
+map_id = "cave_large"
+display_name = "Cavernas Profundas"
+kind = 1
+origin_pixel = Vector2i(0, 0)
+world_offset = Vector2i(992, 0)
+map_seed = 303
+default_biome_id = "cave"
+default_terrain_id = "cave_wall"
+outside_terrain_id = "cave_wall"
+ambient_color = Color(0.48, 0.46, 0.58, 1)
+allows_building = false
+legacy_rect = Rect2i(0, 0, 0, 0)
+spawn_tile = Vector2i(48, 65)
+terrain_image = ExtResource("img_terrain_image")
+markers = Array[Resource]([SubResource("m_0")])
+regions = Array[Resource]([])

@@ -1,0 +1,50 @@
+[gd_resource type="Resource" load_steps=29 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/data/world_config.gd" id="1_cfg"]
+[ext_resource type="Resource" path="res://data/world/maps/overworld.tres" id="map_overworld"]
+[ext_resource type="Resource" path="res://data/world/maps/cave_small.tres" id="map_cave_small"]
+[ext_resource type="Resource" path="res://data/world/maps/cave_medium.tres" id="map_cave_medium"]
+[ext_resource type="Resource" path="res://data/world/maps/cave_large.tres" id="map_cave_large"]
+[ext_resource type="Resource" path="res://data/world/terrains/deep_water.tres" id="ter_deep_water"]
+[ext_resource type="Resource" path="res://data/world/terrains/shallow_water.tres" id="ter_shallow_water"]
+[ext_resource type="Resource" path="res://data/world/terrains/sand.tres" id="ter_sand"]
+[ext_resource type="Resource" path="res://data/world/terrains/dry_dirt.tres" id="ter_dry_dirt"]
+[ext_resource type="Resource" path="res://data/world/terrains/dirt.tres" id="ter_dirt"]
+[ext_resource type="Resource" path="res://data/world/terrains/stone_ground.tres" id="ter_stone_ground"]
+[ext_resource type="Resource" path="res://data/world/terrains/grass.tres" id="ter_grass"]
+[ext_resource type="Resource" path="res://data/world/terrains/dark_grass.tres" id="ter_dark_grass"]
+[ext_resource type="Resource" path="res://data/world/terrains/snow.tres" id="ter_snow"]
+[ext_resource type="Resource" path="res://data/world/terrains/path.tres" id="ter_path"]
+[ext_resource type="Resource" path="res://data/world/terrains/rock_wall.tres" id="ter_rock_wall"]
+[ext_resource type="Resource" path="res://data/world/terrains/cave_floor.tres" id="ter_cave_floor"]
+[ext_resource type="Resource" path="res://data/world/terrains/cave_wall.tres" id="ter_cave_wall"]
+[ext_resource type="Resource" path="res://data/world/biomes/starting_valley.tres" id="bio_starting_valley"]
+[ext_resource type="Resource" path="res://data/world/biomes/plains.tres" id="bio_plains"]
+[ext_resource type="Resource" path="res://data/world/biomes/temperate_forest.tres" id="bio_temperate_forest"]
+[ext_resource type="Resource" path="res://data/world/biomes/dense_forest.tres" id="bio_dense_forest"]
+[ext_resource type="Resource" path="res://data/world/biomes/tropical_forest.tres" id="bio_tropical_forest"]
+[ext_resource type="Resource" path="res://data/world/biomes/pine_forest.tres" id="bio_pine_forest"]
+[ext_resource type="Resource" path="res://data/world/biomes/cold.tres" id="bio_cold"]
+[ext_resource type="Resource" path="res://data/world/biomes/dry.tres" id="bio_dry"]
+[ext_resource type="Resource" path="res://data/world/biomes/mountains.tres" id="bio_mountains"]
+[ext_resource type="Resource" path="res://data/world/biomes/cave.tres" id="bio_cave"]
+
+[resource]
+script = ExtResource("1_cfg")
+start_map_id = "overworld"
+maps = Array[Resource]([ExtResource("map_overworld"), ExtResource("map_cave_small"), ExtResource("map_cave_medium"), ExtResource("map_cave_large")])
+terrains = Array[Resource]([ExtResource("ter_deep_water"), ExtResource("ter_shallow_water"), ExtResource("ter_sand"), ExtResource("ter_dry_dirt"), ExtResource("ter_dirt"), ExtResource("ter_stone_ground"), ExtResource("ter_grass"), ExtResource("ter_dark_grass"), ExtResource("ter_snow"), ExtResource("ter_path"), ExtResource("ter_rock_wall"), ExtResource("ter_cave_floor"), ExtResource("ter_cave_wall")])
+biomes = Array[Resource]([ExtResource("bio_starting_valley"), ExtResource("bio_plains"), ExtResource("bio_temperate_forest"), ExtResource("bio_dense_forest"), ExtResource("bio_tropical_forest"), ExtResource("bio_pine_forest"), ExtResource("bio_cold"), ExtResource("bio_dry"), ExtResource("bio_mountains"), ExtResource("bio_cave")])
+chunk_tiles = 16
+load_margin_tiles = 6
+unload_margin_tiles = 20
+max_loaded_chunks = 40
+build_budget_ms = 3.0
+objects_per_step = 10
+nav_radius_chunks = 1
+player_position_min_move = 64.0
+player_position_autosave_seconds = 45.0
+canopy_fade_alpha = 0.55
+canopy_check_interval = 0.1
+debug_overlay_on_start = false
+log_chunk_events = false

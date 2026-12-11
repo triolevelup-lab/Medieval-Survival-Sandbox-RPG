@@ -1,0 +1,26 @@
+[gd_resource type="Resource" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/data/biome_definition.gd" id="1_def"]
+[ext_resource type="Resource" path="res://data/world/species/dry_tree.tres" id="sp_dry"]
+[ext_resource type="Resource" path="res://data/world/species/small_rock.tres" id="sp_small"]
+[ext_resource type="Resource" path="res://data/world/species/boulder.tres" id="sp_boulder"]
+[ext_resource type="Resource" path="res://data/resources/stone_deposit.tres" id="sp_deposit"]
+
+[resource]
+script = ExtResource("1_def")
+biome_id = "dry"
+display_name = "Terras Secas"
+map_color = Color(0.815686, 0.627451, 0.376471, 1)
+debug_color = Color(0.815686, 0.627451, 0.376471, 0.35)
+tree_species = Array[Resource]([ExtResource("sp_dry")])
+tree_weights = PackedFloat32Array(3)
+tree_density = 0.07
+tree_terrains = PackedStringArray("dry_dirt", "grass", "sand")
+rock_species = Array[Resource]([ExtResource("sp_small"), ExtResource("sp_boulder"), ExtResource("sp_deposit")])
+rock_weights = PackedFloat32Array(2, 2, 1)
+rock_density = 0.05
+rock_terrains = PackedStringArray("dry_dirt", "sand", "grass")
+decor_tiles = Array[Vector2i]([Vector2i(9, 0), Vector2i(8, 0)])
+decor_weights = PackedFloat32Array(2, 1)
+decor_density = 0.03
+decor_terrains = PackedStringArray("dry_dirt", "grass")

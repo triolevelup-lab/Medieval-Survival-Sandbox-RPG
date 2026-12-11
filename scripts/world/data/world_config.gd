@@ -1,41 +1,49 @@
 extends Resource
-## 0.8.0: parâmetros do sistema de mundo (chunks, carregamento, navegação, depuração), todos num só lugar.
-## O arquivo res://data/world/world_config.tres sobrescreve estes valores padrão.
-## Os valores iniciais vêm das medições descritas em CHANGELOG_080.md (feitas no computador, não no Android).
+## Parâmetros do sistema de mundo (0.8.0). Somente dados: data/world/world_config.tres.
+## Os valores padrão foram escolhidos a partir das medições descritas em docs/080_RELATORIO.md
+## (tempo de montagem de um chunk, número de nós e memória). Ajuste aqui, sem mexer no código.
+
+@export_group("Mundo")
+## ID do mapa onde um jogo novo (ou um save antigo, sem posição) começa.
+@export var start_map_id: String = "overworld"
+## Todos os mapas que existem (o mundo e as cavernas).
+@export var maps: Array[Resource] = []
+## Todos os terrenos e biomas (a ordem não importa: cada um tem o seu ID).
+@export var terrains: Array[Resource] = []
+@export var biomes: Array[Resource] = []
 
 @export_group("Chunks")
-## Lado do chunk em tiles de 32 px (16 = 512 px). Pode mudar sem estragar o save (o save usa regiões fixas).
+## Lado de um chunk em tiles (16 tiles = 512 px). Mudar isto NÃO muda nada salvo: o save usa regiões fixas.
 @export_range(8, 64, 1) var chunk_tiles: int = 16
-## Margem (em chunks) carregada além da área que a câmera mostra. 1 = um chunk inteiro de folga em cada lado.
-@export_range(0, 4, 1) var load_margin_chunks: int = 1
-## Margem (em chunks) a partir da qual um chunk é descarregado. Maior que a de carregamento (evita carregar e
-## descarregar o mesmo chunk quando o jogador anda perto da divisa).
-@export_range(1, 6, 1) var unload_margin_chunks: int = 2
-## Limite de chunks carregados ao mesmo tempo (segurança para telas muito grandes ou zoom).
-@export_range(4, 200, 1) var max_loaded_chunks: int = 48
-## Tempo máximo (milissegundos) por quadro gasto montando chunks em segundo plano. O resto fica para o próximo quadro.
-@export_range(0.5, 16.0, 0.5) var build_budget_ms: float = 4.0
-## Objetos (árvores, pedras) criados por passo de montagem antes de conferir o orçamento de tempo.
-@export_range(1, 64, 1) var objects_per_step: int = 12
+## Chunks são carregados quando entram na área visível + esta margem (em tiles).
+@export_range(0, 64, 1) var load_margin_tiles: int = 6
+## Chunks são descarregados quando saem da área visível + esta margem (em tiles). Maior que a de carga
+## (histerese): andar para frente e para trás na borda não fica carregando e descarregando o mesmo chunk.
+@export_range(1, 96, 1) var unload_margin_tiles: int = 20
+## Limite de segurança de chunks carregados ao mesmo tempo (os mais distantes saem primeiro).
+@export_range(4, 200, 1) var max_loaded_chunks: int = 40
+## Tempo máximo (milissegundos) gasto por quadro montando chunks. O resto fica para o próximo quadro.
+@export_range(0.5, 16.0, 0.5) var build_budget_ms: float = 3.0
+## Quantos objetos (árvores/rochas) são criados por passo de montagem.
+@export_range(1, 64, 1) var objects_per_step: int = 10
 
 @export_group("Navegação dos inimigos")
-## Raio da janela da grade A* em chunks, em volta do jogador (3 = 7 x 7 chunks).
-@export_range(1, 6, 1) var nav_radius_chunks: int = 3
-## A janela é refeita quando o jogador se afasta este número de chunks do centro dela.
-@export_range(1, 6, 1) var nav_recenter_chunks: int = 2
+## A grade de caminhos cobre (2 * raio + 1) chunks em volta do jogador e é refeita quando ele muda de chunk.
+@export_range(1, 4, 1) var nav_radius_chunks: int = 1
 
 @export_group("Persistência")
-## A posição do jogador só é marcada para gravar quando ele anda pelo menos isto (pixels) ou troca de chunk/mapa.
+## A posição do jogador só é marcada para gravar quando ele anda pelo menos isto (pixels).
 @export var player_position_min_move: float = 64.0
+## Gravação automática da posição (segundos). 0 = só ao sair, pausar, trocar de mapa e nas gravações normais.
+@export var player_position_autosave_seconds: float = 45.0
 
 @export_group("Oclusão")
-## Copas de árvore na frente do jogador ficam semitransparentes (este é o alfa). 1 = desligado.
+## Transparência da copa das árvores grandes quando o jogador passa por trás.
 @export_range(0.2, 1.0, 0.05) var canopy_fade_alpha: float = 0.55
-## Intervalo (segundos) entre as conferências de oclusão (não roda a cada quadro).
 @export var canopy_check_interval: float = 0.1
 
 @export_group("Depuração")
-## Mostra o painel de depuração do mundo ao iniciar (no computador, F3 liga e desliga).
+## Liga a sobreposição de depuração ao abrir o jogo (F3 ou toque com 3 dedos alterna).
 @export var debug_overlay_on_start: bool = false
-## Imprime no Output cada chunk carregado/descarregado (só para investigar problemas).
+## Escreve no log cada chunk carregado/descarregado.
 @export var log_chunk_events: bool = false

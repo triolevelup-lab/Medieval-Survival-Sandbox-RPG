@@ -1,0 +1,27 @@
+[gd_resource type="Resource" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/data/biome_definition.gd" id="1_def"]
+[ext_resource type="Resource" path="res://data/world/species/pine.tres" id="sp_pine"]
+[ext_resource type="Resource" path="res://data/resources/oak_tree_map_a.tres" id="sp_oak_a"]
+[ext_resource type="Resource" path="res://data/resources/stone_deposit.tres" id="sp_deposit"]
+[ext_resource type="Resource" path="res://data/world/species/boulder.tres" id="sp_boulder"]
+[ext_resource type="Resource" path="res://data/world/species/small_rock.tres" id="sp_small"]
+
+[resource]
+script = ExtResource("1_def")
+biome_id = "mountains"
+display_name = "Montanhas"
+map_color = Color(0.478431, 0.439216, 0.407843, 1)
+debug_color = Color(0.478431, 0.439216, 0.407843, 0.35)
+tree_species = Array[Resource]([ExtResource("sp_pine"), ExtResource("sp_oak_a")])
+tree_weights = PackedFloat32Array(2, 1)
+tree_density = 0.1
+tree_terrains = PackedStringArray("grass", "stone_ground")
+rock_species = Array[Resource]([ExtResource("sp_deposit"), ExtResource("sp_boulder"), ExtResource("sp_small")])
+rock_weights = PackedFloat32Array(3, 2, 2)
+rock_density = 0.09
+rock_terrains = PackedStringArray("stone_ground", "grass", "dirt")
+decor_tiles = Array[Vector2i]([Vector2i(9, 0)])
+decor_weights = PackedFloat32Array(2)
+decor_density = 0.03
+decor_terrains = PackedStringArray("stone_ground")

@@ -1,45 +1,42 @@
 extends Resource
-## 0.8.0: um bioma (floresta temperada, floresta densa, pinheiros, região fria...). Somente dados.
-## Cada bioma é um .tres em res://data/world/biomes/. A cor `map_color` é a cor do bioma nas imagens de bioma.
+## Bioma do mundo (0.8.0). Somente dados: quais árvores, rochas e decorações aparecem e com que frequência.
+## O bioma de cada tile vem da imagem de biomas do mapa (cor = map_color).
 ##
-## A vegetação NÃO é sorteada a cada partida: cada árvore/pedra nasce de uma conta fixa sobre a posição
-## (sempre a mesma), dentro do que o bioma permite. A imagem de densidade do mapa controla onde a floresta
-## fica mais fechada ou mais aberta.
+## Como os objetos são distribuídos (sempre igual para o mesmo mundo, sem sorteio a cada vez que joga):
+##   o mapa é dividido em quadradinhos de 2x2 tiles. Cada quadradinho recebe NO MÁXIMO um objeto:
+##   árvore (chance tree_density), rocha (chance rock_density) ou nada. Isso garante espaço entre os objetos.
+##   A decoração (flores, tufos) é decidida tile a tile (decor_density) e nunca bloqueia nada.
 
 @export var biome_id: String = ""
 @export var display_name: String = ""
+## Cor exata deste bioma na imagem de biomas do mapa.
 @export var map_color: Color = Color.BLACK
-## Cor usada no painel de depuração e no minimapa.
+## Cor usada na sobreposição de depuração e no minimapa.
 @export var debug_color: Color = Color.WHITE
 
 @export_group("Árvores")
-## Espécies possíveis (arquivos de recurso: data/world/species/...) e o peso de cada uma (mesma ordem).
+## Espécies (arquivos de dados de recurso) e pesos (mesma ordem; peso maior = mais comum).
 @export var tree_species: Array[Resource] = []
 @export var tree_weights: PackedFloat32Array = PackedFloat32Array()
-## Chance de nascer uma árvore em cada célula candidata de 2 x 2 tiles (0 = nenhuma, 1 = todas).
+## Chance de cada quadradinho de 2x2 tiles ter uma árvore (0 a 1). Multiplicada pela imagem de densidade.
 @export_range(0.0, 1.0, 0.01) var tree_density: float = 0.3
-## Distância mínima entre troncos, em tiles (além da grade de 2 tiles).
-@export_range(1.0, 8.0, 0.5) var tree_min_spacing_tiles: float = 1.5
 ## Terrenos onde árvores podem nascer.
 @export var tree_terrains: PackedStringArray = PackedStringArray(["grass"])
 
 @export_group("Rochas")
 @export var rock_species: Array[Resource] = []
 @export var rock_weights: PackedFloat32Array = PackedFloat32Array()
-## Chance por célula candidata de 4 x 4 tiles.
-@export_range(0.0, 1.0, 0.01) var rock_density: float = 0.05
+@export_range(0.0, 1.0, 0.01) var rock_density: float = 0.03
 @export var rock_terrains: PackedStringArray = PackedStringArray(["grass", "dirt", "stone_ground"])
 
 @export_group("Decoração (tiles sem colisão)")
-## Tiles de enfeite (coordenadas no tileset medieval: flores, tufos, pedrinhas), com o peso de cada um.
+## Coordenadas dos tiles de decoração no tileset original (assets/tilesets/medieval_tileset.png).
 @export var decor_tiles: Array[Vector2i] = []
 @export var decor_weights: PackedFloat32Array = PackedFloat32Array()
-## Chance de enfeite por tile livre.
 @export_range(0.0, 1.0, 0.01) var decor_density: float = 0.04
 @export var decor_terrains: PackedStringArray = PackedStringArray(["grass"])
 
 
-## Escolhe um item de `list` com `weights` a partir de um número 0..1 (determinístico).
 static func pick_weighted(list: Array, weights: PackedFloat32Array, r: float) -> Variant:
 	if list.is_empty():
 		return null
