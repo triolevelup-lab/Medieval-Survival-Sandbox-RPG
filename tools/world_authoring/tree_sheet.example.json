@@ -1,0 +1,33 @@
+{
+	"_leia_me": "Copie para tree_sheet.json e ajuste. Células: [coluna, linha] começando em 0. Tamanhos: small (2 golpes, 2 madeiras), medium (3, 3), large (5, 5), giant (8, 8). 'damaged' e 'stump' são opcionais. 'base' (opcional) corrige à mão a base do tronco, em pixels dentro da célula. 'biomes' (opcional) acrescenta a espécie aos biomas com o peso indicado.",
+	"sheet": "res://assets/world/trees/arvores_01.png",
+	"cell_size": [128, 160],
+	"grid": [4, 4],
+	"output_dir": "res://data/world/species/",
+	"preview": "user://tree_sheet_preview.png",
+	"alpha_threshold": 128,
+	"trunk_rows": 12,
+	"anchor_lift": 2,
+	"species": [
+		{
+			"id": "oak_large",
+			"name": "Carvalho Grande",
+			"material": "Carvalho",
+			"size": "large",
+			"healthy": [0, 0],
+			"damaged": [1, 0],
+			"stump": [2, 0],
+			"biomes": {"temperate_forest": 1.0, "dense_forest": 1.0}
+		},
+		{
+			"id": "ancient_oak",
+			"name": "Carvalho Antigo",
+			"material": "Carvalho",
+			"size": "giant",
+			"healthy": [0, 1],
+			"stump": [1, 1],
+			"base": {"healthy": [64, 152]},
+			"biomes": {"dense_forest": 0.5}
+		}
+	]
+}

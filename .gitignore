@@ -4,3 +4,7 @@
 android/build/
 *.apk
 *.aab
+
+# Python cache of the world authoring tools
+__pycache__/
+*.pyc

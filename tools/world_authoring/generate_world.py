@@ -302,7 +302,11 @@ def build_overworld():
     for _, fx, fy in FORDS:
         stamp_disk(ter, fx, fy, 3.2, tid("shallow_water"), only=lambda v: v == tid("deep_water"))
 
-    # estradas (não passam por água: nos vaus a estrada é interrompida pela água rasa)
+    # estradas (não passam por água: nos vaus a estrada é interrompida pela água rasa).
+    # A arte da estrada (a do mapa antigo) tem bordas de GRAMA: só serve sobre grama. Fora da grama (pedra,
+    # paredão, areia, neve...) a estrada vira TRILHA de terra (terreno "dirt", com transição certa para qualquer chão).
+    road = np.zeros(shape, bool)
+    grassy = (tid("grass"), tid("dark_grass"), tid("path"))
     for i, pts in enumerate(ROADS):
         path = polyline_points(pts, wiggle_seed=SEED + 50 + i, wiggle=1.5)
         for (px, py) in path:
@@ -310,14 +314,15 @@ def build_overworld():
                 for oy in (0, 1):
                     x, y = int(px) + ox, int(py) + oy
                     if 0 <= x < SIZE and 0 <= y < SIZE and ter[y, x] not in (tid("deep_water"), tid("shallow_water")):
-                        ter[y, x] = tid("path")
+                        ter[y, x] = tid("path") if ter[y, x] in grassy else tid("dirt")
+                        road[y, x] = True
 
     # cavernas: um morro de pedra atrás de cada entrada (a entrada fica no pé do morro, virada para o sul)
     for cave in CAVES:
         ex, ey = cave["entrance"]
         rock = np.zeros(shape, bool)
         rock |= (((xs - ex) / 6.5) ** 2 + ((ys - (ey - 4)) / 4.5) ** 2 + (n_detail - 0.5) * 0.6) < 1.0
-        ter[rock & (ter != tid("path"))] = tid(cave["rock"])
+        ter[rock & ~road] = tid(cave["rock"])
         for y in range(ey - 1, ey + 3):
             for x in range(ex - 2, ex + 3):
                 if ter[y, x] in (tid("rock_wall"), tid("deep_water"), tid("shallow_water")):
@@ -331,11 +336,14 @@ def build_overworld():
 
     # densidade de vegetação: clareiras em volta das estradas, da água e dos marcadores
     dens = 0.35 + density * 0.9
-    road_mask = ter == tid("path")
+    road_mask = road | (ter == tid("path"))
     water_mask = (ter == tid("deep_water")) | (ter == tid("shallow_water"))
     dens[distance_to(road_mask, 3) <= 2] *= 0.15
     dens[distance_to(water_mask, 2) <= 1] *= 0.4
-    dens = np.clip(dens, 0.0, 1.0)
+    dens = np.clip(dens, 1.0 / 255.0, 1.0)   # 0 fica reservado para "nada nasce aqui"
+    # densidade 0 = nenhum objeto (árvore ou rocha): a estrada/trilha e 1 tile em volta (a trilha de terra não é
+    # reconhecida como estrada pelo terreno, então é a densidade que a mantém livre)
+    dens[distance_to(road_mask, 2) <= 1] = 0.0
 
     return ter, biome, dens
 
@@ -430,15 +438,28 @@ def _md5(path):
 
 
 def _uid(path):
-    # UID estável derivado do caminho (o Godot aceita qualquer UID único; assim regerar não cria UIDs novos).
+    # UID estável derivado do caminho (regerar não cria UIDs novos). O texto segue o formato do Godot
+    # (base 34: a-y e 0-8), senão o Godot reescreve o .import ao importar.
+    # A primeira versão usava 35 símbolos; o número é lido como o Godot lia aquele texto, para manter os
+    # mesmos UIDs que já estão no repositório.
     import hashlib
-    alphabet = "abcdefghijklmnopqrstuvwxy0123456789"
+    legacy_alphabet = "abcdefghijklmnopqrstuvwxy0123456789"
     n = int(hashlib.sha1(("uid:" + os.path.relpath(path, ROOT)).encode()).hexdigest()[:15], 16)
-    s = ""
+    legacy = ""
     while n:
-        s = alphabet[n % len(alphabet)] + s
-        n //= len(alphabet)
-    return s
+        legacy = legacy_alphabet[n % len(legacy_alphabet)] + legacy
+        n //= len(legacy_alphabet)
+    uid = 0
+    for ch in legacy:   # como o Godot (ResourceUID::text_to_id) interpreta o texto
+        uid = uid * 34 + (ord(ch) - 97 if ch.isalpha() else ord(ch) - 48 + 25)
+    uid &= 0x7FFFFFFFFFFFFFFF
+    s = ""
+    while True:         # ResourceUID::id_to_text
+        c = uid % 34
+        s = (chr(97 + c) if c < 25 else chr(48 + c - 25)) + s
+        uid //= 34
+        if uid == 0:
+            return s
 
 
 def gd_str(s):

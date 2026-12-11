@@ -6,7 +6,9 @@ extends RefCounted
 ## Regra (veja biome_definition.gd): quadradinhos de 2x2 tiles, no máximo um objeto em cada.
 ##   árvore: tile sorteado dentro do quadradinho (deslocamento de até 3 px no X);
 ##   rocha:  sempre o tile de cima/esquerda do quadradinho (as rochas são mais largas que um tronco).
+## Árvores grandes/gigantes (size_class >= 2) só nos quadradinhos com X e Y pares (grade de 4x4 tiles).
 ## Não nasce nada: no mapa antigo (e 1 tile em volta), perto de marcadores, em estradas (e 1 tile em volta),
+## onde a imagem de densidade é 0 (preto),
 ## em terreno não listado no bioma, em água ou em terreno bloqueado.
 ##
 ## IDs: "<mapa>:t_<x>_<y>" (árvore) e "<mapa>:r_<x>_<y>" (rocha), com o tile GLOBAL da base. Estáveis enquanto a
@@ -22,6 +24,8 @@ const PAD := 1
 
 const KIND_TREE := 0
 const KIND_ROCK := 1
+## size_class a partir do qual a árvore precisa de espaço (ResourceNodeData: 0 pequeno, 1 médio, 2 grande, 3 gigante).
+const LARGE_SIZE_CLASS := 2
 
 
 ## Tabelas por bioma (feito uma vez por mapa): terrenos permitidos em forma de lista de bytes por índice de terreno.
@@ -117,12 +121,18 @@ static func plan(src: MapSource, origin: Vector2i, n: int, block: PackedByteArra
 				continue
 			if _cleared(tile, clear):
 				continue
+			if src.density_at(tile) <= 0.0:
+				continue   # densidade 0 na imagem = nada nasce aqui (trilhas fora da grama, clareiras desenhadas à mão)
 			var r2: float = TerrainPainter.hash01(seed_value, tile.x, tile.y, 13)
 			var species: Resource
 			var id: String
 			var pos := Vector2(tile.x * TILE + 16, tile.y * TILE + 28)
 			if kind == KIND_TREE:
 				species = BiomeDefinition.pick_weighted(bio.tree_species, bio.tree_weights, r2)
+				# árvores grandes/gigantes (copa de 3-4 tiles) só nascem numa grade de 4x4 tiles, para não se amontoarem;
+				# nos outros quadradinhos vale a primeira espécie pequena/média do bioma (ou nenhuma árvore).
+				if species != null and int(species.get("size_class")) >= LARGE_SIZE_CLASS and (posmod(gx, 2) != 0 or posmod(gy, 2) != 0):
+					species = _first_small_species(bio)
 				id = "%s:t_%d_%d" % [src.map_id, tile.x, tile.y]
 				pos.x += float(TerrainPainter.hash4(seed_value, tile.x, tile.y, 14) % 7) - 3.0
 			else:
@@ -152,6 +162,13 @@ static func plan(src: MapSource, origin: Vector2i, n: int, block: PackedByteArra
 			var pick: Variant = BiomeDefinition.pick_weighted(bio2.decor_tiles, bio2.decor_weights, TerrainPainter.hash01(seed_value, tile2.x, tile2.y, 22))
 			decor.append({"tile": tile2, "atlas": pick})
 	return {"objects": objects, "decor": decor}
+
+
+static func _first_small_species(bio: BiomeDefinition) -> Resource:
+	for sp in bio.tree_species:
+		if sp != null and int(sp.get("size_class")) < LARGE_SIZE_CLASS:
+			return sp
+	return null
 
 
 static func _near_path(block: PackedByteArray, bw: int, lx: int, ly: int, path_like: PackedByteArray) -> bool:
