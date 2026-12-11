@@ -1,0 +1,16 @@
+[gd_resource type="Resource" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://assets/items/wood_plank.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_item")
+item_id = "wood_plank"
+display_name = "Tábua de Madeira"
+description = "Tábua aparada a partir da madeira. Base de quase toda construção."
+icon = ExtResource("2_icon")
+item_type = 0
+stackable = true
+max_stack = 99
+equip_slot = 0
+stat_bonuses = {}

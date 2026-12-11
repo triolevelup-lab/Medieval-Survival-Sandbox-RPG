@@ -1,0 +1,24 @@
+[gd_resource type="Resource" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://assets/items/basic_pickaxe.png" id="2_icon"]
+[ext_resource type="SpriteFrames" path="res://assets/tools/player01/player01_pickaxe_frames.tres" id="3_frames"]
+
+[resource]
+script = ExtResource("1_item")
+item_id = "basic_pickaxe"
+display_name = "Picareta Simples"
+description = "Uma picareta de ponta curta. Quebra pedra, um golpe de cada vez."
+icon = ExtResource("2_icon")
+item_type = 3
+stackable = false
+max_stack = 1
+equip_slot = 3
+stat_bonuses = {}
+tool_type = 2
+tool_power = 1
+visual_layer = 3
+visual_frames = ExtResource("3_frames")
+visual_offset = Vector2(0, 0)
+visual_direction_offsets = {}
+visual_behind_directions = PackedStringArray()

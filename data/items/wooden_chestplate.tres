@@ -1,0 +1,24 @@
+[gd_resource type="Resource" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://assets/items/wooden_chestplate.png" id="2_icon"]
+[ext_resource type="SpriteFrames" path="res://assets/equipment/player01/player01_wooden_chestplate_frames.tres" id="3_frames"]
+
+[resource]
+script = ExtResource("1_item")
+item_id = "wooden_chestplate"
+display_name = "Peitoral de Madeira"
+description = "Placas de madeira presas por correias de couro. Protege o tronco."
+icon = ExtResource("2_icon")
+item_type = 2
+stackable = false
+max_stack = 1
+equip_slot = 2
+stat_bonuses = {
+"max_health": 5
+}
+visual_layer = 1
+visual_frames = ExtResource("3_frames")
+visual_offset = Vector2(0, 0)
+visual_direction_offsets = {}
+visual_behind_directions = PackedStringArray()

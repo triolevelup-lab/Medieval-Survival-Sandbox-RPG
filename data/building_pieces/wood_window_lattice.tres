@@ -1,0 +1,45 @@
+[gd_resource type="Resource" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/build_piece_data.gd" id="1_data"]
+[ext_resource type="Texture2D" path="res://assets/building/icons/wood_window_lattice.png" id="2_icon"]
+[ext_resource type="Texture2D" path="res://assets/building/previews/wood_window_lattice.png" id="3_preview"]
+[ext_resource type="SpriteFrames" path="res://assets/building/windows/wood_window_lattice_frames.tres" id="4_frames"]
+
+[resource]
+script = ExtResource("1_data")
+piece_id = "wood_window_lattice"
+display_name = "Janela Treliçada"
+description = "Janela com divisões de treliça e postigos."
+category = 3
+subcategory = "Madeira"
+material_type = "wood"
+material_costs = {
+"wood_plank": 3,
+"stick": 1
+}
+icon = ExtResource("2_icon")
+preview_texture = ExtResource("3_preview")
+sprite_frames = ExtResource("4_frames")
+anchor_offset = Vector2(28, 96)
+construction_frames = 4
+render_layer = 1
+placement_mode = 1
+footprint_size = Vector2(32, 8)
+collision_kind = 1
+blocks_player = true
+blocks_enemies = true
+blocks_navigation = true
+rotation_steps = 4
+autotile_group = "wall_wood"
+wall_height = 56
+support_requirements = 0
+replaces_walls = true
+is_interactive = true
+interaction_type = 2
+interaction_speed = 8.0
+can_mirror = false
+can_be_rotated = true
+demolition_refund_ratio = 0.50
+build_time = 0.55
+construction_hits_required = 3
+enabled = true

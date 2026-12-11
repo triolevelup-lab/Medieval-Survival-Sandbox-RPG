@@ -1,0 +1,23 @@
+[gd_resource type="Resource" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://assets/items/construction_bench.png" id="2_icon"]
+[ext_resource type="PackedScene" path="res://scenes/structures/construction_bench.tscn" id="3_scene"]
+[ext_resource type="Texture2D" path="res://assets/world/construction_bench_preview.png" id="4_preview"]
+
+[resource]
+script = ExtResource("1_item")
+item_id = "construction_bench"
+display_name = "Bancada de Construção"
+description = "Estação de arquitetura com base de pedra. Coloque no chão para construir pisos, paredes, portas e telhados."
+icon = ExtResource("2_icon")
+item_type = 4
+stackable = false
+max_stack = 1
+equip_slot = 0
+stat_bonuses = {}
+placeable_scene = ExtResource("3_scene")
+placeable_type = "construction_bench"
+placeable_preview = ExtResource("4_preview")
+placeable_footprint = Rect2(-30, -12, 60, 12)
+placeable_preview_offset = Vector2(0, -25)

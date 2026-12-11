@@ -1,0 +1,53 @@
+; Engine configuration file.
+; Projeto: MMORPG Medieval 2D - Protótipo 0.7.1 (Godot 4.3 ou superior)
+
+config_version=5
+
+[application]
+
+; ATENCAO: o nome abaixo e o mesmo da 0.3 DE PROPOSITO. A Godot guarda o save (user://) numa pasta com o nome
+; do projeto; mudar este nome faria a 0.6 nao encontrar o save das versoes anteriores (0.3, 0.4 e 0.5). A versao real esta em config/version.
+config/name="Medieval MMORPG - Prototipo 0.3"
+config/version="0.7.1"
+config/description="Prototipo 0.7.1: Construcao manual - barra de posicionamento corrigida (CONFIRMAR/CANCELAR), Martelo de Construcao (ferramenta), pecas colocadas ficam em construcao e sao terminadas a marteladas com o botao CONSTRUIR, progresso salvo no mundo."
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.3", "GL Compatibility")
+config/icon="res://icon.png"
+
+[autoload]
+
+Game="*res://scripts/systems/game.gd"
+
+[display]
+
+window/size/viewport_width=640
+window/size/viewport_height=360
+window/size/window_width_override=1280
+window/size/window_height_override=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=4
+
+[gui]
+
+theme/custom="res://assets/ui/pixel_theme.tres"
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
+pointing/emulate_mouse_from_touch=false
+
+[layer_names]
+
+2d_physics/layer_1="mundo"
+2d_physics/layer_2="jogador"
+2d_physics/layer_3="inimigos"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/canvas_textures/default_texture_filter=0
+2d/snap/snap_2d_transforms_to_pixel=true
+2d/snap/snap_2d_vertices_to_pixel=true
+environment/defaults/default_clear_color=Color(0.1, 0.07, 0.12, 1)

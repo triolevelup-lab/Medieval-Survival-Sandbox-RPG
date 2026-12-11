@@ -1,0 +1,29 @@
+[gd_resource type="Resource" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/resource_node_data.gd" id="1_data"]
+[ext_resource type="Resource" path="res://data/loot/stone_loot.tres" id="2_loot"]
+[ext_resource type="Texture2D" path="res://assets/resources/stone_deposit_healthy.png" id="3_healthy"]
+[ext_resource type="Texture2D" path="res://assets/resources/stone_deposit_damaged.png" id="4_damaged"]
+[ext_resource type="Texture2D" path="res://assets/resources/stone_deposit_depleted.png" id="5_depleted"]
+
+[resource]
+script = ExtResource("1_data")
+resource_id = "stone_deposit"
+display_name = "Depósito de Pedra"
+max_hp = 4
+damaged_below_fraction = 0.67
+required_tool = 2
+min_tool_power = 1
+reward_table = ExtResource("2_loot")
+texture_healthy = ExtResource("3_healthy")
+texture_damaged = ExtResource("4_damaged")
+texture_exhausted = ExtResource("5_depleted")
+sprite_offset = Vector2(-24, -34)
+exhaust_effect = 2
+chip_colors = PackedColorArray(0.725, 0.737, 0.78, 1, 0.553, 0.565, 0.612, 1, 0.408, 0.424, 0.482, 1, 0.624, 0.816, 0.91, 1)
+hit_fx = "spark"
+exhausted_collision_size = Vector2(14, 6)
+select_rect = Rect2(-26, -32, 52, 40)
+footprint_rect = Rect2(-19, -13, 38, 17)
+respawn_enabled = false
+respawn_seconds = 300.0

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/crafting_recipe.gd" id="1_recipe"]
+
+[resource]
+script = ExtResource("1_recipe")
+recipe_id = "basic_axe"
+display_name = "Machado Simples"
+station_type = 1
+grid_width = 2
+grid_height = 3
+pattern = PackedStringArray("SS", "SG", " G")
+ingredients = {
+"S": "stone",
+"G": "stick"
+}
+output_item_id = "basic_axe"
+output_amount = 1
+allow_mirror = true
+shapeless = false
+shapeless_items = PackedStringArray()
+enabled = true
+category = "ferramentas"

@@ -1,0 +1,70 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/player.gd" id="1_script"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/player01/player01_base_frames.tres" id="2_frames"]
+[ext_resource type="Texture2D" path="res://assets/characters/slash_fx.png" id="3_slash"]
+[ext_resource type="Shader" path="res://assets/shaders/hit_flash.gdshader" id="4_shader"]
+[ext_resource type="Script" path="res://scripts/player_visuals.gd" id="5_visuals"]
+[ext_resource type="Script" path="res://scripts/harvesting/harvester.gd" id="6_harvester"]
+[ext_resource type="Texture2D" path="res://assets/characters/player01/shadow/character_shadow_1frame_176x152.png" id="7_shadow"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(12, 8)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_flash"]
+resource_local_to_scene = true
+shader = ExtResource("4_shader")
+shader_parameter/flash = 0.0
+shader_parameter/flash_color = Color(1, 0.25, 0.25, 1)
+
+[node name="Player" type="CharacterBody2D" groups=["player"]]
+collision_layer = 2
+collision_mask = 5
+motion_mode = 1
+script = ExtResource("1_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="GroundShadow" type="Sprite2D" parent="."]
+position = Vector2(0, -14)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("7_shadow")
+offset = Vector2(0, -20)
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+material = SubResource("ShaderMaterial_flash")
+position = Vector2(0, -14)
+scale = Vector2(0.5, 0.5)
+sprite_frames = ExtResource("2_frames")
+animation = &"idle_down"
+offset = Vector2(0, -20)
+script = ExtResource("5_visuals")
+
+[node name="ArmorLayer" type="AnimatedSprite2D" parent="Sprite"]
+visible = false
+use_parent_material = true
+offset = Vector2(0, -20)
+
+[node name="WeaponLayer" type="AnimatedSprite2D" parent="Sprite"]
+visible = false
+use_parent_material = true
+offset = Vector2(0, -20)
+
+[node name="ToolLayer" type="AnimatedSprite2D" parent="Sprite"]
+visible = false
+use_parent_material = true
+offset = Vector2(0, -20)
+
+[node name="SlashFx" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(0, -14)
+texture = ExtResource("3_slash")
+offset = Vector2(11, 0)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(0, -14)
+
+[node name="Harvester" type="Node" parent="."]
+script = ExtResource("6_harvester")

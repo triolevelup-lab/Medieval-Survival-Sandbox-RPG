@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/fx_oneshot.gd" id="1_script"]
+[ext_resource type="SpriteFrames" path="res://assets/fx/fx_frames.tres" id="2_frames"]
+
+[node name="FxOneShot" type="AnimatedSprite2D"]
+z_index = 15
+sprite_frames = ExtResource("2_frames")
+animation = &"hit_enemy"
+script = ExtResource("1_script")
