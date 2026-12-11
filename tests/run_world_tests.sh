@@ -20,6 +20,9 @@ run --phase=restart
 run --phase=clean --fixture=071
 run --phase=migrate
 run --phase=migrate2
+run --phase=clean
+run --phase=rooms_setup
+run --phase=rooms_check
 echo "==================================================="
 echo "TOTAL DE FALHAS: $total"
 exit $total

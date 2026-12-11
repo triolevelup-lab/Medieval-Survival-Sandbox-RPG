@@ -11,6 +11,8 @@ extends SceneTree
 ##   restart   reabre o jogo e confere tudo o que a fase fresh deixou (persistência depois de fechar o jogo)
 ##   migrate   abre um save da 0.7.1 (fase clean com --fixture=071) e confere a migração
 ##   migrate2  reabre de novo: nada duplicado, nada perdido, cópia de segurança intacta
+##   rooms_setup / rooms_check  duas casas prontas (piso, paredes, telhado) MUITO longe uma da outra no mundo novo;
+##             ao reabrir, o telhado da casa onde o jogador entra fica transparente e o da outra não
 ## Cada verificação imprime "[TESTE] OK ..." ou "[TESTE] FALHOU ..."; o código de saída é o número de falhas.
 
 const HarvestRules = preload("res://scripts/harvesting/harvest_rules.gd")
@@ -231,6 +233,10 @@ func _run() -> void:
 			await _phase_migrate(false)
 		"migrate2":
 			await _phase_migrate(true)
+		"rooms_setup":
+			await _phase_rooms(false)
+		"rooms_check":
+			await _phase_rooms(true)
 		_:
 			push_error("Fase desconhecida: '%s'" % phase)
 			_done = true
@@ -618,4 +624,92 @@ func _phase_migrate(second_run: bool) -> void:
 	check("%s: world_id mantido" % label, str(master.get("world_id", "")) == "demo_world")
 	var character: Dictionary = read_json("user://test_sandbox/save_game.json")
 	check("%s: save do personagem continua versão 2" % label, int(character.get("version", 0)) == 2)
+	await finish()
+
+
+# ---------------------------------------------------------------- telhados (casas longe uma da outra)
+
+## Casa A perto do início; casa B a mais de 160 células. Antes da 0.8.0 o detector de cômodos desistia quando a
+## área de TODAS as paredes do mundo passava de 160 células: as casas deixavam de ser cômodos (room_id 0 no save) e
+## um telhado só ficava transparente se estivesse logo acima do jogador. A casa C tem telhado só na fileira de cima:
+## com o jogador na fileira de baixo, só o reconhecimento do cômodo deixa esse telhado transparente.
+const HOUSE_A := Vector2i(-20, 20)
+const HOUSE_B := Vector2i(160, 20)
+const HOUSE_C := Vector2i(-40, 20)
+
+
+func _house_records(origin: Vector2i, tag: String, roof_rows: int = 3) -> Dictionary:
+	var out: Dictionary = {}
+	# (o lambda captura variáveis locais por valor: o número da peça vem do tamanho do dicionário)
+	var add := func(piece_id: String, cell: Vector2i, rot: int) -> void:
+		var data: Resource = game.building_pieces.get_piece(piece_id)
+		var sid: String = "bp_test_%s_%d" % [tag, out.size()]
+		out[sid] = {"type": "building_piece", "structure_id": sid, "piece_id": piece_id, "cell_x": cell.x, "cell_y": cell.y,
+				"rotation": rot, "mirror": false, "variant": 0, "room_id": 0, "placed_at": 1,
+				"construction_state": "COMPLETED", "construction_progress": int(data.get("construction_hits_required")),
+				"construction_hits_required": int(data.get("construction_hits_required")),
+				"material_type": "wood", "x": cell.x * TILE + 16, "y": cell.y * TILE + 16}
+	for j in 3:
+		for i in 3:
+			add.call("wood_floor_planks", origin + Vector2i(i, j), 0)
+			if j < roof_rows:
+				add.call("wood_roof_shingles", origin + Vector2i(i, j), 0)
+	for i in 3:
+		add.call("wood_wall_log", origin + Vector2i(i, 0), 2)      # norte
+		add.call("wood_wall_log", origin + Vector2i(i, 2), 0)      # sul
+		add.call("wood_wall_log", origin + Vector2i(0, i), 1)      # oeste
+		add.call("wood_wall_log", origin + Vector2i(2, i), 3)      # leste
+	return out
+
+
+func _roofs_faded(b: Node, origin: Vector2i) -> int:
+	var count := 0
+	var grid: RefCounted = b.get("grid")
+	for j in 3:
+		for i in 3:
+			var sid: String = str(grid.call("get_roof", origin + Vector2i(i, j)))
+			var piece: Node = (b.get("pieces") as Dictionary).get(sid, null)
+			if piece != null and bool(piece.get("faded")):
+				count += 1
+	return count
+
+
+func _stand_in_cell(cell: Vector2i) -> void:
+	await go_to(Vector2(cell.x * TILE + 16, cell.y * TILE + 20))
+	for i in 6:
+		await physics_frame
+
+
+func _phase_rooms(check_phase: bool) -> void:
+	await start_game()
+	var b: Node = world.call("get_building")
+	if not check_phase:
+		var recs: Dictionary = _house_records(HOUSE_A, "a")
+		recs.merge(_house_records(HOUSE_B, "b"))
+		recs.merge(_house_records(HOUSE_C, "c", 1))
+		for sid in recs:
+			ws().call("add_structure", sid, recs[sid])
+		check("telhados: casas de teste gravadas (%d peças)" % recs.size(), bool(ws().call("save_now")))
+		await finish()
+		return
+	var pieces: Dictionary = b.get("pieces")
+	var test_pieces := 0
+	for sid in pieces:
+		if str(sid).begins_with("bp_test_"):
+			test_pieces += 1
+	check("telhados: as 3 casas voltaram do save (84 peças)", test_pieces == 84, str(test_pieces))
+	var rooms: RefCounted = b.get("rooms")
+	await _stand_in_cell(HOUSE_A + Vector2i(1, 1))
+	var ra: int = int(rooms.call("room_at", HOUSE_A + Vector2i(1, 1)))
+	var rb: int = int(rooms.call("room_at", HOUSE_B + Vector2i(1, 1)))
+	check("telhados: as duas casas viraram cômodos (mesmo a %d células de distância)" % (HOUSE_B.x - HOUSE_A.x), ra != 0 and rb != 0 and ra != rb, "%d / %d" % [ra, rb])
+	check("telhados: dentro da casa A o telhado A fica transparente", _roofs_faded(b, HOUSE_A) == 9, str(_roofs_faded(b, HOUSE_A)))
+	check("telhados: o telhado B continua normal", _roofs_faded(b, HOUSE_B) == 0)
+	await _stand_in_cell(HOUSE_A + Vector2i(1, 12))
+	check("telhados: longe da casa A o telhado volta ao normal", _roofs_faded(b, HOUSE_A) == 0, str(_roofs_faded(b, HOUSE_A)))
+	await _stand_in_cell(HOUSE_B + Vector2i(1, 1))
+	check("telhados: dentro da casa B o telhado B fica transparente", _roofs_faded(b, HOUSE_B) == 9, str(_roofs_faded(b, HOUSE_B)))
+	check("telhados: o telhado A continua normal", _roofs_faded(b, HOUSE_A) == 0)
+	await _stand_in_cell(HOUSE_C + Vector2i(1, 2))
+	check("telhados: casa C (telhado só em cima), jogador embaixo: o telhado do cômodo fica transparente", _roofs_faded(b, HOUSE_C) == 3, str(_roofs_faded(b, HOUSE_C)))
 	await finish()
