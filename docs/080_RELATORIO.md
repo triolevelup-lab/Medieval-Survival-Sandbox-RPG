@@ -278,7 +278,11 @@ Capturas de tela do jogo rodando com o renderizador GL Compatibility em Xvfb. O 
 **Não testado.** O editor não foi aberto (não há tela aqui).
 - O que foi feito sem o editor:
   - importação pelo modo `--import`, a mesma etapa de importação do editor;
-  - todos os `.tres` carregados pelo motor sem erro.
+  - todos os `.tres` carregados pelo motor sem erro;
+  - o zip `Projeto_Medieval_Prototipo_080.zip` (feito com os arquivos do commit) extraído numa pasta nova, importado
+    do zero e com a bateria de testes rodada lá dentro: 110 verificações, 0 falhas. Na **primeira** importação do zero
+    a Godot mostra erros da fonte `pixel_font.fnt` (o tema é lido antes de a fonte ser importada). O zip da 0.7.1
+    mostra os mesmos erros. Na segunda importação há 0 erros.
 - O botão do recortador no editor (`slice_tree_sheet_editor.gd`, Arquivo → Executar) **não foi executado**. A mesma
   lógica foi testada pela linha de comando.
 
