@@ -52,6 +52,18 @@ const EXHAUST_CRUMBLE := 2
 ## Área ocupada no chão (usada para a distância de interação e para o caminho dos inimigos).
 @export var footprint_rect: Rect2 = Rect2(-8, -6, 16, 8)
 
+@export_group("Mundo (0.8.0)")
+## Categoria do recurso (os valores novos entram sempre no FIM da lista).
+@export_enum("Árvore:0", "Rocha:1", "Depósito:2", "Outro:3") var category: int = 0
+## Classe de tamanho: muda só a organização/relatórios; a resistência e a recompensa são os campos acima.
+@export_enum("Pequeno:0", "Médio:1", "Grande:2", "Gigante:3") var size_class: int = 1
+## Nome do material/madeira para a interface (ex.: "Carvalho", "Pinho", "Granito"). Informativo.
+@export var material_label: String = ""
+## A copa fica semitransparente quando o jogador passa por trás (árvores grandes).
+@export var canopy_fade: bool = false
+## Imagem provisória (será trocada pela arte definitiva). Aparece no relatório de assets pendentes.
+@export var placeholder: bool = false
+
 @export_group("Renascimento (desligado por padrão)")
 ## Se ligado, o recurso esgotado volta ao normal depois de respawn_seconds (também vale após reabrir o jogo).
 @export var respawn_enabled: bool = false
@@ -85,3 +97,15 @@ func required_tool_name() -> String:
 		2:
 			return "Picareta"
 	return ""
+
+
+## 0.8.0: nome da classe de tamanho (painel e relatórios).
+func size_class_name() -> String:
+	match size_class:
+		0:
+			return "Pequeno"
+		2:
+			return "Grande"
+		3:
+			return "Gigante"
+	return "Médio"
