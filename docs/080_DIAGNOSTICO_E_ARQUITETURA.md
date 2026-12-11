@@ -39,6 +39,10 @@ Confirmado no código: save do personagem em `user://save_game.json`, mundo em `
 2. **Tudo carregado sempre:** o mapa inteiro é pintado no início; todos os recursos são nós permanentes.
 3. **Detector de cômodos:** usa o retângulo que contém **todas** as paredes do mundo (limite 160 células). Num mundo grande,
    duas casas distantes fariam esse retângulo passar do limite e **nenhum telhado ficaria transparente** — quebra a 0.7.1.
+   > **Correção (Etapa 9, medido):** o efeito é menor do que escrevi aqui. O teste `rooms_check` rodado com o detector
+   > da 0.7.1 mostrou que, com as casas longe, **os cômodos deixam de ser reconhecidos** (room_id 0 no save) e um telhado
+   > só fica transparente se estiver **logo acima** do jogador (outra regra da 0.7.1 continua funcionando). Quebra, por
+   > exemplo, a casa com telhado parcial. Com o detector da 0.8.0 os 8 itens do teste passam; com o da 0.7.1, 2 falham.
 4. **Varreduras globais:** toque, colocação e construção percorrem todos os nós dos grupos (`resource_nodes`, `structures`).
    Com milhares de árvores, isso pesa a cada arrasto da prévia.
 5. **`world_state` único:** gravar o arquivo inteiro a cada golpe fica caro quando há milhares de registros.

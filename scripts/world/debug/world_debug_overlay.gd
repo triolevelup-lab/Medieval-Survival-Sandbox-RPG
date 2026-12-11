@@ -122,8 +122,8 @@ func _refresh() -> void:
 		int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME))])
 	lines.append("Mapa: %s (%s)" % [src.map_id, src.def.display_name])
 	lines.append("Pos %d, %d px | tile global %d, %d | local %d, %d" % [int(p.x), int(p.y), tile.x, tile.y, local.x, local.y])
-	lines.append("Chunk %d, %d | gravação: %s" % [chunk.x, chunk.y, str(ws.call("storage_key_for", src.map_id, p)) if ws != null else "-"])
-	lines.append("Região: %s | bioma: %s" % [region.get("display_name") if region != null else "-", bdef.get("display_name") if bdef != null else "-"])
+	lines.append("Chunk %d, %d | gravação: %s" % [chunk.x, chunk.y, str(ws.call("storage_key_for", src.map_id, p)) if ws != null else "?"])
+	lines.append("Região: %s | bioma: %s" % [region.get("display_name") if region != null else "?", bdef.get("display_name") if bdef != null else "?"])
 	lines.append("Terreno: %s%s" % [tdef.get("display_name") if tdef != null else "?", " (arte provisória)" if tdef != null and bool(tdef.call("is_placeholder")) else ""])
 	lines.append("Chunks: %d carregados, %d montando | objetos %d | globais ativos %d/%d" % [
 		int(st["loaded"]), int(st["queued"]), int(st["objects"]), int(cm.call("active_global_count")), int(cm.call("global_count"))])
@@ -139,10 +139,10 @@ func _refresh() -> void:
 		var mk: WorldMarker = m
 		if mk.is_link():
 			var mt: Vector2i = src.marker_world_tile(mk)
-			near_link += "\n  %s: %s -> %s (tile %d, %d)" % [mk.marker_id, mk.display_name, mk.target_map_id, mt.x, mt.y]
+			near_link += "\n  %s: %s, leva para %s (tile %d, %d)" % [mk.marker_id, mk.display_name, mk.target_map_id, mt.x, mt.y]
 	if near_link != "":
 		lines.append("Passagens:" + near_link)
-	_label.text = "\n".join(lines)
+	_label.text = _font_safe("\n".join(lines))
 	_update_minimap(src, p)
 	_drawer.queue_redraw()
 
@@ -186,3 +186,11 @@ func _on_draw() -> void:
 	var lt: Rect2i = src.legacy_tiles
 	if lt.size != Vector2i.ZERO:
 		_drawer.draw_rect(Rect2(Vector2(lt.position * TILE), Vector2(lt.size * TILE)), Color(1, 0.4, 0.2, 0.7), false, 2.0)
+
+
+## A fonte pixel do jogo (assets/ui/pixel_font.fnt) não tem _ [ ] | · → < > = # *: sem isto eles viram quadradinhos.
+## No painel, "_" aparece como "-" (ex.: cave-small-entrance = cave_small_entrance nos dados).
+static func _font_safe(text: String) -> String:
+	return text.replace(" | ", "  -  ").replace("|", "-").replace("_", "-").replace("[", "(").replace("]", ")") \
+			.replace(" · ", "  -  ").replace("·", "-").replace(" → ", " para ").replace("→", "para").replace("=", ":") \
+			.replace("<", "(").replace(">", ")").replace("#", "n.").replace("*", "x")
