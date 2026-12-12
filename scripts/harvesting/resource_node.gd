@@ -399,6 +399,9 @@ func _play_fall(d: ResourceNodeData, away: Vector2) -> void:
 
 
 func _play_fall_drawn(d: ResourceNodeData, away: Vector2) -> void:
+	if d.fall_blend_seconds > 0.0:
+		_play_fall_blend(d, away)
+		return
 	var dir: float = 1.0 if away.x >= 0.0 else -1.0
 	var tilting := Sprite2D.new()
 	tilting.name = "FallingTree"
@@ -431,6 +434,42 @@ func _play_fall_drawn(d: ResourceNodeData, away: Vector2) -> void:
 	_fall_tween.tween_callback(lying.queue_free)
 
 
+## 0.10.1 (espécies com fall_blend_seconds > 0, ex.: Árvore Rosa Frondosa): o último estágio se dissolve no desenho
+## da árvore caída enviado na folha (sem girar a imagem e sem troca seca); o caído fica no chão um instante e se
+## dissolve no toco. O toco usa self_modulate, que a transparência das copas (modulate) não mexe.
+func _play_fall_blend(d: ResourceNodeData, away: Vector2) -> void:
+	var dir: float = 1.0 if away.x >= 0.0 else -1.0
+	var standing := Sprite2D.new()
+	standing.name = "FallingTree"
+	standing.centered = false
+	standing.offset = d.sprite_offset
+	standing.texture = d.stage_textures[d.stage_textures.size() - 1] if d.has_stages() else d.texture_for_state(ResourceNodeData.STATE_DAMAGED)
+	_ensure_material()
+	standing.material = _mat
+	add_child(standing)
+	var lying := Sprite2D.new()
+	lying.name = "FallenTree"
+	lying.centered = false
+	lying.texture = d.falling_texture
+	lying.flip_h = dir < 0.0
+	lying.offset = d.sprite_offset if dir > 0.0 else Vector2(-d.sprite_offset.x - float(d.falling_texture.get_width()), d.sprite_offset.y)
+	lying.modulate.a = 0.0
+	add_child(lying)
+	_refresh_visual()
+	_visual.self_modulate.a = 0.0
+	if _fall_tween != null and _fall_tween.is_valid():
+		_fall_tween.kill()
+	_fall_tween = create_tween()
+	_fall_tween.tween_property(standing, "modulate:a", 0.0, d.fall_blend_seconds)
+	_fall_tween.parallel().tween_property(lying, "modulate:a", 1.0, d.fall_blend_seconds)
+	_fall_tween.tween_callback(standing.queue_free)
+	_fall_tween.tween_callback(_on_tree_landed.bind(d, dir))
+	_fall_tween.tween_interval(0.7)
+	_fall_tween.tween_property(lying, "modulate:a", 0.0, 0.4)
+	_fall_tween.parallel().tween_property(_visual, "self_modulate:a", 1.0, 0.4)
+	_fall_tween.tween_callback(lying.queue_free)
+
+
 func _on_tree_landed(d: ResourceNodeData, dir: float) -> void:
 	var landing: Vector2 = global_position + Vector2(dir * 30.0, -2.0)
 	_spawn_chips(d, landing, Vector2(dir, 0.0), 8, 0.9)
@@ -457,6 +496,7 @@ func _refresh_visual() -> void:
 	_visual.position = Vector2.ZERO
 	_visual.rotation = 0.0
 	_visual.modulate.a = 1.0
+	_visual.self_modulate.a = 1.0
 	_visual.texture = d.texture_for(state, hp)
 	if _marker != null:
 		_marker.queue_redraw()

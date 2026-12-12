@@ -186,11 +186,15 @@ KEEP_BIOMES = [CV]
 EXTRA_TREES = {
     "arvore_rosa_grande":  (None, [PG], {PB: 0.6}),     # gigante
     "arvore_rosa_pequena": (None, [PG], {PB: 2}),       # pequena
+    # 0.10.1: árvore rosa de 5 estados enviada à parte (tools/world_authoring/user_states_0101.py)
+    "arvore_rosa_frondosa": (None, [PG], {PB: 0.6}),    # gigante
 }
 # pedras de um desenho só (sem variantes grande/média/pequena): id -> (arquivo ou None, terrenos, {bioma: peso})
 EXTRA_ROCKS = {
     "rocha_rosa_dupla":  (None, [PG], {PB: 1}),
     "rocha_rosa_florida": (None, [PG], {PB: 1}),
+    # 0.10.1: pedra rosa de 5 estágios (tools/world_authoring/user_states_0101.py)
+    "rocha_rosa_macica": (None, [PG], {PB: 1}),
 }
 
 

@@ -1,0 +1,68 @@
+[gd_resource type="Resource" load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/resource_node_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/world/user_rock_states/rocha_rosa_macica.png" id="2_tex"]
+[ext_resource type="Resource" path="res://data/world/loot/stone_2.tres" id="3_loot"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s0"]
+atlas = ExtResource("2_tex")
+region = Rect2(2, 2, 69, 54)
+margin = Rect2(0, 0, 0, 0)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s1"]
+atlas = ExtResource("2_tex")
+region = Rect2(73, 2, 64, 51)
+margin = Rect2(3, 2, 5, 3)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s2"]
+atlas = ExtResource("2_tex")
+region = Rect2(139, 2, 65, 48)
+margin = Rect2(2, 6, 4, 6)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s3"]
+atlas = ExtResource("2_tex")
+region = Rect2(206, 2, 66, 43)
+margin = Rect2(3, 10, 3, 11)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s4"]
+atlas = ExtResource("2_tex")
+region = Rect2(274, 2, 63, 29)
+margin = Rect2(3, 24, 6, 25)
+filter_clip = true
+
+[resource]
+script = ExtResource("1_script")
+resource_id = "rocha_rosa_macica"
+display_name = "Rocha Rosa Maciça"
+max_hp = 4
+damaged_below_fraction = 0.67
+required_tool = 2
+min_tool_power = 1
+reward_table = ExtResource("3_loot")
+texture_healthy = SubResource("AtlasTexture_s0")
+texture_damaged = SubResource("AtlasTexture_s3")
+texture_exhausted = SubResource("AtlasTexture_s4")
+sprite_offset = Vector2(-33, -50)
+exhaust_effect = 2
+chip_colors = PackedColorArray(0.321569, 0.235294, 0.333333, 1, 0.435294, 0.337255, 0.439216, 1, 0.435294, 0.329412, 0.431373, 1)
+hit_fx = "spark"
+exhausted_collision_size = Vector2(0, 0)
+select_rect = Rect2(-33, -50, 69, 54)
+footprint_rect = Rect2(-27, -19, 62, 22)
+category = 1
+size_class = 1
+material_label = "Pedra"
+canopy_fade = true
+placeholder = false
+stage_textures = Array[Texture2D]([SubResource("AtlasTexture_s0"), SubResource("AtlasTexture_s1"), SubResource("AtlasTexture_s2"), SubResource("AtlasTexture_s3")])
+stage_footprints = Array[Rect2]([Rect2(-27, -19, 62, 22), Rect2(-27, -17, 59, 20), Rect2(-27, -16, 59, 19), Rect2(-27, -14, 59, 17)])
+stage_select_rects = Array[Rect2]([Rect2(-33, -50, 69, 54), Rect2(-30, -48, 64, 51), Rect2(-31, -44, 65, 48), Rect2(-30, -40, 66, 43)])
+respawn_enabled = false
+respawn_seconds = 300.0
+allowed_biome_ids = PackedStringArray("pink_blossom_grove")
+allowed_terrain_ids = PackedStringArray("pink_grass")
+habitat_weight = 1

@@ -76,6 +76,9 @@ const EXHAUST_CRUMBLE := 2
 @export var stage_select_rects: Array[Rect2] = []
 ## Árvore deitada no chão, mostrada na queda (exhaust_effect = Tombar). Vazio = a imagem inteira gira, como na 0.8.0.
 @export var falling_texture: Texture2D
+## 0.10.1: > 0 = a queda é uma dissolução curta (segundos) do último estágio para falling_texture, sem girar a
+## imagem; depois o desenho caído se dissolve no toco. 0 = a queda da 0.9.0 (a árvore pende e é trocada).
+@export var fall_blend_seconds: float = 0.0
 
 @export_group("Habitat (0.10.0)")
 ## Biomas onde a espécie pode nascer (biome_id). Vazio = qualquer bioma que a liste (como antes da 0.10.0).

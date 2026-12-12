@@ -1,4 +1,4 @@
-[gd_resource type="Resource" load_steps=12 format=3]
+[gd_resource type="Resource" load_steps=14 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/data/biome_definition.gd" id="1_def"]
 [ext_resource type="Texture2D" path="res://assets/world/user_biomes/pink_blossom/decor/pink_decor.png" id="decor_tex"]
@@ -9,8 +9,10 @@
 [ext_resource type="Resource" path="res://data/world/species/user/macieira_florida.tres" id="t5"]
 [ext_resource type="Resource" path="res://data/world/species/user/arvore_rosa_grande.tres" id="t6"]
 [ext_resource type="Resource" path="res://data/world/species/user/arvore_rosa_pequena.tres" id="t7"]
+[ext_resource type="Resource" path="res://data/world/species/user/arvore_rosa_frondosa.tres" id="t8"]
 [ext_resource type="Resource" path="res://data/world/species/user/rocha_rosa_dupla.tres" id="r1"]
 [ext_resource type="Resource" path="res://data/world/species/user/rocha_rosa_florida.tres" id="r2"]
+[ext_resource type="Resource" path="res://data/world/species/user/rocha_rosa_macica.tres" id="r3"]
 
 [resource]
 script = ExtResource("1_def")
@@ -18,11 +20,11 @@ biome_id = "pink_blossom_grove"
 display_name = "Bosque das Cerejeiras"
 map_color = Color(1, 0.627451, 0.803922, 1)
 debug_color = Color(1, 0.627451, 0.803922, 0.35)
-tree_species = Array[Resource]([ExtResource("t1"), ExtResource("t2"), ExtResource("t3"), ExtResource("t4"), ExtResource("t5"), ExtResource("t6"), ExtResource("t7")])
-tree_weights = PackedFloat32Array(0.4, 0.4, 2, 1.5, 1, 0.6, 2)
+tree_species = Array[Resource]([ExtResource("t1"), ExtResource("t2"), ExtResource("t3"), ExtResource("t4"), ExtResource("t5"), ExtResource("t6"), ExtResource("t7"), ExtResource("t8")])
+tree_weights = PackedFloat32Array(0.4, 0.4, 2, 1.5, 1, 0.6, 2, 0.6)
 tree_terrains = PackedStringArray("pink_grass")
-rock_species = Array[Resource]([ExtResource("r1"), ExtResource("r2")])
-rock_weights = PackedFloat32Array(1, 1)
+rock_species = Array[Resource]([ExtResource("r1"), ExtResource("r2"), ExtResource("r3")])
+rock_weights = PackedFloat32Array(1, 1, 1)
 rock_terrains = PackedStringArray("pink_grass")
 tree_density = 0.32
 rock_density = 0.025

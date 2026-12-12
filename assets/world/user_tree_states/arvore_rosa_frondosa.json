@@ -1,0 +1,341 @@
+{
+ "id": "arvore_rosa_frondosa",
+ "name": "Árvore Rosa Frondosa",
+ "kind": "tree",
+ "source": "source/1000057182.png",
+ "source_sha256": "12e97f1f6216897ba19299c88bee214572554cd728043db9c96770d743f46c3d",
+ "source_size": [
+  2216,
+  709
+ ],
+ "scale": "1/3 por medoide (cada pixel novo é um pixel da imagem recebida; nenhuma cor nova; sem filtro)",
+ "alpha": "binária (>= 128 opaco)",
+ "background": {
+  "background_rgb": [
+   254,
+   254,
+   254
+  ],
+  "flood_tolerance": 40,
+  "outer_background_px": 1072777,
+  "enclosed_holes_removed": 19,
+  "enclosed_hole_px": 6915,
+  "hole_rule": "fundo quase puro (tol 12) com >= 24 px, crescido até a tolerância 40",
+  "largest_holes": [
+   {
+    "pixels": 2833,
+    "rect": [
+     718,
+     216,
+     68,
+     86
+    ]
+   },
+   {
+    "pixels": 781,
+    "rect": [
+     644,
+     303,
+     45,
+     45
+    ]
+   },
+   {
+    "pixels": 709,
+    "rect": [
+     1602,
+     451,
+     59,
+     34
+    ]
+   },
+   {
+    "pixels": 483,
+    "rect": [
+     1563,
+     386,
+     37,
+     29
+    ]
+   },
+   {
+    "pixels": 293,
+    "rect": [
+     793,
+     258,
+     35,
+     21
+    ]
+   },
+   {
+    "pixels": 284,
+    "rect": [
+     1224,
+     267,
+     24,
+     24
+    ]
+   }
+  ]
+ },
+ "dropped_small_px": 0,
+ "atlas": "assets/world/user_tree_states/arvore_rosa_frondosa.png",
+ "atlas_size": [
+  709,
+  187
+ ],
+ "frame": {
+  "size": [
+   205,
+   184
+  ],
+  "origin": [
+   70,
+   180
+  ],
+  "sprite_offset": [
+   -70,
+   -180
+  ]
+ },
+ "states": [
+  {
+   "name": "intacta",
+   "region": [
+    2,
+    2,
+    151,
+    183
+   ],
+   "margin": [
+    0,
+    0,
+    54,
+    1
+   ],
+   "anchor_in_crop": [
+    70,
+    180
+   ],
+   "size": [
+    151,
+    183
+   ],
+   "reduced_rect": [
+    5,
+    23,
+    151,
+    183
+   ],
+   "source_rect": [
+    15,
+    69,
+    453,
+    549
+   ],
+   "select": [
+    -70,
+    -180,
+    151,
+    183
+   ]
+  },
+  {
+   "name": "primeiro_corte",
+   "region": [
+    155,
+    2,
+    138,
+    180
+   ],
+   "margin": [
+    16,
+    4,
+    67,
+    4
+   ],
+   "anchor_in_crop": [
+    54,
+    176
+   ],
+   "size": [
+    138,
+    180
+   ],
+   "reduced_rect": [
+    160,
+    26,
+    138,
+    180
+   ],
+   "source_rect": [
+    480,
+    78,
+    414,
+    540
+   ],
+   "select": [
+    -54,
+    -176,
+    138,
+    180
+   ]
+  },
+  {
+   "name": "muito_danificada",
+   "region": [
+    295,
+    2,
+    136,
+    173
+   ],
+   "margin": [
+    15,
+    11,
+    69,
+    11
+   ],
+   "anchor_in_crop": [
+    55,
+    169
+   ],
+   "size": [
+    136,
+    173
+   ],
+   "reduced_rect": [
+    300,
+    33,
+    136,
+    173
+   ],
+   "source_rect": [
+    900,
+    99,
+    408,
+    519
+   ],
+   "select": [
+    -55,
+    -169,
+    136,
+    173
+   ]
+  },
+  {
+   "name": "caida",
+   "region": [
+    433,
+    2,
+    173,
+    132
+   ],
+   "margin": [
+    32,
+    52,
+    32,
+    52
+   ],
+   "anchor_in_crop": [
+    38,
+    128
+   ],
+   "size": [
+    173,
+    132
+   ],
+   "reduced_rect": [
+    432,
+    74,
+    173,
+    132
+   ],
+   "source_rect": [
+    1296,
+    222,
+    519,
+    396
+   ],
+   "select": [
+    -38,
+    -128,
+    173,
+    132
+   ]
+  },
+  {
+   "name": "toco",
+   "region": [
+    608,
+    2,
+    99,
+    55
+   ],
+   "margin": [
+    19,
+    128,
+    106,
+    129
+   ],
+   "anchor_in_crop": [
+    51,
+    52
+   ],
+   "size": [
+    99,
+    55
+   ],
+   "reduced_rect": [
+    628,
+    151,
+    99,
+    55
+   ],
+   "source_rect": [
+    1884,
+    453,
+    297,
+    165
+   ],
+   "select": [
+    -51,
+    -52,
+    99,
+    55
+   ]
+  }
+ ],
+ "footprint": [
+  -14,
+  -7,
+  28,
+  8
+ ],
+ "chip_colors": [
+  [
+   152,
+   94,
+   70
+  ],
+  [
+   95,
+   47,
+   51
+  ],
+  [
+   254,
+   136,
+   177
+  ],
+  [
+   254,
+   149,
+   183
+  ]
+ ],
+ "game": {
+  "max_hp": 8,
+  "size_class": 3,
+  "loot": "wood_8"
+ }
+}

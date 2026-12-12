@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Roda os testes automáticos do mundo 0.9.0 e 0.10.0 (sem janela). Cada fase é um processo novo do Godot,
+# Roda os testes automáticos do mundo 0.9.0, 0.10.0 e 0.10.1 (sem janela). Cada fase é um processo novo do Godot,
 # então "fechar e reabrir o jogo" é de verdade. Usa só a pasta de teste user://test_sandbox/.
 # Estes testes rodam no motor (Godot 4.3, Linux, sem janela): NÃO substituem o teste num aparelho Android.
 # Uso: GODOT=/caminho/do/godot tests/run_world_tests.sh
@@ -57,6 +57,18 @@ run010 --phase=play010
 run --phase=clean --fixture=090
 run --phase=restart
 run010 --phase=compat090
+# 0.10.1 (tests/world_tests_0101.gd)
+run0101() {
+	echo "=================== fase 0.10.1: $* ==================="
+	"$GODOT" --headless --path . --script res://tests/world_tests_0101.gd -- --test-saves "$@" 2>&1 \
+		| grep -E "^\[TESTE\]|^    |SCRIPT ERROR|ERROR:|^   at:|Parse Error|WARNING: .*([Mm]undo|world)"
+	local code=${PIPESTATUS[0]}
+	echo "fase $1 terminou com código $code"
+	total=$((total + code))
+}
+run --phase=clean
+run0101 --phase=states0101
+run0101 --phase=states0101_b
 echo "==================================================="
 echo "TOTAL DE FALHAS: $total"
 exit $total
