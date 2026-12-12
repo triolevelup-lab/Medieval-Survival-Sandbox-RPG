@@ -9,7 +9,7 @@ Atualização feita **em cima da 0.9.0**, por etapas, com um commit por etapa na
 | 3–5 | `cc98bd7` | Bosque das Cerejeiras, expansão a oeste e Rio Dourado |
 | 6–7 | `410265c` | avião e entradas e saídas das cavernas com as suas folhas |
 | 8–9 | `ec3ff68` | persistência na área nova, save real da 0.9.0, baterias e medições |
-| 10 | (este) | teste J completo (livro de receitas, combate e slimes), documentos, versão 0.10.0 |
+| 10 | `5e736a3` e o seguinte | teste J completo (livro de receitas, combate e slimes), documentos, versão 0.10.0, zip conferido |
 
 > **Aviso honesto (teste K):**
 > - Tudo foi executado na **Godot 4.3**, num computador Linux na nuvem: testes automáticos sem janela, ferramentas,
@@ -629,7 +629,7 @@ Criados desde a 0.9.0 (commit `8c948f8`), sem contar os `.import` que a Godot ge
 | **Testes automáticos** | **sim** | `tests/run_world_tests.sh`: 22 fases, cada uma num processo novo (fechar e abrir o jogo é de verdade), com a pasta de saves de teste separada |
 | **Capturas no jogo** | sim | `tools/world_authoring/capture_world.gd`, com desenho OpenGL por software (xvfb): 15 imagens em `docs/010_capturas/` |
 | **Editor da Godot** | **não** | O editor não foi aberto (não há tela aqui). A importação foi feita com `--import`, a mesma etapa de importação do editor |
-| **Exportação** | **não** (APK) / sim (pacote do projeto) | Nenhum APK foi exportado (não há modelos de exportação aqui). O pacote zip do projeto é conferido do zero: seção 14.5. |
+| **Exportação** | **não** (APK) / sim (pacote do projeto) | Nenhum APK foi exportado (não há modelos de exportação aqui). O pacote zip do projeto foi conferido do zero (seção 14.5): 537 ok, 0 falhas. |
 | **Aparelho Android** | **não** | Nenhum teste num aparelho real. Nada deste relatório foi conferido num celular |
 
 ### 14.2 Bateria automática
@@ -763,7 +763,14 @@ O pedido (item 12) era mudar o save só se fosse necessário, e não foi:
 
 ### 14.5 Pacote zip conferido do zero
 
-Conferência em andamento: o resultado entra aqui no commit seguinte ao da etapa 10.
+- O `Projeto_Medieval_Prototipo_010.zip` foi feito com `git archive` a partir do commit da etapa 10 (`5e736a3`). Ele
+  foi extraído numa pasta nova, sem a pasta `.godot`, e importado pela Godot com `--import`.
+- Na **primeira** importação aparecem os 7 erros já conhecidos desde a 0.7.1 e a 0.8.0: o tema `pixel_theme.tres` é
+  lido antes de a fonte `pixel_font.fnt` ser importada. Na **segunda** importação há **0 erros**.
+- A bateria inteira rodou **dentro da pasta extraída**: 22 fases, **537 ok, 0 falhas**, o mesmo resultado da cópia de
+  trabalho, sem nenhum `SCRIPT ERROR`.
+- O zip entregue é feito do commit seguinte. Ele só muda este parágrafo do relatório; o código e os dados são os
+  mesmos que foram conferidos.
 
 ### 14.6 Roteiro para o aparelho Android (não feito aqui)
 
