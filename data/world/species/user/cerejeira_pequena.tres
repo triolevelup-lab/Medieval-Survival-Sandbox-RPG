@@ -1,0 +1,78 @@
+[gd_resource type="Resource" load_steps=11 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/world/user_trees/arvores_24_especies.png" id="1_nomkb"]
+[ext_resource type="Resource" path="res://data/world/loot/wood_3.tres" id="2_narif"]
+[ext_resource type="Script" path="res://scripts/data/resource_node_data.gd" id="3_nx5hq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ubcj7"]
+atlas = ExtResource("1_nomkb")
+region = Rect2(1304, 293, 112, 62)
+margin = Rect2(43, 33, 43, 34)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g8vhc"]
+atlas = ExtResource("1_nomkb")
+region = Rect2(1698, 2, 106, 96)
+margin = Rect2(0, 0, 49, 0)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_or76n"]
+atlas = ExtResource("1_nomkb")
+region = Rect2(1972, 108, 74, 85)
+margin = Rect2(21, 10, 81, 11)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6qpok"]
+atlas = ExtResource("1_nomkb")
+region = Rect2(1444, 206, 64, 79)
+margin = Rect2(24, 16, 91, 17)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0rfxi"]
+atlas = ExtResource("1_nomkb")
+region = Rect2(1972, 108, 74, 85)
+margin = Rect2(21, 10, 81, 11)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3iapn"]
+atlas = ExtResource("1_nomkb")
+region = Rect2(1494, 374, 70, 32)
+margin = Rect2(21, 63, 85, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o42v7"]
+atlas = ExtResource("1_nomkb")
+region = Rect2(1698, 2, 106, 96)
+margin = Rect2(0, 0, 49, 0)
+filter_clip = true
+
+[resource]
+script = ExtResource("3_nx5hq")
+resource_id = "cerejeira_pequena"
+display_name = "Cerejeira Pequena"
+max_hp = 3
+damaged_below_fraction = 0.67
+required_tool = 1
+min_tool_power = 1
+reward_table = ExtResource("2_narif")
+texture_healthy = SubResource("AtlasTexture_o42v7")
+texture_damaged = SubResource("AtlasTexture_0rfxi")
+texture_exhausted = SubResource("AtlasTexture_3iapn")
+sprite_offset = Vector2(-55, -93)
+exhaust_effect = 1
+chip_colors = PackedColorArray(0.396078, 0.258824, 0.219608, 1, 0.227451, 0.12549, 0.109804, 1, 0.984314, 0.67451, 0.815686, 1, 0.94902, 0.54902, 0.721569, 1)
+hit_fx = "chop"
+exhausted_collision_size = Vector2(0, 0)
+select_rect = Rect2(-55, -93, 106, 95)
+footprint_rect = Rect2(-14, -7, 28, 8)
+category = 0
+size_class = 1
+material_label = "Cerejeira"
+canopy_fade = true
+placeholder = false
+stage_textures = Array[Texture2D]([SubResource("AtlasTexture_g8vhc"), SubResource("AtlasTexture_or76n"), SubResource("AtlasTexture_6qpok")])
+stage_footprints = Array[Rect2]([])
+stage_select_rects = Array[Rect2]([])
+falling_texture = SubResource("AtlasTexture_ubcj7")
+respawn_enabled = false
+respawn_seconds = 300.0

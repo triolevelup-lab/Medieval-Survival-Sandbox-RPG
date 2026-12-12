@@ -52,8 +52,8 @@ func rebuild(src: MapSource, chunk: Vector2i, chunk_tiles: int, radius: int, blo
 	for r in src.blocked_rects(window_tiles):
 		var rr: Rect2i = r
 		astar.fill_solid_region(Rect2i(rr.position * 2, rr.size * 2), true)
-	# objetos sólidos do mapa antigo
-	for t in src.extra_solid.keys():
+	# partes sólidas dos lugares grandes (0.9.0: o avião)
+	for t in src.landmark_blocked.keys():
 		var tile: Vector2i = t
 		if window_tiles.has_point(tile):
 			astar.fill_solid_region(Rect2i(tile * 2, Vector2i(2, 2)), true)

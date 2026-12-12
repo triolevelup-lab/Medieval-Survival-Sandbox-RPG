@@ -1,0 +1,53 @@
+[gd_resource type="Resource" load_steps=7 format=3]
+
+[ext_resource type="Resource" path="res://data/world/loot/stone_1.tres" id="1_6oh6y"]
+[ext_resource type="Script" path="res://scripts/data/resource_node_data.gd" id="2_13s2s"]
+[ext_resource type="Texture2D" path="res://assets/world/user_stone/rochas_cinzentas_a.png" id="3_v62q5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l8pt4"]
+atlas = ExtResource("3_v62q5")
+region = Rect2(1019, 308, 65, 61)
+margin = Rect2(0, 0, 17, 0)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ukj6r"]
+atlas = ExtResource("3_v62q5")
+region = Rect2(1797, 308, 60, 42)
+margin = Rect2(22, 19, 22, 19)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2a4ot"]
+atlas = ExtResource("3_v62q5")
+region = Rect2(728, 390, 59, 29)
+margin = Rect2(11, 32, 23, 32)
+filter_clip = true
+
+[resource]
+script = ExtResource("2_13s2s")
+resource_id = "rocha_achatada_rachada_pequena"
+display_name = "Rocha Achatada Rachada (pequena)"
+max_hp = 2
+damaged_below_fraction = 0.67
+required_tool = 2
+min_tool_power = 1
+reward_table = ExtResource("1_6oh6y")
+texture_healthy = SubResource("AtlasTexture_l8pt4")
+texture_damaged = SubResource("AtlasTexture_ukj6r")
+texture_exhausted = SubResource("AtlasTexture_2a4ot")
+sprite_offset = Vector2(-39, -59)
+exhaust_effect = 2
+chip_colors = PackedColorArray(0.160784, 0.156863, 0.164706, 1, 0.258824, 0.231373, 0.239216, 1, 0.635294, 0.568627, 0.545098, 1)
+hit_fx = "spark"
+exhausted_collision_size = Vector2(0, 0)
+select_rect = Rect2(-39, -59, 65, 62)
+footprint_rect = Rect2(-30, -15, 46, 17)
+category = 1
+size_class = 0
+material_label = "Pedra"
+canopy_fade = false
+placeholder = false
+stage_textures = Array[Texture2D]([SubResource("AtlasTexture_l8pt4"), SubResource("AtlasTexture_ukj6r")])
+stage_footprints = Array[Rect2]([Rect2(-30, -15, 46, 17), Rect2(-8, -10, 42, 12)])
+stage_select_rects = Array[Rect2]([Rect2(-39, -59, 65, 62), Rect2(-17, -40, 60, 43)])
+respawn_enabled = false
+respawn_seconds = 300.0

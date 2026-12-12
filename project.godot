@@ -8,7 +8,7 @@ config_version=5
 ; ATENCAO: o nome abaixo e o mesmo da 0.3 DE PROPOSITO. A Godot guarda o save (user://) numa pasta com o nome
 ; do projeto; mudar este nome faria a 0.6 nao encontrar o save das versoes anteriores (0.3, 0.4 e 0.5). A versao real esta em config/version.
 config/name="Medieval MMORPG - Prototipo 0.3"
-config/version="0.8.0"
+config/version="0.9.0"
 config/description="Prototipo 0.8.0: Mundo e ambiente - mundo grande em chunks (carrega e descarrega sozinho, estado salvo por regiao), biomas, terrenos com transicoes, rios e lagos, arvores e rochas por bioma, cavernas separadas com entrada e saida. Save da 0.7.1 migrado automaticamente."
 run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.3", "GL Compatibility")

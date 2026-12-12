@@ -1,0 +1,53 @@
+[gd_resource type="Resource" load_steps=7 format=3]
+
+[ext_resource type="Resource" path="res://data/world/loot/stone_1.tres" id="1_8rf5t"]
+[ext_resource type="Script" path="res://scripts/data/resource_node_data.gd" id="2_u1o0j"]
+[ext_resource type="Texture2D" path="res://assets/world/user_stone/rochas_8_tipos.png" id="3_24pq6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g1mi1"]
+atlas = ExtResource("3_24pq6")
+region = Rect2(303, 137, 53, 53)
+margin = Rect2(1, 0, 1, 1)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cg0a2"]
+atlas = ExtResource("3_24pq6")
+region = Rect2(532, 137, 30, 38)
+margin = Rect2(0, 16, 24, 16)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fvfih"]
+atlas = ExtResource("3_24pq6")
+region = Rect2(780, 137, 21, 23)
+margin = Rect2(9, 30, 33, 31)
+filter_clip = true
+
+[resource]
+script = ExtResource("2_u1o0j")
+resource_id = "rocha_marrom_pequena"
+display_name = "Rocha Marrom (pequena)"
+max_hp = 2
+damaged_below_fraction = 0.67
+required_tool = 2
+min_tool_power = 1
+reward_table = ExtResource("1_8rf5t")
+texture_healthy = SubResource("AtlasTexture_g1mi1")
+texture_damaged = SubResource("AtlasTexture_cg0a2")
+texture_exhausted = SubResource("AtlasTexture_fvfih")
+sprite_offset = Vector2(-19, -51)
+exhaust_effect = 2
+chip_colors = PackedColorArray(0.266667, 0.180392, 0.192157, 1, 0.462745, 0.313726, 0.309804, 1, 0.364706, 0.247059, 0.247059, 1)
+hit_fx = "spark"
+exhausted_collision_size = Vector2(0, 0)
+select_rect = Rect2(-18, -51, 53, 54)
+footprint_rect = Rect2(-11, -13, 38, 15)
+category = 1
+size_class = 0
+material_label = "Pedra"
+canopy_fade = false
+placeholder = false
+stage_textures = Array[Texture2D]([SubResource("AtlasTexture_g1mi1"), SubResource("AtlasTexture_cg0a2")])
+stage_footprints = Array[Rect2]([Rect2(-11, -13, 38, 15), Rect2(-15, -9, 22, 11)])
+stage_select_rects = Array[Rect2]([Rect2(-18, -51, 53, 54), Rect2(-19, -35, 30, 38)])
+respawn_enabled = false
+respawn_seconds = 300.0

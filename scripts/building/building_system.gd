@@ -24,7 +24,6 @@ const Grid = preload("res://scripts/building/building_grid.gd")
 const Autotiler = preload("res://scripts/building/building_autotiler.gd")
 const RoomDetector = preload("res://scripts/building/building_room_detector.gd")
 const Inventory = preload("res://scripts/systems/inventory.gd")
-const MapData = preload("res://scripts/map_data.gd")
 const PIECE_SCENE: PackedScene = preload("res://scenes/building/building_piece.tscn")
 
 const RECORD_TYPE := "building_piece"
@@ -217,30 +216,18 @@ func _after_change(areas: Array) -> void:
 # ---------------------------------------------------------------- conferência (validação)
 
 func _in_build_area(data: BuildPieceData, c: Vector2i, rot: int) -> bool:
-	# 0.8.0: a área de construção é a do mapa atual (o mundo responde), não mais o tamanho fixo do mapa da 0.7.1.
-	if world != null and world.has_method("is_build_area_cell"):
-		if data.is_edge():
-			for p in Grid.edge_vertices(Grid.edge_for(c, rot)):
-				if not bool(world.call("is_build_area_vertex", p)):
-					return false
-			return true
-		if data.is_vertex():
-			return bool(world.call("is_build_area_vertex", c))
-		return bool(world.call("is_build_area_cell", c))
-	var lo := Vector2i(2, 2)
-	var hi := Vector2i(MapData.WIDTH - 2, MapData.HEIGHT - 2)
-	var pts: Array = []
+	# 0.8.0: a área de construção é a do mapa atual (o mundo responde). 0.9.0: sem mundo, nada é construível
+	# (antes havia uma reserva com o tamanho fixo do mapa de teste da 0.7.1).
+	if world == null or not world.has_method("is_build_area_cell"):
+		return false
 	if data.is_edge():
-		pts = Grid.edge_vertices(Grid.edge_for(c, rot))
-	elif data.is_vertex():
-		pts = [c]
-	else:
-		return c.x >= lo.x and c.y >= lo.y and c.x < hi.x and c.y < hi.y
-	for p in pts:
-		var v: Vector2i = p
-		if v.x < lo.x or v.y < lo.y or v.x > hi.x or v.y > hi.y:
-			return false
-	return true
+		for p in Grid.edge_vertices(Grid.edge_for(c, rot)):
+			if not bool(world.call("is_build_area_vertex", p)):
+				return false
+		return true
+	if data.is_vertex():
+		return bool(world.call("is_build_area_vertex", c))
+	return bool(world.call("is_build_area_cell", c))
 
 
 ## Confere se a peça pode ficar ali. Não muda nada.

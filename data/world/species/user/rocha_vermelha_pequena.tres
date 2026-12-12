@@ -1,0 +1,52 @@
+[gd_resource type="Resource" load_steps=7 format=3]
+
+[ext_resource type="Resource" path="res://data/world/loot/stone_1.tres" id="1_nt66g"]
+[ext_resource type="Script" path="res://scripts/data/resource_node_data.gd" id="2_yppsr"]
+[ext_resource type="Texture2D" path="res://assets/world/user_stone/rochas_8_tipos.png" id="3_3sw5f"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ukcsp"]
+atlas = ExtResource("3_3sw5f")
+region = Rect2(1792, 2, 63, 68)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ivxfw"]
+atlas = ExtResource("3_3sw5f")
+region = Rect2(497, 137, 33, 44)
+margin = Rect2(20, 23, 30, 24)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mwrqy"]
+atlas = ExtResource("3_3sw5f")
+region = Rect2(719, 137, 24, 30)
+margin = Rect2(24, 38, 39, 38)
+filter_clip = true
+
+[resource]
+script = ExtResource("2_yppsr")
+resource_id = "rocha_vermelha_pequena"
+display_name = "Rocha Vermelha (pequena)"
+max_hp = 2
+damaged_below_fraction = 0.67
+required_tool = 2
+min_tool_power = 1
+reward_table = ExtResource("1_nt66g")
+texture_healthy = SubResource("AtlasTexture_ukcsp")
+texture_damaged = SubResource("AtlasTexture_ivxfw")
+texture_exhausted = SubResource("AtlasTexture_mwrqy")
+sprite_offset = Vector2(-35, -65)
+exhaust_effect = 2
+chip_colors = PackedColorArray(0.662745, 0.466667, 0.337255, 1, 0.427451, 0.247059, 0.196078, 1, 0.403922, 0.239216, 0.192157, 1)
+hit_fx = "spark"
+exhausted_collision_size = Vector2(0, 0)
+select_rect = Rect2(-35, -65, 63, 68)
+footprint_rect = Rect2(-26, -17, 44, 19)
+category = 1
+size_class = 0
+material_label = "Pedra"
+canopy_fade = false
+placeholder = false
+stage_textures = Array[Texture2D]([SubResource("AtlasTexture_ukcsp"), SubResource("AtlasTexture_ivxfw")])
+stage_footprints = Array[Rect2]([Rect2(-26, -17, 44, 19), Rect2(-11, -10, 24, 12)])
+stage_select_rects = Array[Rect2]([Rect2(-35, -65, 63, 68), Rect2(-15, -42, 33, 45)])
+respawn_enabled = false
+respawn_seconds = 300.0

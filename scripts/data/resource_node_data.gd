@@ -64,6 +64,19 @@ const EXHAUST_CRUMBLE := 2
 ## Imagem provisória (será trocada pela arte definitiva). Aparece no relatório de assets pendentes.
 @export var placeholder: bool = false
 
+@export_group("Estágios de dano (0.9.0, opcional)")
+## Imagens enquanto o recurso tem vida, da inteira (índice 0) até a mais danificada. Vazio = usa texture_healthy e
+## texture_damaged como na 0.8.0. A esgotada continua sendo texture_exhausted (toco, montinho de pedrinhas).
+## Todas usam o mesmo sprite_offset (as imagens já vêm alinhadas pela base).
+@export var stage_textures: Array[Texture2D] = []
+## Área no chão (colisão) de cada estágio, mesma ordem de stage_textures. Vazio = footprint_rect em todos.
+## A rocha encolhe a cada estágio, e a colisão encolhe junto.
+@export var stage_footprints: Array[Rect2] = []
+## Área de toque de cada estágio, mesma ordem de stage_textures. Vazio = select_rect em todos.
+@export var stage_select_rects: Array[Rect2] = []
+## Árvore deitada no chão, mostrada na queda (exhaust_effect = Tombar). Vazio = a imagem inteira gira, como na 0.8.0.
+@export var falling_texture: Texture2D
+
 @export_group("Renascimento (desligado por padrão)")
 ## Se ligado, o recurso esgotado volta ao normal depois de respawn_seconds (também vale após reabrir o jogo).
 @export var respawn_enabled: bool = false
@@ -77,6 +90,44 @@ func texture_for_state(state: String) -> Texture2D:
 		STATE_DAMAGED:
 			return texture_damaged if texture_damaged != null else texture_healthy
 	return texture_healthy
+
+
+## 0.9.0: tem imagens por estágio de dano?
+func has_stages() -> bool:
+	return not stage_textures.is_empty()
+
+
+## 0.9.0: estágio (índice em stage_textures) para uma resistência restante. Vida cheia = 0; o primeiro golpe já
+## passa para o 1; o último estágio vale para o fim da vida. Sem estágios = 0.
+func stage_index(hp_value: int) -> int:
+	var n: int = stage_textures.size()
+	if n <= 1 or hp_value >= max_hp:
+		return 0
+	if max_hp <= 1:
+		return n - 1
+	return clampi(ceili(float(max_hp - hp_value) * float(n - 1) / float(max_hp - 1)), 1, n - 1)
+
+
+## 0.9.0: imagem para o estado e a vida restante (com estágios, a vida decide; sem, vale texture_for_state).
+func texture_for(state: String, hp_value: int) -> Texture2D:
+	if state == STATE_EXHAUSTED or not has_stages():
+		return texture_for_state(state)
+	var t: Texture2D = stage_textures[stage_index(hp_value)]
+	return t if t != null else texture_for_state(state)
+
+
+## 0.9.0: área no chão do recurso com essa vida (esgotado = footprint_rect, a base onde ele nasceu).
+func footprint_for(hp_value: int, exhausted: bool) -> Rect2:
+	if exhausted or stage_footprints.size() != stage_textures.size() or not has_stages():
+		return footprint_rect
+	return stage_footprints[stage_index(hp_value)]
+
+
+## 0.9.0: área de toque com essa vida.
+func select_rect_for(hp_value: int) -> Rect2:
+	if stage_select_rects.size() != stage_textures.size() or not has_stages():
+		return select_rect
+	return stage_select_rects[stage_index(hp_value)]
 
 
 ## Estado visual para uma resistência restante.

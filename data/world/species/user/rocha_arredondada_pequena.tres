@@ -1,0 +1,53 @@
+[gd_resource type="Resource" load_steps=7 format=3]
+
+[ext_resource type="Resource" path="res://data/world/loot/stone_1.tres" id="1_d0x8d"]
+[ext_resource type="Script" path="res://scripts/data/resource_node_data.gd" id="2_ivoka"]
+[ext_resource type="Texture2D" path="res://assets/world/user_stone/rochas_cinzentas_a.png" id="3_jblm4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dgoj8"]
+atlas = ExtResource("3_jblm4")
+region = Rect2(764, 308, 68, 69)
+margin = Rect2(7, 0, 7, 0)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6vwmt"]
+atlas = ExtResource("3_jblm4")
+region = Rect2(1545, 308, 52, 48)
+margin = Rect2(9, 21, 23, 21)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0ou7o"]
+atlas = ExtResource("3_jblm4")
+region = Rect2(513, 390, 61, 31)
+margin = Rect2(0, 38, 14, 38)
+filter_clip = true
+
+[resource]
+script = ExtResource("2_ivoka")
+resource_id = "rocha_arredondada_pequena"
+display_name = "Rocha Arredondada (pequena)"
+max_hp = 2
+damaged_below_fraction = 0.67
+required_tool = 2
+min_tool_power = 1
+reward_table = ExtResource("1_d0x8d")
+texture_healthy = SubResource("AtlasTexture_dgoj8")
+texture_damaged = SubResource("AtlasTexture_6vwmt")
+texture_exhausted = SubResource("AtlasTexture_0ou7o")
+sprite_offset = Vector2(-30, -67)
+exhaust_effect = 2
+chip_colors = PackedColorArray(0.317647, 0.270588, 0.27451, 1, 0.678431, 0.611765, 0.592157, 1, 0.592157, 0.52549, 0.521569, 1)
+hit_fx = "spark"
+exhausted_collision_size = Vector2(0, 0)
+select_rect = Rect2(-23, -67, 68, 70)
+footprint_rect = Rect2(-13, -17, 48, 19)
+category = 1
+size_class = 0
+material_label = "Pedra"
+canopy_fade = false
+placeholder = false
+stage_textures = Array[Texture2D]([SubResource("AtlasTexture_dgoj8"), SubResource("AtlasTexture_6vwmt")])
+stage_footprints = Array[Rect2]([Rect2(-13, -17, 48, 19), Rect2(-13, -11, 36, 13)])
+stage_select_rects = Array[Rect2]([Rect2(-23, -67, 68, 70), Rect2(-21, -46, 52, 49)])
+respawn_enabled = false
+respawn_seconds = 300.0

@@ -1,0 +1,53 @@
+[gd_resource type="Resource" load_steps=7 format=3]
+
+[ext_resource type="Resource" path="res://data/world/loot/stone_1.tres" id="1_tf5ej"]
+[ext_resource type="Script" path="res://scripts/data/resource_node_data.gd" id="2_ga16u"]
+[ext_resource type="Texture2D" path="res://assets/world/user_stone/rochas_cinzentas_a.png" id="3_7nvny"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lcf1v"]
+atlas = ExtResource("3_7nvny")
+region = Rect2(153, 308, 73, 78)
+margin = Rect2(0, 0, 2, 0)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ao6t7"]
+atlas = ExtResource("3_7nvny")
+region = Rect2(1599, 308, 62, 48)
+margin = Rect2(13, 30, 13, 30)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ftwl1"]
+atlas = ExtResource("3_7nvny")
+region = Rect2(618, 390, 49, 30)
+margin = Rect2(20, 48, 26, 48)
+filter_clip = true
+
+[resource]
+script = ExtResource("2_ga16u")
+resource_id = "rocha_placas_musgo_pequena"
+display_name = "Rocha de Placas com Musgo (pequena)"
+max_hp = 2
+damaged_below_fraction = 0.67
+required_tool = 2
+min_tool_power = 1
+reward_table = ExtResource("1_tf5ej")
+texture_healthy = SubResource("AtlasTexture_lcf1v")
+texture_damaged = SubResource("AtlasTexture_ao6t7")
+texture_exhausted = SubResource("AtlasTexture_ftwl1")
+sprite_offset = Vector2(-44, -76)
+exhaust_effect = 2
+chip_colors = PackedColorArray(0.25098, 0.227451, 0.239216, 1, 0.223529, 0.207843, 0.215686, 1, 0.258824, 0.235294, 0.25098, 1)
+hit_fx = "spark"
+exhausted_collision_size = Vector2(0, 0)
+select_rect = Rect2(-44, -76, 73, 79)
+footprint_rect = Rect2(-34, -20, 52, 22)
+category = 1
+size_class = 0
+material_label = "Pedra"
+canopy_fade = false
+placeholder = false
+stage_textures = Array[Texture2D]([SubResource("AtlasTexture_lcf1v"), SubResource("AtlasTexture_ao6t7")])
+stage_footprints = Array[Rect2]([Rect2(-34, -20, 52, 22), Rect2(-22, -11, 44, 13)])
+stage_select_rects = Array[Rect2]([Rect2(-44, -76, 73, 79), Rect2(-31, -46, 62, 49)])
+respawn_enabled = false
+respawn_seconds = 300.0

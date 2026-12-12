@@ -1,0 +1,52 @@
+[gd_resource type="Resource" load_steps=7 format=3]
+
+[ext_resource type="Resource" path="res://data/world/loot/stone_1.tres" id="1_1w0mk"]
+[ext_resource type="Script" path="res://scripts/data/resource_node_data.gd" id="2_134g1"]
+[ext_resource type="Texture2D" path="res://assets/world/user_stone/rochas_cinzentas_b.png" id="3_pvsj7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hg0o3"]
+atlas = ExtResource("3_pvsj7")
+region = Rect2(925, 288, 64, 61)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_caus5"]
+atlas = ExtResource("3_pvsj7")
+region = Rect2(1503, 288, 54, 43)
+margin = Rect2(7, 18, 10, 18)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qfom5"]
+atlas = ExtResource("3_pvsj7")
+region = Rect2(289, 366, 61, 25)
+margin = Rect2(3, 36, 3, 36)
+filter_clip = true
+
+[resource]
+script = ExtResource("2_134g1")
+resource_id = "pedra_achatada_pequena"
+display_name = "Pedra Achatada (pequena)"
+max_hp = 2
+damaged_below_fraction = 0.67
+required_tool = 2
+min_tool_power = 1
+reward_table = ExtResource("1_1w0mk")
+texture_healthy = SubResource("AtlasTexture_hg0o3")
+texture_damaged = SubResource("AtlasTexture_caus5")
+texture_exhausted = SubResource("AtlasTexture_qfom5")
+sprite_offset = Vector2(-34, -59)
+exhaust_effect = 2
+chip_colors = PackedColorArray(0.647059, 0.592157, 0.556863, 1, 0.654902, 0.6, 0.560784, 1, 0.643137, 0.588235, 0.54902, 1)
+hit_fx = "spark"
+exhausted_collision_size = Vector2(0, 0)
+select_rect = Rect2(-34, -59, 64, 62)
+footprint_rect = Rect2(-25, -15, 46, 17)
+category = 1
+size_class = 0
+material_label = "Pedra"
+canopy_fade = false
+placeholder = false
+stage_textures = Array[Texture2D]([SubResource("AtlasTexture_hg0o3"), SubResource("AtlasTexture_caus5")])
+stage_footprints = Array[Rect2]([Rect2(-25, -15, 46, 17), Rect2(-19, -10, 38, 12)])
+stage_select_rects = Array[Rect2]([Rect2(-34, -59, 64, 62), Rect2(-27, -41, 54, 44)])
+respawn_enabled = false
+respawn_seconds = 300.0

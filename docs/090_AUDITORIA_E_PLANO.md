@@ -141,3 +141,27 @@ floresta inicial, uma na cordilheira do leste e uma nas montanhas do norte.
 
 Desempenho: as medições são refeitas com o mapa novo; as da 0.8.0 não valem para ele. Nada disso substitui o teste no
 aparelho Android.
+
+---
+
+## 7. Depois da implementação: o que ficou diferente do plano
+
+Esta seção foi escrita depois. O resto deste documento é o plano original, sem mudanças.
+
+- **Recorte das folhas (seção 3, item 5).** Separar por colunas vazias não bastou. Ficou assim:
+  - cada desenho é achado pelo canal alfa;
+  - onde dois desenhos se encostam, o corte segue a **costura** mais barata. A costura passa por pixels transparentes
+    ou escuros do contorno e desvia 1 px por linha no máximo;
+  - nas duas folhas de rochas cinzentas, os 5 tamanhos de cada tipo estão todos encostados. Os 4 cortes são
+    escolhidos juntos, e a área de cada tamanho tem que diminuir;
+  - cada desenho é copiado, só com os pixels dele, para um **atlas** próprio. Os PNG originais não são lidos pelo jogo.
+- **Árvores (seção 3, "Estados").**
+  - O desenho "caindo" é usado no efeito de queda, apoiado na ponta da raiz.
+  - O toco é o 5º desenho da sua folha.
+  - Os estágios seguem a vida: inteira com vida cheia; depois "com corte"; depois "sem folhas".
+- **Bioma das cavernas: NÃO mudou.** As suas pedras **não** foram postas nas cavernas. O conteúdo de cada caverna é
+  gerado pela posição. Se uma espécie nova entrasse no sorteio, a mesma posição podia virar outra pedra, e as pedras
+  mineradas salvas nas cavernas (que a migração mantém) deixariam de bater. As suas pedras estão na superfície.
+- **Construções dentro das cavernas.** A migração mantém estruturas que estejam dentro das cavernas. Na 0.8.0, porém,
+  não dá para construir nelas: a tentativa com o código real da 0.8.0 foi recusada. Então, na prática, todas as
+  construções antigas são arquivadas.

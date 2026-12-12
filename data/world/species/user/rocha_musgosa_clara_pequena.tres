@@ -1,0 +1,52 @@
+[gd_resource type="Resource" load_steps=7 format=3]
+
+[ext_resource type="Resource" path="res://data/world/loot/stone_1.tres" id="1_w0x6m"]
+[ext_resource type="Script" path="res://scripts/data/resource_node_data.gd" id="2_dbf4t"]
+[ext_resource type="Texture2D" path="res://assets/world/user_stone/rochas_8_tipos.png" id="3_8jktp"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ylas8"]
+atlas = ExtResource("3_8jktp")
+region = Rect2(1921, 2, 67, 66)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8rcg2"]
+atlas = ExtResource("3_8jktp")
+region = Rect2(398, 137, 50, 48)
+margin = Rect2(11, 18, 17, 18)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r1f3q"]
+atlas = ExtResource("3_8jktp")
+region = Rect2(745, 137, 33, 30)
+margin = Rect2(24, 36, 34, 36)
+filter_clip = true
+
+[resource]
+script = ExtResource("2_dbf4t")
+resource_id = "rocha_musgosa_clara_pequena"
+display_name = "Rocha Musgosa Clara (pequena)"
+max_hp = 2
+damaged_below_fraction = 0.67
+required_tool = 2
+min_tool_power = 1
+reward_table = ExtResource("1_w0x6m")
+texture_healthy = SubResource("AtlasTexture_ylas8")
+texture_damaged = SubResource("AtlasTexture_8rcg2")
+texture_exhausted = SubResource("AtlasTexture_r1f3q")
+sprite_offset = Vector2(-38, -64)
+exhaust_effect = 2
+chip_colors = PackedColorArray(0.223529, 0.207843, 0.203922, 1, 0.305882, 0.282353, 0.282353, 1, 0.298039, 0.282353, 0.278431, 1)
+hit_fx = "spark"
+exhausted_collision_size = Vector2(0, 0)
+select_rect = Rect2(-38, -64, 67, 67)
+footprint_rect = Rect2(-29, -16, 48, 18)
+category = 1
+size_class = 0
+material_label = "Pedra"
+canopy_fade = false
+placeholder = false
+stage_textures = Array[Texture2D]([SubResource("AtlasTexture_ylas8"), SubResource("AtlasTexture_8rcg2")])
+stage_footprints = Array[Rect2]([Rect2(-29, -16, 48, 18), Rect2(-20, -11, 36, 13)])
+stage_select_rects = Array[Rect2]([Rect2(-38, -64, 67, 67), Rect2(-27, -46, 50, 49)])
+respawn_enabled = false
+respawn_seconds = 300.0

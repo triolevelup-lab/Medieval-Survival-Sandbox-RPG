@@ -11,6 +11,8 @@ extends StaticBody2D
 signal hp_changed(current: int, maximum: int)
 signal became_exhausted(node: Node)
 signal restored(node: Node)
+## 0.9.0: a área no chão mudou sem esgotar (rocha que encolheu de estágio). O mapa de caminhos se refaz.
+signal footprint_changed(node: Node)
 ## Qualquer mudança que precise ser gravada (vida, aparência, esgotado, renascido).
 signal state_changed
 
@@ -107,6 +109,16 @@ func _def() -> ResourceNodeData:
 	return data as ResourceNodeData
 
 
+## 0.9.0: área no chão AGORA (com estágios de dano a rocha encolhe; esgotado = a base onde nasceu).
+func _footprint(d: ResourceNodeData) -> Rect2:
+	return d.footprint_for(hp, is_exhausted())
+
+
+## 0.9.0: área de toque AGORA.
+func _select_rect(d: ResourceNodeData) -> Rect2:
+	return d.select_rect_for(hp)
+
+
 # ---------------------------------------------------------------- informações (para a interface)
 
 func get_display_name() -> String:
@@ -163,7 +175,7 @@ func contains_point(world_pos: Vector2) -> bool:
 	var d := _def()
 	if d == null or is_exhausted():
 		return false
-	return _global_rect(d.select_rect).grow(2.0).has_point(world_pos)
+	return _global_rect(_select_rect(d)).grow(2.0).has_point(world_pos)
 
 
 ## Ponto do recurso mais próximo de `from` (na área ocupada no chão).
@@ -171,7 +183,7 @@ func get_interaction_point(from: Vector2) -> Vector2:
 	var d := _def()
 	if d == null:
 		return global_position
-	var r := _global_rect(d.footprint_rect)
+	var r := _global_rect(_footprint(d))
 	return Vector2(clampf(from.x, r.position.x, r.end.x), clampf(from.y, r.position.y, r.end.y))
 
 
@@ -187,7 +199,10 @@ func get_footprint_rect() -> Rect2:
 	var d := _def()
 	if d == null:
 		return Rect2()
-	return _global_rect(d.footprint_rect)
+	if is_exhausted() and d.has_stages() and not d.respawn_enabled and d.stage_footprints.size() == d.stage_textures.size():
+		# 0.9.0: rocha quebrada que não volta: sobra só o montinho; reserva o menor estágio, não a rocha inteira
+		return _global_rect(d.stage_footprints[d.stage_footprints.size() - 1])
+	return _global_rect(_footprint(d))
 
 
 func get_blocking_rect() -> Rect2:
@@ -195,7 +210,7 @@ func get_blocking_rect() -> Rect2:
 	if d == null:
 		return Rect2()
 	if not is_exhausted():
-		return _global_rect(d.footprint_rect)
+		return _global_rect(_footprint(d))
 	if d.exhausted_collision_size == Vector2.ZERO:
 		return Rect2()
 	return _global_rect(_exhausted_rect(d))
@@ -236,7 +251,7 @@ func get_visual_rect() -> Rect2:
 	var d := _def()
 	if d == null:
 		return Rect2()
-	return _global_rect(d.select_rect)
+	return _global_rect(_select_rect(d))
 
 
 func _process(delta: float) -> void:
@@ -253,6 +268,7 @@ func take_hit(power: int, from_pos: Vector2) -> bool:
 	var d := _def()
 	if d == null or is_exhausted() or power <= 0:
 		return false
+	var old_stage: int = d.stage_index(hp)
 	hp = maxi(0, hp - power)
 	var away: Vector2 = global_position - from_pos
 	_play_hit_feedback(d, away)
@@ -261,9 +277,12 @@ func take_hit(power: int, from_pos: Vector2) -> bool:
 		_exhaust(d, away)
 		return true
 	var new_state: String = d.state_for_hp(hp)
-	if new_state != state:
+	if new_state != state or d.stage_index(hp) != old_stage:
 		state = new_state
 		_refresh_visual()
+		_apply_collision()   # 0.9.0: o estágio novo pode ter outra área no chão (a rocha encolhe)
+		if d.footprint_for(hp, false) != d.footprint_for(hp + power, false):
+			footprint_changed.emit(self)
 	_marker.queue_redraw()
 	state_changed.emit()
 	return false
@@ -296,7 +315,8 @@ func _exhaust(d: ResourceNodeData, away: Vector2) -> void:
 func _play_hit_feedback(d: ResourceNodeData, away: Vector2) -> void:
 	_flash(0.9, 0.14)
 	_shake(1 if away.x >= 0.0 else -1)
-	var local_impact := Vector2(d.footprint_rect.get_center().x, d.footprint_rect.position.y - 6.0)
+	var fp: Rect2 = _footprint(d)
+	var local_impact := Vector2(fp.get_center().x, fp.position.y - 6.0)
 	var toward_player: Vector2 = -away.normalized() * 6.0 if away.length() > 0.01 else Vector2.ZERO
 	var impact: Vector2 = global_position + local_impact + toward_player
 	if d.hit_fx != "":
@@ -352,7 +372,13 @@ func _shake(dir: int) -> void:
 
 
 ## Árvore: a imagem inteira tomba para longe do jogador e some; o toco já aparece no lugar.
+## 0.9.0: com falling_texture (a árvore deitada desenhada na folha), a árvore pende um pouco e é trocada pela
+## deitada, que fica no chão um instante e some. As imagens da folha tombam sempre para a direita: tombando para
+## a esquerda, a imagem é espelhada.
 func _play_fall(d: ResourceNodeData, away: Vector2) -> void:
+	if d.falling_texture != null:
+		_play_fall_drawn(d, away)
+		return
 	var falling := Sprite2D.new()
 	falling.name = "FallingTree"
 	falling.centered = false
@@ -372,6 +398,39 @@ func _play_fall(d: ResourceNodeData, away: Vector2) -> void:
 	_fall_tween.tween_callback(falling.queue_free)
 
 
+func _play_fall_drawn(d: ResourceNodeData, away: Vector2) -> void:
+	var dir: float = 1.0 if away.x >= 0.0 else -1.0
+	var tilting := Sprite2D.new()
+	tilting.name = "FallingTree"
+	tilting.centered = false
+	tilting.offset = d.sprite_offset
+	tilting.texture = d.stage_textures[d.stage_textures.size() - 1] if d.has_stages() else d.texture_for_state(ResourceNodeData.STATE_DAMAGED)
+	_ensure_material()
+	tilting.material = _mat
+	add_child(tilting)
+	var lying := Sprite2D.new()
+	lying.name = "FallenTree"
+	lying.centered = false
+	lying.texture = d.falling_texture
+	lying.flip_h = dir < 0.0
+	# espelhada, a imagem vira em torno da origem: o deslocamento X também
+	lying.offset = d.sprite_offset if dir > 0.0 else Vector2(-d.sprite_offset.x - float(d.falling_texture.get_width()), d.sprite_offset.y)
+	lying.modulate.a = 0.0
+	add_child(lying)
+	_refresh_visual()
+	if _fall_tween != null and _fall_tween.is_valid():
+		_fall_tween.kill()
+	_fall_tween = create_tween()
+	_fall_tween.tween_property(tilting, "rotation", dir * 0.35, 0.22).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	_fall_tween.tween_callback(func() -> void:
+		tilting.queue_free()
+		lying.modulate.a = 1.0)
+	_fall_tween.tween_callback(_on_tree_landed.bind(d, dir))
+	_fall_tween.tween_interval(0.7)
+	_fall_tween.tween_property(lying, "modulate:a", 0.0, 0.4)
+	_fall_tween.tween_callback(lying.queue_free)
+
+
 func _on_tree_landed(d: ResourceNodeData, dir: float) -> void:
 	var landing: Vector2 = global_position + Vector2(dir * 30.0, -2.0)
 	_spawn_chips(d, landing, Vector2(dir, 0.0), 8, 0.9)
@@ -380,7 +439,10 @@ func _on_tree_landed(d: ResourceNodeData, dir: float) -> void:
 ## Pedra: a imagem vira os restos, com uma rajada um pouco maior de fragmentos.
 func _play_crumble(d: ResourceNodeData, away: Vector2) -> void:
 	_refresh_visual()
-	var local_center := Vector2(d.footprint_rect.get_center().x, d.footprint_rect.position.y)
+	var fp: Rect2 = d.footprint_rect
+	if d.has_stages() and d.stage_footprints.size() == d.stage_textures.size():
+		fp = d.stage_footprints[d.stage_footprints.size() - 1]   # 0.9.0: quebra onde a rocha está agora (o último estágio)
+	var local_center := Vector2(fp.get_center().x, fp.position.y)
 	_spawn_chips(d, global_position + local_center, away, 10, 1.2)
 
 
@@ -395,7 +457,7 @@ func _refresh_visual() -> void:
 	_visual.position = Vector2.ZERO
 	_visual.rotation = 0.0
 	_visual.modulate.a = 1.0
-	_visual.texture = d.texture_for_state(state)
+	_visual.texture = d.texture_for(state, hp)
 	if _marker != null:
 		_marker.queue_redraw()
 
@@ -414,8 +476,9 @@ func _apply_collision() -> void:
 		_body_shape.position = er.get_center()
 		_body_shape.set_deferred("disabled", false)
 	else:
-		rect_shape.size = d.footprint_rect.size
-		_body_shape.position = d.footprint_rect.get_center()
+		var fp: Rect2 = _footprint(d)
+		rect_shape.size = fp.size
+		_body_shape.position = fp.get_center()
 		_body_shape.set_deferred("disabled", false)
 
 
@@ -431,7 +494,7 @@ func _on_marker_draw() -> void:
 
 ## Quatro cantos ao redor da área ocupada no chão (marca o recurso selecionado).
 func _draw_brackets(d: ResourceNodeData) -> void:
-	var r: Rect2 = d.footprint_rect.grow(5.0)
+	var r: Rect2 = _footprint(d).grow(5.0)
 	var x0: int = int(roundf(r.position.x))
 	var y0: int = int(roundf(r.position.y))
 	var x1: int = int(roundf(r.end.x))
@@ -452,10 +515,11 @@ func _draw_brackets(d: ResourceNodeData) -> void:
 
 ## Barrinha de resistência pequena, logo abaixo do recurso (só aparece selecionado ou já danificado).
 func _draw_hp_bar(d: ResourceNodeData) -> void:
-	var width: int = int(clampf(d.footprint_rect.size.x + 8.0, 22.0, 44.0))
+	var fp: Rect2 = _footprint(d)
+	var width: int = int(clampf(fp.size.x + 8.0, 22.0, 44.0))
 	width -= width % 2
-	var x: int = int(roundf(d.footprint_rect.get_center().x - width * 0.5))
-	var y: int = int(roundf(d.footprint_rect.end.y + bar_dy))
+	var x: int = int(roundf(fp.get_center().x - width * 0.5))
+	var y: int = int(roundf(fp.end.y + bar_dy))
 	_marker.draw_rect(Rect2(x - 1, y - 1, width + 2, 5), COLOR_BAR_BACK)
 	_marker.draw_rect(Rect2(x, y, width, 3), COLOR_BAR_EMPTY)
 	if hp > 0:

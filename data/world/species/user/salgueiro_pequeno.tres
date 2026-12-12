@@ -1,0 +1,78 @@
+[gd_resource type="Resource" load_steps=11 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/world/user_trees/arvores_24_especies.png" id="1_ek6q1"]
+[ext_resource type="Resource" path="res://data/world/loot/wood_3.tres" id="2_rmpn4"]
+[ext_resource type="Script" path="res://scripts/data/resource_node_data.gd" id="3_qvwog"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1tr2y"]
+atlas = ExtResource("1_ek6q1")
+region = Rect2(605, 293, 116, 65)
+margin = Rect2(41, 39, 41, 39)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wnya1"]
+atlas = ExtResource("1_ek6q1")
+region = Rect2(2, 2, 110, 104)
+margin = Rect2(0, 0, 47, 0)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rrkkr"]
+atlas = ExtResource("1_ek6q1")
+region = Rect2(1183, 108, 85, 90)
+margin = Rect2(12, 14, 72, 14)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_apc80"]
+atlas = ExtResource("1_ek6q1")
+region = Rect2(1779, 206, 65, 79)
+margin = Rect2(27, 25, 92, 25)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x3vah"]
+atlas = ExtResource("1_ek6q1")
+region = Rect2(1183, 108, 85, 90)
+margin = Rect2(12, 14, 72, 14)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jkmoi"]
+atlas = ExtResource("1_ek6q1")
+region = Rect2(426, 433, 68, 30)
+margin = Rect2(18, 74, 89, 74)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_af4pd"]
+atlas = ExtResource("1_ek6q1")
+region = Rect2(2, 2, 110, 104)
+margin = Rect2(0, 0, 47, 0)
+filter_clip = true
+
+[resource]
+script = ExtResource("3_qvwog")
+resource_id = "salgueiro_pequeno"
+display_name = "Salgueiro Pequeno"
+max_hp = 3
+damaged_below_fraction = 0.67
+required_tool = 1
+min_tool_power = 1
+reward_table = ExtResource("2_rmpn4")
+texture_healthy = SubResource("AtlasTexture_af4pd")
+texture_damaged = SubResource("AtlasTexture_x3vah")
+texture_exhausted = SubResource("AtlasTexture_jkmoi")
+sprite_offset = Vector2(-52, -102)
+exhaust_effect = 1
+chip_colors = PackedColorArray(0.356863, 0.239216, 0.184314, 1, 0.54902, 0.34902, 0.247059, 1, 0.282353, 0.403922, 0.117647, 1, 0.454902, 0.552941, 0.145098, 1)
+hit_fx = "chop"
+exhausted_collision_size = Vector2(0, 0)
+select_rect = Rect2(-52, -102, 110, 104)
+footprint_rect = Rect2(-14, -7, 28, 8)
+category = 0
+size_class = 1
+material_label = "Salgueiro"
+canopy_fade = true
+placeholder = false
+stage_textures = Array[Texture2D]([SubResource("AtlasTexture_wnya1"), SubResource("AtlasTexture_rrkkr"), SubResource("AtlasTexture_apc80")])
+stage_footprints = Array[Rect2]([])
+stage_select_rects = Array[Rect2]([])
+falling_texture = SubResource("AtlasTexture_1tr2y")
+respawn_enabled = false
+respawn_seconds = 300.0

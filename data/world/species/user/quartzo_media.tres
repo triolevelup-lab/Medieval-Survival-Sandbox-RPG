@@ -1,0 +1,59 @@
+[gd_resource type="Resource" load_steps=8 format=3]
+
+[ext_resource type="Resource" path="res://data/world/loot/stone_2.tres" id="1_qlwlj"]
+[ext_resource type="Script" path="res://scripts/data/resource_node_data.gd" id="2_f2ywy"]
+[ext_resource type="Texture2D" path="res://assets/world/user_stone/rochas_8_tipos.png" id="3_djn4a"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x638q"]
+atlas = ExtResource("3_djn4a")
+region = Rect2(817, 2, 84, 112)
+margin = Rect2(0, 0, 7, 0)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ckfbi"]
+atlas = ExtResource("3_djn4a")
+region = Rect2(1857, 2, 62, 66)
+margin = Rect2(29, 46, 29, 46)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rknga"]
+atlas = ExtResource("3_djn4a")
+region = Rect2(256, 137, 45, 55)
+margin = Rect2(37, 57, 46, 57)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jfsn5"]
+atlas = ExtResource("3_djn4a")
+region = Rect2(596, 137, 28, 32)
+margin = Rect2(37, 80, 63, 80)
+filter_clip = true
+
+[resource]
+script = ExtResource("2_f2ywy")
+resource_id = "quartzo_media"
+display_name = "Quartzo Branco (média)"
+max_hp = 4
+damaged_below_fraction = 0.67
+required_tool = 2
+min_tool_power = 1
+reward_table = ExtResource("1_qlwlj")
+texture_healthy = SubResource("AtlasTexture_x638q")
+texture_damaged = SubResource("AtlasTexture_ckfbi")
+texture_exhausted = SubResource("AtlasTexture_jfsn5")
+sprite_offset = Vector2(-51, -110)
+exhaust_effect = 2
+chip_colors = PackedColorArray(0.898039, 0.909804, 0.984314, 1, 0.901961, 0.913725, 0.988235, 1, 0.894118, 0.905882, 0.980392, 1)
+hit_fx = "spark"
+exhausted_collision_size = Vector2(0, 0)
+select_rect = Rect2(-51, -110, 84, 113)
+footprint_rect = Rect2(-39, -29, 60, 31)
+category = 1
+size_class = 1
+material_label = "Pedra"
+canopy_fade = true
+placeholder = false
+stage_textures = Array[Texture2D]([SubResource("AtlasTexture_x638q"), SubResource("AtlasTexture_ckfbi"), SubResource("AtlasTexture_rknga")])
+stage_footprints = Array[Rect2]([Rect2(-39, -29, 60, 31), Rect2(-13, -16, 44, 18), Rect2(-8, -13, 32, 15)])
+stage_select_rects = Array[Rect2]([Rect2(-51, -110, 84, 113), Rect2(-22, -64, 62, 67), Rect2(-14, -53, 45, 56)])
+respawn_enabled = false
+respawn_seconds = 300.0

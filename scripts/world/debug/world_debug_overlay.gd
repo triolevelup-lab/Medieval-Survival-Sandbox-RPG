@@ -115,7 +115,7 @@ func _refresh() -> void:
 	var st: Dictionary = cm.get("stats")
 	var nav: RefCounted = world.get("navigation")
 	var lines: PackedStringArray = []
-	lines.append("MUNDO 0.8.0  [F3 / 3 dedos]")
+	lines.append("MUNDO %s  [F3 / 3 dedos]" % str(ProjectSettings.get_setting("application/config/version", "?")))
 	lines.append("FPS %d | memória %.1f MB | nós %d | draw calls %d" % [
 		Engine.get_frames_per_second(), Performance.get_monitor(Performance.MEMORY_STATIC) / 1048576.0,
 		int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT)),
@@ -183,9 +183,6 @@ func _on_draw() -> void:
 	var player: Node2D = world.call("get_player")
 	var pt := Vector2i(floori(player.global_position.x / TILE), floori(player.global_position.y / TILE))
 	_drawer.draw_rect(Rect2(Vector2(pt * TILE), Vector2(TILE, TILE)), Color(1, 1, 1, 0.7), false, 1.0)
-	var lt: Rect2i = src.legacy_tiles
-	if lt.size != Vector2i.ZERO:
-		_drawer.draw_rect(Rect2(Vector2(lt.position * TILE), Vector2(lt.size * TILE)), Color(1, 0.4, 0.2, 0.7), false, 2.0)
 
 
 ## A fonte pixel do jogo (assets/ui/pixel_font.fnt) não tem _ [ ] | · → < > = # *: sem isto eles viram quadradinhos.

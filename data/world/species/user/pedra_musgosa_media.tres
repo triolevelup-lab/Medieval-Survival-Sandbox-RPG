@@ -1,0 +1,59 @@
+[gd_resource type="Resource" load_steps=8 format=3]
+
+[ext_resource type="Resource" path="res://data/world/loot/stone_2.tres" id="1_kaq4c"]
+[ext_resource type="Script" path="res://scripts/data/resource_node_data.gd" id="2_eo7l8"]
+[ext_resource type="Texture2D" path="res://assets/world/user_stone/rochas_cinzentas_b.png" id="3_3u153"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3ph0y"]
+atlas = ExtResource("3_3u153")
+region = Rect2(307, 169, 80, 102)
+margin = Rect2(0, 0, 0, 1)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b3a6x"]
+atlas = ExtResource("3_3u153")
+region = Rect2(1545, 169, 66, 85)
+margin = Rect2(0, 17, 14, 18)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_81jt3"]
+atlas = ExtResource("3_3u153")
+region = Rect2(647, 288, 64, 66)
+margin = Rect2(11, 37, 16, 37)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aq7uw"]
+atlas = ExtResource("3_3u153")
+region = Rect2(1897, 288, 73, 32)
+margin = Rect2(0, 70, 7, 71)
+filter_clip = true
+
+[resource]
+script = ExtResource("2_eo7l8")
+resource_id = "pedra_musgosa_media"
+display_name = "Pedra Musgosa (média)"
+max_hp = 4
+damaged_below_fraction = 0.67
+required_tool = 2
+min_tool_power = 1
+reward_table = ExtResource("1_kaq4c")
+texture_healthy = SubResource("AtlasTexture_3ph0y")
+texture_damaged = SubResource("AtlasTexture_b3a6x")
+texture_exhausted = SubResource("AtlasTexture_aq7uw")
+sprite_offset = Vector2(-35, -100)
+exhaust_effect = 2
+chip_colors = PackedColorArray(0.294118, 0.27451, 0.286275, 1, 0.34902, 0.317647, 0.321569, 1, 0.305882, 0.286275, 0.298039, 1)
+hit_fx = "spark"
+exhausted_collision_size = Vector2(0, 0)
+select_rect = Rect2(-35, -100, 80, 103)
+footprint_rect = Rect2(-24, -27, 58, 29)
+category = 1
+size_class = 1
+material_label = "Pedra"
+canopy_fade = true
+placeholder = false
+stage_textures = Array[Texture2D]([SubResource("AtlasTexture_3ph0y"), SubResource("AtlasTexture_b3a6x"), SubResource("AtlasTexture_81jt3")])
+stage_footprints = Array[Rect2]([Rect2(-24, -27, 58, 29), Rect2(-26, -22, 48, 24), Rect2(-15, -16, 46, 18)])
+stage_select_rects = Array[Rect2]([Rect2(-35, -100, 80, 103), Rect2(-35, -83, 66, 86), Rect2(-24, -63, 64, 66)])
+respawn_enabled = false
+respawn_seconds = 300.0

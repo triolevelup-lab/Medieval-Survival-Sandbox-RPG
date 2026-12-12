@@ -1,0 +1,59 @@
+[gd_resource type="Resource" load_steps=8 format=3]
+
+[ext_resource type="Resource" path="res://data/world/loot/stone_2.tres" id="1_u0nud"]
+[ext_resource type="Script" path="res://scripts/data/resource_node_data.gd" id="2_ov0e7"]
+[ext_resource type="Texture2D" path="res://assets/world/user_stone/rochas_cinzentas_a.png" id="3_v175o"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_odq1p"]
+atlas = ExtResource("3_v175o")
+region = Rect2(1201, 189, 82, 95)
+margin = Rect2(3, 0, 3, 0)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y5r55"]
+atlas = ExtResource("3_v175o")
+region = Rect2(153, 308, 73, 78)
+margin = Rect2(0, 17, 12, 17)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nvtxv"]
+atlas = ExtResource("3_v175o")
+region = Rect2(1599, 308, 62, 48)
+margin = Rect2(13, 47, 23, 47)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cmnsw"]
+atlas = ExtResource("3_v175o")
+region = Rect2(618, 390, 49, 30)
+margin = Rect2(20, 65, 36, 65)
+filter_clip = true
+
+[resource]
+script = ExtResource("2_ov0e7")
+resource_id = "rocha_placas_musgo_media"
+display_name = "Rocha de Placas com Musgo (média)"
+max_hp = 4
+damaged_below_fraction = 0.67
+required_tool = 2
+min_tool_power = 1
+reward_table = ExtResource("1_u0nud")
+texture_healthy = SubResource("AtlasTexture_odq1p")
+texture_damaged = SubResource("AtlasTexture_y5r55")
+texture_exhausted = SubResource("AtlasTexture_cmnsw")
+sprite_offset = Vector2(-44, -93)
+exhaust_effect = 2
+chip_colors = PackedColorArray(0.243137, 0.223529, 0.231373, 1, 0.235294, 0.211765, 0.223529, 1, 0.215686, 0.2, 0.211765, 1)
+hit_fx = "spark"
+exhausted_collision_size = Vector2(0, 0)
+select_rect = Rect2(-41, -93, 82, 96)
+footprint_rect = Rect2(-29, -25, 58, 27)
+category = 1
+size_class = 1
+material_label = "Pedra"
+canopy_fade = true
+placeholder = false
+stage_textures = Array[Texture2D]([SubResource("AtlasTexture_odq1p"), SubResource("AtlasTexture_y5r55"), SubResource("AtlasTexture_nvtxv")])
+stage_footprints = Array[Rect2]([Rect2(-29, -25, 58, 27), Rect2(-34, -20, 52, 22), Rect2(-22, -11, 44, 13)])
+stage_select_rects = Array[Rect2]([Rect2(-41, -93, 82, 96), Rect2(-44, -76, 73, 79), Rect2(-31, -46, 62, 49)])
+respawn_enabled = false
+respawn_seconds = 300.0

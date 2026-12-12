@@ -50,9 +50,9 @@ static func hash01(a: int, b: int, c: int, d: int) -> float:
 
 ## Pinta o chunk. `origin` = primeiro tile GLOBAL do chunk; `n` = lado do chunk em tiles;
 ## `block` = terrenos de (origin - PAD) com lado n + 2*PAD. `layers` = {"base", "over": [3 camadas], "paths"}.
-## `skip` = retângulo (tiles globais) que não é pintado (mapa antigo). Retorna o número de células pintadas.
+## Retorna o número de células pintadas.
 static func paint(origin: Vector2i, n: int, block: PackedByteArray, tables: Dictionary, tiles: TerrainTileset,
-		layers: Dictionary, skip: Rect2i, seed_value: int) -> int:
+		layers: Dictionary, seed_value: int) -> int:
 	var dual: PackedInt32Array = tables["dual"]
 	var prio: PackedInt32Array = tables["prio"]
 	var edge4: PackedByteArray = tables["edge4"]
@@ -60,15 +60,12 @@ static func paint(origin: Vector2i, n: int, block: PackedByteArray, tables: Dict
 	var over: Array = layers["over"]
 	var paths: TileMapLayer = layers["paths"]
 	var bw: int = n + PAD * 2
-	var has_skip: bool = skip.size != Vector2i.ZERO
 	var painted: int = 0
 	# ---- grade dupla: célula (i, j) tem cantos nos tiles (i-1, j-1), (i, j-1), (i-1, j), (i, j)
 	for j in n:
 		for i in n:
 			var gx: int = origin.x + i
 			var gy: int = origin.y + j
-			if has_skip and gx - 1 >= skip.position.x and gx < skip.end.x and gy - 1 >= skip.position.y and gy < skip.end.y:
-				continue
 			# no bloco, o tile (gx-1, gy-1) fica em (i + PAD - 1, j + PAD - 1) = (i, j)
 			var k: int = j * bw + i
 			var c0: int = dual[block[k]]
@@ -113,10 +110,6 @@ static func paint(origin: Vector2i, n: int, block: PackedByteArray, tables: Dict
 			var k2: int = (j + PAD) * bw + (i + PAD)
 			var t: int = block[k2]
 			if edge4[t] != 1:
-				continue
-			var gx2: int = origin.x + i
-			var gy2: int = origin.y + j
-			if has_skip and skip.has_point(Vector2i(gx2, gy2)):
 				continue
 			var m: int = 0
 			if block[k2 - bw] != t:

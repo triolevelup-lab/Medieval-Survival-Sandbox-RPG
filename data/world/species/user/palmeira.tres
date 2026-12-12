@@ -1,0 +1,78 @@
+[gd_resource type="Resource" load_steps=11 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/world/user_trees/arvores_24_especies.png" id="1_ulov4"]
+[ext_resource type="Resource" path="res://data/world/loot/wood_3.tres" id="2_mxxu8"]
+[ext_resource type="Script" path="res://scripts/data/resource_node_data.gd" id="3_s4g3p"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_witga"]
+atlas = ExtResource("1_ulov4")
+region = Rect2(952, 293, 113, 64)
+margin = Rect2(37, 32, 37, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o3n37"]
+atlas = ExtResource("1_ulov4")
+region = Rect2(2, 108, 97, 96)
+margin = Rect2(0, 0, 53, 0)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p8epa"]
+atlas = ExtResource("1_ulov4")
+region = Rect2(911, 206, 72, 81)
+margin = Rect2(12, 15, 78, 15)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ykmf6"]
+atlas = ExtResource("1_ulov4")
+region = Rect2(547, 206, 67, 83)
+margin = Rect2(16, 13, 83, 13)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n46t2"]
+atlas = ExtResource("1_ulov4")
+region = Rect2(911, 206, 72, 81)
+margin = Rect2(12, 15, 78, 15)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fmrus"]
+atlas = ExtResource("1_ulov4")
+region = Rect2(1709, 374, 72, 32)
+margin = Rect2(12, 64, 78, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g0dxq"]
+atlas = ExtResource("1_ulov4")
+region = Rect2(2, 108, 97, 96)
+margin = Rect2(0, 0, 53, 0)
+filter_clip = true
+
+[resource]
+script = ExtResource("3_s4g3p")
+resource_id = "palmeira"
+display_name = "Palmeira"
+max_hp = 3
+damaged_below_fraction = 0.67
+required_tool = 1
+min_tool_power = 1
+reward_table = ExtResource("2_mxxu8")
+texture_healthy = SubResource("AtlasTexture_g0dxq")
+texture_damaged = SubResource("AtlasTexture_n46t2")
+texture_exhausted = SubResource("AtlasTexture_fmrus")
+sprite_offset = Vector2(-48, -94)
+exhaust_effect = 1
+chip_colors = PackedColorArray(0.247059, 0.231373, 0.0509804, 1, 0.172549, 0.223529, 0.0431373, 1, 0.203922, 0.313726, 0.0941176, 1, 0.309804, 0.423529, 0.0784314, 1)
+hit_fx = "chop"
+exhausted_collision_size = Vector2(0, 0)
+select_rect = Rect2(-48, -94, 97, 96)
+footprint_rect = Rect2(-14, -7, 28, 8)
+category = 0
+size_class = 1
+material_label = "Coqueiro"
+canopy_fade = true
+placeholder = false
+stage_textures = Array[Texture2D]([SubResource("AtlasTexture_o3n37"), SubResource("AtlasTexture_p8epa"), SubResource("AtlasTexture_ykmf6")])
+stage_footprints = Array[Rect2]([])
+stage_select_rects = Array[Rect2]([])
+falling_texture = SubResource("AtlasTexture_witga")
+respawn_enabled = false
+respawn_seconds = 300.0

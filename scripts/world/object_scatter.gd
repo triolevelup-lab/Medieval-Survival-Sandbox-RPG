@@ -6,7 +6,10 @@ extends RefCounted
 ## Regra (veja biome_definition.gd): quadradinhos de 2x2 tiles, no máximo um objeto em cada.
 ##   árvore: tile sorteado dentro do quadradinho (deslocamento de até 3 px no X);
 ##   rocha:  sempre o tile de cima/esquerda do quadradinho (as rochas são mais largas que um tronco).
-## Árvores grandes/gigantes (size_class >= 2) só nos quadradinhos com X e Y pares (grade de 4x4 tiles).
+## Objetos grandes pedem espaço (spacing_step): árvore grande (size_class 2) só nos quadradinhos com X e Y pares
+## (grade de 4x4 tiles, a regra da 0.8.0) e gigante (3) numa grade de 6x6 tiles; rocha pela largura do desenho
+## (até 2 tiles: qualquer quadradinho; até 4 tiles: 4x4; mais: 6x6). Num quadradinho que não serve para a espécie
+## sorteada, o sorteio se refaz entre as espécies do bioma que cabem ali (mesmos pesos).
 ## Não nasce nada: no mapa antigo (e 1 tile em volta), perto de marcadores, em estradas (e 1 tile em volta),
 ## onde a imagem de densidade é 0 (preto),
 ## em terreno não listado no bioma, em água ou em terreno bloqueado.
@@ -41,10 +44,8 @@ static func make_tables(src: MapSource) -> Dictionary:
 	var path_like := PackedByteArray()
 	for t in src.terrains:
 		path_like.append(1 if int(t.get("mode")) == 1 else 0)
-	# zonas sem objetos: mapa antigo (com 1 tile de folga) e marcadores
+	# zonas sem objetos: em volta dos marcadores (0.9.0: o mapa de teste da 0.7.1 não existe mais)
 	var clear: Array = []
-	if src.legacy_tiles.size != Vector2i.ZERO:
-		clear.append(src.legacy_tiles.grow(1))
 	for m in src.markers():
 		var mk: WorldMarker = m
 		if mk.clear_radius_tiles > 0:
@@ -129,14 +130,16 @@ static func plan(src: MapSource, origin: Vector2i, n: int, block: PackedByteArra
 			var pos := Vector2(tile.x * TILE + 16, tile.y * TILE + 28)
 			if kind == KIND_TREE:
 				species = BiomeDefinition.pick_weighted(bio.tree_species, bio.tree_weights, r2)
-				# árvores grandes/gigantes (copa de 3-4 tiles) só nascem numa grade de 4x4 tiles, para não se amontoarem;
-				# nos outros quadradinhos vale a primeira espécie pequena/média do bioma (ou nenhuma árvore).
-				if species != null and int(species.get("size_class")) >= LARGE_SIZE_CLASS and (posmod(gx, 2) != 0 or posmod(gy, 2) != 0):
-					species = _first_small_species(bio)
+				# árvores grandes/gigantes (copa de 3-6 tiles) só nascem na grade delas, para não se amontoarem;
+				# nos outros quadradinhos o sorteio se refaz entre as que cabem (ou nenhuma árvore).
+				if species != null and not _fits(species, KIND_TREE, gx, gy):
+					species = _pick_fitting(bio.tree_species, bio.tree_weights, r2, gx, gy, KIND_TREE)
 				id = "%s:t_%d_%d" % [src.map_id, tile.x, tile.y]
 				pos.x += float(TerrainPainter.hash4(seed_value, tile.x, tile.y, 14) % 7) - 3.0
 			else:
 				species = BiomeDefinition.pick_weighted(bio.rock_species, bio.rock_weights, r2)
+				if species != null and not _fits(species, KIND_ROCK, gx, gy):
+					species = _pick_fitting(bio.rock_species, bio.rock_weights, r2, gx, gy, KIND_ROCK)
 				id = "%s:r_%d_%d" % [src.map_id, tile.x, tile.y]
 			if species == null:
 				continue
@@ -157,18 +160,38 @@ static func plan(src: MapSource, origin: Vector2i, n: int, block: PackedByteArra
 			var t2: int = block[(j + PAD) * bw + (i + PAD)]
 			if (decor_ok[bi2] as PackedByteArray)[t2] != 1:
 				continue
-			if src.is_legacy_tile(tile2):
-				continue
 			var pick: Variant = BiomeDefinition.pick_weighted(bio2.decor_tiles, bio2.decor_weights, TerrainPainter.hash01(seed_value, tile2.x, tile2.y, 22))
 			decor.append({"tile": tile2, "atlas": pick})
 	return {"objects": objects, "decor": decor}
 
 
-static func _first_small_species(bio: BiomeDefinition) -> Resource:
-	for sp in bio.tree_species:
-		if sp != null and int(sp.get("size_class")) < LARGE_SIZE_CLASS:
-			return sp
-	return null
+## 0.9.0: lado da grade (em quadradinhos de 2x2 tiles) que o objeto exige; 1 = qualquer quadradinho.
+## Árvores: grande (size_class 2) = 2, como na 0.8.0; gigante (3) = 3.
+## Rochas: pela largura do desenho (select_rect): até 64 px = 1, até 128 px = 2, mais = 3. As rochas da 0.8.0 têm até
+## 52 px, então continuam em qualquer quadradinho (as cavernas não mudam).
+static func spacing_step(species: Resource, kind: int) -> int:
+	if kind == KIND_TREE:
+		var sc: int = int(species.get("size_class"))
+		return 3 if sc >= 3 else (2 if sc >= LARGE_SIZE_CLASS else 1)
+	var w: float = (species.get("select_rect") as Rect2).size.x
+	return 3 if w > 128.0 else (2 if w > 64.0 else 1)
+
+
+static func _fits(species: Resource, kind: int, gx: int, gy: int) -> bool:
+	var step: int = spacing_step(species, kind)
+	return step <= 1 or (posmod(gx, step) == 0 and posmod(gy, step) == 0)
+
+
+## Sorteio (mesmo número) só entre as espécies que cabem neste quadradinho. Nenhuma = null (nada nasce).
+static func _pick_fitting(list: Array, weights: PackedFloat32Array, r: float, gx: int, gy: int, kind: int) -> Resource:
+	var fl: Array = []
+	var fw := PackedFloat32Array()
+	for i in list.size():
+		var sp: Resource = list[i]
+		if sp != null and _fits(sp, kind, gx, gy):
+			fl.append(sp)
+			fw.append(weights[i] if i < weights.size() else 1.0)
+	return BiomeDefinition.pick_weighted(fl, fw, r) as Resource
 
 
 static func _near_path(block: PackedByteArray, bw: int, lx: int, ly: int, path_like: PackedByteArray) -> bool:

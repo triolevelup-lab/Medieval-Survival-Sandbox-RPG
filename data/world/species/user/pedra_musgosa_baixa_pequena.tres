@@ -1,0 +1,53 @@
+[gd_resource type="Resource" load_steps=7 format=3]
+
+[ext_resource type="Resource" path="res://data/world/loot/stone_1.tres" id="1_r5oyd"]
+[ext_resource type="Script" path="res://scripts/data/resource_node_data.gd" id="2_8do6m"]
+[ext_resource type="Texture2D" path="res://assets/world/user_stone/rochas_cinzentas_b.png" id="3_o5bmu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vm2qe"]
+atlas = ExtResource("3_o5bmu")
+region = Rect2(2, 288, 68, 76)
+margin = Rect2(0, 0, 13, 1)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ufq3h"]
+atlas = ExtResource("3_o5bmu")
+region = Rect2(1229, 288, 80, 54)
+margin = Rect2(1, 23, 1, 23)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qxp2i"]
+atlas = ExtResource("3_o5bmu")
+region = Rect2(352, 366, 45, 24)
+margin = Rect2(16, 52, 36, 53)
+filter_clip = true
+
+[resource]
+script = ExtResource("2_8do6m")
+resource_id = "pedra_musgosa_baixa_pequena"
+display_name = "Pedra Musgosa Baixa (pequena)"
+max_hp = 2
+damaged_below_fraction = 0.67
+required_tool = 2
+min_tool_power = 1
+reward_table = ExtResource("1_r5oyd")
+texture_healthy = SubResource("AtlasTexture_vm2qe")
+texture_damaged = SubResource("AtlasTexture_ufq3h")
+texture_exhausted = SubResource("AtlasTexture_qxp2i")
+sprite_offset = Vector2(-39, -74)
+exhaust_effect = 2
+chip_colors = PackedColorArray(0.301961, 0.286275, 0.294118, 1, 0.286275, 0.266667, 0.27451, 1, 0.298039, 0.278431, 0.286275, 1)
+hit_fx = "spark"
+exhausted_collision_size = Vector2(0, 0)
+select_rect = Rect2(-39, -74, 68, 77)
+footprint_rect = Rect2(-29, -19, 48, 21)
+category = 1
+size_class = 0
+material_label = "Pedra"
+canopy_fade = false
+placeholder = false
+stage_textures = Array[Texture2D]([SubResource("AtlasTexture_vm2qe"), SubResource("AtlasTexture_ufq3h")])
+stage_footprints = Array[Rect2]([Rect2(-29, -19, 48, 21), Rect2(-27, -13, 58, 15)])
+stage_select_rects = Array[Rect2]([Rect2(-39, -74, 68, 77), Rect2(-38, -51, 80, 54)])
+respawn_enabled = false
+respawn_seconds = 300.0

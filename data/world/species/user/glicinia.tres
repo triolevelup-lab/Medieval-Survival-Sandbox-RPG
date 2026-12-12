@@ -1,0 +1,78 @@
+[gd_resource type="Resource" load_steps=11 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/world/user_trees/arvores_16_especies.png" id="1_1ysuu"]
+[ext_resource type="Resource" path="res://data/world/loot/wood_5.tres" id="2_xa2t3"]
+[ext_resource type="Script" path="res://scripts/data/resource_node_data.gd" id="3_dw0mk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oj7pu"]
+atlas = ExtResource("1_1ysuu")
+region = Rect2(1534, 281, 137, 86)
+margin = Rect2(46, 53, 46, 53)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r5b48"]
+atlas = ExtResource("1_1ysuu")
+region = Rect2(656, 2, 123, 139)
+margin = Rect2(0, 0, 60, 0)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rch64"]
+atlas = ExtResource("1_1ysuu")
+region = Rect2(790, 148, 84, 125)
+margin = Rect2(17, 14, 99, 14)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_abidw"]
+atlas = ExtResource("1_1ysuu")
+region = Rect2(1776, 148, 78, 120)
+margin = Rect2(27, 19, 105, 19)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lorwk"]
+atlas = ExtResource("1_1ysuu")
+region = Rect2(790, 148, 84, 125)
+margin = Rect2(17, 14, 99, 14)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_humit"]
+atlas = ExtResource("1_1ysuu")
+region = Rect2(1630, 402, 69, 37)
+margin = Rect2(25, 102, 114, 102)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dlg1w"]
+atlas = ExtResource("1_1ysuu")
+region = Rect2(656, 2, 123, 139)
+margin = Rect2(0, 0, 60, 0)
+filter_clip = true
+
+[resource]
+script = ExtResource("3_dw0mk")
+resource_id = "glicinia"
+display_name = "Glicínia"
+max_hp = 5
+damaged_below_fraction = 0.67
+required_tool = 1
+min_tool_power = 1
+reward_table = ExtResource("2_xa2t3")
+texture_healthy = SubResource("AtlasTexture_dlg1w")
+texture_damaged = SubResource("AtlasTexture_lorwk")
+texture_exhausted = SubResource("AtlasTexture_humit")
+sprite_offset = Vector2(-59, -137)
+exhaust_effect = 1
+chip_colors = PackedColorArray(0.184314, 0.145098, 0.0901961, 1, 0.203922, 0.156863, 0.0823529, 1, 0.203922, 0.0941176, 0.188235, 1, 0.631373, 0.396078, 0.807843, 1)
+hit_fx = "chop"
+exhausted_collision_size = Vector2(0, 0)
+select_rect = Rect2(-59, -137, 123, 139)
+footprint_rect = Rect2(-14, -7, 28, 8)
+category = 0
+size_class = 2
+material_label = "Glicínia"
+canopy_fade = true
+placeholder = false
+stage_textures = Array[Texture2D]([SubResource("AtlasTexture_r5b48"), SubResource("AtlasTexture_rch64"), SubResource("AtlasTexture_abidw")])
+stage_footprints = Array[Rect2]([])
+stage_select_rects = Array[Rect2]([])
+falling_texture = SubResource("AtlasTexture_oj7pu")
+respawn_enabled = false
+respawn_seconds = 300.0

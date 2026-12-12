@@ -1,0 +1,53 @@
+[gd_resource type="Resource" load_steps=7 format=3]
+
+[ext_resource type="Resource" path="res://data/world/loot/stone_1.tres" id="1_32uhk"]
+[ext_resource type="Script" path="res://scripts/data/resource_node_data.gd" id="2_cfaa0"]
+[ext_resource type="Texture2D" path="res://assets/world/user_stone/rochas_cinzentas_a.png" id="3_45nk4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_224n7"]
+atlas = ExtResource("3_45nk4")
+region = Rect2(1734, 189, 73, 92)
+margin = Rect2(0, 0, 2, 0)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kmudl"]
+atlas = ExtResource("3_45nk4")
+region = Rect2(1151, 308, 68, 58)
+margin = Rect2(7, 34, 7, 34)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lblls"]
+atlas = ExtResource("3_45nk4")
+region = Rect2(395, 390, 55, 32)
+margin = Rect2(7, 60, 20, 60)
+filter_clip = true
+
+[resource]
+script = ExtResource("2_cfaa0")
+resource_id = "rocha_redonda_musgosa_pequena"
+display_name = "Rocha Redonda Musgosa (pequena)"
+max_hp = 2
+damaged_below_fraction = 0.67
+required_tool = 2
+min_tool_power = 1
+reward_table = ExtResource("1_32uhk")
+texture_healthy = SubResource("AtlasTexture_224n7")
+texture_damaged = SubResource("AtlasTexture_kmudl")
+texture_exhausted = SubResource("AtlasTexture_lblls")
+sprite_offset = Vector2(-33, -90)
+exhaust_effect = 2
+chip_colors = PackedColorArray(0.356863, 0.309804, 0.317647, 1, 0.588235, 0.529412, 0.521569, 1, 0.239216, 0.231373, 0.231373, 1)
+hit_fx = "spark"
+exhausted_collision_size = Vector2(0, 0)
+select_rect = Rect2(-33, -90, 73, 93)
+footprint_rect = Rect2(-23, -24, 52, 26)
+category = 1
+size_class = 0
+material_label = "Pedra"
+canopy_fade = false
+placeholder = false
+stage_textures = Array[Texture2D]([SubResource("AtlasTexture_224n7"), SubResource("AtlasTexture_kmudl")])
+stage_footprints = Array[Rect2]([Rect2(-23, -24, 52, 26), Rect2(-16, -14, 48, 16)])
+stage_select_rects = Array[Rect2]([Rect2(-33, -90, 73, 93), Rect2(-26, -56, 68, 59)])
+respawn_enabled = false
+respawn_seconds = 300.0

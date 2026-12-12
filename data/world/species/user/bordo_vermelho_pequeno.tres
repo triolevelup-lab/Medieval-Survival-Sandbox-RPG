@@ -1,0 +1,78 @@
+[gd_resource type="Resource" load_steps=11 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/world/user_trees/arvores_24_especies.png" id="1_4vcll"]
+[ext_resource type="Resource" path="res://data/world/loot/wood_3.tres" id="2_quej0"]
+[ext_resource type="Script" path="res://scripts/data/resource_node_data.gd" id="3_e8726"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ww70t"]
+atlas = ExtResource("1_4vcll")
+region = Rect2(468, 374, 113, 56)
+margin = Rect2(39, 35, 39, 35)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m0r3n"]
+atlas = ExtResource("1_4vcll")
+region = Rect2(688, 108, 97, 91)
+margin = Rect2(0, 0, 55, 0)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uc7kk"]
+atlas = ExtResource("1_4vcll")
+region = Rect2(1510, 206, 70, 79)
+margin = Rect2(14, 12, 82, 12)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8quc4"]
+atlas = ExtResource("1_4vcll")
+region = Rect2(1582, 206, 69, 79)
+margin = Rect2(19, 12, 83, 12)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ffcil"]
+atlas = ExtResource("1_4vcll")
+region = Rect2(1510, 206, 70, 79)
+margin = Rect2(14, 12, 82, 12)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i5h75"]
+atlas = ExtResource("1_4vcll")
+region = Rect2(1636, 374, 71, 32)
+margin = Rect2(15, 59, 81, 59)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0vint"]
+atlas = ExtResource("1_4vcll")
+region = Rect2(688, 108, 97, 91)
+margin = Rect2(0, 0, 55, 0)
+filter_clip = true
+
+[resource]
+script = ExtResource("3_e8726")
+resource_id = "bordo_vermelho_pequeno"
+display_name = "Bordo Vermelho Pequeno"
+max_hp = 3
+damaged_below_fraction = 0.67
+required_tool = 1
+min_tool_power = 1
+reward_table = ExtResource("2_quej0")
+texture_healthy = SubResource("AtlasTexture_0vint")
+texture_damaged = SubResource("AtlasTexture_ffcil")
+texture_exhausted = SubResource("AtlasTexture_i5h75")
+sprite_offset = Vector2(-50, -89)
+exhaust_effect = 1
+chip_colors = PackedColorArray(0.321569, 0.2, 0.160784, 1, 0.176471, 0.117647, 0.105882, 1, 0.380392, 0.0313726, 0.0745098, 1, 0.721569, 0.129412, 0.133333, 1)
+hit_fx = "chop"
+exhausted_collision_size = Vector2(0, 0)
+select_rect = Rect2(-50, -89, 97, 91)
+footprint_rect = Rect2(-14, -7, 28, 8)
+category = 0
+size_class = 1
+material_label = "Bordo"
+canopy_fade = true
+placeholder = false
+stage_textures = Array[Texture2D]([SubResource("AtlasTexture_m0r3n"), SubResource("AtlasTexture_uc7kk"), SubResource("AtlasTexture_8quc4")])
+stage_footprints = Array[Rect2]([])
+stage_select_rects = Array[Rect2]([])
+falling_texture = SubResource("AtlasTexture_ww70t")
+respawn_enabled = false
+respawn_seconds = 300.0

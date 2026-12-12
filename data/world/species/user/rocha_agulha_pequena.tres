@@ -1,0 +1,53 @@
+[gd_resource type="Resource" load_steps=7 format=3]
+
+[ext_resource type="Resource" path="res://data/world/loot/stone_1.tres" id="1_qku13"]
+[ext_resource type="Script" path="res://scripts/data/resource_node_data.gd" id="2_unyog"]
+[ext_resource type="Texture2D" path="res://assets/world/user_stone/rochas_cinzentas_a.png" id="3_ewwh2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4xtyr"]
+atlas = ExtResource("3_ewwh2")
+region = Rect2(442, 189, 69, 106)
+margin = Rect2(12, 0, 22, 0)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x3y4i"]
+atlas = ExtResource("3_ewwh2")
+region = Rect2(712, 308, 50, 69)
+margin = Rect2(24, 37, 41, 37)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1d4a6"]
+atlas = ExtResource("3_ewwh2")
+region = Rect2(139, 390, 91, 35)
+margin = Rect2(0, 71, 0, 71)
+filter_clip = true
+
+[resource]
+script = ExtResource("2_unyog")
+resource_id = "rocha_agulha_pequena"
+display_name = "Rocha Agulha (pequena)"
+max_hp = 2
+damaged_below_fraction = 0.67
+required_tool = 2
+min_tool_power = 1
+reward_table = ExtResource("1_qku13")
+texture_healthy = SubResource("AtlasTexture_4xtyr")
+texture_damaged = SubResource("AtlasTexture_x3y4i")
+texture_exhausted = SubResource("AtlasTexture_1d4a6")
+sprite_offset = Vector2(-44, -104)
+exhaust_effect = 2
+chip_colors = PackedColorArray(0.239216, 0.223529, 0.247059, 1, 0.227451, 0.215686, 0.239216, 1, 0.215686, 0.211765, 0.227451, 1)
+hit_fx = "spark"
+exhausted_collision_size = Vector2(0, 0)
+select_rect = Rect2(-32, -104, 69, 107)
+footprint_rect = Rect2(-23, -28, 50, 30)
+category = 1
+size_class = 0
+material_label = "Pedra"
+canopy_fade = false
+placeholder = false
+stage_textures = Array[Texture2D]([SubResource("AtlasTexture_4xtyr"), SubResource("AtlasTexture_x3y4i")])
+stage_footprints = Array[Rect2]([Rect2(-23, -28, 50, 30), Rect2(-13, -17, 36, 19)])
+stage_select_rects = Array[Rect2]([Rect2(-32, -104, 69, 107), Rect2(-20, -67, 50, 70)])
+respawn_enabled = false
+respawn_seconds = 300.0

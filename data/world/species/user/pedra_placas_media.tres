@@ -1,0 +1,59 @@
+[gd_resource type="Resource" load_steps=8 format=3]
+
+[ext_resource type="Resource" path="res://data/world/loot/stone_2.tres" id="1_6adge"]
+[ext_resource type="Script" path="res://scripts/data/resource_node_data.gd" id="2_hlth3"]
+[ext_resource type="Texture2D" path="res://assets/world/user_stone/rochas_cinzentas_b.png" id="3_rvelx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_daa6x"]
+atlas = ExtResource("3_rvelx")
+region = Rect2(1131, 169, 84, 94)
+margin = Rect2(0, 0, 3, 0)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y2qb6"]
+atlas = ExtResource("3_rvelx")
+region = Rect2(294, 288, 60, 73)
+margin = Rect2(17, 20, 27, 21)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2ohps"]
+atlas = ExtResource("3_rvelx")
+region = Rect2(1162, 288, 65, 55)
+margin = Rect2(22, 38, 22, 39)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5h6k0"]
+atlas = ExtResource("3_rvelx")
+region = Rect2(1792, 288, 56, 34)
+margin = Rect2(18, 59, 31, 60)
+filter_clip = true
+
+[resource]
+script = ExtResource("2_hlth3")
+resource_id = "pedra_placas_media"
+display_name = "Pedra em Placas (média)"
+max_hp = 4
+damaged_below_fraction = 0.67
+required_tool = 2
+min_tool_power = 1
+reward_table = ExtResource("1_6adge")
+texture_healthy = SubResource("AtlasTexture_daa6x")
+texture_damaged = SubResource("AtlasTexture_y2qb6")
+texture_exhausted = SubResource("AtlasTexture_5h6k0")
+sprite_offset = Vector2(-47, -91)
+exhaust_effect = 2
+chip_colors = PackedColorArray(0.278431, 0.266667, 0.270588, 1, 0.294118, 0.278431, 0.286275, 1, 0.298039, 0.27451, 0.286275, 1)
+hit_fx = "spark"
+exhausted_collision_size = Vector2(0, 0)
+select_rect = Rect2(-47, -91, 84, 94)
+footprint_rect = Rect2(-35, -24, 60, 26)
+category = 1
+size_class = 1
+material_label = "Pedra"
+canopy_fade = true
+placeholder = false
+stage_textures = Array[Texture2D]([SubResource("AtlasTexture_daa6x"), SubResource("AtlasTexture_y2qb6"), SubResource("AtlasTexture_2ohps")])
+stage_footprints = Array[Rect2]([Rect2(-35, -24, 60, 26), Rect2(-21, -18, 42, 20), Rect2(-16, -13, 46, 15)])
+stage_select_rects = Array[Rect2]([Rect2(-47, -91, 84, 94), Rect2(-30, -71, 60, 74), Rect2(-25, -53, 65, 56)])
+respawn_enabled = false
+respawn_seconds = 300.0

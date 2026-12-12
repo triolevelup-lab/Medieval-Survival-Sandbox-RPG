@@ -1,54 +1,12 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://scripts/world.gd" id="1_script"]
-[ext_resource type="TileSet" path="res://assets/tilesets/medieval_tileset.tres" id="2_tileset"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="3_player"]
-[ext_resource type="PackedScene" path="res://scenes/resource_nodes/oak_tree.tscn" id="4_oak"]
-[ext_resource type="PackedScene" path="res://scenes/resource_nodes/stone_deposit.tscn" id="5_stone"]
 
 [node name="World" type="Node2D"]
 script = ExtResource("1_script")
-
-[node name="Ground" type="TileMapLayer" parent="."]
-tile_set = ExtResource("2_tileset")
-
-[node name="Objects" type="TileMapLayer" parent="."]
-tile_set = ExtResource("2_tileset")
 
 [node name="Entities" type="Node2D" parent="."]
 y_sort_enabled = true
 
 [node name="Player" parent="Entities" instance=ExtResource("3_player")]
-
-[node name="Oak_01" parent="Entities" instance=ExtResource("4_oak")]
-position = Vector2(480, 696)
-node_id = "oak_01"
-
-[node name="Oak_02" parent="Entities" instance=ExtResource("4_oak")]
-position = Vector2(576, 584)
-node_id = "oak_02"
-
-[node name="Oak_03" parent="Entities" instance=ExtResource("4_oak")]
-position = Vector2(256, 472)
-node_id = "oak_03"
-
-[node name="Oak_04" parent="Entities" instance=ExtResource("4_oak")]
-position = Vector2(448, 472)
-node_id = "oak_04"
-
-[node name="Stone_01" parent="Entities" instance=ExtResource("5_stone")]
-position = Vector2(352, 472)
-node_id = "stone_01"
-
-[node name="Stone_02" parent="Entities" instance=ExtResource("5_stone")]
-position = Vector2(368, 664)
-node_id = "stone_02"
-
-[node name="Stone_03" parent="Entities" instance=ExtResource("5_stone")]
-position = Vector2(544, 632)
-node_id = "stone_03"
-
-[node name="Canopy" type="TileMapLayer" parent="."]
-z_index = 10
-tile_set = ExtResource("2_tileset")
-collision_enabled = false

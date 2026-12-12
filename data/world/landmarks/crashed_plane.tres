@@ -1,0 +1,88 @@
+[gd_resource type="Resource" load_steps=17 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/data/landmark_definition.gd" id="1_def"]
+[ext_resource type="Script" path="res://scripts/world/data/landmark_part.gd" id="2_part"]
+[ext_resource type="Texture2D" path="res://assets/world/placeholder/landmarks/crashed_plane/wing_far.png" id="tex_0"]
+[ext_resource type="Texture2D" path="res://assets/world/placeholder/landmarks/crashed_plane/wing_near.png" id="tex_1"]
+[ext_resource type="Texture2D" path="res://assets/world/placeholder/landmarks/crashed_plane/debris.png" id="tex_2"]
+[ext_resource type="Texture2D" path="res://assets/world/placeholder/landmarks/crashed_plane/fuselage_front.png" id="tex_3"]
+[ext_resource type="Texture2D" path="res://assets/world/placeholder/landmarks/crashed_plane/fuselage_rear.png" id="tex_4"]
+[ext_resource type="Texture2D" path="res://assets/world/placeholder/landmarks/crashed_plane/engine.png" id="tex_5"]
+[ext_resource type="Texture2D" path="res://assets/world/placeholder/landmarks/crashed_plane/suitcase.png" id="tex_6"]
+
+[sub_resource type="Resource" id="part_0"]
+script = ExtResource("2_part")
+part_id = "wing_far"
+texture = ExtResource("tex_0")
+position = Vector2(0, 0)
+sprite_offset = Vector2(210, 0)
+flat = true
+solid_rects = Array[Rect2]([Rect2(240, 110, 120, 60), Rect2(330, 36, 80, 74)])
+fade_when_behind = false
+
+[sub_resource type="Resource" id="part_1"]
+script = ExtResource("2_part")
+part_id = "wing_near"
+texture = ExtResource("tex_1")
+position = Vector2(0, 0)
+sprite_offset = Vector2(96, 268)
+flat = true
+solid_rects = Array[Rect2]([Rect2(104, 318, 110, 34), Rect2(190, 286, 116, 44)])
+fade_when_behind = false
+
+[sub_resource type="Resource" id="part_2"]
+script = ExtResource("2_part")
+part_id = "debris"
+texture = ExtResource("tex_2")
+position = Vector2(0, 0)
+sprite_offset = Vector2(0, 0)
+flat = true
+solid_rects = Array[Rect2]([])
+fade_when_behind = false
+
+[sub_resource type="Resource" id="part_3"]
+script = ExtResource("2_part")
+part_id = "fuselage_front"
+texture = ExtResource("tex_3")
+position = Vector2(180, 250)
+sprite_offset = Vector2(-156, -86)
+flat = false
+solid_rects = Array[Rect2]([Rect2(-150, -36, 292, 36)])
+fade_when_behind = true
+
+[sub_resource type="Resource" id="part_4"]
+script = ExtResource("2_part")
+part_id = "fuselage_rear"
+texture = ExtResource("tex_4")
+position = Vector2(500, 262)
+sprite_offset = Vector2(-150, -186)
+flat = false
+solid_rects = Array[Rect2]([Rect2(-146, -40, 290, 40)])
+fade_when_behind = true
+
+[sub_resource type="Resource" id="part_5"]
+script = ExtResource("2_part")
+part_id = "engine"
+texture = ExtResource("tex_5")
+position = Vector2(412, 352)
+sprite_offset = Vector2(-48, -50)
+flat = false
+solid_rects = Array[Rect2]([Rect2(-44, -24, 88, 24)])
+fade_when_behind = false
+
+[sub_resource type="Resource" id="part_6"]
+script = ExtResource("2_part")
+part_id = "suitcase"
+texture = ExtResource("tex_6")
+position = Vector2(566, 304)
+sprite_offset = Vector2(-15, -23)
+flat = false
+solid_rects = Array[Rect2]([Rect2(-13, -8, 26, 8)])
+fade_when_behind = false
+
+[resource]
+script = ExtResource("1_def")
+landmark_id = "crashed_plane"
+display_name = "Avião caído"
+placeholder = true
+parts = Array[Resource]([SubResource("part_0"), SubResource("part_1"), SubResource("part_2"), SubResource("part_3"), SubResource("part_4"), SubResource("part_5"), SubResource("part_6")])

@@ -20,6 +20,15 @@ extends RefCounted
 ##
 ## Estados com tamanhos/posições diferentes dentro da célula (ex.: o toco mais baixo) ficam alinhados pela base:
 ## cada AtlasTexture recebe uma margem transparente, então todos usam o mesmo sprite_offset.
+##
+## 0.9.0 — folhas que NÃO são uma grade ("layout": "regions"): cada estado diz o retângulo do desenho na folha e a
+## base ({"rect": [x, y, w, h], "base": [x, y]}, em pixels da folha). É o formato que
+## tools/world_authoring/user_sprites.py gera para as folhas enviadas pelo dono do projeto.
+##   - árvores: estados healthy, damaged, bare (sem folhas), fallen (deitada, usada na queda) e stump. Viram
+##     stage_textures = [healthy, damaged, bare] e falling_texture = fallen.
+##   - rochas ("kind": "rock"): "stages" = 5 desenhos do maior ao montinho de pedrinhas. Cada tipo gera variantes que
+##     COMEÇAM em desenhos diferentes ("variants": grande = 1º, media = 2º, pequena = 3º); o montinho é o esgotado.
+##     A colisão e a área de toque encolhem a cada estágio.
 
 const ResourceNodeData = preload("res://scripts/data/resource_node_data.gd")
 
@@ -31,6 +40,15 @@ const SIZES := {
 	"giant": [3, 8, 8],
 }
 const LOOT_PATH := "res://data/world/loot/wood_%d.tres"
+const STONE_LOOT_PATH := "res://data/world/loot/stone_%d.tres"
+## 0.9.0: estados das folhas em regiões (árvores).
+const REGION_TREE_STATES := ["healthy", "damaged", "bare", "fallen", "stump"]
+## 0.9.0: variantes de rocha -> [desenho inicial, vida, pedra, size_class, peso relativo no bioma, nome].
+const ROCK_VARIANTS := {
+	"grande": [0, 6, 3, 2, 0.25, "grande"],
+	"media": [1, 4, 2, 1, 0.5, "média"],
+	"pequena": [2, 2, 1, 0, 1.0, "pequena"],
+}
 const BIOME_DIR := "res://data/world/biomes/"
 ## Toco usado quando a folha não traz um (fica marcado como pendente/placeholder).
 const FALLBACK_STUMP := "res://assets/resources/oak_tree_stump.png"
@@ -48,6 +66,8 @@ var _grid := Vector2i(4, 4)
 var _alpha: int = 128
 var _trunk_rows: int = 12
 var _lift: int = 2
+var _layout: String = "grid"
+var _kind: String = "tree"
 
 
 ## Lê o manifesto, analisa e (se dry_run = false) grava as espécies. Retorna true se não houve erro.
@@ -70,6 +90,8 @@ func run(m: Dictionary, dry_run: bool) -> bool:
 	_alpha = int(m.get("alpha_threshold", 128))
 	_trunk_rows = int(m.get("trunk_rows", 12))
 	_lift = int(m.get("anchor_lift", 2))
+	_layout = str(m.get("layout", "grid"))
+	_kind = str(m.get("kind", "tree"))
 	var out_dir: String = str(m.get("output_dir", "res://data/world/species/"))
 	if not out_dir.ends_with("/"):
 		out_dir += "/"
@@ -79,7 +101,9 @@ func run(m: Dictionary, dry_run: bool) -> bool:
 		return false
 	_sheet.convert(Image.FORMAT_RGBA8)
 	var expected := Vector2i(_cell.x * _grid.x, _cell.y * _grid.y)
-	if _sheet.get_size() != expected:
+	if _layout == "regions":
+		pass   # sem grade: cada estado diz o seu retângulo
+	elif _sheet.get_size() != expected:
 		warnings.append("A folha tem %dx%d; o manifesto descreve %dx%d (%dx%d células de %dx%d). Só a grade descrita é usada."
 				% [_sheet.get_width(), _sheet.get_height(), expected.x, expected.y, _grid.x, _grid.y, _cell.x, _cell.y])
 		if _sheet.get_width() < expected.x or _sheet.get_height() < expected.y:
@@ -92,14 +116,21 @@ func run(m: Dictionary, dry_run: bool) -> bool:
 	var plans: Array = []
 	var ids: Dictionary = {}
 	for sp in species_list:
-		var plan: Dictionary = _plan_species(sp)
-		if plan.is_empty():
-			continue
-		if ids.has(plan["id"]):
-			problems.append("Espécie repetida no manifesto: %s" % plan["id"])
-			continue
-		ids[plan["id"]] = true
-		plans.append(plan)
+		var made: Array = []
+		if _layout == "regions" and _kind == "rock":
+			made = _plan_rock_regions(sp)
+		elif _layout == "regions":
+			made = [_plan_tree_regions(sp)]
+		else:
+			made = [_plan_species(sp)]
+		for plan in made:
+			if (plan as Dictionary).is_empty():
+				continue
+			if ids.has(plan["id"]):
+				problems.append("Espécie repetida no manifesto: %s" % plan["id"])
+				continue
+			ids[plan["id"]] = true
+			plans.append(plan)
 	var preview_path: String = str(m.get("preview", "user://tree_sheet_preview.png"))
 	_write_preview(plans, preview_path)
 	if not problems.is_empty() or dry_run:
@@ -114,7 +145,10 @@ func run(m: Dictionary, dry_run: bool) -> bool:
 		return false
 	DirAccess.make_dir_recursive_absolute(out_dir)
 	for plan in plans:
-		_save_species(plan, tex, out_dir)
+		if plan.has("rock"):
+			_save_rock(plan, tex, out_dir)
+		else:
+			_save_species(plan, tex, out_dir)
 	return problems.is_empty()
 
 
@@ -197,6 +231,172 @@ func _plan_species(sp: Dictionary) -> Dictionary:
 	return plan
 
 
+# ---------------------------------------------------------------- 0.9.0: folhas em regiões
+
+## Um estado de uma folha em regiões: analisa o retângulo e, se o manifesto trouxer "base", usa a base dada.
+func _region_state(entry: Variant, label: String) -> Dictionary:
+	if not (entry is Dictionary) or not (entry as Dictionary).has("rect"):
+		problems.append("%s: falta \"rect\" [x, y, largura, altura]." % label)
+		return {}
+	var r: Array = entry["rect"]
+	var rect := Rect2i(int(r[0]), int(r[1]), int(r[2]), int(r[3]))
+	if rect.position.x < 0 or rect.position.y < 0 or rect.end.x > _sheet.get_width() or rect.end.y > _sheet.get_height():
+		problems.append("%s: o retângulo %s sai da folha (%dx%d)." % [label, str(rect), _sheet.get_width(), _sheet.get_height()])
+		return {}
+	var a: Dictionary = _analyze_rect(rect, label)
+	if a.is_empty():
+		return {}
+	if (entry as Dictionary).has("base"):
+		a["anchor"] = _vec2i(entry["base"], a["anchor"] as Vector2i + rect.position) - rect.position
+		a["manual"] = true
+	return a
+
+
+## Moldura comum (relativa à base) que cabe todos os estados dados.
+func _frame_of(list: Array) -> Rect2i:
+	var u := Rect2i()
+	var first := true
+	for a in list:
+		var rel := Rect2i((a["region"] as Rect2i).position - (a["anchor"] as Vector2i), (a["region"] as Rect2i).size)
+		u = rel if first else u.merge(rel)
+		first = false
+	return u
+
+
+func _opaque_rel(a: Dictionary) -> Rect2i:
+	return Rect2i((a["opaque"] as Rect2i).position - (a["anchor"] as Vector2i), (a["opaque"] as Rect2i).size)
+
+
+## Árvore de uma folha em regiões (5 estados).
+func _plan_tree_regions(sp: Dictionary) -> Dictionary:
+	var id: String = str(sp.get("id", ""))
+	if id == "" or not id.is_valid_identifier():
+		problems.append("Espécie com id inválido '%s' (use letras minúsculas, números e _)." % id)
+		return {}
+	var size: String = str(sp.get("size", "medium"))
+	if not SIZES.has(size):
+		problems.append("%s: tamanho '%s' desconhecido (use small, medium, large ou giant)." % [id, size])
+		return {}
+	var states: Dictionary = {}
+	for st in REGION_TREE_STATES:
+		if not sp.has(st):
+			problems.append("%s: falta o estado '%s'." % [id, st])
+			return {}
+		var a: Dictionary = _region_state(sp[st], "%s/%s" % [id, st])
+		if a.is_empty():
+			return {}
+		states[st] = a
+	var h: Dictionary = states["healthy"]
+	var opaque_rel: Rect2i = _opaque_rel(h)
+	var tw: int = clampi(int(h["trunk_w"]), 10, 28)
+	tw -= tw % 2
+	var size_info: Array = SIZES[size]
+	var frame: Rect2i = _frame_of(states.values())
+	report.append("%s (%s, %d golpes, %d madeira): base %s; tronco %d px; desenho %dx%d; moldura %dx%d (com a árvore deitada)" % [
+			id, size, int(sp.get("hp", size_info[1])), int(sp.get("wood", size_info[2])), str(h["anchor"] as Vector2i + (h["rect"] as Rect2i).position),
+			int(h["trunk_w"]), opaque_rel.size.x, opaque_rel.size.y, frame.size.x, frame.size.y])
+	return {
+		"id": id,
+		"name": str(sp.get("name", id.capitalize())),
+		"material": str(sp.get("material", "Madeira")),
+		"size": size,
+		"size_class": int(size_info[0]),
+		"hp": int(sp.get("hp", size_info[1])),
+		"wood": int(sp.get("wood", size_info[2])),
+		"states": states,
+		"frame": frame,
+		"select": Rect2(opaque_rel.position.x, opaque_rel.position.y, opaque_rel.size.x, -opaque_rel.position.y + 2),
+		"footprint": Rect2(-tw / 2, -7, tw, 8),
+		"chips": _chip_colors(h),
+		"biomes": sp.get("biomes", {}),
+		"replaces": str(sp.get("replaces", "")),
+		"borrowed": [],
+		"regions": true,
+	}
+
+
+## Rocha de uma folha em regiões: 5 desenhos (do maior ao montinho). Uma espécie por variante pedida.
+func _plan_rock_regions(sp: Dictionary) -> Array:
+	var id: String = str(sp.get("id", ""))
+	if id == "" or not id.is_valid_identifier():
+		problems.append("Rocha com id inválido '%s'." % id)
+		return []
+	var stages_in: Array = sp.get("stages", [])
+	if stages_in.size() != 5:
+		problems.append("%s: são 5 desenhos (do maior ao montinho de pedrinhas); vieram %d." % [id, stages_in.size()])
+		return []
+	var analyzed: Array = []
+	for i in 5:
+		var a: Dictionary = _region_state(stages_in[i], "%s/desenho %d" % [id, i + 1])
+		if a.is_empty():
+			return []
+		analyzed.append(a)
+	var out: Array = []
+	var base_name: String = str(sp.get("name", id.capitalize()))
+	var biomes: Dictionary = sp.get("biomes", {})
+	for v in sp.get("variants", ["grande", "media", "pequena"]):
+		if not ROCK_VARIANTS.has(str(v)):
+			problems.append("%s: variante '%s' desconhecida (grande, media ou pequena)." % [id, str(v)])
+			continue
+		var info: Array = ROCK_VARIANTS[str(v)]
+		var used: Array = analyzed.slice(int(info[0]))
+		var feet: Array = []
+		var selects: Array = []
+		for i in used.size() - 1:
+			var op: Rect2i = _opaque_rel(used[i])
+			var fw: int = maxi(10, int(round(op.size.x * 0.72)))
+			fw -= fw % 2
+			var fh: int = clampi(int(round(op.size.y * 0.28)), 8, 40)
+			var cx: int = op.position.x + op.size.x / 2
+			feet.append(Rect2(cx - fw / 2, 2 - fh, fw, fh))
+			selects.append(Rect2(op.position.x, op.position.y, op.size.x, -op.position.y + 3))
+		var first_op: Rect2i = _opaque_rel(used[0])
+		var size_class: int = int(info[3])
+		if size_class == 2 and first_op.size.x > 128:
+			size_class = 3   # pedra com mais de 4 tiles de largura: espaço de gigante no mundo (grade de 6x6 tiles)
+		var w: Dictionary = {}
+		for b in biomes:
+			w[b] = float(biomes[b]) * float(info[4])
+		var states: Dictionary = {}
+		for i in used.size():
+			states["desenho_%d" % (int(info[0]) + i + 1)] = used[i]
+		var vid: String = "%s_%s" % [id, str(v)]
+		report.append("%s (%s: desenhos %d a 5, %d golpes, %d pedra): %dx%d; pé %s" % [
+				vid, str(info[5]), int(info[0]) + 1, int(info[1]), int(info[2]), first_op.size.x, first_op.size.y, str(feet[0])])
+		out.append({
+			"id": vid,
+			"rock": true,
+			"name": "%s (%s)" % [base_name, str(info[5])],
+			"material": str(sp.get("material", "Pedra")),
+			"hp": int(info[1]),
+			"stone": int(info[2]),
+			"size_class": size_class,
+			"stages": used,
+			"states": states,
+			"frame": _frame_of(used),
+			"feet": feet,
+			"selects": selects,
+			"select": selects[0],
+			"footprint": feet[0],
+			"fade": int(info[0]) <= 1,
+			"chips": _rock_chip_colors(used[0]),
+			"biomes": w,
+		})
+	return out
+
+
+func _rock_chip_colors(a: Dictionary) -> PackedColorArray:
+	var rect: Rect2i = a["rect"]
+	var opaque: Rect2i = a["opaque"]
+	var out := PackedColorArray()
+	for c in _top_colors(Rect2i(rect.position + opaque.position, opaque.size), 12):
+		if (c as Color).get_luminance() >= 0.15 and out.size() < 3:   # o contorno quase preto não vira lasca
+			out.append(c)
+	if out.is_empty():
+		out.append(Color(0.55, 0.55, 0.6))
+	return out
+
+
 ## Analisa uma célula: região desenhada (alfa > 0), área opaca, base do tronco e largura do tronco.
 func _analyze_cell(cell: Vector2i, label: String) -> Dictionary:
 	var rect := Rect2i(cell * _cell, _cell)
@@ -204,12 +404,26 @@ func _analyze_cell(cell: Vector2i, label: String) -> Dictionary:
 	if region.size == Vector2i.ZERO:
 		problems.append("%s: a célula %s está vazia." % [label, str(cell)])
 		return {}
-	var opaque: Rect2i = _bbox(_sheet, rect, _alpha)
-	if opaque.size == Vector2i.ZERO:
-		opaque = region
 	# desenho encostando na borda da célula = provavelmente cortado pela grade
 	if region.position.x == rect.position.x or region.end.x == rect.end.x or region.position.y == rect.position.y:
 		warnings.append("%s: o desenho encosta na borda da célula %s (pode estar cortado ou a grade não bate)." % [label, str(cell)])
+	var a: Dictionary = _analyze_rect(rect, label)
+	if not a.is_empty():
+		a["cell"] = cell
+		if absf((a["anchor"] as Vector2i).x - _cell.x * 0.5) > _cell.x * 0.3:
+			warnings.append("%s: a base ficou longe do meio da célula (x=%d). Confira." % [label, (a["anchor"] as Vector2i).x])
+	return a
+
+
+## Analisa um retângulo da folha (célula da grade ou, na 0.9.0, o retângulo de um desenho).
+func _analyze_rect(rect: Rect2i, label: String) -> Dictionary:
+	var region: Rect2i = _bbox(_sheet, rect, 1)
+	if region.size == Vector2i.ZERO:
+		problems.append("%s: o retângulo %s está vazio." % [label, str(rect)])
+		return {}
+	var opaque: Rect2i = _bbox(_sheet, rect, _alpha)
+	if opaque.size == Vector2i.ZERO:
+		opaque = region
 	# fundo do tronco: última linha com pelo menos 2 pixels opacos
 	var bottom: int = -1
 	for y in range(opaque.end.y - 1, opaque.position.y - 1, -1):
@@ -259,10 +473,8 @@ func _analyze_cell(cell: Vector2i, label: String) -> Dictionary:
 		anchor_x = opaque.position.x + (best_run.x + best_run.y + 1) / 2
 		trunk_w = best_run.y - best_run.x + 1
 	var anchor := Vector2i(anchor_x, bottom + 1 - _lift) - rect.position
-	if absf(anchor.x - _cell.x * 0.5) > _cell.x * 0.3:
-		warnings.append("%s: a base ficou longe do meio da célula (x=%d). Confira." % [label, anchor.x])
 	return {
-		"cell": cell,
+		"cell": Vector2i(-1, -1),
 		"region": Rect2i(region.position - rect.position, region.size),   # relativo à célula
 		"opaque": Rect2i(opaque.position - rect.position, opaque.size),
 		"anchor": anchor,                                                  # relativo à célula
@@ -360,6 +572,13 @@ func _save_species(plan: Dictionary, sheet_tex: Texture2D, out_dir: String) -> v
 	d.set("texture_healthy", _atlas_for(states["healthy"], sheet_tex, frame))
 	d.set("texture_damaged", _atlas_for(states["damaged"], sheet_tex, frame))
 	d.set("texture_exhausted", _atlas_for(states["stump"], sheet_tex, frame))
+	if plan.has("regions"):
+		# 0.9.0: inteira -> com corte -> sem folhas (pela vida restante); a deitada aparece na queda
+		var stage_list: Array[Texture2D] = []
+		for st in ["healthy", "damaged", "bare"]:
+			stage_list.append(_atlas_for(states[st], sheet_tex, frame))
+		d.set("stage_textures", stage_list)
+		d.set("falling_texture", _atlas_for(states["fallen"], sheet_tex, frame))
 	d.set("sprite_offset", Vector2(frame.position))
 	d.set("exhaust_effect", ResourceNodeData.EXHAUST_FALL)
 	d.set("chip_colors", plan["chips"])
@@ -385,15 +604,71 @@ func _save_species(plan: Dictionary, sheet_tex: Texture2D, out_dir: String) -> v
 		_replace_in_biomes(str(plan["replaces"]), path)
 
 
-func _add_to_biome(biome_id: String, species_path: String, weight: float) -> void:
+## 0.9.0: rocha com estágios (pedra encolhe a cada golpe; o montinho é o esgotado, sem colisão).
+func _save_rock(plan: Dictionary, sheet_tex: Texture2D, out_dir: String) -> void:
+	var d: Resource = ResourceNodeData.new()
+	var frame: Rect2i = plan["frame"]
+	var used: Array = plan["stages"]
+	d.set("resource_id", str(plan["id"]))
+	d.set("display_name", plan["name"])
+	d.set("max_hp", plan["hp"])
+	d.set("damaged_below_fraction", 0.67)
+	d.set("required_tool", 2)
+	d.set("min_tool_power", 1)
+	var loot_path: String = STONE_LOOT_PATH % int(plan["stone"])
+	if not ResourceLoader.exists(loot_path):
+		warnings.append("%s: não existe %s; usei stone_1." % [plan["id"], loot_path])
+		loot_path = STONE_LOOT_PATH % 1
+	d.set("reward_table", load(loot_path))
+	var tex_list: Array[Texture2D] = []
+	for i in used.size() - 1:
+		tex_list.append(_atlas_for(used[i], sheet_tex, frame))
+	d.set("stage_textures", tex_list)
+	d.set("texture_healthy", tex_list[0])
+	d.set("texture_damaged", tex_list[1] if tex_list.size() > 1 else tex_list[0])
+	d.set("texture_exhausted", _atlas_for(used[used.size() - 1], sheet_tex, frame))
+	var feet: Array[Rect2] = []
+	for r in plan["feet"]:
+		feet.append(r)
+	var selects: Array[Rect2] = []
+	for r in plan["selects"]:
+		selects.append(r)
+	d.set("stage_footprints", feet)
+	d.set("stage_select_rects", selects)
+	d.set("sprite_offset", Vector2(frame.position))
+	d.set("exhaust_effect", ResourceNodeData.EXHAUST_CRUMBLE)
+	d.set("chip_colors", plan["chips"])
+	d.set("hit_fx", "spark")
+	d.set("exhausted_collision_size", Vector2.ZERO)
+	d.set("select_rect", plan["select"])
+	d.set("footprint_rect", plan["footprint"])
+	d.set("category", 1)
+	d.set("size_class", plan["size_class"])
+	d.set("material_label", plan["material"])
+	d.set("canopy_fade", bool(plan["fade"]))
+	d.set("placeholder", false)
+	var path: String = out_dir + str(plan["id"]) + ".tres"
+	var err: int = ResourceSaver.save(d, path, ResourceSaver.FLAG_CHANGE_PATH)
+	if err != OK:
+		problems.append("Não consegui gravar %s (erro %d)." % [path, err])
+		return
+	written.append(path)
+	var biomes: Dictionary = plan["biomes"]
+	for biome_id in biomes:
+		_add_to_biome(str(biome_id), path, float(biomes[biome_id]), "rock")
+
+
+func _add_to_biome(biome_id: String, species_path: String, weight: float, kind: String = "tree") -> void:
 	var bpath: String = BIOME_DIR + biome_id + ".tres"
 	if not ResourceLoader.exists(bpath):
 		warnings.append("Bioma '%s' não existe (%s); a espécie não foi acrescentada a ele." % [biome_id, bpath])
 		return
 	var bio: Resource = load(bpath)
 	var sp: Resource = load(species_path)
-	var list: Array = bio.get("tree_species")
-	var weights: PackedFloat32Array = bio.get("tree_weights")
+	var list_key: String = "rock_species" if kind == "rock" else "tree_species"
+	var weights_key: String = "rock_weights" if kind == "rock" else "tree_weights"
+	var list: Array = bio.get(list_key)
+	var weights: PackedFloat32Array = bio.get(weights_key)
 	while weights.size() < list.size():
 		weights.append(1.0)
 	var idx: int = -1
@@ -405,12 +680,12 @@ func _add_to_biome(biome_id: String, species_path: String, weight: float) -> voi
 	else:
 		list.append(sp)
 		weights.append(weight)
-	bio.set("tree_species", list)
-	bio.set("tree_weights", weights)
+	bio.set(list_key, list)
+	bio.set(weights_key, weights)
 	var err: int = ResourceSaver.save(bio, bpath)
 	if err != OK:
 		problems.append("Não consegui gravar o bioma %s (erro %d)." % [bpath, err])
-	else:
+	elif not written.has(bpath):
 		written.append(bpath)
 
 
@@ -469,22 +744,34 @@ func _replace_in_biomes(old_id: String, species_path: String) -> void:
 ## pé/colisão (amarelo) e a base do tronco (cruz vermelha).
 func _write_preview(plans: Array, path: String) -> void:
 	var img: Image = _sheet.duplicate()
-	for gy in _grid.y + 1:
+	for gy in (_grid.y + 1 if _layout != "regions" else 0):
 		for x in range(0, mini(img.get_width(), _grid.x * _cell.x)):
 			img.set_pixel(x, mini(gy * _cell.y, img.get_height() - 1), Color.MAGENTA)
-	for gx in _grid.x + 1:
+	for gx in (_grid.x + 1 if _layout != "regions" else 0):
 		for y in range(0, mini(img.get_height(), _grid.y * _cell.y)):
 			img.set_pixel(mini(gx * _cell.x, img.get_width() - 1), y, Color.MAGENTA)
 	for plan in plans:
 		var states: Dictionary = plan["states"]
+		var si: int = 0   # índice do estágio (rochas)
 		for st in states:
 			var a: Dictionary = states[st]
 			if a.has("external"):
 				continue
 			var origin: Vector2i = (a["rect"] as Rect2i).position + (a["anchor"] as Vector2i)
-			if st == "healthy":
-				_rect_outline(img, Rect2i(origin + Vector2i((plan["select"] as Rect2).position), Vector2i((plan["select"] as Rect2).size)), Color.CYAN)
-			_rect_outline(img, Rect2i(origin + Vector2i((plan["footprint"] as Rect2).position), Vector2i((plan["footprint"] as Rect2).size)), Color.YELLOW)
+			var foot: Rect2 = plan["footprint"]
+			var sel: Rect2 = plan["select"]
+			if plan.has("rock"):
+				if si >= (plan["feet"] as Array).size():
+					foot = Rect2()   # montinho esgotado: sem colisão
+					sel = Rect2()
+				else:
+					foot = plan["feet"][si]
+					sel = plan["selects"][si]
+			if st == "healthy" or (plan.has("rock") and sel.size != Vector2.ZERO):
+				_rect_outline(img, Rect2i(origin + Vector2i(sel.position), Vector2i(sel.size)), Color.CYAN)
+			if foot.size != Vector2.ZERO and st != "fallen":
+				_rect_outline(img, Rect2i(origin + Vector2i(foot.position), Vector2i(foot.size)), Color.YELLOW)
+			si += 1
 			for k in range(-4, 5):
 				_put(img, origin + Vector2i(k, 0), Color.RED)
 				_put(img, origin + Vector2i(0, k), Color.RED)

@@ -1,23 +1,20 @@
 extends Node2D
 ## Mundo do jogo.
 ##
-## 0.8.0 (World & Environment): o mapa da 0.7.1 continua exatamente igual, no mesmo lugar (tiles (0,0)-(39,27)),
-## montado a partir de map_data.gd pelas camadas Ground/Objects/Canopy de world.tscn. Em volta dele agora existe
-## um mundo grande (regiões, biomas, rios, lagos, estradas e cavernas), descrito por imagens + arquivos de dados
-## (data/world/) e montado em CHUNKS que carregam e descarregam conforme o jogador anda (chunk_manager.gd).
-## As cavernas são mapas separados, montados em faixas distantes do espaço do jogo (só um mapa fica carregado).
+## 0.8.0 (World & Environment): um mundo grande (regiões, biomas, rios, lagos e cavernas), descrito por imagens +
+## arquivos de dados (data/world/) e montado em CHUNKS que carregam e descarregam conforme o jogador anda
+## (chunk_manager.gd). As cavernas são mapas separados, montados em faixas distantes do espaço do jogo (só um mapa
+## fica carregado por vez).
 ##
-## O que veio das versões anteriores e continua igual:
-## - os recursos do mapa antigo (4 carvalhos e 3 depósitos de world.tscn + as 85 árvores convertidas na 0.5.1),
-##   com os mesmos IDs e o mesmo registro no arquivo do mundo;
-## - estruturas (0.6) e peças de construção (0.7): mesma gravação, mesma restauração;
-## - a interface pública usada pelo resto do jogo (get_player, resource_node_at, enemy_at, structure_at,
-##   check_placement, place_structure, find_path, is_tile_blocked, player_keeps_space, refresh_navigation...).
-## O que mudou: as paredes invisíveis em volta do mapa antigo saíram (agora dá para sair dele); os limites do
-## mundo são os do mapa atual; a grade de caminhos dos inimigos cobre uma janela em volta do jogador.
+## 0.9.0 (Complete World Redesign): o mapa de teste da 0.7.1 SAIU do jogo (camadas de tiles, árvores convertidas,
+## recursos fixos da cena, obstáculos e slimes nas posições antigas). O mundo é só o que está em data/world/.
+## O jogador começa no local da queda do avião (marcador SPAWN do mapa); os slimes nascem nos marcadores
+## ENEMY_SPAWN; os lugares grandes (o avião) são LANDMARKs montados quando o mapa é montado.
+##
+## Continua igual: estruturas (0.6) e peças de construção (0.7), a interface pública usada pelo resto do jogo
+## (get_player, resource_node_at, enemy_at, structure_at, check_placement, place_structure, find_path,
+## is_tile_blocked, player_keeps_space, refresh_navigation...).
 
-const MapData = preload("res://scripts/map_data.gd")
-const MapTrees = preload("res://scripts/world/map_trees.gd")
 const SLIME_SCENE: PackedScene = preload("res://scenes/slime.tscn")
 const FloatingText = preload("res://scripts/floating_text.gd")
 const WorldStateScript = preload("res://scripts/world/world_state.gd")
@@ -34,6 +31,8 @@ const WorldLink = preload("res://scripts/world/world_link.gd")
 const WorldDebugOverlay = preload("res://scripts/world/debug/world_debug_overlay.gd")
 const DEFAULT_CONFIG_PATH := "res://data/world/world_config.tres"
 const DECOR_TEXTURE: Texture2D = preload("res://assets/tilesets/medieval_tileset.png")
+const LandmarkNode = preload("res://scripts/world/landmark.gd")
+const TILE := 32
 
 const WALL_THICKNESS := 64.0
 const SELECT_RADIUS := 26.0
@@ -46,9 +45,6 @@ const PLACE_CLEARANCE := 6.0
 ## Tiles de borda do mapa onde não se constrói (igual à margem da 0.7.1).
 const BUILD_EDGE := 2
 
-@onready var ground: TileMapLayer = $Ground
-@onready var objects: TileMapLayer = $Objects
-@onready var canopy: TileMapLayer = $Canopy
 @onready var entities: Node2D = $Entities
 @onready var player: CharacterBody2D = $Entities/Player
 
@@ -78,7 +74,7 @@ var terrain_tiles: TerrainTileset
 var terrain_root: Node2D
 var debug_overlay: Node
 var _sources: Dictionary = {}          # map_id -> MapSource
-var _legacy_solid: Dictionary = {}     # tiles do mapa antigo com objeto sólido (cercas, pedras do cenário...)
+var _landmark_nodes: Array = []        # 0.9.0: partes dos lugares grandes (avião) do mapa atual
 var _bounds: StaticBody2D
 var _ambient: CanvasModulate
 var _fade_layer: CanvasLayer
@@ -98,22 +94,15 @@ func _ready() -> void:
 	if config == null:
 		push_error("Mundo: configuração do mundo inválida (%s)." % DEFAULT_CONFIG_PATH)
 		return
-	# 1) mapa antigo, exatamente como antes
-	_fill_layer(ground, MapData.GROUND)
-	_fill_layer(objects, MapData.OBJECTS)
-	_fill_layer(canopy, MapData.CANOPY)
-	_convert_map_trees()
-	_collect_legacy_solids()
-	# 2) mundo 0.8.0: mapas, terrenos, chunks
+	# 1) mundo: mapas, terrenos, chunks (0.9.0: não existe mais o mapa de teste da 0.7.1)
 	_setup_world_maps()
 	_create_building_layers()
-	# 3) estado salvo: recursos do mapa antigo, estruturas, construções
+	# 2) estado salvo: estruturas, construções (os recursos do mundo são registrados pelos chunks)
 	_setup_world_state()
-	# 4) onde o jogador começa (posição salva ou ponto inicial)
+	# 3) onde o jogador começa (posição salva ou ponto inicial: o local da queda do avião)
 	var start: Dictionary = _start_location()
 	_enter_map(str(start["map_id"]), start["pos"])
-	for cell in MapData.SLIME_SPAWNS:
-		_spawn_slime(cell)
+	_spawn_map_enemies()
 	chunks.refresh_globals()
 	_setup_debug_overlay()
 
@@ -127,6 +116,13 @@ func get_world_notice() -> String:
 	if _world_state == null:
 		return ""
 	return str(_world_state.get("load_notice"))
+
+
+## 0.9.0: aviso informativo quando um save antigo acabou de ser levado para o mundo novo ("" = nada).
+func get_migration_notice() -> String:
+	if _world_state == null:
+		return ""
+	return str(_world_state.get("migration_notice"))
 
 
 ## 0.8.0: estado do mundo (para testes e depuração).
@@ -183,46 +179,6 @@ func link_at(world_pos: Vector2) -> Node:
 	return null
 
 
-## Atualização 0.5.1: as árvores que eram só desenho do mapa (tiles de Objects + Canopy) viram recursos coletáveis.
-## Ordem: 1) o mapa já foi montado; 2) remove SÓ os tiles das árvores que passaram na conferência; 3) cria as
-## instâncias; 4) dá a cada uma o seu node_id fixo; 5) coloca na cena (Entities, que ordena por Y). Em seguida,
-## _setup_world_state() faz: 6) iniciar o estado do mundo; 7) registrar os nós; 8) restaurar o que estava salvo;
-## 9) atualizar a navegação. Árvore que não confere com TREE_PLACEMENTS NÃO é convertida e fica como estava.
-func _convert_map_trees() -> void:
-	var existing: Array = []
-	var taken_ids: Dictionary = {}
-	for n in get_tree().get_nodes_in_group("resource_nodes"):
-		existing.append(n)
-		var existing_id: String = str(n.get("node_id"))
-		if existing_id != "":
-			taken_ids[existing_id] = str(n.name)
-	var result: Dictionary = MapTrees.plan(objects, canopy, taken_ids)
-	var accepted: Array = result["accepted"]
-	for p in accepted:
-		var plan_entry: Dictionary = p
-		var tree_cell: Vector2i = plan_entry["cell"]
-		MapTrees.erase_tiles(objects, canopy, tree_cell)
-	var created: Array = []
-	for p in accepted:
-		var node: Node2D = MapTrees.create_node(p)
-		entities.add_child(node)
-		created.append(node)
-	var report: Dictionary = MapTrees.report(objects, canopy, result, accepted, created, existing)
-	for line in report["lines"]:
-		print(line)
-	if not bool(report["ok"]):
-		push_warning("Árvores do mapa: a conversão não foi completa (veja as linhas '[Árvores do mapa 0.5.1]' no log).")
-
-
-## 0.8.0: tiles do mapa antigo com colisão (cercas, pedras, placas...). Bloqueiam a navegação como antes.
-func _collect_legacy_solids() -> void:
-	for c in objects.get_used_cells():
-		var cell: Vector2i = c
-		var data: TileData = objects.get_cell_tile_data(cell)
-		if data != null and data.get_collision_polygons_count(0) > 0:
-			_legacy_solid[cell] = true
-
-
 ## 0.8.0: lê a configuração, prepara cada mapa, o TileSet dos terrenos e o gerenciador de chunks.
 func _setup_world_maps() -> void:
 	var decor_tiles: Dictionary = {}
@@ -237,14 +193,12 @@ func _setup_world_maps() -> void:
 		var def: MapDefinition = m
 		var src := MapSource.new()
 		src.setup(def, config.terrains, config.biomes)
-		if def.legacy_rect.size != Vector2i.ZERO:
-			src.extra_solid = _legacy_solid
 		_sources[def.map_id] = src
-	# camada dos terrenos: abaixo do mapa antigo (que fica por cima, igual a antes)
+	# camada dos terrenos: a primeira do mundo (tudo o resto é desenhado por cima)
 	terrain_root = Node2D.new()
 	terrain_root.name = "Terrain"
 	add_child(terrain_root)
-	move_child(terrain_root, ground.get_index())
+	move_child(terrain_root, 0)
 	_ambient = CanvasModulate.new()
 	_ambient.name = "Ambient"
 	add_child(_ambient)
@@ -271,21 +225,14 @@ func _setup_debug_overlay() -> void:
 	debug_overlay.call("setup", self, config.debug_overlay_on_start)
 
 
-## Cria o estado do mundo (arquivo separado do personagem) e apresenta cada recurso do mapa antigo a ele.
+## Cria o estado do mundo (arquivo separado do personagem). Os recursos do mundo se registram pelos chunks.
 func _setup_world_state() -> void:
 	_world_state = WorldStateScript.new()
 	_world_state.name = "WorldState"
 	add_child(_world_state)
-	_world_state.call("setup", world_id)
+	_world_state.call("setup", world_id, _migration_config())
 	_world_state.connect("before_save", _on_before_world_save)
 	chunks.setup(config, terrain_tiles, terrain_root, entities, _world_state, _on_resource_nav_changed)
-	# Os recursos do mapa antigo continuam gravados na seção "nodes" do arquivo principal (como na 0.7.1).
-	for n in get_tree().get_nodes_in_group("resource_nodes"):
-		_world_state.call("register_node", n)
-		n.connect("became_exhausted", _on_resource_nav_changed)
-		n.connect("restored", _on_resource_nav_changed)
-		chunks.index_add(n)
-		chunks.register_global(n)
 	# 0.6: estruturas são restauradas depois dos recursos e antes da navegação.
 	_restore_structures()
 	# 0.7: peças de construção (grade, estados de portas/janelas, conexões, colisões) e só depois a navegação.
@@ -296,6 +243,16 @@ func _setup_world_state() -> void:
 	# 0.8.0: tudo o que for colocado depois (peças, bancadas) também liga/desliga com o chunk.
 	for container in [entities, floor_layer, roof_layer]:
 		(container as Node).child_entered_tree.connect(_on_container_child_entered)
+
+
+## 0.9.0: o que a migração de um save antigo (versões 1 a 3) faz: a superfície (mapa inicial) é arquivada, porque a
+## geografia é nova; as cavernas, que não mudaram por dentro, ficam (estruturas dentro delas continuam).
+func _migration_config() -> Dictionary:
+	var keep: Array = []
+	for id in _sources.keys():
+		if str(id) != config.start_map_id:
+			keep.append((_sources[id] as MapSource).bounds_px())
+	return {"archive_maps": [config.start_map_id], "keep_rects": keep}
 
 
 func _on_container_child_entered(node: Node) -> void:
@@ -313,13 +270,13 @@ func _register_new_global(node: Node) -> void:
 		chunks.register_global(node as Node2D)
 
 
-## 0.7: camada dos pisos (logo acima do chão e dos objetos do mapa, abaixo de tudo o que ordena por Y),
+## 0.7: camada dos pisos (logo acima do chão, abaixo de tudo o que ordena por Y),
 ## camada dos telhados (acima de tudo) e o nó do sistema de construção.
 func _create_building_layers() -> void:
 	floor_layer = Node2D.new()
 	floor_layer.name = "BuildFloors"
 	add_child(floor_layer)
-	move_child(floor_layer, objects.get_index() + 1)
+	move_child(floor_layer, terrain_root.get_index() + 1)
 	roof_layer = Node2D.new()
 	roof_layer.name = "BuildRoofs"
 	roof_layer.z_index = 20
@@ -360,6 +317,7 @@ func _enter_map(map_id: String, pos: Vector2) -> void:
 	_clear_canopy_fade()
 	current_map = src
 	chunks.set_map(src)
+	_build_landmarks(src)
 	_rebuild_bounds()
 	player.set_camera_limits(Rect2i(src.bounds_px()))
 	_ambient.color = src.def.ambient_color
@@ -371,6 +329,29 @@ func _enter_map(map_id: String, pos: Vector2) -> void:
 	chunks.load_area_now(_view_rect_at(pos), pos)
 	_recenter_navigation(true)
 	_save_player_location(true)
+
+
+## 0.9.0: monta os lugares grandes (LANDMARK) do mapa e desmonta os do mapa anterior.
+func _build_landmarks(src: MapSource) -> void:
+	for lm in _landmark_nodes:
+		lm.clear()
+	_landmark_nodes.clear()
+	for m in src.markers_of_kind(WorldMarker.Kind.LANDMARK):
+		var mk: WorldMarker = m
+		if mk.landmark == null:
+			push_warning("Mundo: marcador LANDMARK '%s' sem dados (landmark)." % mk.marker_id)
+			continue
+		var lm := LandmarkNode.new()
+		lm.build(mk.landmark, Vector2(src.marker_world_tile(mk) * TILE), entities, floor_layer)
+		_landmark_nodes.append(lm)
+
+
+## 0.9.0: partes montadas dos lugares grandes do mapa atual (para testes e depuração).
+func get_landmark_parts() -> Array:
+	var out: Array = []
+	for lm in _landmark_nodes:
+		out.append_array(lm.nodes)
+	return out
 
 
 func _view_rect() -> Rect2:
@@ -543,6 +524,12 @@ func _update_canopy_fade() -> void:
 		var r: Rect2 = n.call("get_visual_rect")
 		if r.intersects(body):
 			now[n.get_instance_id()] = n
+	# 0.9.0: partes altas do avião (são poucas e grandes: conferidas direto, sem o índice dos chunks)
+	for lm in _landmark_nodes:
+		for part in lm.fade_parts:
+			var pn: Node2D = part
+			if is_instance_valid(pn) and pn.global_position.y > p.y and (pn.call("get_visual_rect") as Rect2).intersects(body):
+				now[pn.get_instance_id()] = pn
 	for k in _faded_canopies.keys():
 		if not now.has(k) and is_instance_valid(_faded_canopies[k]):
 			_faded_canopies[k].call("set_canopy_alpha", 1.0)
@@ -578,6 +565,8 @@ func is_build_area_cell(cell: Vector2i) -> bool:
 		return false
 	if not current_map.bounds_tiles.grow(-BUILD_EDGE).has_point(cell):
 		return false
+	if current_map.landmark_blocked.has(cell):
+		return false   # 0.9.0: não se constrói em cima do avião
 	return current_map.terrain_buildable(current_map.terrain_at(cell))
 
 
@@ -714,7 +703,7 @@ func check_placement(item_id: String, world_pos: Vector2) -> Dictionary:
 			if not current_map.bounds_tiles.grow(-BUILD_EDGE).has_point(tc):
 				result["reason"] = "Fora da área do mapa."
 				return result
-			if objects.get_cell_source_id(tc) != -1 or _is_cell_solid(tc) or not is_build_area_cell(tc):
+			if _is_cell_solid(tc) or not is_build_area_cell(tc):
 				result["reason"] = "Há um obstáculo aqui."
 				return result
 	# 0.7: paredes, pilares e outras construções sólidas
@@ -886,17 +875,17 @@ func _undo_structure(node: Node, id: String) -> void:
 		node.queue_free()
 
 
-func _fill_layer(layer: TileMapLayer, data: Array) -> void:
-	if not layer.get_used_cells().is_empty():
-		return   # mapa já pintado no editor: não sobrescreve
-	var i := 0
-	while i + 3 < data.size():
-		layer.set_cell(Vector2i(data[i], data[i + 1]), MapData.SOURCE_ID, Vector2i(data[i + 2], data[i + 3]))
-		i += 4
-
-
 func _cell_to_feet(cell: Vector2i) -> Vector2:
-	return Vector2(cell.x * MapData.TILE_SIZE + 16, cell.y * MapData.TILE_SIZE + 24)
+	return Vector2(cell.x * TILE + 16, cell.y * TILE + 24)
+
+
+## 0.9.0: os slimes nascem nos marcadores ENEMY_SPAWN do mapa de início (antes: posições fixas do mapa de teste).
+func _spawn_map_enemies() -> void:
+	var src: MapSource = _sources.get(config.start_map_id)
+	if src == null:
+		return
+	for m in src.markers_of_kind(WorldMarker.Kind.ENEMY_SPAWN):
+		_spawn_slime(src.marker_world_tile(m))
 
 
 func _spawn_slime(cell: Vector2i) -> void:
@@ -927,8 +916,8 @@ func _world_to_nav(p: Vector2) -> Vector2i:
 	return Vector2i(floori(p.x / NAV_CELL), floori(p.y / NAV_CELL))
 
 
-## 0.8.0: o tile bloqueia a passagem? Terreno bloqueado (água funda, paredão), fora do mapa, ou objeto sólido
-## do mapa antigo (antes: também a faixa de floresta da borda, que agora é atravessável entre as árvores).
+## 0.8.0: o tile bloqueia a passagem? Terreno bloqueado (água funda, paredão), fora do mapa, ou parte sólida de um
+## lugar grande (0.9.0: o avião).
 func _is_cell_solid(cell: Vector2i) -> bool:
 	if current_map == null:
 		return true
@@ -948,7 +937,7 @@ func find_path(from_world: Vector2, to_world: Vector2) -> PackedVector2Array:
 
 
 func _world_to_cell(p: Vector2) -> Vector2i:
-	return Vector2i(floori(p.x / MapData.TILE_SIZE), floori(p.y / MapData.TILE_SIZE))
+	return Vector2i(floori(p.x / TILE), floori(p.y / TILE))
 
 
 ## Célula de NAVEGAÇÃO livre mais próxima (raio de até 4 células de 16 px). NO_CELL = nenhuma.

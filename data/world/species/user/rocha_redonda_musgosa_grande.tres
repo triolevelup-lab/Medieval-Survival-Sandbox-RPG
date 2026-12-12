@@ -1,0 +1,64 @@
+[gd_resource type="Resource" load_steps=9 format=3]
+
+[ext_resource type="Resource" path="res://data/world/loot/stone_3.tres" id="1_k7xoy"]
+[ext_resource type="Script" path="res://scripts/data/resource_node_data.gd" id="2_04skv"]
+[ext_resource type="Texture2D" path="res://assets/world/user_stone/rochas_cinzentas_a.png" id="3_ssdky"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wiaie"]
+atlas = ExtResource("3_ssdky")
+region = Rect2(835, 2, 135, 143)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8pjxt"]
+atlas = ExtResource("3_ssdky")
+region = Rect2(354, 189, 86, 110)
+margin = Rect2(33, 33, 49, 33)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mmewg"]
+atlas = ExtResource("3_ssdky")
+region = Rect2(1734, 189, 73, 92)
+margin = Rect2(44, 51, 62, 51)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ayyne"]
+atlas = ExtResource("3_ssdky")
+region = Rect2(1151, 308, 68, 58)
+margin = Rect2(51, 85, 67, 85)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bik0y"]
+atlas = ExtResource("3_ssdky")
+region = Rect2(395, 390, 55, 32)
+margin = Rect2(51, 111, 80, 111)
+filter_clip = true
+
+[resource]
+script = ExtResource("2_04skv")
+resource_id = "rocha_redonda_musgosa_grande"
+display_name = "Rocha Redonda Musgosa (grande)"
+max_hp = 6
+damaged_below_fraction = 0.67
+required_tool = 2
+min_tool_power = 1
+reward_table = ExtResource("1_k7xoy")
+texture_healthy = SubResource("AtlasTexture_wiaie")
+texture_damaged = SubResource("AtlasTexture_8pjxt")
+texture_exhausted = SubResource("AtlasTexture_bik0y")
+sprite_offset = Vector2(-77, -141)
+exhaust_effect = 2
+chip_colors = PackedColorArray(0.603922, 0.545098, 0.537255, 1, 0.184314, 0.180392, 0.188235, 1, 0.596078, 0.533333, 0.52549, 1)
+hit_fx = "spark"
+exhausted_collision_size = Vector2(0, 0)
+select_rect = Rect2(-77, -141, 135, 144)
+footprint_rect = Rect2(-58, -38, 96, 40)
+category = 1
+size_class = 3
+material_label = "Pedra"
+canopy_fade = true
+placeholder = false
+stage_textures = Array[Texture2D]([SubResource("AtlasTexture_wiaie"), SubResource("AtlasTexture_8pjxt"), SubResource("AtlasTexture_mmewg"), SubResource("AtlasTexture_ayyne")])
+stage_footprints = Array[Rect2]([Rect2(-58, -38, 96, 40), Rect2(-32, -29, 62, 31), Rect2(-23, -24, 52, 26), Rect2(-16, -14, 48, 16)])
+stage_select_rects = Array[Rect2]([Rect2(-77, -141, 135, 144), Rect2(-44, -108, 86, 111), Rect2(-33, -90, 73, 93), Rect2(-26, -56, 68, 59)])
+respawn_enabled = false
+respawn_seconds = 300.0

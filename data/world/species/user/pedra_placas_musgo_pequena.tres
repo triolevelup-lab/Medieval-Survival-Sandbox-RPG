@@ -1,0 +1,53 @@
+[gd_resource type="Resource" load_steps=7 format=3]
+
+[ext_resource type="Resource" path="res://data/world/loot/stone_1.tres" id="1_ttiq0"]
+[ext_resource type="Script" path="res://scripts/data/resource_node_data.gd" id="2_2ytbo"]
+[ext_resource type="Texture2D" path="res://assets/world/user_stone/rochas_cinzentas_b.png" id="3_44ncj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3esm0"]
+atlas = ExtResource("3_44ncj")
+region = Rect2(1845, 169, 65, 78)
+margin = Rect2(0, 0, 31, 0)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3tyvv"]
+atlas = ExtResource("3_44ncj")
+region = Rect2(494, 288, 86, 68)
+margin = Rect2(10, 10, 10, 10)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0edo8"]
+atlas = ExtResource("3_44ncj")
+region = Rect2(1747, 288, 43, 35)
+margin = Rect2(17, 43, 53, 43)
+filter_clip = true
+
+[resource]
+script = ExtResource("2_2ytbo")
+resource_id = "pedra_placas_musgo_pequena"
+display_name = "Pedra de Placas com Musgo (pequena)"
+max_hp = 2
+damaged_below_fraction = 0.67
+required_tool = 2
+min_tool_power = 1
+reward_table = ExtResource("1_ttiq0")
+texture_healthy = SubResource("AtlasTexture_3esm0")
+texture_damaged = SubResource("AtlasTexture_3tyvv")
+texture_exhausted = SubResource("AtlasTexture_0edo8")
+sprite_offset = Vector2(-36, -76)
+exhaust_effect = 2
+chip_colors = PackedColorArray(0.317647, 0.298039, 0.301961, 1, 0.360784, 0.333333, 0.337255, 1, 0.278431, 0.25098, 0.262745, 1)
+hit_fx = "spark"
+exhausted_collision_size = Vector2(0, 0)
+select_rect = Rect2(-36, -76, 65, 79)
+footprint_rect = Rect2(-27, -20, 46, 22)
+category = 1
+size_class = 0
+material_label = "Pedra"
+canopy_fade = false
+placeholder = false
+stage_textures = Array[Texture2D]([SubResource("AtlasTexture_3esm0"), SubResource("AtlasTexture_3tyvv")])
+stage_footprints = Array[Rect2]([Rect2(-27, -20, 46, 22), Rect2(-14, -17, 62, 19)])
+stage_select_rects = Array[Rect2]([Rect2(-36, -76, 65, 79), Rect2(-26, -66, 86, 69)])
+respawn_enabled = false
+respawn_seconds = 300.0

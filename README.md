@@ -1,4 +1,41 @@
-# Medieval MMORPG 2D — Protótipo 0.8.0
+# Medieval MMORPG 2D — Protótipo 0.9.0
+**Complete World Redesign.** O mapa de teste da 0.7.1 saiu do jogo. O mundo agora é um mapa novo de 1024 × 1024 tiles
+com:
+- geografia nova: norte gelado, montanhas, pinheiral, cordilheira do leste, planalto rochoso, floresta do oeste,
+  planícies, bosque colorido, costa tropical e terras secas;
+- rio com afluentes, 6 lagos, 8 vaus e clareiras;
+- as 3 cavernas, com entradas novas.
+
+O jogador começa no **Local do Acidente**, numa clareira da floresta ao lado de um avião grande caído. A arte do avião
+é **provisória**.
+
+As **suas 7 imagens** viraram 45 espécies de árvore (inteira → com corte → sem folhas → caindo → toco) e 40 tipos de
+pedra que diminuem a cada golpe. Elas foram acrescentadas aos biomas junto das árvores e rochas da 0.8.0.
+
+Detalhes:
+- `CHANGELOG_090.md`;
+- relatório: `docs/090_RELATORIO.md`;
+- auditoria e plano: `docs/090_AUDITORIA_E_PLANO.md`;
+- assets integrados e pendentes: `docs/090_ASSETS_PENDENTES.md`. **Os terrenos ainda não foram enviados.**
+
+**Executado na Godot 4.3** (testes automáticos, ferramentas e capturas de tela num computador Linux). **Não testado
+no Android nem no editor:** o roteiro para o celular está no relatório, item 14.
+
+Para importar: importe o `project.godot` no Godot Android (4.3+), como nas versões anteriores. Na primeira abertura a
+Godot importa as imagens novas, o que pode levar mais tempo. O nome interno é o mesmo (mesma pasta de save).
+
+O personagem continua igual: inventário, XP, nível, vida e equipamentos.
+
+O save do mundo passa para a versão 4 sozinho, **uma vez**:
+- guarda antes uma cópia (`world_save_v3_pre090_backup.json`, ou `v2` vindo da 0.7.1);
+- arquiva o que era do mapa antigo (construções e árvores/pedras mexidas) em `user://world/demo_world/_pre090/`;
+- leva o jogador ao Local do Acidente.
+
+O progresso dentro das cavernas continua. **Depois disso, não abra o mesmo save com a 0.8.0.**
+
+---
+
+# Medieval MMORPG 2D — Protótipo 0.8.0 (o sistema de mundo continua; a geografia foi substituída na 0.9.0)
 **World & Environment System.** Mundo grande planejado (as "Terras de Valdora", 384 × 384 tiles), com:
 - chunks que carregam e descarregam sozinhos;
 - 10 biomas e 13 terrenos com transições;

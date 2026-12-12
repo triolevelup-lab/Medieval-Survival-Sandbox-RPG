@@ -1,0 +1,78 @@
+[gd_resource type="Resource" load_steps=11 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/world/user_trees/arvores_16_especies.png" id="1_q8ej3"]
+[ext_resource type="Resource" path="res://data/world/loot/wood_5.tres" id="2_ug1rn"]
+[ext_resource type="Script" path="res://scripts/data/resource_node_data.gd" id="3_3sd4l"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eyy0j"]
+atlas = ExtResource("1_q8ej3")
+region = Rect2(273, 402, 123, 75)
+margin = Rect2(43, 61, 43, 61)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y5x2e"]
+atlas = ExtResource("1_q8ej3")
+region = Rect2(1319, 2, 122, 136)
+margin = Rect2(0, 0, 44, 0)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yfrn1"]
+atlas = ExtResource("1_q8ej3")
+region = Rect2(1066, 148, 103, 124)
+margin = Rect2(10, 12, 63, 12)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_but68"]
+atlas = ExtResource("1_q8ej3")
+region = Rect2(82, 281, 90, 119)
+margin = Rect2(24, 17, 76, 17)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2qyhk"]
+atlas = ExtResource("1_q8ej3")
+region = Rect2(1066, 148, 103, 124)
+margin = Rect2(10, 12, 63, 12)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qai6m"]
+atlas = ExtResource("1_q8ej3")
+region = Rect2(919, 402, 73, 40)
+margin = Rect2(19, 96, 93, 96)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kdiee"]
+atlas = ExtResource("1_q8ej3")
+region = Rect2(1319, 2, 122, 136)
+margin = Rect2(0, 0, 44, 0)
+filter_clip = true
+
+[resource]
+script = ExtResource("3_3sd4l")
+resource_id = "arvore_da_selva"
+display_name = "Árvore da Selva"
+max_hp = 5
+damaged_below_fraction = 0.67
+required_tool = 1
+min_tool_power = 1
+reward_table = ExtResource("2_ug1rn")
+texture_healthy = SubResource("AtlasTexture_kdiee")
+texture_damaged = SubResource("AtlasTexture_2qyhk")
+texture_exhausted = SubResource("AtlasTexture_qai6m")
+sprite_offset = Vector2(-55, -134)
+exhaust_effect = 1
+chip_colors = PackedColorArray(0.0901961, 0.14902, 0.0470588, 1, 0.45098, 0.305882, 0.168627, 1, 0.105882, 0.192157, 0.113725, 1, 0.0627451, 0.137255, 0.105882, 1)
+hit_fx = "chop"
+exhausted_collision_size = Vector2(0, 0)
+select_rect = Rect2(-55, -134, 122, 136)
+footprint_rect = Rect2(-14, -7, 28, 8)
+category = 0
+size_class = 2
+material_label = "Madeira da Selva"
+canopy_fade = true
+placeholder = false
+stage_textures = Array[Texture2D]([SubResource("AtlasTexture_y5x2e"), SubResource("AtlasTexture_yfrn1"), SubResource("AtlasTexture_but68")])
+stage_footprints = Array[Rect2]([])
+stage_select_rects = Array[Rect2]([])
+falling_texture = SubResource("AtlasTexture_eyy0j")
+respawn_enabled = false
+respawn_seconds = 300.0

@@ -1,15 +1,21 @@
 #!/usr/bin/env python3
-"""Gera as imagens INICIAIS dos mapas da 0.8.0 (superfície + 3 cavernas) e os arquivos .tres dos mapas.
+"""Gera as imagens dos mapas (superfície + 3 cavernas) e os arquivos .tres dos mapas.
 
-O mundo é PLANEJADO, não aleatório: a posição de cada bioma, lago, rio, estrada, caverna e ponto de interesse
-está escrita abaixo (PLAN). O ruído só deixa as bordas naturais. O resultado é determinístico.
+0.9.0 (Complete World Redesign): a superfície foi planejada DO ZERO, com 1024 x 1024 tiles. Não existe mais nada do
+mapa de teste da 0.7.1 (nem área reservada, nem estradas a partir dele, nem o Vale Inicial). O jogador começa no
+LOCAL DO ACIDENTE: um avião caído no meio da floresta do oeste (marcador LANDMARK + marcador SPAWN).
 
-Depois de gerar, as imagens podem ser editadas à mão em qualquer editor de imagem (1 pixel = 1 tile; use
-exatamente as cores da paleta). ATENÇÃO: rodar este script de novo SOBRESCREVE as imagens e os .tres dos mapas.
-Use --only-preview para só gerar a prévia (em /tmp ou no caminho de --preview).
+O mundo é PLANEJADO, não aleatório: a posição de cada bioma, lago, rio, vau, caverna, clareira e lugar está escrita
+abaixo (PLANO). O ruído só deixa as bordas naturais. O resultado é determinístico (mesma saída a cada execução).
 
-Mudar as imagens depois de lançado muda onde as árvores e pedras geradas aparecem. O que o jogador já cortou
-continua gravado (pelo ID), mas uma árvore cujo lugar deixou de existir simplesmente não aparece mais.
+As cavernas NÃO mudaram por dentro (mesmo tamanho, semente e posição no espaço do jogo): o progresso salvo nelas
+continua valendo. Só as entradas mudaram de lugar na superfície.
+
+Coordenadas: 1 pixel das imagens = 1 tile. Na superfície, tile global = pixel + WORLD_OFFSET (0, 128): a faixa
+y < 128 do espaço do jogo fica para as cavernas (x 800-1088, y 0-72), que já estavam lá.
+
+Depois de gerar, as imagens podem ser editadas à mão (use exatamente as cores da paleta). ATENÇÃO: rodar este
+script de novo SOBRESCREVE as imagens e os .tres dos mapas.
 
 Uso:  python3 tools/world_authoring/generate_world.py [--preview caminho.png] [--only-preview]
 """
@@ -47,9 +53,10 @@ BIOME = {
     "pine_forest": (61, 107, 90),
     "cold": (221, 232, 240),
     "dry": (208, 160, 96),
-    "starting_valley": (154, 205, 50),
     "cave": (92, 74, 58),
     "mountains": (122, 112, 104),
+    "rocky_highlands": (150, 140, 120),
+    "colorful_grove": (186, 104, 200),
 }
 T_IDS = list(TERRAIN.keys())
 B_IDS = list(BIOME.keys())
@@ -63,74 +70,109 @@ def bid(name):
     return B_IDS.index(name)
 
 
-# ------------------------------------------------------------------ plano da superfície
-SIZE = 384
-LEGACY = (40, 28)                 # mapa da 0.7.1 (tiles)
-ORIGIN = (172, 178)               # pixel da imagem onde fica o tile (0,0) do mapa antigo
-SEED = 8080
+# ------------------------------------------------------------------ PLANO da superfície (pixels = tiles locais)
+SIZE = 1024
+WORLD_OFFSET = (0, 128)
+SEED = 9090
 
-# Centros de bioma (pixel da imagem). Peso maior = o bioma "puxa" mais área.
+# Centros dos biomas: (bioma, x, y, peso). Peso maior = região maior. As bordas são deformadas pelo ruído.
 BIOME_CENTERS = [
-    ("plains", 250, 236, 1.00), ("plains", 168, 258, 1.00), ("plains", 236, 160, 0.85),
-    ("temperate_forest", 104, 186, 1.05), ("temperate_forest", 132, 126, 1.00), ("temperate_forest", 214, 112, 0.80),
-    ("dense_forest", 262, 92, 1.05), ("dense_forest", 214, 60, 0.70),
-    ("pine_forest", 150, 62, 1.00), ("pine_forest", 78, 98, 1.00),
-    ("cold", 186, 14, 1.10), ("cold", 70, 30, 1.00), ("cold", 300, 22, 0.90),
-    ("mountains", 326, 92, 1.10), ("mountains", 344, 172, 1.00),
-    ("dry", 74, 296, 1.10), ("dry", 126, 336, 1.00),
-    ("tropical_forest", 300, 312, 1.10), ("tropical_forest", 240, 344, 0.95),
+    # norte gelado
+    ("cold", 170, 80, 1.25), ("cold", 470, 60, 1.35), ("cold", 790, 80, 1.2),
+    # montanhas do norte e a cordilheira do leste (norte -> sul)
+    ("mountains", 360, 175, 0.9), ("mountains", 640, 185, 1.0), ("mountains", 905, 250, 1.0),
+    ("mountains", 880, 420, 1.0), ("mountains", 905, 600, 0.95), ("mountains", 860, 760, 0.8),
+    # pinheirais abaixo do frio
+    ("pine_forest", 120, 250, 1.15), ("pine_forest", 300, 285, 1.0), ("pine_forest", 520, 300, 1.05),
+    ("pine_forest", 745, 260, 0.9),
+    # planalto rochoso entre as planícies e a cordilheira
+    ("rocky_highlands", 715, 380, 0.85), ("rocky_highlands", 560, 175, 0.55),
+    # grande floresta temperada do oeste, com miolo de floresta muito densa (o avião caiu nela)
+    ("temperate_forest", 95, 430, 1.0), ("temperate_forest", 165, 590, 1.0), ("temperate_forest", 360, 395, 0.85),
+    ("temperate_forest", 330, 650, 0.95), ("temperate_forest", 610, 640, 0.75),
+    ("dense_forest", 240, 470, 1.0), ("dense_forest", 80, 560, 0.7), ("dense_forest", 425, 560, 0.8),
+    # planícies do centro
+    ("plains", 470, 420, 1.1), ("plains", 560, 520, 1.0), ("plains", 690, 500, 0.85), ("plains", 470, 730, 0.95),
+    # bosque colorido (árvores de copa colorida): destino de exploração longe do início
+    ("colorful_grove", 625, 715, 0.42),
+    # região seca do sudeste
+    ("dry", 760, 830, 1.25), ("dry", 925, 905, 0.95), ("dry", 610, 880, 0.85),
+    # litoral tropical do sudoeste
+    ("tropical_forest", 150, 830, 1.15), ("tropical_forest", 330, 905, 1.0), ("tropical_forest", 60, 720, 0.75),
 ]
 
-# Lagos: (id, cx, cy, raio x, raio y)
-LAKES = [("lago_oeste", 84, 204, 13, 10), ("lago_sul", 214, 290, 11, 8), ("lago_montanha", 318, 122, 12, 9)]
-
-# Rios: lista de pontos (pixel). Largura: fundo 2 px no meio, raso dos lados.
+# Lagos: (id, nome, x, y, raio x, raio y)
+LAKES = [
+    ("lago_do_norte", "Lago do Norte", 600, 235, 16, 10),
+    ("lago_azul", "Lago Azul", 318, 300, 13, 9),
+    ("lago_da_clareira", "Lago da Clareira", 330, 545, 10, 7),
+    ("lago_grande", "Lago Grande", 655, 565, 24, 15),
+    ("lago_congelado", "Lago Congelado", 205, 120, 12, 8),
+    ("oasis", "Oásis", 800, 865, 8, 6),
+]
+# Rios: lista de pontos (pixel). Fundo no meio (2-3 tiles), raso dos lados.
 RIVERS = [
-    [(318, 131), (306, 160), (290, 192), (284, 222), (292, 252), (306, 282), (318, 318), (330, 352), (338, 384)],
-    [(71, 207), (52, 214), (34, 222), (14, 230), (0, 236)],
+    ("rio_grande", [(600, 246), (575, 300), (548, 360), (522, 425), (538, 500), (515, 575), (493, 650), (470, 730),
+                    (440, 815), (412, 900), (398, 1000), (395, 1023)]),
+    ("rio_do_bosque", [(306, 307), (275, 352), (225, 392), (165, 430), (105, 452), (40, 470), (0, 476)]),
+    ("rio_da_cordilheira", [(842, 470), (790, 480), (735, 500), (680, 560)]),
+    ("rio_do_lago", [(632, 565), (585, 545), (538, 512)]),
 ]
-# Vaus (trechos rasos onde dá para atravessar o rio a pé): (id, x, y)
-FORDS = [("vau_leste", 285, 214), ("vau_sul", 306, 283), ("vau_oeste", 50, 215)]
-
-# Estradas (2 tiles de largura, mesmo formato da estrada do mapa antigo).
-LY = ORIGIN[1] + 15   # linha da estrada do mapa antigo
-ROADS = [
-    [(ORIGIN[0] + LEGACY[0], LY), (236, LY), (262, 204), (285, 214), (300, 200), (318, 182), (330, 170)],
-    [(ORIGIN[0] - 1, LY), (150, LY), (132, 182), (118, 164), (112, 152)],
-    [(150, LY), (140, 226), (118, 262), (100, 292)],
+# Vaus: trechos rasos onde dá para atravessar a pé: (id, x, y)
+FORDS = [
+    ("vau_norte", 575, 300), ("vau_do_meio", 530, 465), ("vau_do_sul", 492, 655), ("vau_da_costa", 438, 822),
+    ("vau_do_bosque", 228, 390), ("vau_oeste", 106, 452), ("vau_da_cordilheira", 760, 489), ("vau_do_lago", 585, 545),
 ]
 
-# Cavernas: entrada na superfície (pixel) e o mapa de destino.
+# Local do acidente (o avião). O marcador LANDMARK fica no canto de cima/esquerda da área do avião.
+CRASH_ORIGIN = (239, 461)          # tile local
+CRASH_SIZE = (22, 12)              # área do avião em tiles (704 x 384 px)
+CRASH_SPAWN = (247, 473)           # onde o jogador nasce: na clareira, ao sul do avião, fora de qualquer colisão
+CRASH_CLEARING = (250, 468, 21, 15)   # centro e raios da clareira aberta pela queda
+CRASH_FURROW = [(318, 447), (292, 455), (268, 462)]   # rastro de terra revirada (o avião veio do leste)
+
+# Cavernas: os mapas por dentro NÃO mudam (mesmo tamanho, semente e deslocamento); só a entrada na superfície.
 CAVES = [
-    {"id": "cave_small", "name": "Gruta do Bosque", "entrance": (112, 150), "rock": "rock_wall",
+    {"id": "cave_small", "name": "Gruta do Bosque", "entrance": (322, 409), "rock": "rock_wall",
      "size": (40, 32), "offset": (800, 0), "seed": 101, "ambient": (0.62, 0.58, 0.66)},
-    {"id": "cave_medium", "name": "Caverna da Montanha", "entrance": (334, 166), "rock": "rock_wall",
+    {"id": "cave_medium", "name": "Caverna da Montanha", "entrance": (842, 402), "rock": "rock_wall",
      "size": (64, 48), "offset": (896, 0), "seed": 202, "ambient": (0.55, 0.52, 0.62)},
-    {"id": "cave_large", "name": "Cavernas Profundas", "entrance": (100, 300), "rock": "rock_wall",
+    {"id": "cave_large", "name": "Cavernas Profundas", "entrance": (412, 168), "rock": "rock_wall",
      "size": (96, 72), "offset": (992, 0), "seed": 303, "ambient": (0.48, 0.46, 0.58)},
 ]
 
-POIS = [
-    ("lago_oeste", "Lago do Oeste", "lake", (84, 204)),
-    ("lago_sul", "Lago do Sul", "lake", (214, 290)),
-    ("lago_montanha", "Lago da Montanha", "lake", (318, 122)),
-    ("mirante_norte", "Mirante do Norte", "lookout", (186, 40)),
-    ("praia_tropical", "Praia Tropical", "beach", (292, 352)),
-    ("clareira_seca", "Clareira Seca", "clearing", (70, 320)),
-    ("bosque_denso", "Coração da Floresta", "forest", (262, 92)),
-]
+# Onde os slimes nascem (0.7: 4 slimes). Na floresta, longe o bastante do avião para o começo ser calmo.
+ENEMY_SPAWNS = [(292, 508), (196, 438), (300, 424), (186, 520)]
 
+# Lugares (pontos de interesse): (id, nome, tipo, (x, y))
+POIS = [
+    ("local_do_acidente", "Local do Acidente", "crash", (250, 468)),
+    ("coracao_da_floresta", "Coração da Floresta", "forest", (425, 560)),
+    ("clareira_antiga", "Clareira Antiga", "clearing", (118, 560)),
+    ("mirante_da_cordilheira", "Mirante da Cordilheira", "lookout", (868, 590)),
+    ("pico_gelado", "Pico Gelado", "lookout", (480, 52)),
+    ("planalto_rochoso", "Planalto Rochoso", "rocks", (712, 372)),
+    ("bosque_colorido", "Bosque Colorido", "forest", (625, 715)),
+    ("praia_do_sul", "Praia do Sul", "beach", (300, 978)),
+    ("desfiladeiro_seco", "Desfiladeiro Seco", "rocks", (905, 885)),
+]
+# Clareiras naturais com nome (além das espalhadas pelo ruído): (x, y, raio)
+NAMED_CLEARINGS = [(118, 560, 9), (425, 560, 6), (625, 715, 5), (160, 300, 7), (380, 690, 8)]
+
+# Regiões com nome (aparecem no painel de depuração). A primeira que contém o tile vence.
 REGIONS = [
-    # (id, nome, x0, y0, x1, y1) em pixels da imagem (convertidos para tiles locais no .tres)
-    ("vale_inicial", "Vale Inicial", ORIGIN[0] - 24, ORIGIN[1] - 22, ORIGIN[0] + LEGACY[0] + 24, ORIGIN[1] + LEGACY[1] + 22),
-    ("terras_geladas", "Terras Geladas", 0, 0, 384, 46),
-    ("pinheiral", "Pinheiral do Norte", 40, 46, 200, 100),
-    ("floresta_densa", "Floresta Densa", 200, 46, 296, 140),
-    ("montanhas", "Montanhas do Leste", 296, 46, 384, 220),
-    ("bosque_oeste", "Bosque do Oeste", 0, 100, 150, 250),
-    ("terras_secas", "Terras Secas", 0, 250, 170, 384),
-    ("costa_tropical", "Costa Tropical", 230, 270, 384, 384),
-    ("planicies", "Planícies", 150, 140, 384, 384),
+    ("local_do_acidente", "Local do Acidente", 222, 446, 282, 492),
+    ("terras_geladas", "Terras Geladas", 0, 0, 1024, 150),
+    ("montanhas_do_norte", "Montanhas do Norte", 300, 140, 700, 230),
+    ("cordilheira_leste", "Cordilheira do Leste", 820, 150, 1024, 800),
+    ("pinheiral", "Pinheiral do Norte", 0, 150, 820, 340),
+    ("planalto_rochoso", "Planalto Rochoso", 640, 330, 820, 440),
+    ("bosque_colorido", "Bosque Colorido", 585, 680, 665, 750),
+    ("floresta_do_oeste", "Floresta do Oeste", 0, 340, 400, 700),
+    ("planicies_centrais", "Planícies Centrais", 400, 340, 820, 680),
+    ("costa_tropical", "Costa Tropical", 0, 700, 380, 1024),
+    ("terras_secas", "Terras Secas", 560, 760, 1024, 1024),
+    ("vale_do_rio", "Vale do Rio", 380, 680, 560, 1024),
 ]
 
 
@@ -216,24 +258,30 @@ def polyline_points(points, wiggle_seed=None, wiggle=0.0, step=0.5):
 
 # ------------------------------------------------------------------ superfície
 
+def ellipse_field(xs, ys, cx, cy, rx, ry):
+    return ((xs - cx) / float(rx)) ** 2 + ((ys - cy) / float(ry)) ** 2
+
+
 def build_overworld():
     shape = (SIZE, SIZE)
     ys, xs = np.mgrid[0:SIZE, 0:SIZE]
-    n_coast = fbm(shape, SEED + 1)
-    n_warp_x = fbm(shape, SEED + 2)
-    n_warp_y = fbm(shape, SEED + 3)
-    n_detail = fbm(shape, SEED + 4, ((16, 1.0), (32, 0.5), (64, 0.25)))
-    n_ridge = fbm(shape, SEED + 5, ((10, 1.0), (20, 0.6), (40, 0.3)))
-    density = fbm(shape, SEED + 6, ((8, 1.0), (16, 0.6), (32, 0.3)))
+    n_coast = fbm(shape, SEED + 1, ((5, 1.0), (10, 0.5), (20, 0.25), (40, 0.12)))
+    n_warp_x = fbm(shape, SEED + 2, ((10, 1.0), (20, 0.5), (40, 0.25), (80, 0.12)))
+    n_warp_y = fbm(shape, SEED + 3, ((10, 1.0), (20, 0.5), (40, 0.25), (80, 0.12)))
+    n_detail = fbm(shape, SEED + 4, ((40, 1.0), (80, 0.5), (160, 0.25)))
+    n_ridge = fbm(shape, SEED + 5, ((26, 1.0), (52, 0.6), (104, 0.3)))
+    n_dens = fbm(shape, SEED + 6, ((20, 1.0), (40, 0.6), (80, 0.3)))
+    nd = n_detail
 
-    # ilha: raio com borda ruidosa
-    cx = cy = SIZE / 2
-    d = np.hypot(xs - cx, ys - cy) / (SIZE * 0.47)
-    land = d + (n_coast - 0.5) * 0.34 < 1.0
+    # continente: "quadrado arredondado" com litoral ruidoso (o mar cerca tudo; fora da imagem também é mar)
+    dx = np.abs(xs - SIZE / 2) / (SIZE * 0.485)
+    dy = np.abs(ys - SIZE / 2) / (SIZE * 0.485)
+    d = (dx ** 5 + dy ** 5) ** 0.2
+    land = d + (n_coast - 0.5) * 0.24 < 1.0
 
     # biomas por centros planejados, com bordas deformadas pelo ruído
-    wx = xs + (n_warp_x - 0.5) * 70
-    wy = ys + (n_warp_y - 0.5) * 70
+    wx = xs + (n_warp_x - 0.5) * 150
+    wy = ys + (n_warp_y - 0.5) * 150
     best = np.full(shape, 1e9)
     biome = np.zeros(shape, dtype=np.int32)
     for name, bx, by, weight in BIOME_CENTERS:
@@ -241,110 +289,132 @@ def build_overworld():
         closer = dist < best
         best[closer] = dist[closer]
         biome[closer] = bid(name)
-    # vale inicial em volta do mapa antigo
-    lx0, ly0 = ORIGIN
-    lcx, lcy = lx0 + LEGACY[0] / 2, ly0 + LEGACY[1] / 2
-    valley = (((xs - lcx) / 40.0) ** 2 + ((ys - lcy) / 34.0) ** 2 + (n_warp_x - 0.5) * 0.5) < 1.0
-    biome[valley] = bid("starting_valley")
-
-    # terreno por bioma
-    ter = np.full(shape, tid("grass"), dtype=np.int32)
     b = biome
-    nd = n_detail
+
+    # terreno por bioma ("altura" da linha de neve varia com o ruído, para não virar uma linha reta)
+    ter = np.full(shape, tid("grass"), dtype=np.int32)
+    snow_line = ys + (n_warp_x - 0.5) * 110 + (nd - 0.5) * 40
 
     def put(mask, name):
         ter[mask] = tid(name)
 
     put((b == bid("temperate_forest")) & (nd > 0.58), "dark_grass")
     put(b == bid("dense_forest"), "dark_grass")
-    put((b == bid("dense_forest")) & (nd < 0.34), "grass")
+    put((b == bid("dense_forest")) & (nd < 0.32), "grass")
+    put(b == bid("colorful_grove"), "dark_grass")
+    put((b == bid("colorful_grove")) & (nd < 0.42), "grass")
     put(b == bid("pine_forest"), "dark_grass")
     put((b == bid("pine_forest")) & (nd < 0.30), "grass")
-    put((b == bid("pine_forest")) & (ys < 70) & (nd > 0.55), "snow")
+    put((b == bid("pine_forest")) & (snow_line < 250) & (nd > 0.56), "snow")
     put(b == bid("cold"), "snow")
-    put((b == bid("cold")) & (nd > 0.66), "stone_ground")
+    put((b == bid("cold")) & (nd > 0.68), "stone_ground")
     put(b == bid("mountains"), "stone_ground")
-    put((b == bid("mountains")) & (nd < 0.30), "grass")
-    put((b == bid("mountains")) & (n_ridge > 0.60), "rock_wall")
+    put((b == bid("mountains")) & (nd < 0.30) & (snow_line >= 250), "grass")
+    put((b == bid("mountains")) & (nd < 0.34) & (snow_line < 250), "snow")
+    put((b == bid("mountains")) & (n_ridge > 0.62), "rock_wall")
+    put(b == bid("rocky_highlands"), "stone_ground")
+    put((b == bid("rocky_highlands")) & (nd < 0.40), "grass")
+    put((b == bid("rocky_highlands")) & (nd > 0.72), "dirt")
+    put((b == bid("rocky_highlands")) & (n_ridge > 0.70), "rock_wall")
     put(b == bid("dry"), "dry_dirt")
     put((b == bid("dry")) & (nd > 0.64), "sand")
-    put((b == bid("dry")) & (nd < 0.28), "grass")
+    put((b == bid("dry")) & (nd < 0.26), "dirt")
+    put((b == bid("dry")) & (n_ridge > 0.66), "stone_ground")
+    put((b == bid("dry")) & (n_ridge > 0.75), "rock_wall")
     put((b == bid("plains")) & (nd > 0.74), "dirt")
     put((b == bid("tropical_forest")) & (nd > 0.55), "dark_grass")
 
     # mar, praias e água rasa
     sea = ~land
     dist_sea = distance_to(sea, 8)
-    beach_w = np.where((b == bid("tropical_forest")) | (b == bid("dry")), 5, 3)
+    beach_w = np.where((b == bid("tropical_forest")) | (b == bid("dry")), 6, 3)
     put(land & (dist_sea <= beach_w) & (ter != tid("rock_wall")), "sand")
     put(land & (dist_sea <= beach_w) & (b == bid("cold")), "snow")
+    put(land & (dist_sea <= 2) & (ter == tid("rock_wall")), "stone_ground")
     dist_land = distance_to(land, 4)
     ter[sea] = tid("deep_water")
     ter[sea & (dist_land <= 3)] = tid("shallow_water")
 
     # lagos
-    for lid, lx, ly, rx, ry in LAKES:
-        lake_noise = (n_detail - 0.5) * 0.5
-        inner = ((xs - lx) / rx) ** 2 + ((ys - ly) / ry) ** 2 + lake_noise < 1.0
-        outer = ((xs - lx) / (rx + 2.5)) ** 2 + ((ys - ly) / (ry + 2.5)) ** 2 + lake_noise < 1.0
+    for lid, _, lx, ly, rx, ry in LAKES:
+        lake_noise = (nd - 0.5) * 0.5
+        inner = ellipse_field(xs, ys, lx, ly, rx, ry) + lake_noise < 1.0
+        outer = ellipse_field(xs, ys, lx, ly, rx + 2.5, ry + 2.5) + lake_noise < 1.0
         ter[outer & land] = tid("shallow_water")
         ter[inner & land] = tid("deep_water")
         shore = dilate(outer, 1) & ~outer & land & (ter != tid("rock_wall"))
-        ter[shore & (b != bid("cold"))] = tid("sand") if lid == "lago_sul" else ter[shore & (b != bid("cold"))]
+        if lid in ("lago_grande", "oasis"):
+            ter[shore] = tid("sand")
+        elif lid == "lago_congelado":
+            ter[shore] = tid("snow")
 
-    # rios
-    for i, pts in enumerate(RIVERS):
-        path = polyline_points(pts, wiggle_seed=SEED + 30 + i, wiggle=4.0)
+    # rios (fundo no meio, raso dos lados); o rio grande é mais largo
+    for i, (rid, pts) in enumerate(RIVERS):
+        deep_r, shallow_r = (2.0, 3.8) if rid == "rio_grande" else (1.3, 3.0)
+        path = polyline_points(pts, wiggle_seed=SEED + 30 + i, wiggle=7.0)
         for (px, py) in path:
-            stamp_disk(ter, px, py, 2.6, tid("shallow_water"), only=lambda v: v != tid("deep_water"))
+            stamp_disk(ter, px, py, shallow_r, tid("shallow_water"), only=lambda v: v != tid("deep_water"))
         for (px, py) in path:
-            stamp_disk(ter, px, py, 1.2, tid("deep_water"))
+            stamp_disk(ter, px, py, deep_r, tid("deep_water"))
     for _, fx, fy in FORDS:
-        stamp_disk(ter, fx, fy, 3.2, tid("shallow_water"), only=lambda v: v == tid("deep_water"))
-
-    # estradas (não passam por água: nos vaus a estrada é interrompida pela água rasa).
-    # A arte da estrada (a do mapa antigo) tem bordas de GRAMA: só serve sobre grama. Fora da grama (pedra,
-    # paredão, areia, neve...) a estrada vira TRILHA de terra (terreno "dirt", com transição certa para qualquer chão).
-    road = np.zeros(shape, bool)
-    grassy = (tid("grass"), tid("dark_grass"), tid("path"))
-    for i, pts in enumerate(ROADS):
-        path = polyline_points(pts, wiggle_seed=SEED + 50 + i, wiggle=1.5)
-        for (px, py) in path:
-            for ox in (0, 1):
-                for oy in (0, 1):
-                    x, y = int(px) + ox, int(py) + oy
-                    if 0 <= x < SIZE and 0 <= y < SIZE and ter[y, x] not in (tid("deep_water"), tid("shallow_water")):
-                        ter[y, x] = tid("path") if ter[y, x] in grassy else tid("dirt")
-                        road[y, x] = True
+        stamp_disk(ter, fx, fy, 4.2, tid("shallow_water"), only=lambda v: v == tid("deep_water"))
 
     # cavernas: um morro de pedra atrás de cada entrada (a entrada fica no pé do morro, virada para o sul)
     for cave in CAVES:
         ex, ey = cave["entrance"]
-        rock = np.zeros(shape, bool)
-        rock |= (((xs - ex) / 6.5) ** 2 + ((ys - (ey - 4)) / 4.5) ** 2 + (n_detail - 0.5) * 0.6) < 1.0
-        ter[rock & ~road] = tid(cave["rock"])
-        for y in range(ey - 1, ey + 3):
-            for x in range(ex - 2, ex + 3):
+        rock = ellipse_field(xs, ys, ex, ey - 5, 8.5, 5.5) + (nd - 0.5) * 0.6 < 1.0
+        ter[rock] = tid(cave["rock"])
+        for y in range(ey - 1, ey + 4):
+            for x in range(ex - 3, ex + 4):
                 if ter[y, x] in (tid("rock_wall"), tid("deep_water"), tid("shallow_water")):
-                    ter[y, x] = tid("stone_ground") if b[y, x] in (bid("mountains"), bid("cold")) else tid("dirt")
+                    ter[y, x] = tid("stone_ground") if b[y, x] in (bid("mountains"), bid("cold"), bid("rocky_highlands")) else tid("dirt")
         ter[ey - 1, ex] = tid(cave["rock"])
 
-    # mapa antigo: tudo grama (o mapa antigo é desenhado por cima) + 2 tiles de folga em volta
-    ter[ly0 - 2:ly0 + LEGACY[1] + 2, lx0 - 2:lx0 + LEGACY[0] + 2] = np.where(
-        ter[ly0 - 2:ly0 + LEGACY[1] + 2, lx0 - 2:lx0 + LEGACY[0] + 2] == tid("path"), tid("path"), tid("grass"))
-    ter[ly0:ly0 + LEGACY[1], lx0:lx0 + LEGACY[0]] = tid("grass")
+    # ---- local do acidente: clareira aberta pela queda, terra revirada e chão queimado sob o avião
+    ccx, ccy, crx, cry = CRASH_CLEARING
+    clear_r = ellipse_field(xs, ys, ccx, ccy, crx, cry) + (nd - 0.5) * 0.35
+    in_clear = clear_r < 1.0
+    ter[in_clear] = np.where(nd[in_clear] > 0.63, tid("dirt"), tid("grass"))
+    ox, oy = CRASH_ORIGIN
+    pw, ph = CRASH_SIZE
+    scorch = ellipse_field(xs, ys, ox + pw / 2, oy + ph / 2 + 1, pw / 2 + 1, ph / 2 + 1) + (nd - 0.5) * 0.6 < 1.0
+    ter[scorch] = np.where(nd[scorch] > 0.47, tid("dry_dirt"), tid("dirt"))
+    furrow = np.zeros(shape, bool)
+    for (px, py) in polyline_points(CRASH_FURROW, wiggle_seed=SEED + 70, wiggle=1.0):
+        stamp_disk(ter, px, py, 2.2, tid("dirt"))
+        for yy in range(int(py) - 3, int(py) + 4):
+            for xx in range(int(px) - 3, int(px) + 4):
+                furrow[yy, xx] = True
+    sx, sy = CRASH_SPAWN
+    ter[sy - 2:sy + 3, sx - 3:sx + 4] = tid("grass")
 
-    # densidade de vegetação: clareiras em volta das estradas, da água e dos marcadores
-    dens = 0.35 + density * 0.9
-    road_mask = road | (ter == tid("path"))
+    # ---- densidade da vegetação (0 = nada nasce)
+    dens = 0.30 + n_dens * 0.95
+    dens[b == bid("dense_forest")] *= 1.15
+    dens[b == bid("plains")] *= 0.8
     water_mask = (ter == tid("deep_water")) | (ter == tid("shallow_water"))
-    dens[distance_to(road_mask, 3) <= 2] *= 0.15
     dens[distance_to(water_mask, 2) <= 1] *= 0.4
+    # clareiras naturais nas florestas (espalhadas) + as clareiras com nome
+    rng = np.random.RandomState(SEED + 40)
+    forest = (b == bid("temperate_forest")) | (b == bid("dense_forest")) | (b == bid("pine_forest")) | \
+             (b == bid("tropical_forest")) | (b == bid("colorful_grove"))
+    clearings = list(NAMED_CLEARINGS)
+    for _ in range(220):
+        x, y = int(rng.randint(20, SIZE - 20)), int(rng.randint(20, SIZE - 20))
+        if forest[y, x] and math.hypot(x - ccx, y - ccy) > 45:
+            clearings.append((x, y, 3 + rng.rand() * 7))
+    for (x, y, r) in clearings:
+        x0, x1, y0, y1 = max(0, int(x - r * 1.6)), min(SIZE, int(x + r * 1.6) + 1), max(0, int(y - r * 1.6)), min(SIZE, int(y + r * 1.6) + 1)
+        rr = np.hypot(xs[y0:y1, x0:x1] - x, ys[y0:y1, x0:x1] - y) / r + (nd[y0:y1, x0:x1] - 0.5) * 0.5
+        dens[y0:y1, x0:x1] *= np.clip((rr - 0.7) / 0.6, 0.0, 1.0)
+    # em volta da clareira do acidente a floresta fica MAIS fechada; dentro, nada nasce
+    ring = (clear_r >= 1.05) & (clear_r < 2.4)
+    dens[ring] = np.minimum(1.0, dens[ring] * 1.35 + 0.1)
+    dens *= np.clip((clear_r - 0.85) / 0.5, 0.0, 1.0)
     dens = np.clip(dens, 1.0 / 255.0, 1.0)   # 0 fica reservado para "nada nasce aqui"
-    # densidade 0 = nenhum objeto (árvore ou rocha): a estrada/trilha e 1 tile em volta (a trilha de terra não é
-    # reconhecida como estrada pelo terreno, então é a densidade que a mantém livre)
-    dens[distance_to(road_mask, 2) <= 1] = 0.0
-
+    dens[in_clear | scorch | furrow] = 0.0
+    dens[oy - 1:oy + ph + 1, ox - 1:ox + pw + 1] = 0.0
+    dens[sy - 3:sy + 4, sx - 4:sx + 5] = 0.0
     return ter, biome, dens
 
 
@@ -466,13 +536,14 @@ def gd_str(s):
     return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
-def write_map_tres(path, fields, markers, regions, images):
+def write_map_tres(path, fields, markers, regions, images, extra_ext=()):
     lines = []
     ext = [('Script', 'res://scripts/world/data/map_definition.gd', '1_map'),
            ('Script', 'res://scripts/world/data/world_marker.gd', '2_marker'),
            ('Script', 'res://scripts/world/data/world_region.gd', '3_region')]
     for key, img_path in images.items():
         ext.append(('Image', img_path, 'img_' + key))
+    ext.extend(extra_ext)
     load_steps = len(ext) + len(markers) + len(regions) + 1
     lines.append('[gd_resource type="Resource" load_steps=%d format=3]\n' % load_steps)
     for typ, p, i in ext:
@@ -517,44 +588,59 @@ def marker(mid, name, kind, tile, target_map="", target_marker="", poi="", clear
 KIND_POI, KIND_ENTRANCE, KIND_EXIT, KIND_SPAWN = 0, 1, 2, 3
 
 
+def marker(mid, name, kind, tile, target_map="", target_marker="", poi="", clear=2, landmark=None):
+    m = {"marker_id": gd_str(mid), "display_name": gd_str(name), "kind": str(kind),
+         "tile": "Vector2i(%d, %d)" % tile, "target_map_id": gd_str(target_map),
+         "target_marker_id": gd_str(target_marker), "poi_type": gd_str(poi), "clear_radius_tiles": str(clear)}
+    if landmark:
+        m["landmark"] = 'ExtResource("%s")' % landmark
+    return m
+
+
+KIND_POI, KIND_ENTRANCE, KIND_EXIT, KIND_SPAWN, KIND_ENEMY, KIND_LANDMARK = 0, 1, 2, 3, 4, 5
+PLANE_TRES = "res://data/world/landmarks/crashed_plane.tres"
+
+
 def write_all(ter, biome, dens, caves):
     ow_dir = os.path.join(MAPS_DIR, "overworld")
     write_png(to_rgb(ter, T_IDS, TERRAIN), os.path.join(ow_dir, "terrain.png"))
     write_png(to_rgb(biome, B_IDS, BIOME), os.path.join(ow_dir, "biome.png"))
     write_png((dens * 255).astype(np.uint8), os.path.join(ow_dir, "density.png"), "L")
-    ox, oy = ORIGIN
-    markers = [marker("spawn", "Início", KIND_SPAWN, (12, 18), clear=0)]
+    markers = [marker("spawn", "Local do Acidente", KIND_SPAWN, CRASH_SPAWN, clear=0),
+               marker("crashed_plane", "Avião caído", KIND_LANDMARK, CRASH_ORIGIN, poi="crash", clear=0,
+                      landmark="lm_plane")]
     for cave in caves:
-        ex, ey = cave["entrance"]
-        markers.append(marker(cave["id"] + "_entrance", cave["name"], KIND_ENTRANCE, (ex - ox, ey - oy),
+        markers.append(marker(cave["id"] + "_entrance", cave["name"], KIND_ENTRANCE, cave["entrance"],
                               cave["id"], "exit", "cave", 3))
-    for pid, name, kind, (px, py) in POIS:
-        markers.append(marker(pid, name, KIND_POI, (px - ox, py - oy), poi=kind, clear=0))
+    for pid, name, kind, pos in POIS:
+        markers.append(marker(pid, name, KIND_POI, pos, poi=kind, clear=0))
+    for lid, name, lx, ly, _, _ in LAKES:
+        markers.append(marker(lid, name, KIND_POI, (lx, ly), poi="lake", clear=0))
     for fid, fx, fy in FORDS:
-        markers.append(marker(fid, "Vau", KIND_POI, (fx - ox, fy - oy), poi="ford", clear=2))
+        markers.append(marker(fid, "Vau", KIND_POI, (fx, fy), poi="ford", clear=2))
+    for i, pos in enumerate(ENEMY_SPAWNS):
+        markers.append(marker("slime_%d" % (i + 1), "Slime", KIND_ENEMY, pos, clear=0))
     regions = []
-    colors = ["Color(1, 0.9, 0.4, 0.25)", "Color(0.85, 0.95, 1, 0.25)", "Color(0.3, 0.6, 0.5, 0.25)",
-              "Color(0.1, 0.4, 0.1, 0.25)", "Color(0.6, 0.55, 0.5, 0.25)", "Color(0.3, 0.7, 0.3, 0.25)",
-              "Color(0.85, 0.65, 0.35, 0.25)", "Color(0.2, 0.75, 0.55, 0.25)", "Color(0.8, 0.9, 0.5, 0.25)"]
-    for (rid, name, x0, y0, x1, y1), col in zip(REGIONS, colors):
+    for i, (rid, name, x0, y0, x1, y1) in enumerate(REGIONS):
+        rng = np.random.RandomState(i + 7)
+        col = "Color(%.2f, %.2f, %.2f, 0.25)" % tuple(0.3 + rng.rand(3) * 0.6)
         regions.append({"region_id": gd_str(rid), "display_name": gd_str(name),
-                        "rect": "Rect2i(%d, %d, %d, %d)" % (x0 - ox, y0 - oy, x1 - x0, y1 - y0), "debug_color": col})
+                        "rect": "Rect2i(%d, %d, %d, %d)" % (x0, y0, x1 - x0, y1 - y0), "debug_color": col})
     write_map_tres(os.path.join(MAPS_DIR, "overworld.tres"), {
         "map_id": gd_str("overworld"), "display_name": gd_str("Terras de Valdora"), "kind": "0",
-        "origin_pixel": "Vector2i(%d, %d)" % ORIGIN, "world_offset": "Vector2i(0, 0)", "map_seed": str(SEED),
+        "origin_pixel": "Vector2i(0, 0)", "world_offset": "Vector2i(%d, %d)" % WORLD_OFFSET, "map_seed": str(SEED),
         "default_biome_id": gd_str("temperate_forest"), "default_terrain_id": gd_str("grass"),
         "outside_terrain_id": gd_str("deep_water"), "ambient_color": "Color(1, 1, 1, 1)",
-        "allows_building": "true", "legacy_rect": "Rect2i(0, 0, %d, %d)" % LEGACY, "spawn_tile": "Vector2i(12, 18)",
+        "allows_building": "true", "spawn_tile": "Vector2i(%d, %d)" % CRASH_SPAWN,
     }, markers, regions, {
         "terrain_image": "res://data/world/maps/overworld/terrain.png",
         "biome_image": "res://data/world/maps/overworld/biome.png",
         "density_image": "res://data/world/maps/overworld/density.png",
-    })
+    }, extra_ext=[("Resource", PLANE_TRES, "lm_plane")])
     for cave in caves:
         cdir = os.path.join(MAPS_DIR, cave["id"])
         write_png(to_rgb(cave["terrain"], T_IDS, TERRAIN), os.path.join(cdir, "terrain.png"))
         ex, ey = cave["exit"]
-        ent_x, ent_y = cave["entrance"]
         cmarkers = [marker("exit", "Saída", KIND_EXIT, (ex, ey), "overworld", cave["id"] + "_entrance", "cave", 3)]
         amb = "Color(%.2f, %.2f, %.2f, 1)" % cave["ambient"]
         write_map_tres(os.path.join(MAPS_DIR, cave["id"] + ".tres"), {
@@ -562,24 +648,30 @@ def write_all(ter, biome, dens, caves):
             "origin_pixel": "Vector2i(0, 0)", "world_offset": "Vector2i(%d, %d)" % cave["offset"],
             "map_seed": str(cave["seed"]), "default_biome_id": gd_str("cave"),
             "default_terrain_id": gd_str("cave_wall"), "outside_terrain_id": gd_str("cave_wall"),
-            "ambient_color": amb, "allows_building": "false", "legacy_rect": "Rect2i(0, 0, 0, 0)",
+            "ambient_color": amb, "allows_building": "false",
             "spawn_tile": "Vector2i(%d, %d)" % (ex, ey - 1),
         }, cmarkers, [], {"terrain_image": "res://data/world/maps/%s/terrain.png" % cave["id"]})
 
 
-def preview(ter, biome, caves, path):
+def preview(ter, biome, caves, path, scale=1):
     ow = to_rgb(ter, T_IDS, TERRAIN).astype(float)
     bi = to_rgb(biome, B_IDS, BIOME).astype(float)
     mix = (ow * 0.8 + bi * 0.2).astype(np.uint8)
-    ox, oy = ORIGIN
-    mix[oy:oy + LEGACY[1], ox] = mix[oy:oy + LEGACY[1], ox + LEGACY[0] - 1] = (255, 0, 0)
-    mix[oy, ox:ox + LEGACY[0]] = mix[oy + LEGACY[1] - 1, ox:ox + LEGACY[0]] = (255, 0, 0)
+    ox, oy = CRASH_ORIGIN
+    pw, ph = CRASH_SIZE
+    mix[oy:oy + ph, ox:ox + pw] = (255, 60, 40)
+    sx, sy = CRASH_SPAWN
+    mix[sy - 1:sy + 2, sx - 1:sx + 2] = (255, 255, 0)
     for cave in caves:
         ex, ey = cave["entrance"]
-        mix[ey - 1:ey + 2, ex - 1:ex + 2] = (255, 0, 255)
-    img = Image.fromarray(mix).resize((SIZE * 2, SIZE * 2), Image.NEAREST)
-    x = SIZE * 2 + 10
-    canvas = Image.new("RGB", (x + 200, SIZE * 2), (40, 40, 40))
+        mix[ey - 2:ey + 3, ex - 2:ex + 3] = (255, 0, 255)
+    for (x, y) in ENEMY_SPAWNS:
+        mix[y - 1:y + 2, x - 1:x + 2] = (255, 128, 0)
+    img = Image.fromarray(mix)
+    if scale != 1:
+        img = img.resize((SIZE * scale, SIZE * scale), Image.NEAREST)
+    x = img.width + 10
+    canvas = Image.new("RGB", (x + 200, max(img.height, 420)), (40, 40, 40))
     canvas.paste(img, (0, 0))
     y = 0
     for cave in caves:
@@ -609,8 +701,9 @@ def main():
         return
     write_all(ter, biome, dens, caves)
     counts = {name: int((ter == i).sum()) for i, name in enumerate(T_IDS)}
-    print("superfície %dx%d tiles; origem do mapa antigo no pixel %s" % (SIZE, SIZE, ORIGIN))
+    print("superfície %dx%d tiles (tile global = pixel + %s)" % (SIZE, SIZE, WORLD_OFFSET))
     print("tiles por terreno:", counts)
+    print("tiles por bioma:", {name: int((biome == i).sum()) for i, name in enumerate(B_IDS)})
     for c in caves:
         print("caverna %s %s, saída em %s" % (c["id"], c["size"], c["exit"]))
 

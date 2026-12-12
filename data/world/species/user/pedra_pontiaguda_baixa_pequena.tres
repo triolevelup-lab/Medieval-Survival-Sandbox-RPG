@@ -1,0 +1,52 @@
+[gd_resource type="Resource" load_steps=7 format=3]
+
+[ext_resource type="Resource" path="res://data/world/loot/stone_1.tres" id="1_1kj6v"]
+[ext_resource type="Script" path="res://scripts/data/resource_node_data.gd" id="2_1xguq"]
+[ext_resource type="Texture2D" path="res://assets/world/user_stone/rochas_cinzentas_b.png" id="3_3yslc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vmboj"]
+atlas = ExtResource("3_3yslc")
+region = Rect2(1682, 169, 68, 81)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vvxwv"]
+atlas = ExtResource("3_3yslc")
+region = Rect2(1047, 288, 59, 58)
+margin = Rect2(1, 23, 9, 23)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rhs4q"]
+atlas = ExtResource("3_3yslc")
+region = Rect2(65, 366, 58, 30)
+margin = Rect2(4, 51, 10, 51)
+filter_clip = true
+
+[resource]
+script = ExtResource("2_1xguq")
+resource_id = "pedra_pontiaguda_baixa_pequena"
+display_name = "Pedra Pontiaguda Baixa (pequena)"
+max_hp = 2
+damaged_below_fraction = 0.67
+required_tool = 2
+min_tool_power = 1
+reward_table = ExtResource("1_1kj6v")
+texture_healthy = SubResource("AtlasTexture_vmboj")
+texture_damaged = SubResource("AtlasTexture_vvxwv")
+texture_exhausted = SubResource("AtlasTexture_rhs4q")
+sprite_offset = Vector2(-32, -79)
+exhaust_effect = 2
+chip_colors = PackedColorArray(0.290196, 0.266667, 0.278431, 1, 0.294118, 0.270588, 0.286275, 1, 0.305882, 0.282353, 0.294118, 1)
+hit_fx = "spark"
+exhausted_collision_size = Vector2(0, 0)
+select_rect = Rect2(-32, -79, 68, 82)
+footprint_rect = Rect2(-22, -21, 48, 23)
+category = 1
+size_class = 0
+material_label = "Pedra"
+canopy_fade = false
+placeholder = false
+stage_textures = Array[Texture2D]([SubResource("AtlasTexture_vmboj"), SubResource("AtlasTexture_vvxwv")])
+stage_footprints = Array[Rect2]([Rect2(-22, -21, 48, 23), Rect2(-23, -14, 42, 16)])
+stage_select_rects = Array[Rect2]([Rect2(-32, -79, 68, 82), Rect2(-31, -56, 59, 59)])
+respawn_enabled = false
+respawn_seconds = 300.0

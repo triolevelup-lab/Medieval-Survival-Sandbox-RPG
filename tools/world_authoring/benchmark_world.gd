@@ -1,14 +1,19 @@
 extends SceneTree
 ## 0.8.0: medição dos parâmetros dos chunks (para escolher pelos números, não no chute).
+## 0.9.0: medido de novo no mapa novo de 1024 x 1024 (trajeto a partir do local do acidente) e com a Parte C
+## (tempo de abertura do jogo e memória). Os números da 0.8.0 NÃO valem para o mapa novo.
 ##
 ##   godot --headless --path . --script res://tools/world_authoring/benchmark_world.gd -- --test-saves [--sizes=8,16,32] [--seconds=40]
 ##        [--only-walk] [--margins=3,10;6,20] [--slowdown=4]   (slowdown: montagem N vezes mais lenta, imita aparelho lento)
+##        [--only-startup]
 ##
 ## Parte A: custo de cada pedaço da montagem de um chunk (terreno, colisão, plano de objetos, criar objetos),
 ##          para cada tamanho de chunk, em 24 chunks espalhados pelos biomas.
 ## Parte B: o jogo de verdade, com o jogador andando um trajeto fixo na velocidade normal (88 px/s, 60 quadros/s
 ##          simulados) e depois correndo (3x). Mede o trabalho dos chunks por quadro, chunks/objetos/nós carregados
 ##          e se alguma parte VISÍVEL da tela ficou sem chunk pronto (buraco no chão).
+## Parte C (0.9.0): abrir o jogo novo (do instanciar a cena até a tela em volta do jogador pronta), 3 vezes, e a
+##          memória depois de abrir.
 ## Também confere que o tamanho do chunk não muda o mundo (mesmos objetos e IDs com qualquer tamanho).
 ##
 ## IMPORTANTE: os tempos são da máquina onde roda. Num celular Android a CPU é mais lenta (e o GDScript também);
@@ -18,12 +23,16 @@ const MapSource = preload("res://scripts/world/map_source.gd")
 const TerrainPainter = preload("res://scripts/world/terrain_painter.gd")
 const ObjectScatter = preload("res://scripts/world/object_scatter.gd")
 const TILE := 32
-const ROUTE := [Vector2(400, 600), Vector2(-1200, 700), Vector2(-1300, -1600), Vector2(1500, -2200), Vector2(3600, 1000), Vector2(1200, 3400), Vector2(-900, 2400)]
+## Trajeto (0.9.0), em tiles a partir do ponto inicial (local do acidente): floresta do oeste, floresta densa,
+## planícies e de volta. Calculado na hora a partir do mapa (veja _route()).
+const ROUTE_TILES := [Vector2i(0, 0), Vector2i(-50, 12), Vector2i(-60, 70), Vector2i(10, 90), Vector2i(90, 40), Vector2i(70, -50), Vector2i(-10, -40)]
+var ROUTE: Array = []
 
 var sizes: Array = [8, 12, 16, 24, 32]
 var walk_seconds: float = 40.0
 var margins: Array = []   # pares [carregar, descarregar] em tiles; vazio = os do world_config
 var skip_a := false
+var only_startup := false
 var slowdown: float = 1.0
 var _done := false
 
@@ -46,6 +55,8 @@ func _initialize() -> void:
 				margins.append([int(p[0]), int(p[1])])
 		elif a == "--only-walk":
 			skip_a = true
+		elif a == "--only-startup":
+			only_startup = true
 		elif a.begins_with("--slowdown="):
 			slowdown = float(a.substr(11))
 	_run.call_deferred()
@@ -59,6 +70,12 @@ func _run() -> void:
 	print("[Bench] %s, %s, %d núcleos, %s" % [OS.get_name(), OS.get_processor_name(), OS.get_processor_count(), Engine.get_version_info()["string"]])
 	var cfg: Resource = load("res://data/world/world_config.tres")
 	var original: Dictionary = {"chunk_tiles": cfg.get("chunk_tiles"), "max_loaded_chunks": cfg.get("max_loaded_chunks")}
+	_route(cfg)
+	await _part_c()
+	if only_startup:
+		_done = true
+		quit(0)
+		return
 	if not skip_a:
 		await _part_a(cfg)
 		_same_world_check(cfg)
@@ -81,6 +98,57 @@ func _run() -> void:
 	cfg.set("max_loaded_chunks", original["max_loaded_chunks"])
 	_done = true
 	quit(0)
+
+
+## Trajeto em pixels a partir do ponto inicial do mapa novo.
+func _route(cfg: Resource) -> void:
+	var src: MapSource = _overworld_source(cfg)
+	var st: Vector2i = src.spawn_tile_world()
+	ROUTE.clear()
+	for t in ROUTE_TILES:
+		ROUTE.append(Vector2((st + t) * TILE) + Vector2(16, 24))
+	print("[Bench] mapa %s: %d x %d tiles | trajeto a partir do tile %s" % [src.map_id, src.bounds_tiles.size.x, src.bounds_tiles.size.y, st])
+
+
+# ---------------------------------------------------------------- parte C (0.9.0)
+
+func _part_c() -> void:
+	print("[Bench] PARTE C — abrir o jogo novo (jogador no local do acidente)")
+	var mem_before: float = Performance.get_monitor(Performance.MEMORY_STATIC) / 1048576.0
+	for run in 3:
+		var t0 := Time.get_ticks_usec()
+		var main: Node = load("res://scenes/main.tscn").instantiate()
+		root.add_child(main)
+		var t_ready := Time.get_ticks_usec()
+		var world: Node = main.get_node("World")
+		var chunks: Node = world.call("get_chunk_manager")
+		var player: Node2D = world.call("get_player")
+		var frames := 0
+		while frames < 600:
+			await process_frame
+			frames += 1
+			var view := Rect2(player.global_position - Vector2(320, 180), Vector2(640, 360))
+			var ready := true
+			for c in chunks.call("chunks_in_px", view):
+				if not bool(chunks.call("is_loaded", c)):
+					ready = false
+			if ready:
+				break
+		var t_view := Time.get_ticks_usec()
+		var mem: float = Performance.get_monitor(Performance.MEMORY_STATIC) / 1048576.0
+		print("[Bench]   abertura %d: cena pronta em %.0f ms, tela pronta em %.0f ms (%d quadros) | chunks %d, objetos %d, nós %d | memória %.1f MB (antes de abrir: %.1f MB)" % [
+				run + 1, (t_ready - t0) / 1000.0, (t_view - t0) / 1000.0, frames, int(chunks.stats["loaded"]), int(chunks.stats["objects"]),
+				int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT)), mem, mem_before])
+		main.queue_free()
+		for i in 5:
+			await process_frame
+	var cfg: Resource = load("res://data/world/world_config.tres")
+	var src: MapSource = _overworld_source(cfg)
+	var img_bytes: int = 0
+	for info in [src.get("_t"), src.get("_b"), src.get("_d")]:
+		if info is Dictionary and info.has("data"):
+			img_bytes += (info["data"] as PackedByteArray).size()
+	print("[Bench]   imagens do mapa na memória (terreno, bioma, densidade): %.1f MB" % (img_bytes / 1048576.0))
 
 
 func _overworld_source(cfg: Resource) -> MapSource:
@@ -138,7 +206,7 @@ func _part_a(cfg: Resource) -> void:
 				(l as TileMapLayer).collision_enabled = false
 				(l as TileMapLayer).navigation_enabled = false
 				holder.add_child(l)
-			TerrainPainter.paint(origin, n, block, paint_tables, tset, layers, src.legacy_tiles, src.def.map_seed)
+			TerrainPainter.paint(origin, n, block, paint_tables, tset, layers, src.def.map_seed)
 			var t2 := Time.get_ticks_usec()
 			var mask := PackedByteArray()
 			mask.resize(n * n)
@@ -192,7 +260,8 @@ func _part_a(cfg: Resource) -> void:
 func _same_world_check(cfg: Resource) -> void:
 	var src: MapSource = _overworld_source(cfg)
 	var tables: Dictionary = ObjectScatter.make_tables(src)
-	var area := Rect2i(-96, -64, 96, 96)   # 96x96 tiles, cobre vários biomas
+	var st: Vector2i = src.spawn_tile_world()
+	var area := Rect2i(st.x - 48, st.y - 48, 96, 96)   # 96x96 tiles em volta do local do acidente (vários biomas)
 	var ref: Array = []
 	var ok := true
 	for n in sizes:

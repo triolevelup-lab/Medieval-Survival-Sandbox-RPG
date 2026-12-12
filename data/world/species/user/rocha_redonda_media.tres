@@ -1,0 +1,58 @@
+[gd_resource type="Resource" load_steps=8 format=3]
+
+[ext_resource type="Resource" path="res://data/world/loot/stone_2.tres" id="1_p27ej"]
+[ext_resource type="Script" path="res://scripts/data/resource_node_data.gd" id="2_487tn"]
+[ext_resource type="Texture2D" path="res://assets/world/user_stone/rochas_cinzentas_a.png" id="3_tssi3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_03foa"]
+atlas = ExtResource("3_tssi3")
+region = Rect2(1809, 189, 90, 92)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iqiop"]
+atlas = ExtResource("3_tssi3")
+region = Rect2(562, 308, 72, 74)
+margin = Rect2(10, 18, 18, 18)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4rw5j"]
+atlas = ExtResource("3_tssi3")
+region = Rect2(1485, 308, 58, 50)
+margin = Rect2(24, 42, 32, 42)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_18qqe"]
+atlas = ExtResource("3_tssi3")
+region = Rect2(452, 390, 59, 32)
+margin = Rect2(20, 60, 31, 60)
+filter_clip = true
+
+[resource]
+script = ExtResource("2_487tn")
+resource_id = "rocha_redonda_media"
+display_name = "Rocha Redonda (média)"
+max_hp = 4
+damaged_below_fraction = 0.67
+required_tool = 2
+min_tool_power = 1
+reward_table = ExtResource("1_p27ej")
+texture_healthy = SubResource("AtlasTexture_03foa")
+texture_damaged = SubResource("AtlasTexture_iqiop")
+texture_exhausted = SubResource("AtlasTexture_18qqe")
+sprite_offset = Vector2(-46, -90)
+exhaust_effect = 2
+chip_colors = PackedColorArray(0.235294, 0.211765, 0.227451, 1, 0.254902, 0.223529, 0.227451, 1, 0.239216, 0.215686, 0.231373, 1)
+hit_fx = "spark"
+exhausted_collision_size = Vector2(0, 0)
+select_rect = Rect2(-46, -90, 90, 93)
+footprint_rect = Rect2(-33, -24, 64, 26)
+category = 1
+size_class = 1
+material_label = "Pedra"
+canopy_fade = true
+placeholder = false
+stage_textures = Array[Texture2D]([SubResource("AtlasTexture_03foa"), SubResource("AtlasTexture_iqiop"), SubResource("AtlasTexture_4rw5j")])
+stage_footprints = Array[Rect2]([Rect2(-33, -24, 64, 26), Rect2(-26, -19, 52, 21), Rect2(-14, -12, 42, 14)])
+stage_select_rects = Array[Rect2]([Rect2(-46, -90, 90, 93), Rect2(-36, -72, 72, 75), Rect2(-22, -48, 58, 51)])
+respawn_enabled = false
+respawn_seconds = 300.0

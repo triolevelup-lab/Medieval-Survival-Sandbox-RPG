@@ -1,0 +1,8898 @@
+{
+ "version": 1,
+ "sheets": [
+  {
+   "file": "1000057165.png",
+   "clean": "res://assets/world/user_trees/arvores_16_especies.png",
+   "size": [
+    2028,
+    483
+   ],
+   "notes": [
+    "transparência binária (alfa >= 128)"
+   ],
+   "warnings": []
+  },
+  {
+   "file": "1000057166.png",
+   "clean": "res://assets/world/user_trees/arvores_24_especies.png",
+   "size": [
+    2048,
+    466
+   ],
+   "notes": [
+    "transparência binária (alfa >= 128)"
+   ],
+   "warnings": []
+  },
+  {
+   "file": "1000057164.png",
+   "clean": "res://assets/world/user_trees/arvores_4_especies.png",
+   "size": [
+    1947,
+    430
+   ],
+   "notes": [
+    "quadriculado do fundo retirado (1241206 px pelas bordas, 6083 px em buracos)"
+   ],
+   "warnings": []
+  },
+  {
+   "file": "1000057163.png",
+   "clean": "res://assets/world/user_trees/carvalho_ancestral.png",
+   "size": [
+    561,
+    164
+   ],
+   "notes": [
+    "transparência binária (alfa >= 128)",
+    "reduzida a 1/4 (média de 4x4 px)"
+   ],
+   "warnings": []
+  },
+  {
+   "file": "1000054936.jpg",
+   "clean": "res://assets/world/user_stone/rochas_8_tipos.png",
+   "size": [
+    1990,
+    201
+   ],
+   "notes": [
+    "fundo (189, 198, 193) e sombra retirados (940528 px; 1966 px de pontinhos do JPG)"
+   ],
+   "warnings": []
+  },
+  {
+   "file": "1000057167.png",
+   "clean": "res://assets/world/user_stone/rochas_cinzentas_a.png",
+   "size": [
+    2009,
+    428
+   ],
+   "notes": [
+    "transparência binária (alfa >= 128)"
+   ],
+   "warnings": []
+  },
+  {
+   "file": "1000057168.png",
+   "clean": "res://assets/world/user_stone/rochas_cinzentas_b.png",
+   "size": [
+    2032,
+    399
+   ],
+   "notes": [
+    "transparência binária (alfa >= 128)"
+   ],
+   "warnings": []
+  }
+ ],
+ "species": [
+  {
+   "id": "carvalho_verde",
+   "name": "Carvalho Verde",
+   "sheet": "res://assets/world/user_trees/arvores_16_especies.png",
+   "source": "1000057165.png",
+   "kind": "tree",
+   "material": "Carvalho",
+   "biomes": {
+    "temperate_forest": 3,
+    "dense_forest": 3,
+    "plains": 1
+   },
+   "states": {
+    "healthy": {
+     "rect": [
+      1443,
+      2,
+      117,
+      135
+     ],
+     "base": [
+      1500,
+      135
+     ],
+     "source_rect": [
+      15,
+      20,
+      117,
+      135
+     ]
+    },
+    "damaged": {
+     "rect": [
+      968,
+      148,
+      96,
+      124
+     ],
+     "base": [
+      1013,
+      270
+     ],
+     "source_rect": [
+      137,
+      31,
+      96,
+      124
+     ]
+    },
+    "bare": {
+     "rect": [
+      1516,
+      148,
+      82,
+      121
+     ],
+     "base": [
+      1551,
+      267
+     ],
+     "source_rect": [
+      241,
+      33,
+      82,
+      121
+     ]
+    },
+    "fallen": {
+     "rect": [
+      727,
+      281,
+      132,
+      102
+     ],
+     "base": [
+      747,
+      381
+     ],
+     "source_rect": [
+      314,
+      54,
+      132,
+      102
+     ]
+    },
+    "stump": {
+     "rect": [
+      1151,
+      402,
+      70,
+      38
+     ],
+     "base": [
+      1186,
+      438
+     ],
+     "source_rect": [
+      456,
+      114,
+      70,
+      38
+     ]
+    }
+   }
+  },
+  {
+   "id": "betula_outono",
+   "name": "Bétula de Outono",
+   "sheet": "res://assets/world/user_trees/arvores_16_especies.png",
+   "source": "1000057165.png",
+   "kind": "tree",
+   "material": "Bétula",
+   "biomes": {
+    "temperate_forest": 2,
+    "pine_forest": 1
+   },
+   "states": {
+    "healthy": {
+     "rect": [
+      1858,
+      2,
+      105,
+      132
+     ],
+     "base": [
+      1910,
+      132
+     ],
+     "source_rect": [
+      566,
+      22,
+      105,
+      132
+     ]
+    },
+    "damaged": {
+     "rect": [
+      187,
+      148,
+      87,
+      128
+     ],
+     "base": [
+      232,
+      274
+     ],
+     "source_rect": [
+      677,
+      26,
+      87,
+      128
+     ]
+    },
+    "bare": {
+     "rect": [
+      1600,
+      148,
+      81,
+      120
+     ],
+     "base": [
+      1635,
+      266
+     ],
+     "source_rect": [
+      774,
+      34,
+      81,
+      120
+     ]
+    },
+    "fallen": {
+     "rect": [
+      575,
+      281,
+      150,
+      104
+     ],
+     "base": [
+      613,
+      382
+     ],
+     "source_rect": [
+      832,
+      52,
+      150,
+      104
+     ]
+    },
+    "stump": {
+     "rect": [
+      1701,
+      402,
+      63,
+      36
+     ],
+     "base": [
+      1733,
+      436
+     ],
+     "source_rect": [
+      992,
+      116,
+      63,
+      36
+     ]
+    }
+   }
+  },
+  {
+   "id": "pinheiro_alto",
+   "name": "Pinheiro Alto",
+   "sheet": "res://assets/world/user_trees/arvores_16_especies.png",
+   "source": "1000057165.png",
+   "kind": "tree",
+   "material": "Pinho",
+   "biomes": {
+    "pine_forest": 3,
+    "mountains": 1,
+    "cold": 0.6
+   },
+   "states": {
+    "healthy": {
+     "rect": [
+      194,
+      2,
+      101,
+      142
+     ],
+     "base": [
+      244,
+      142
+     ],
+     "source_rect": [
+      1110,
+      15,
+      101,
+      142
+     ]
+    },
+    "damaged": {
+     "rect": [
+      1004,
+      2,
+      92,
+      136
+     ],
+     "base": [
+      1051,
+      136
+     ],
+     "source_rect": [
+      1217,
+      21,
+      92,
+      136
+     ]
+    },
+    "bare": {
+     "rect": [
+      276,
+      148,
+      58,
+      127
+     ],
+     "base": [
+      305,
+      273
+     ],
+     "source_rect": [
+      1324,
+      30,
+      58,
+      127
+     ]
+    },
+    "fallen": {
+     "rect": [
+      135,
+      402,
+      136,
+      77
+     ],
+     "base": [
+      148,
+      477
+     ],
+     "source_rect": [
+      1392,
+      81,
+      136,
+      77
+     ]
+    },
+    "stump": {
+     "rect": [
+      1499,
+      402,
+      62,
+      37
+     ],
+     "base": [
+      1529,
+      436
+     ],
+     "source_rect": [
+      1537,
+      120,
+      62,
+      37
+     ]
+    }
+   }
+  },
+  {
+   "id": "cerejeira",
+   "name": "Cerejeira",
+   "sheet": "res://assets/world/user_trees/arvores_16_especies.png",
+   "source": "1000057165.png",
+   "kind": "tree",
+   "material": "Cerejeira",
+   "biomes": {
+    "colorful_grove": 2,
+    "temperate_forest": 0.4,
+    "plains": 0.3
+   },
+   "states": {
+    "healthy": {
+     "rect": [
+      1737,
+      2,
+      119,
+      133
+     ],
+     "base": [
+      1799,
+      133
+     ],
+     "source_rect": [
+      1640,
+      21,
+      119,
+      133
+     ]
+    },
+    "damaged": {
+     "rect": [
+      699,
+      148,
+      89,
+      125
+     ],
+     "base": [
+      739,
+      271
+     ],
+     "source_rect": [
+      1762,
+      29,
+      89,
+      125
+     ]
+    },
+    "bare": {
+     "rect": [
+      1856,
+      148,
+      82,
+      119
+     ],
+     "base": [
+      1891,
+      265
+     ],
+     "source_rect": [
+      1859,
+      35,
+      82,
+      119
+     ]
+    },
+    "fallen": {
+     "rect": [
+      997,
+      281,
+      135,
+      96
+     ],
+     "base": [
+      1010,
+      375
+     ],
+     "source_rect": [
+      1939,
+      60,
+      135,
+      96
+     ]
+    },
+    "stump": {
+     "rect": [
+      1563,
+      402,
+      65,
+      37
+     ],
+     "base": [
+      1594,
+      437
+     ],
+     "source_rect": [
+      2080,
+      115,
+      65,
+      37
+     ]
+    }
+   }
+  },
+  {
+   "id": "arvore_retorcida",
+   "name": "Árvore Retorcida",
+   "sheet": "res://assets/world/user_trees/arvores_16_especies.png",
+   "source": "1000057165.png",
+   "kind": "tree",
+   "material": "Madeira Velha",
+   "biomes": {
+    "dry": 2,
+    "rocky_highlands": 1,
+    "dense_forest": 0.5
+   },
+   "states": {
+    "healthy": {
+     "rect": [
+      423,
+      2,
+      117,
+      139
+     ],
+     "base": [
+      483,
+      139
+     ],
+     "source_rect": [
+      17,
+      195,
+      117,
+      139
+     ]
+    },
+    "damaged": {
+     "rect": [
+      2,
+      148,
+      97,
+      131
+     ],
+     "base": [
+      51,
+      277
+     ],
+     "source_rect": [
+      139,
+      203,
+      97,
+      131
+     ]
+    },
+    "bare": {
+     "rect": [
+      1246,
+      148,
+      83,
+      123
+     ],
+     "base": [
+      1283,
+      269
+     ],
+     "source_rect": [
+      244,
+      210,
+      83,
+      123
+     ]
+    },
+    "fallen": {
+     "rect": [
+      1134,
+      281,
+      127,
+      94
+     ],
+     "base": [
+      1146,
+      373
+     ],
+     "source_rect": [
+      327,
+      241,
+      127,
+      94
+     ]
+    },
+    "stump": {
+     "rect": [
+      994,
+      402,
+      87,
+      39
+     ],
+     "base": [
+      1043,
+      439
+     ],
+     "source_rect": [
+      443,
+      294,
+      87,
+      39
+     ]
+    }
+   }
+  },
+  {
+   "id": "coqueiro",
+   "name": "Coqueiro",
+   "sheet": "res://assets/world/user_trees/arvores_16_especies.png",
+   "source": "1000057165.png",
+   "kind": "tree",
+   "material": "Coqueiro",
+   "biomes": {
+    "tropical_forest": 3
+   },
+   "states": {
+    "healthy": {
+     "rect": [
+      1562,
+      2,
+      115,
+      135
+     ],
+     "base": [
+      1617,
+      134
+     ],
+     "source_rect": [
+      563,
+      199,
+      115,
+      135
+     ]
+    },
+    "damaged": {
+     "rect": [
+      1422,
+      148,
+      92,
+      122
+     ],
+     "base": [
+      1465,
+      268
+     ],
+     "source_rect": [
+      680,
+      211,
+      92,
+      122
+     ]
+    },
+    "bare": {
+     "rect": [
+      174,
+      281,
+      68,
+      114
+     ],
+     "base": [
+      202,
+      393
+     ],
+     "source_rect": [
+      785,
+      219,
+      68,
+      114
+     ]
+    },
+    "fallen": {
+     "rect": [
+      1673,
+      281,
+      132,
+      84
+     ],
+     "base": [
+      1686,
+      363
+     ],
+     "source_rect": [
+      854,
+      254,
+      132,
+      84
+     ]
+    },
+    "stump": {
+     "rect": [
+      1766,
+      402,
+      66,
+      36
+     ],
+     "base": [
+      1798,
+      436
+     ],
+     "source_rect": [
+      1003,
+      297,
+      66,
+      36
+     ]
+    }
+   }
+  },
+  {
+   "id": "bordo_vermelho",
+   "name": "Bordo Vermelho",
+   "sheet": "res://assets/world/user_trees/arvores_16_especies.png",
+   "source": "1000057165.png",
+   "kind": "tree",
+   "material": "Bordo",
+   "biomes": {
+    "temperate_forest": 1,
+    "colorful_grove": 1,
+    "pine_forest": 0.5
+   },
+   "states": {
+    "healthy": {
+     "rect": [
+      781,
+      2,
+      119,
+      138
+     ],
+     "base": [
+      840,
+      138
+     ],
+     "source_rect": [
+      1104,
+      195,
+      119,
+      138
+     ]
+    },
+    "damaged": {
+     "rect": [
+      1940,
+      148,
+      86,
+      119
+     ],
+     "base": [
+      1982,
+      265
+     ],
+     "source_rect": [
+      1230,
+      213,
+      86,
+      119
+     ]
+    },
+    "bare": {
+     "rect": [
+      342,
+      281,
+      76,
+      113
+     ],
+     "base": [
+      374,
+      392
+     ],
+     "source_rect": [
+      1330,
+      219,
+      76,
+      113
+     ]
+    },
+    "fallen": {
+     "rect": [
+      1263,
+      281,
+      129,
+      89
+     ],
+     "base": [
+      1275,
+      368
+     ],
+     "source_rect": [
+      1403,
+      245,
+      129,
+      89
+     ]
+    },
+    "stump": {
+     "rect": [
+      1834,
+      402,
+      71,
+      35
+     ],
+     "base": [
+      1868,
+      435
+     ],
+     "source_rect": [
+      1537,
+      298,
+      71,
+      35
+     ]
+    }
+   }
+  },
+  {
+   "id": "laranjeira",
+   "name": "Laranjeira",
+   "sheet": "res://assets/world/user_trees/arvores_16_especies.png",
+   "source": "1000057165.png",
+   "kind": "tree",
+   "material": "Laranjeira",
+   "biomes": {
+    "plains": 1,
+    "tropical_forest": 0.6,
+    "temperate_forest": 0.3
+   },
+   "states": {
+    "healthy": {
+     "rect": [
+      1098,
+      2,
+      120,
+      136
+     ],
+     "base": [
+      1156,
+      135
+     ],
+     "source_rect": [
+      1641,
+      197,
+      120,
+      136
+     ]
+    },
+    "damaged": {
+     "rect": [
+      1683,
+      148,
+      91,
+      120
+     ],
+     "base": [
+      1727,
+      266
+     ],
+     "source_rect": [
+      1762,
+      211,
+      91,
+      120
+     ]
+    },
+    "bare": {
+     "rect": [
+      420,
+      281,
+      74,
+      113
+     ],
+     "base": [
+      454,
+      391
+     ],
+     "source_rect": [
+      1863,
+      218,
+      74,
+      113
+     ]
+    },
+    "fallen": {
+     "rect": [
+      1394,
+      281,
+      138,
+      87
+     ],
+     "base": [
+      1410,
+      366
+     ],
+     "source_rect": [
+      1935,
+      244,
+      138,
+      87
+     ]
+    },
+    "stump": {
+     "rect": [
+      1223,
+      402,
+      72,
+      38
+     ],
+     "base": [
+      1260,
+      438
+     ],
+     "source_rect": [
+      2079,
+      292,
+      72,
+      38
+     ]
+    }
+   }
+  },
+  {
+   "id": "baoba",
+   "name": "Baobá",
+   "sheet": "res://assets/world/user_trees/arvores_16_especies.png",
+   "source": "1000057165.png",
+   "kind": "tree",
+   "material": "Baobá",
+   "biomes": {
+    "dry": 1.5,
+    "plains": 0.5
+   },
+   "states": {
+    "healthy": {
+     "rect": [
+      2,
+      2,
+      125,
+      144
+     ],
+     "base": [
+      62,
+      144
+     ],
+     "source_rect": [
+      15,
+      367,
+      125,
+      144
+     ]
+    },
+    "damaged": {
+     "rect": [
+      1220,
+      2,
+      97,
+      136
+     ],
+     "base": [
+      1264,
+      135
+     ],
+     "source_rect": [
+      139,
+      375,
+      97,
+      136
+     ]
+    },
+    "bare": {
+     "rect": [
+      472,
+      148,
+      93,
+      126
+     ],
+     "base": [
+      510,
+      272
+     ],
+     "source_rect": [
+      243,
+      384,
+      93,
+      126
+     ]
+    },
+    "fallen": {
+     "rect": [
+      1807,
+      281,
+      123,
+      81
+     ],
+     "base": [
+      1820,
+      360
+     ],
+     "source_rect": [
+      331,
+      431,
+      123,
+      81
+     ]
+    },
+    "stump": {
+     "rect": [
+      844,
+      402,
+      73,
+      40
+     ],
+     "base": [
+      879,
+      440
+     ],
+     "source_rect": [
+      456,
+      469,
+      73,
+      40
+     ]
+    }
+   }
+  },
+  {
+   "id": "salgueiro",
+   "name": "Salgueiro",
+   "sheet": "res://assets/world/user_trees/arvores_16_especies.png",
+   "source": "1000057165.png",
+   "kind": "tree",
+   "material": "Salgueiro",
+   "biomes": {
+    "temperate_forest": 0.8,
+    "plains": 0.4,
+    "dense_forest": 0.4
+   },
+   "states": {
+    "healthy": {
+     "rect": [
+      542,
+      2,
+      112,
+      139
+     ],
+     "base": [
+      593,
+      138
+     ],
+     "source_rect": [
+      562,
+      369,
+      112,
+      139
+     ]
+    },
+    "damaged": {
+     "rect": [
+      1331,
+      148,
+      89,
+      123
+     ],
+     "base": [
+      1372,
+      269
+     ],
+     "source_rect": [
+      680,
+      384,
+      89,
+      123
+     ]
+    },
+    "bare": {
+     "rect": [
+      2,
+      281,
+      78,
+      119
+     ],
+     "base": [
+      35,
+      397
+     ],
+     "source_rect": [
+      781,
+      388,
+      78,
+      119
+     ]
+    },
+    "fallen": {
+     "rect": [
+      861,
+      281,
+      134,
+      99
+     ],
+     "base": [
+      875,
+      378
+     ],
+     "source_rect": [
+      853,
+      412,
+      134,
+      99
+     ]
+    },
+    "stump": {
+     "rect": [
+      1297,
+      402,
+      65,
+      38
+     ],
+     "base": [
+      1329,
+      438
+     ],
+     "source_rect": [
+      995,
+      469,
+      65,
+      38
+     ]
+    }
+   }
+  },
+  {
+   "id": "glicinia",
+   "name": "Glicínia",
+   "sheet": "res://assets/world/user_trees/arvores_16_especies.png",
+   "source": "1000057165.png",
+   "kind": "tree",
+   "material": "Glicínia",
+   "biomes": {
+    "colorful_grove": 2
+   },
+   "states": {
+    "healthy": {
+     "rect": [
+      656,
+      2,
+      123,
+      139
+     ],
+     "base": [
+      716,
+      138
+     ],
+     "source_rect": [
+      1101,
+      373,
+      123,
+      139
+     ]
+    },
+    "damaged": {
+     "rect": [
+      790,
+      148,
+      84,
+      125
+     ],
+     "base": [
+      830,
+      271
+     ],
+     "source_rect": [
+      1229,
+      387,
+      84,
+      125
+     ]
+    },
+    "bare": {
+     "rect": [
+      1776,
+      148,
+      78,
+      120
+     ],
+     "base": [
+      1809,
+      266
+     ],
+     "source_rect": [
+      1324,
+      392,
+      78,
+      120
+     ]
+    },
+    "fallen": {
+     "rect": [
+      1534,
+      281,
+      137,
+      86
+     ],
+     "base": [
+      1547,
+      365
+     ],
+     "source_rect": [
+      1398,
+      428,
+      137,
+      86
+     ]
+    },
+    "stump": {
+     "rect": [
+      1630,
+      402,
+      69,
+      37
+     ],
+     "base": [
+      1664,
+      437
+     ],
+     "source_rect": [
+      1541,
+      476,
+      69,
+      37
+     ]
+    }
+   }
+  },
+  {
+   "id": "cipreste",
+   "name": "Cipreste",
+   "sheet": "res://assets/world/user_trees/arvores_16_especies.png",
+   "source": "1000057165.png",
+   "kind": "tree",
+   "material": "Cipreste",
+   "biomes": {
+    "pine_forest": 1,
+    "mountains": 1,
+    "rocky_highlands": 0.6
+   },
+   "states": {
+    "healthy": {
+     "rect": [
+      129,
+      2,
+      63,
+      144
+     ],
+     "base": [
+      162,
+      144
+     ],
+     "source_rect": [
+      1667,
+      367,
+      63,
+      144
+     ]
+    },
+    "damaged": {
+     "rect": [
+      1679,
+      2,
+      56,
+      134
+     ],
+     "base": [
+      1709,
+      134
+     ],
+     "source_rect": [
+      1753,
+      377,
+      56,
+      134
+     ]
+    },
+    "bare": {
+     "rect": [
+      567,
+      148,
+      42,
+      126
+     ],
+     "base": [
+      588,
+      272
+     ],
+     "source_rect": [
+      1833,
+      385,
+      42,
+      126
+     ]
+    },
+    "fallen": {
+     "rect": [
+      398,
+      402,
+      163,
+      69
+     ],
+     "base": [
+      416,
+      468
+     ],
+     "source_rect": [
+      1889,
+      441,
+      163,
+      69
+     ]
+    },
+    "stump": {
+     "rect": [
+      1364,
+      402,
+      64,
+      38
+     ],
+     "base": [
+      1395,
+      438
+     ],
+     "source_rect": [
+      2065,
+      472,
+      64,
+      38
+     ]
+    }
+   }
+  },
+  {
+   "id": "arvore_da_selva",
+   "name": "Árvore da Selva",
+   "sheet": "res://assets/world/user_trees/arvores_16_especies.png",
+   "source": "1000057165.png",
+   "kind": "tree",
+   "material": "Madeira da Selva",
+   "biomes": {
+    "tropical_forest": 3,
+    "dense_forest": 1
+   },
+   "states": {
+    "healthy": {
+     "rect": [
+      1319,
+      2,
+      122,
+      136
+     ],
+     "base": [
+      1375,
+      136
+     ],
+     "source_rect": [
+      15,
+      552,
+      122,
+      136
+     ]
+    },
+    "damaged": {
+     "rect": [
+      1066,
+      148,
+      103,
+      124
+     ],
+     "base": [
+      1111,
+      270
+     ],
+     "source_rect": [
+      138,
+      564,
+      103,
+      124
+     ]
+    },
+    "bare": {
+     "rect": [
+      82,
+      281,
+      90,
+      119
+     ],
+     "base": [
+      113,
+      398
+     ],
+     "source_rect": [
+      251,
+      567,
+      90,
+      119
+     ]
+    },
+    "fallen": {
+     "rect": [
+      273,
+      402,
+      123,
+      75
+     ],
+     "base": [
+      285,
+      475
+     ],
+     "source_rect": [
+      323,
+      613,
+      123,
+      75
+     ]
+    },
+    "stump": {
+     "rect": [
+      919,
+      402,
+      73,
+      40
+     ],
+     "base": [
+      954,
+      440
+     ],
+     "source_rect": [
+      454,
+      646,
+      73,
+      40
+     ]
+    }
+   }
+  },
+  {
+   "id": "pinheiro_nevado_alto",
+   "name": "Pinheiro Nevado Alto",
+   "sheet": "res://assets/world/user_trees/arvores_16_especies.png",
+   "source": "1000057165.png",
+   "kind": "tree",
+   "material": "Pinho",
+   "biomes": {
+    "cold": 3,
+    "pine_forest": 0.6
+   },
+   "states": {
+    "healthy": {
+     "rect": [
+      902,
+      2,
+      100,
+      138
+     ],
+     "base": [
+      952,
+      138
+     ],
+     "source_rect": [
+      563,
+      549,
+      100,
+      138
+     ]
+    },
+    "damaged": {
+     "rect": [
+      101,
+      148,
+      84,
+      131
+     ],
+     "base": [
+      145,
+      277
+     ],
+     "source_rect": [
+      673,
+      556,
+      84,
+      131
+     ]
+    },
+    "bare": {
+     "rect": [
+      1171,
+      148,
+      73,
+      124
+     ],
+     "base": [
+      1206,
+      270
+     ],
+     "source_rect": [
+      773,
+      563,
+      73,
+      124
+     ]
+    },
+    "fallen": {
+     "rect": [
+      701,
+      402,
+      141,
+      67
+     ],
+     "base": [
+      716,
+      467
+     ],
+     "source_rect": [
+      847,
+      619,
+      141,
+      67
+     ]
+    },
+    "stump": {
+     "rect": [
+      1907,
+      402,
+      67,
+      34
+     ],
+     "base": [
+      1941,
+      434
+     ],
+     "source_rect": [
+      996,
+      652,
+      67,
+      34
+     ]
+    }
+   }
+  },
+  {
+   "id": "acacia",
+   "name": "Acácia",
+   "sheet": "res://assets/world/user_trees/arvores_16_especies.png",
+   "source": "1000057165.png",
+   "kind": "tree",
+   "material": "Acácia",
+   "biomes": {
+    "dry": 2,
+    "plains": 0.8
+   },
+   "states": {
+    "healthy": {
+     "rect": [
+      336,
+      148,
+      134,
+      127
+     ],
+     "base": [
+      402,
+      273
+     ],
+     "source_rect": [
+      1094,
+      560,
+      134,
+      127
+     ]
+    },
+    "damaged": {
+     "rect": [
+      244,
+      281,
+      96,
+      114
+     ],
+     "base": [
+      284,
+      393
+     ],
+     "source_rect": [
+      1233,
+      571,
+      96,
+      114
+     ]
+    },
+    "bare": {
+     "rect": [
+      496,
+      281,
+      77,
+      109
+     ],
+     "base": [
+      526,
+      388
+     ],
+     "source_rect": [
+      1336,
+      576,
+      77,
+      109
+     ]
+    },
+    "fallen": {
+     "rect": [
+      563,
+      402,
+      136,
+      69
+     ],
+     "base": [
+      576,
+      468
+     ],
+     "source_rect": [
+      1402,
+      615,
+      136,
+      69
+     ]
+    },
+    "stump": {
+     "rect": [
+      1430,
+      402,
+      67,
+      38
+     ],
+     "base": [
+      1463,
+      438
+     ],
+     "source_rect": [
+      1544,
+      646,
+      67,
+      38
+     ]
+    }
+   }
+  },
+  {
+   "id": "arvore_turquesa",
+   "name": "Árvore Turquesa",
+   "sheet": "res://assets/world/user_trees/arvores_16_especies.png",
+   "source": "1000057165.png",
+   "kind": "tree",
+   "material": "Madeira Rara",
+   "biomes": {
+    "colorful_grove": 1.5
+   },
+   "states": {
+    "healthy": {
+     "rect": [
+      297,
+      2,
+      124,
+      140
+     ],
+     "base": [
+      359,
+      140
+     ],
+     "source_rect": [
+      1638,
+      548,
+      124,
+      140
+     ]
+    },
+    "damaged": {
+     "rect": [
+      876,
+      148,
+      90,
+      125
+     ],
+     "base": [
+      917,
+      271
+     ],
+     "source_rect": [
+      1763,
+      561,
+      90,
+      125
+     ]
+    },
+    "bare": {
+     "rect": [
+      611,
+      148,
+      86,
+      126
+     ],
+     "base": [
+      646,
+      272
+     ],
+     "source_rect": [
+      1861,
+      559,
+      86,
+      126
+     ]
+    },
+    "fallen": {
+     "rect": [
+      2,
+      402,
+      131,
+      79
+     ],
+     "base": [
+      15,
+      479
+     ],
+     "source_rect": [
+      1943,
+      606,
+      131,
+      79
+     ]
+    },
+    "stump": {
+     "rect": [
+      1083,
+      402,
+      66,
+      39
+     ],
+     "base": [
+      1115,
+      438
+     ],
+     "source_rect": [
+      2081,
+      645,
+      66,
+      39
+     ]
+    }
+   }
+  },
+  {
+   "id": "carvalho",
+   "name": "Carvalho",
+   "sheet": "res://assets/world/user_trees/arvores_24_especies.png",
+   "source": "1000057166.png",
+   "kind": "tree",
+   "material": "Carvalho",
+   "biomes": {
+    "temperate_forest": 2,
+    "dense_forest": 2,
+    "plains": 0.6
+   },
+   "states": {
+    "healthy": {
+     "rect": [
+      743,
+      2,
+      98,
+      98
+     ],
+     "base": [
+      793,
+      98
+     ],
+     "source_rect": [
+      21,
+      11,
+      98,
+      98
+     ]
+    },
+    "damaged": {
+     "rect": [
+      1348,
+      108,
+      83,
+      89
+     ],
+     "base": [
+      1389,
+      195
+     ],
+     "source_rect": [
+      130,
+      19,
+      83,
+      89
+     ]
+    },
+    "bare": {
+     "rect": [
+      1820,
+      108,
+      68,
+      86
+     ],
+     "base": [
+      1853,
+      192
+     ],
+     "source_rect": [
+      230,
+      22,
+      68,
+      86
+     ]
+    },
+    "fallen": {
+     "rect": [
+      1326,
+      206,
+      116,
+      79
+     ],
+     "base": [
+      1337,
+      283
+     ],
+     "source_rect": [
+      309,
+      29,
+      116,
+      79
+     ]
+    },
+    "stump": {
+     "rect": [
+      898,
+      374,
+      73,
+      33
+     ],
+     "base": [
+      934,
+      405
+     ],
+     "source_rect": [
+      441,
+      74,
+      73,
+      33
+     ]
+    }
+   }
+  },
+  {
+   "id": "betula_dourada",
+   "name": "Bétula Dourada",
+   "sheet": "res://assets/world/user_trees/arvores_24_especies.png",
+   "source": "1000057166.png",
+   "kind": "tree",
+   "material": "Bétula",
+   "biomes": {
+    "temperate_forest": 1,
+    "pine_forest": 0.6
+   },
+   "states": {
+    "healthy": {
+     "rect": [
+      1045,
+      2,
+      97,
+      97
+     ],
+     "base": [
+      1093,
+      97
+     ],
+     "source_rect": [
+      567,
+      11,
+      97,
+      97
+     ]
+    },
+    "damaged": {
+     "rect": [
+      960,
+      108,
+      76,
+      90
+     ],
+     "base": [
+      998,
+      196
+     ],
+     "source_rect": [
+      679,
+      18,
+      76,
+      90
+     ]
+    },
+    "bare": {
+     "rect": [
+      317,
+      206,
+      70,
+      84
+     ],
+     "base": [
+      349,
+      288
+     ],
+     "source_rect": [
+      775,
+      24,
+      70,
+      84
+     ]
+    },
+    "fallen": {
+     "rect": [
+      1185,
+      293,
+      117,
+      62
+     ],
+     "base": [
+      1196,
+      353
+     ],
+     "source_rect": [
+      855,
+      45,
+      117,
+      62
+     ]
+    },
+    "stump": {
+     "rect": [
+      1928,
+      374,
+      70,
+      31
+     ],
+     "base": [
+      1961,
+      403
+     ],
+     "source_rect": [
+      989,
+      77,
+      70,
+      31
+     ]
+    }
+   }
+  },
+  {
+   "id": "cerejeira_pequena",
+   "name": "Cerejeira Pequena",
+   "sheet": "res://assets/world/user_trees/arvores_24_especies.png",
+   "source": "1000057166.png",
+   "kind": "tree",
+   "material": "Cerejeira",
+   "biomes": {
+    "colorful_grove": 1,
+    "plains": 0.3
+   },
+   "states": {
+    "healthy": {
+     "rect": [
+      1698,
+      2,
+      106,
+      96
+     ],
+     "base": [
+      1752,
+      95
+     ],
+     "source_rect": [
+      1109,
+      11,
+      106,
+      96
+     ]
+    },
+    "damaged": {
+     "rect": [
+      1972,
+      108,
+      74,
+      85
+     ],
+     "base": [
+      2006,
+      191
+     ],
+     "source_rect": [
+      1230,
+      21,
+      74,
+      85
+     ]
+    },
+    "bare": {
+     "rect": [
+      1444,
+      206,
+      64,
+      79
+     ],
+     "base": [
+      1475,
+      283
+     ],
+     "source_rect": [
+      1321,
+      26,
+      64,
+      79
+     ]
+    },
+    "fallen": {
+     "rect": [
+      1304,
+      293,
+      112,
+      62
+     ],
+     "base": [
+      1316,
+      353
+     ],
+     "source_rect": [
+      1396,
+      42,
+      112,
+      62
+     ]
+    },
+    "stump": {
+     "rect": [
+      1494,
+      374,
+      70,
+      32
+     ],
+     "base": [
+      1528,
+      404
+     ],
+     "source_rect": [
+      1528,
+      73,
+      70,
+      32
+     ]
+    }
+   }
+  },
+  {
+   "id": "abeto",
+   "name": "Abeto",
+   "sheet": "res://assets/world/user_trees/arvores_24_especies.png",
+   "source": "1000057166.png",
+   "kind": "tree",
+   "material": "Pinho",
+   "biomes": {
+    "pine_forest": 3,
+    "mountains": 1,
+    "cold": 0.8
+   },
+   "states": {
+    "healthy": {
+     "rect": [
+      228,
+      2,
+      86,
+      101
+     ],
+     "base": [
+      269,
+      101
+     ],
+     "source_rect": [
+      1661,
+      10,
+      86,
+      101
+     ]
+    },
+    "damaged": {
+     "rect": [
+      1806,
+      2,
+      74,
+      96
+     ],
+     "base": [
+      1844,
+      95
+     ],
+     "source_rect": [
+      1766,
+      15,
+      74,
+      96
+     ]
+    },
+    "bare": {
+     "rect": [
+      1038,
+      108,
+      63,
+      90
+     ],
+     "base": [
+      1069,
+      196
+     ],
+     "source_rect": [
+      1863,
+      19,
+      63,
+      90
+     ]
+    },
+    "fallen": {
+     "rect": [
+      583,
+      374,
+      117,
+      55
+     ],
+     "base": [
+      595,
+      426
+     ],
+     "source_rect": [
+      1938,
+      53,
+      117,
+      55
+     ]
+    },
+    "stump": {
+     "rect": [
+      1566,
+      374,
+      68,
+      32
+     ],
+     "base": [
+      1599,
+      404
+     ],
+     "source_rect": [
+      2074,
+      76,
+      68,
+      32
+     ]
+    }
+   }
+  },
+  {
+   "id": "betula",
+   "name": "Bétula",
+   "sheet": "res://assets/world/user_trees/arvores_24_especies.png",
+   "source": "1000057166.png",
+   "kind": "tree",
+   "material": "Bétula",
+   "biomes": {
+    "temperate_forest": 2,
+    "pine_forest": 1
+   },
+   "states": {
+    "healthy": {
+     "rect": [
+      1882,
+      2,
+      91,
+      96
+     ],
+     "base": [
+      1927,
+      96
+     ],
+     "source_rect": [
+      26,
+      130,
+      91,
+      96
+     ]
+    },
+    "damaged": {
+     "rect": [
+      1103,
+      108,
+      78,
+      90
+     ],
+     "base": [
+      1143,
+      196
+     ],
+     "source_rect": [
+      133,
+      136,
+      78,
+      90
+     ]
+    },
+    "bare": {
+     "rect": [
+      763,
+      206,
+      68,
+      81
+     ],
+     "base": [
+      794,
+      285
+     ],
+     "source_rect": [
+      232,
+      145,
+      68,
+      81
+     ]
+    },
+    "fallen": {
+     "rect": [
+      492,
+      293,
+      111,
+      67
+     ],
+     "base": [
+      504,
+      358
+     ],
+     "source_rect": [
+      310,
+      158,
+      111,
+      67
+     ]
+    },
+    "stump": {
+     "rect": [
+      973,
+      374,
+      73,
+      33
+     ],
+     "base": [
+      1009,
+      405
+     ],
+     "source_rect": [
+      441,
+      192,
+      73,
+      33
+     ]
+    }
+   }
+  },
+  {
+   "id": "bordo_vermelho_pequeno",
+   "name": "Bordo Vermelho Pequeno",
+   "sheet": "res://assets/world/user_trees/arvores_24_especies.png",
+   "source": "1000057166.png",
+   "kind": "tree",
+   "material": "Bordo",
+   "biomes": {
+    "temperate_forest": 0.8,
+    "colorful_grove": 1
+   },
+   "states": {
+    "healthy": {
+     "rect": [
+      688,
+      108,
+      97,
+      91
+     ],
+     "base": [
+      738,
+      197
+     ],
+     "source_rect": [
+      566,
+      136,
+      97,
+      91
+     ]
+    },
+    "damaged": {
+     "rect": [
+      1510,
+      206,
+      70,
+      79
+     ],
+     "base": [
+      1547,
+      283
+     ],
+     "source_rect": [
+      679,
+      148,
+      70,
+      79
+     ]
+    },
+    "bare": {
+     "rect": [
+      1582,
+      206,
+      69,
+      79
+     ],
+     "base": [
+      1614,
+      283
+     ],
+     "source_rect": [
+      773,
+      148,
+      69,
+      79
+     ]
+    },
+    "fallen": {
+     "rect": [
+      468,
+      374,
+      113,
+      56
+     ],
+     "base": [
+      479,
+      428
+     ],
+     "source_rect": [
+      851,
+      171,
+      113,
+      56
+     ]
+    },
+    "stump": {
+     "rect": [
+      1636,
+      374,
+      71,
+      32
+     ],
+     "base": [
+      1670,
+      404
+     ],
+     "source_rect": [
+      984,
+      195,
+      71,
+      32
+     ]
+    }
+   }
+  },
+  {
+   "id": "glicinia_lilas",
+   "name": "Glicínia Lilás",
+   "sheet": "res://assets/world/user_trees/arvores_24_especies.png",
+   "source": "1000057166.png",
+   "kind": "tree",
+   "material": "Glicínia",
+   "biomes": {
+    "colorful_grove": 1.5
+   },
+   "states": {
+    "healthy": {
+     "rect": [
+      312,
+      108,
+      106,
+      95
+     ],
+     "base": [
+      365,
+      201
+     ],
+     "source_rect": [
+      1110,
+      131,
+      106,
+      95
+     ]
+    },
+    "damaged": {
+     "rect": [
+      470,
+      206,
+      75,
+      83
+     ],
+     "base": [
+      507,
+      287
+     ],
+     "source_rect": [
+      1229,
+      142,
+      75,
+      83
+     ]
+    },
+    "bare": {
+     "rect": [
+      1653,
+      206,
+      58,
+      79
+     ],
+     "base": [
+      1681,
+      283
+     ],
+     "source_rect": [
+      1329,
+      146,
+      58,
+      79
+     ]
+    },
+    "fallen": {
+     "rect": [
+      1763,
+      293,
+      113,
+      60
+     ],
+     "base": [
+      1774,
+      351
+     ],
+     "source_rect": [
+      1401,
+      165,
+      113,
+      60
+     ]
+    },
+    "stump": {
+     "rect": [
+      356,
+      433,
+      68,
+      30
+     ],
+     "base": [
+      389,
+      461
+     ],
+     "source_rect": [
+      1533,
+      195,
+      68,
+      30
+     ]
+    }
+   }
+  },
+  {
+   "id": "laranjeira_pequena",
+   "name": "Laranjeira Pequena",
+   "sheet": "res://assets/world/user_trees/arvores_24_especies.png",
+   "source": "1000057166.png",
+   "kind": "tree",
+   "material": "Laranjeira",
+   "biomes": {
+    "plains": 0.6,
+    "tropical_forest": 0.4
+   },
+   "states": {
+    "healthy": {
+     "rect": [
+      505,
+      108,
+      104,
+      93
+     ],
+     "base": [
+      558,
+      198
+     ],
+     "source_rect": [
+      1648,
+      135,
+      104,
+      93
+     ]
+    },
+    "damaged": {
+     "rect": [
+      833,
+      206,
+      76,
+      81
+     ],
+     "base": [
+      871,
+      285
+     ],
+     "source_rect": [
+      1767,
+      146,
+      76,
+      81
+     ]
+    },
+    "bare": {
+     "rect": [
+      1713,
+      206,
+      64,
+      79
+     ],
+     "base": [
+      1744,
+      283
+     ],
+     "source_rect": [
+      1864,
+      147,
+      64,
+      79
+     ]
+    },
+    "fallen": {
+     "rect": [
+      1647,
+      293,
+      114,
+      61
+     ],
+     "base": [
+      1658,
+      352
+     ],
+     "source_rect": [
+      1939,
+      165,
+      114,
+      61
+     ]
+    },
+    "stump": {
+     "rect": [
+      1048,
+      374,
+      72,
+      33
+     ],
+     "base": [
+      1083,
+      405
+     ],
+     "source_rect": [
+      2075,
+      193,
+      72,
+      33
+     ]
+    }
+   }
+  },
+  {
+   "id": "palmeira",
+   "name": "Palmeira",
+   "sheet": "res://assets/world/user_trees/arvores_24_especies.png",
+   "source": "1000057166.png",
+   "kind": "tree",
+   "material": "Coqueiro",
+   "biomes": {
+    "tropical_forest": 2
+   },
+   "states": {
+    "healthy": {
+     "rect": [
+      2,
+      108,
+      97,
+      96
+     ],
+     "base": [
+      50,
+      201
+     ],
+     "source_rect": [
+      26,
+      252,
+      97,
+      96
+     ]
+    },
+    "damaged": {
+     "rect": [
+      911,
+      206,
+      72,
+      81
+     ],
+     "base": [
+      946,
+      285
+     ],
+     "source_rect": [
+      140,
+      266,
+      72,
+      81
+     ]
+    },
+    "bare": {
+     "rect": [
+      547,
+      206,
+      67,
+      83
+     ],
+     "base": [
+      578,
+      287
+     ],
+     "source_rect": [
+      233,
+      264,
+      67,
+      83
+     ]
+    },
+    "fallen": {
+     "rect": [
+      952,
+      293,
+      113,
+      64
+     ],
+     "base": [
+      963,
+      355
+     ],
+     "source_rect": [
+      311,
+      283,
+      113,
+      64
+     ]
+    },
+    "stump": {
+     "rect": [
+      1709,
+      374,
+      72,
+      32
+     ],
+     "base": [
+      1745,
+      404
+     ],
+     "source_rect": [
+      442,
+      314,
+      72,
+      32
+     ]
+    }
+   }
+  },
+  {
+   "id": "baoba_pequeno",
+   "name": "Baobá Pequeno",
+   "sheet": "res://assets/world/user_trees/arvores_24_especies.png",
+   "source": "1000057166.png",
+   "kind": "tree",
+   "material": "Baobá",
+   "biomes": {
+    "dry": 1
+   },
+   "states": {
+    "healthy": {
+     "rect": [
+      316,
+      2,
+      109,
+      100
+     ],
+     "base": [
+      370,
+      99
+     ],
+     "source_rect": [
+      566,
+      249,
+      109,
+      100
+     ]
+    },
+    "damaged": {
+     "rect": [
+      787,
+      108,
+      80,
+      91
+     ],
+     "base": [
+      825,
+      197
+     ],
+     "source_rect": [
+      685,
+      257,
+      80,
+      91
+     ]
+    },
+    "bare": {
+     "rect": [
+      985,
+      206,
+      69,
+      81
+     ],
+     "base": [
+      1015,
+      285
+     ],
+     "source_rect": [
+      779,
+      266,
+      69,
+      81
+     ]
+    },
+    "fallen": {
+     "rect": [
+      135,
+      293,
+      118,
+      68
+     ],
+     "base": [
+      146,
+      359
+     ],
+     "source_rect": [
+      853,
+      280,
+      118,
+      68
+     ]
+    },
+    "stump": {
+     "rect": [
+      821,
+      374,
+      75,
+      36
+     ],
+     "base": [
+      858,
+      408
+     ],
+     "source_rect": [
+      988,
+      311,
+      75,
+      36
+     ]
+    }
+   }
+  },
+  {
+   "id": "salgueiro_pequeno",
+   "name": "Salgueiro Pequeno",
+   "sheet": "res://assets/world/user_trees/arvores_24_especies.png",
+   "source": "1000057166.png",
+   "kind": "tree",
+   "material": "Salgueiro",
+   "biomes": {
+    "temperate_forest": 0.5,
+    "plains": 0.3
+   },
+   "states": {
+    "healthy": {
+     "rect": [
+      2,
+      2,
+      110,
+      104
+     ],
+     "base": [
+      55,
+      104
+     ],
+     "source_rect": [
+      1108,
+      244,
+      110,
+      104
+     ]
+    },
+    "damaged": {
+     "rect": [
+      1183,
+      108,
+      85,
+      90
+     ],
+     "base": [
+      1224,
+      196
+     ],
+     "source_rect": [
+      1228,
+      257,
+      85,
+      90
+     ]
+    },
+    "bare": {
+     "rect": [
+      1779,
+      206,
+      65,
+      79
+     ],
+     "base": [
+      1805,
+      283
+     ],
+     "source_rect": [
+      1332,
+      267,
+      65,
+      79
+     ]
+    },
+    "fallen": {
+     "rect": [
+      605,
+      293,
+      116,
+      65
+     ],
+     "base": [
+      616,
+      356
+     ],
+     "source_rect": [
+      1399,
+      283,
+      116,
+      65
+     ]
+    },
+    "stump": {
+     "rect": [
+      426,
+      433,
+      68,
+      30
+     ],
+     "base": [
+      459,
+      461
+     ],
+     "source_rect": [
+      1531,
+      316,
+      68,
+      30
+     ]
+    }
+   }
+  },
+  {
+   "id": "oliveira",
+   "name": "Oliveira",
+   "sheet": "res://assets/world/user_trees/arvores_24_especies.png",
+   "source": "1000057166.png",
+   "kind": "tree",
+   "material": "Oliveira",
+   "biomes": {
+    "dry": 1.5,
+    "rocky_highlands": 1,
+    "plains": 0.3
+   },
+   "states": {
+    "healthy": {
+     "rect": [
+      539,
+      2,
+      99,
+      99
+     ],
+     "base": [
+      589,
+      99
+     ],
+     "source_rect": [
+      1652,
+      249,
+      99,
+      99
+     ]
+    },
+    "damaged": {
+     "rect": [
+      1270,
+      108,
+      76,
+      90
+     ],
+     "base": [
+      1307,
+      196
+     ],
+     "source_rect": [
+      1768,
+      256,
+      76,
+      90
+     ]
+    },
+    "bare": {
+     "rect": [
+      1056,
+      206,
+      66,
+      81
+     ],
+     "base": [
+      1085,
+      284
+     ],
+     "source_rect": [
+      1866,
+      265,
+      66,
+      81
+     ]
+    },
+    "fallen": {
+     "rect": [
+      255,
+      293,
+      119,
+      68
+     ],
+     "base": [
+      266,
+      359
+     ],
+     "source_rect": [
+      1939,
+      278,
+      119,
+      68
+     ]
+    },
+    "stump": {
+     "rect": [
+      1122,
+      374,
+      74,
+      33
+     ],
+     "base": [
+      1158,
+      405
+     ],
+     "source_rect": [
+      2074,
+      312,
+      74,
+      33
+     ]
+    }
+   }
+  },
+  {
+   "id": "pinheiro_nevado",
+   "name": "Pinheiro Nevado",
+   "sheet": "res://assets/world/user_trees/arvores_24_especies.png",
+   "source": "1000057166.png",
+   "kind": "tree",
+   "material": "Pinho",
+   "biomes": {
+    "cold": 3,
+    "mountains": 0.6
+   },
+   "states": {
+    "healthy": {
+     "rect": [
+      843,
+      2,
+      92,
+      98
+     ],
+     "base": [
+      890,
+      98
+     ],
+     "source_rect": [
+      27,
+      364,
+      92,
+      98
+     ]
+    },
+    "damaged": {
+     "rect": [
+      611,
+      108,
+      75,
+      92
+     ],
+     "base": [
+      650,
+      198
+     ],
+     "source_rect": [
+      140,
+      369,
+      75,
+      92
+     ]
+    },
+    "bare": {
+     "rect": [
+      1846,
+      206,
+      66,
+      79
+     ],
+     "base": [
+      1878,
+      283
+     ],
+     "source_rect": [
+      238,
+      381,
+      66,
+      79
+     ]
+    },
+    "fallen": {
+     "rect": [
+      702,
+      374,
+      117,
+      55
+     ],
+     "base": [
+      713,
+      427
+     ],
+     "source_rect": [
+      311,
+      405,
+      117,
+      55
+     ]
+    },
+    "stump": {
+     "rect": [
+      1198,
+      374,
+      71,
+      33
+     ],
+     "base": [
+      1233,
+      405
+     ],
+     "source_rect": [
+      447,
+      428,
+      71,
+      33
+     ]
+    }
+   }
+  },
+  {
+   "id": "arvore_de_gelo",
+   "name": "Árvore de Gelo",
+   "sheet": "res://assets/world/user_trees/arvores_24_especies.png",
+   "source": "1000057166.png",
+   "kind": "tree",
+   "material": "Madeira Rara",
+   "biomes": {
+    "cold": 0.8,
+    "colorful_grove": 0.6
+   },
+   "states": {
+    "healthy": {
+     "rect": [
+      1144,
+      2,
+      105,
+      97
+     ],
+     "base": [
+      1197,
+      97
+     ],
+     "source_rect": [
+      568,
+      366,
+      105,
+      97
+     ]
+    },
+    "damaged": {
+     "rect": [
+      1890,
+      108,
+      80,
+      86
+     ],
+     "base": [
+      1930,
+      192
+     ],
+     "source_rect": [
+      686,
+      376,
+      80,
+      86
+     ]
+    },
+    "bare": {
+     "rect": [
+      1124,
+      206,
+      68,
+      81
+     ],
+     "base": [
+      1154,
+      285
+     ],
+     "source_rect": [
+      786,
+      380,
+      68,
+      81
+     ]
+    },
+    "fallen": {
+     "rect": [
+      1418,
+      293,
+      111,
+      62
+     ],
+     "base": [
+      1429,
+      353
+     ],
+     "source_rect": [
+      862,
+      400,
+      111,
+      62
+     ]
+    },
+    "stump": {
+     "rect": [
+      1783,
+      374,
+      70,
+      32
+     ],
+     "base": [
+      1818,
+      404
+     ],
+     "source_rect": [
+      991,
+      429,
+      70,
+      32
+     ]
+    }
+   }
+  },
+  {
+   "id": "glicinia_escura",
+   "name": "Glicínia Escura",
+   "sheet": "res://assets/world/user_trees/arvores_24_especies.png",
+   "source": "1000057166.png",
+   "kind": "tree",
+   "material": "Glicínia",
+   "biomes": {
+    "colorful_grove": 1
+   },
+   "states": {
+    "healthy": {
+     "rect": [
+      1251,
+      2,
+      108,
+      97
+     ],
+     "base": [
+      1306,
+      97
+     ],
+     "source_rect": [
+      1115,
+      366,
+      108,
+      97
+     ]
+    },
+    "damaged": {
+     "rect": [
+      389,
+      206,
+      79,
+      84
+     ],
+     "base": [
+      427,
+      288
+     ],
+     "source_rect": [
+      1233,
+      378,
+      79,
+      84
+     ]
+    },
+    "bare": {
+     "rect": [
+      70,
+      293,
+      63,
+      77
+     ],
+     "base": [
+      97,
+      368
+     ],
+     "source_rect": [
+      1332,
+      384,
+      63,
+      77
+     ]
+    },
+    "fallen": {
+     "rect": [
+      1067,
+      293,
+      116,
+      64
+     ],
+     "base": [
+      1078,
+      355
+     ],
+     "source_rect": [
+      1401,
+      397,
+      116,
+      64
+     ]
+    },
+    "stump": {
+     "rect": [
+      2,
+      433,
+      69,
+      31
+     ],
+     "base": [
+      35,
+      462
+     ],
+     "source_rect": [
+      1534,
+      430,
+      69,
+      31
+     ]
+    }
+   }
+  },
+  {
+   "id": "carvalho_outono",
+   "name": "Carvalho de Outono",
+   "sheet": "res://assets/world/user_trees/arvores_24_especies.png",
+   "source": "1000057166.png",
+   "kind": "tree",
+   "material": "Carvalho",
+   "biomes": {
+    "temperate_forest": 1,
+    "pine_forest": 0.5
+   },
+   "states": {
+    "healthy": {
+     "rect": [
+      1361,
+      2,
+      109,
+      97
+     ],
+     "base": [
+      1414,
+      97
+     ],
+     "source_rect": [
+      1651,
+      366,
+      109,
+      97
+     ]
+    },
+    "damaged": {
+     "rect": [
+      616,
+      206,
+      78,
+      83
+     ],
+     "base": [
+      652,
+      287
+     ],
+     "source_rect": [
+      1770,
+      380,
+      78,
+      83
+     ]
+    },
+    "bare": {
+     "rect": [
+      1914,
+      206,
+      66,
+      79
+     ],
+     "base": [
+      1943,
+      283
+     ],
+     "source_rect": [
+      1867,
+      383,
+      66,
+      79
+     ]
+    },
+    "fallen": {
+     "rect": [
+      2,
+      374,
+      118,
+      57
+     ],
+     "base": [
+      14,
+      429
+     ],
+     "source_rect": [
+      1940,
+      404,
+      118,
+      57
+     ]
+    },
+    "stump": {
+     "rect": [
+      1855,
+      374,
+      71,
+      32
+     ],
+     "base": [
+      1889,
+      404
+     ],
+     "source_rect": [
+      2076,
+      430,
+      71,
+      32
+     ]
+    }
+   }
+  },
+  {
+   "id": "arvore_azul",
+   "name": "Árvore Azul",
+   "sheet": "res://assets/world/user_trees/arvores_24_especies.png",
+   "source": "1000057166.png",
+   "kind": "tree",
+   "material": "Madeira Rara",
+   "biomes": {
+    "colorful_grove": 1
+   },
+   "states": {
+    "healthy": {
+     "rect": [
+      1472,
+      2,
+      112,
+      97
+     ],
+     "base": [
+      1529,
+      97
+     ],
+     "source_rect": [
+      20,
+      484,
+      112,
+      97
+     ]
+    },
+    "damaged": {
+     "rect": [
+      2,
+      206,
+      80,
+      85
+     ],
+     "base": [
+      41,
+      289
+     ],
+     "source_rect": [
+      146,
+      494,
+      80,
+      85
+     ]
+    },
+    "bare": {
+     "rect": [
+      1982,
+      206,
+      58,
+      79
+     ],
+     "base": [
+      2010,
+      283
+     ],
+     "source_rect": [
+      248,
+      500,
+      58,
+      79
+     ]
+    },
+    "fallen": {
+     "rect": [
+      1878,
+      293,
+      104,
+      60
+     ],
+     "base": [
+      1889,
+      351
+     ],
+     "source_rect": [
+      318,
+      519,
+      104,
+      60
+     ]
+    },
+    "stump": {
+     "rect": [
+      1271,
+      374,
+      73,
+      33
+     ],
+     "base": [
+      1307,
+      405
+     ],
+     "source_rect": [
+      444,
+      546,
+      73,
+      33
+     ]
+    }
+   }
+  },
+  {
+   "id": "arvore_roxa",
+   "name": "Árvore Roxa",
+   "sheet": "res://assets/world/user_trees/arvores_24_especies.png",
+   "source": "1000057166.png",
+   "kind": "tree",
+   "material": "Madeira Rara",
+   "biomes": {
+    "colorful_grove": 1
+   },
+   "states": {
+    "healthy": {
+     "rect": [
+      1586,
+      2,
+      110,
+      97
+     ],
+     "base": [
+      1641,
+      97
+     ],
+     "source_rect": [
+      566,
+      485,
+      110,
+      97
+     ]
+    },
+    "damaged": {
+     "rect": [
+      84,
+      206,
+      80,
+      85
+     ],
+     "base": [
+      123,
+      289
+     ],
+     "source_rect": [
+      685,
+      496,
+      80,
+      85
+     ]
+    },
+    "bare": {
+     "rect": [
+      1194,
+      206,
+      65,
+      81
+     ],
+     "base": [
+      1223,
+      285
+     ],
+     "source_rect": [
+      782,
+      499,
+      65,
+      81
+     ]
+    },
+    "fallen": {
+     "rect": [
+      122,
+      374,
+      116,
+      57
+     ],
+     "base": [
+      133,
+      429
+     ],
+     "source_rect": [
+      853,
+      524,
+      116,
+      57
+     ]
+    },
+    "stump": {
+     "rect": [
+      73,
+      433,
+      69,
+      31
+     ],
+     "base": [
+      107,
+      462
+     ],
+     "source_rect": [
+      992,
+      550,
+      69,
+      31
+     ]
+    }
+   }
+  },
+  {
+   "id": "arvore_carmesim",
+   "name": "Árvore Carmesim",
+   "sheet": "res://assets/world/user_trees/arvores_24_especies.png",
+   "source": "1000057166.png",
+   "kind": "tree",
+   "material": "Madeira Rara",
+   "biomes": {
+    "colorful_grove": 1,
+    "dense_forest": 0.3
+   },
+   "states": {
+    "healthy": {
+     "rect": [
+      101,
+      108,
+      109,
+      96
+     ],
+     "base": [
+      156,
+      202
+     ],
+     "source_rect": [
+      1119,
+      484,
+      109,
+      96
+     ]
+    },
+    "damaged": {
+     "rect": [
+      166,
+      206,
+      81,
+      85
+     ],
+     "base": [
+      204,
+      289
+     ],
+     "source_rect": [
+      1238,
+      495,
+      81,
+      85
+     ]
+    },
+    "bare": {
+     "rect": [
+      2,
+      293,
+      66,
+      79
+     ],
+     "base": [
+      32,
+      370
+     ],
+     "source_rect": [
+      1332,
+      500,
+      66,
+      79
+     ]
+    },
+    "fallen": {
+     "rect": [
+      240,
+      374,
+      111,
+      57
+     ],
+     "base": [
+      251,
+      429
+     ],
+     "source_rect": [
+      1404,
+      523,
+      111,
+      57
+     ]
+    },
+    "stump": {
+     "rect": [
+      144,
+      433,
+      68,
+      31
+     ],
+     "base": [
+      177,
+      461
+     ],
+     "source_rect": [
+      1533,
+      549,
+      68,
+      31
+     ]
+    }
+   }
+  },
+  {
+   "id": "salgueiro_claro",
+   "name": "Salgueiro Claro",
+   "sheet": "res://assets/world/user_trees/arvores_24_especies.png",
+   "source": "1000057166.png",
+   "kind": "tree",
+   "material": "Salgueiro",
+   "biomes": {
+    "tropical_forest": 0.6,
+    "temperate_forest": 0.4
+   },
+   "states": {
+    "healthy": {
+     "rect": [
+      212,
+      108,
+      98,
+      96
+     ],
+     "base": [
+      261,
+      201
+     ],
+     "source_rect": [
+      1653,
+      484,
+      98,
+      96
+     ]
+    },
+    "damaged": {
+     "rect": [
+      1433,
+      108,
+      84,
+      88
+     ],
+     "base": [
+      1474,
+      194
+     ],
+     "source_rect": [
+      1765,
+      490,
+      84,
+      88
+     ]
+    },
+    "bare": {
+     "rect": [
+      1261,
+      206,
+      63,
+      80
+     ],
+     "base": [
+      1290,
+      284
+     ],
+     "source_rect": [
+      1868,
+      497,
+      63,
+      80
+     ]
+    },
+    "fallen": {
+     "rect": [
+      1531,
+      293,
+      114,
+      62
+     ],
+     "base": [
+      1542,
+      353
+     ],
+     "source_rect": [
+      1942,
+      515,
+      114,
+      62
+     ]
+    },
+    "stump": {
+     "rect": [
+      1346,
+      374,
+      73,
+      33
+     ],
+     "base": [
+      1381,
+      405
+     ],
+     "source_rect": [
+      2075,
+      545,
+      73,
+      33
+     ]
+    }
+   }
+  },
+  {
+   "id": "macieira_florida",
+   "name": "Macieira Florida",
+   "sheet": "res://assets/world/user_trees/arvores_24_especies.png",
+   "source": "1000057166.png",
+   "kind": "tree",
+   "material": "Macieira",
+   "biomes": {
+    "plains": 0.8,
+    "colorful_grove": 0.6
+   },
+   "states": {
+    "healthy": {
+     "rect": [
+      640,
+      2,
+      101,
+      99
+     ],
+     "base": [
+      690,
+      99
+     ],
+     "source_rect": [
+      25,
+      601,
+      101,
+      99
+     ]
+    },
+    "damaged": {
+     "rect": [
+      1519,
+      108,
+      80,
+      88
+     ],
+     "base": [
+      1558,
+      194
+     ],
+     "source_rect": [
+      139,
+      611,
+      80,
+      88
+     ]
+    },
+    "bare": {
+     "rect": [
+      249,
+      206,
+      66,
+      85
+     ],
+     "base": [
+      279,
+      289
+     ],
+     "source_rect": [
+      239,
+      614,
+      66,
+      85
+     ]
+    },
+    "fallen": {
+     "rect": [
+      723,
+      293,
+      111,
+      65
+     ],
+     "base": [
+      734,
+      356
+     ],
+     "source_rect": [
+      314,
+      633,
+      111,
+      65
+     ]
+    },
+    "stump": {
+     "rect": [
+      214,
+      433,
+      69,
+      31
+     ],
+     "base": [
+      248,
+      462
+     ],
+     "source_rect": [
+      444,
+      667,
+      69,
+      31
+     ]
+    }
+   }
+  },
+  {
+   "id": "carvalho_oliva",
+   "name": "Carvalho Oliva",
+   "sheet": "res://assets/world/user_trees/arvores_24_especies.png",
+   "source": "1000057166.png",
+   "kind": "tree",
+   "material": "Carvalho",
+   "biomes": {
+    "dense_forest": 1.5,
+    "temperate_forest": 1,
+    "tropical_forest": 0.5
+   },
+   "states": {
+    "healthy": {
+     "rect": [
+      427,
+      2,
+      110,
+      100
+     ],
+     "base": [
+      482,
+      100
+     ],
+     "source_rect": [
+      565,
+      601,
+      110,
+      100
+     ]
+    },
+    "damaged": {
+     "rect": [
+      1666,
+      108,
+      84,
+      87
+     ],
+     "base": [
+      1708,
+      193
+     ],
+     "source_rect": [
+      684,
+      613,
+      84,
+      87
+     ]
+    },
+    "bare": {
+     "rect": [
+      1752,
+      108,
+      66,
+      87
+     ],
+     "base": [
+      1780,
+      192
+     ],
+     "source_rect": [
+      787,
+      614,
+      66,
+      87
+     ]
+    },
+    "fallen": {
+     "rect": [
+      836,
+      293,
+      114,
+      65
+     ],
+     "base": [
+      848,
+      356
+     ],
+     "source_rect": [
+      861,
+      635,
+      114,
+      65
+     ]
+    },
+    "stump": {
+     "rect": [
+      496,
+      433,
+      66,
+      30
+     ],
+     "base": [
+      528,
+      461
+     ],
+     "source_rect": [
+      995,
+      670,
+      66,
+      30
+     ]
+    }
+   }
+  },
+  {
+   "id": "ipe_amarelo",
+   "name": "Ipê Amarelo",
+   "sheet": "res://assets/world/user_trees/arvores_24_especies.png",
+   "source": "1000057166.png",
+   "kind": "tree",
+   "material": "Ipê",
+   "biomes": {
+    "plains": 0.6,
+    "tropical_forest": 0.6,
+    "colorful_grove": 0.6
+   },
+   "states": {
+    "healthy": {
+     "rect": [
+      937,
+      2,
+      106,
+      98
+     ],
+     "base": [
+      992,
+      98
+     ],
+     "source_rect": [
+      1118,
+      602,
+      106,
+      98
+     ]
+    },
+    "damaged": {
+     "rect": [
+      869,
+      108,
+      89,
+      91
+     ],
+     "base": [
+      912,
+      197
+     ],
+     "source_rect": [
+      1230,
+      609,
+      89,
+      91
+     ]
+    },
+    "bare": {
+     "rect": [
+      696,
+      206,
+      65,
+      82
+     ],
+     "base": [
+      726,
+      286
+     ],
+     "source_rect": [
+      1330,
+      617,
+      65,
+      82
+     ]
+    },
+    "fallen": {
+     "rect": [
+      353,
+      374,
+      113,
+      57
+     ],
+     "base": [
+      364,
+      429
+     ],
+     "source_rect": [
+      1402,
+      642,
+      113,
+      57
+     ]
+    },
+    "stump": {
+     "rect": [
+      285,
+      433,
+      69,
+      31
+     ],
+     "base": [
+      317,
+      462
+     ],
+     "source_rect": [
+      1532,
+      668,
+      69,
+      31
+     ]
+    }
+   }
+  },
+  {
+   "id": "arvore_da_selva_pequena",
+   "name": "Árvore da Selva Pequena",
+   "sheet": "res://assets/world/user_trees/arvores_24_especies.png",
+   "source": "1000057166.png",
+   "kind": "tree",
+   "material": "Madeira da Selva",
+   "biomes": {
+    "tropical_forest": 2,
+    "dense_forest": 1
+   },
+   "states": {
+    "healthy": {
+     "rect": [
+      114,
+      2,
+      112,
+      103
+     ],
+     "base": [
+      169,
+      103
+     ],
+     "source_rect": [
+      1647,
+      599,
+      112,
+      103
+     ]
+    },
+    "damaged": {
+     "rect": [
+      420,
+      108,
+      83,
+      94
+     ],
+     "base": [
+      460,
+      200
+     ],
+     "source_rect": [
+      1769,
+      607,
+      83,
+      94
+     ]
+    },
+    "bare": {
+     "rect": [
+      1601,
+      108,
+      63,
+      88
+     ],
+     "base": [
+      1632,
+      194
+     ],
+     "source_rect": [
+      1868,
+      612,
+      63,
+      88
+     ]
+    },
+    "fallen": {
+     "rect": [
+      376,
+      293,
+      114,
+      68
+     ],
+     "base": [
+      388,
+      359
+     ],
+     "source_rect": [
+      1943,
+      633,
+      114,
+      68
+     ]
+    },
+    "stump": {
+     "rect": [
+      1421,
+      374,
+      71,
+      33
+     ],
+     "base": [
+      1456,
+      405
+     ],
+     "source_rect": [
+      2077,
+      666,
+      71,
+      33
+     ]
+    }
+   }
+  },
+  {
+   "id": "carvalho_grande",
+   "name": "Carvalho Grande",
+   "sheet": "res://assets/world/user_trees/arvores_4_especies.png",
+   "source": "1000057164.png",
+   "kind": "tree",
+   "material": "Carvalho",
+   "biomes": {
+    "temperate_forest": 0.8,
+    "dense_forest": 1.2
+   },
+   "states": {
+    "healthy": {
+     "rect": [
+      202,
+      2,
+      199,
+      184
+     ],
+     "base": [
+      299,
+      184
+     ],
+     "source_rect": [
+      327,
+      2,
+      199,
+      184
+     ]
+    },
+    "damaged": {
+     "rect": [
+      403,
+      2,
+      204,
+      184
+     ],
+     "base": [
+      505,
+      184
+     ],
+     "source_rect": [
+      650,
+      2,
+      204,
+      184
+     ]
+    },
+    "bare": {
+     "rect": [
+      609,
+      2,
+      196,
+      181
+     ],
+     "base": [
+      709,
+      181
+     ],
+     "source_rect": [
+      971,
+      5,
+      196,
+      181
+     ]
+    },
+    "fallen": {
+     "rect": [
+      331,
+      189,
+      276,
+      156
+     ],
+     "base": [
+      359,
+      343
+     ],
+     "source_rect": [
+      1264,
+      30,
+      276,
+      156
+     ]
+    },
+    "stump": {
+     "rect": [
+      1502,
+      189,
+      147,
+      75
+     ],
+     "base": [
+      1572,
+      262
+     ],
+     "source_rect": [
+      1638,
+      103,
+      147,
+      75
+     ]
+    }
+   }
+  },
+  {
+   "id": "betula_outono_grande",
+   "name": "Bétula de Outono Grande",
+   "sheet": "res://assets/world/user_trees/arvores_4_especies.png",
+   "source": "1000057164.png",
+   "kind": "tree",
+   "material": "Bétula",
+   "biomes": {
+    "temperate_forest": 0.5,
+    "pine_forest": 0.3
+   },
+   "states": {
+    "healthy": {
+     "rect": [
+      1016,
+      2,
+      165,
+      177
+     ],
+     "base": [
+      1101,
+      177
+     ],
+     "source_rect": [
+      342,
+      186,
+      165,
+      177
+     ]
+    },
+    "damaged": {
+     "rect": [
+      1385,
+      2,
+      196,
+      175
+     ],
+     "base": [
+      1481,
+      175
+     ],
+     "source_rect": [
+      655,
+      186,
+      196,
+      175
+     ]
+    },
+    "bare": {
+     "rect": [
+      1583,
+      2,
+      180,
+      174
+     ],
+     "base": [
+      1669,
+      174
+     ],
+     "source_rect": [
+      982,
+      189,
+      180,
+      174
+     ]
+    },
+    "fallen": {
+     "rect": [
+      609,
+      189,
+      299,
+      137
+     ],
+     "base": [
+      638,
+      324
+     ],
+     "source_rect": [
+      1254,
+      225,
+      299,
+      137
+     ]
+    },
+    "stump": {
+     "rect": [
+      1651,
+      189,
+      145,
+      70
+     ],
+     "base": [
+      1722,
+      257
+     ],
+     "source_rect": [
+      1638,
+      290,
+      145,
+      70
+     ]
+    }
+   }
+  },
+  {
+   "id": "abeto_grande",
+   "name": "Abeto Grande",
+   "sheet": "res://assets/world/user_trees/arvores_4_especies.png",
+   "source": "1000057164.png",
+   "kind": "tree",
+   "material": "Pinho",
+   "biomes": {
+    "pine_forest": 1,
+    "mountains": 0.5
+   },
+   "states": {
+    "healthy": {
+     "rect": [
+      1765,
+      2,
+      160,
+      173
+     ],
+     "base": [
+      1846,
+      173
+     ],
+     "source_rect": [
+      349,
+      363,
+      160,
+      173
+     ]
+    },
+    "damaged": {
+     "rect": [
+      158,
+      189,
+      171,
+      170
+     ],
+     "base": [
+      242,
+      357
+     ],
+     "source_rect": [
+      669,
+      364,
+      171,
+      170
+     ]
+    },
+    "bare": {
+     "rect": [
+      2,
+      189,
+      154,
+      173
+     ],
+     "base": [
+      81,
+      360
+     ],
+     "source_rect": [
+      989,
+      363,
+      154,
+      173
+     ]
+    },
+    "fallen": {
+     "rect": [
+      1216,
+      189,
+      284,
+      124
+     ],
+     "base": [
+      1244,
+      311
+     ],
+     "source_rect": [
+      1265,
+      412,
+      284,
+      124
+     ]
+    },
+    "stump": {
+     "rect": [
+      2,
+      364,
+      144,
+      64
+     ],
+     "base": [
+      72,
+      426
+     ],
+     "source_rect": [
+      1641,
+      468,
+      144,
+      64
+     ]
+    }
+   }
+  },
+  {
+   "id": "salgueiro_grande",
+   "name": "Salgueiro Grande",
+   "sheet": "res://assets/world/user_trees/arvores_4_especies.png",
+   "source": "1000057164.png",
+   "kind": "tree",
+   "material": "Salgueiro",
+   "biomes": {
+    "temperate_forest": 0.3,
+    "plains": 0.4
+   },
+   "states": {
+    "healthy": {
+     "rect": [
+      2,
+      2,
+      198,
+      185
+     ],
+     "base": [
+      95,
+      185
+     ],
+     "source_rect": [
+      327,
+      536,
+      198,
+      185
+     ]
+    },
+    "damaged": {
+     "rect": [
+      807,
+      2,
+      207,
+      179
+     ],
+     "base": [
+      903,
+      179
+     ],
+     "source_rect": [
+      644,
+      539,
+      207,
+      179
+     ]
+    },
+    "bare": {
+     "rect": [
+      1183,
+      2,
+      200,
+      177
+     ],
+     "base": [
+      1267,
+      177
+     ],
+     "source_rect": [
+      966,
+      540,
+      200,
+      177
+     ]
+    },
+    "fallen": {
+     "rect": [
+      910,
+      189,
+      304,
+      132
+     ],
+     "base": [
+      940,
+      319
+     ],
+     "source_rect": [
+      1253,
+      580,
+      304,
+      132
+     ]
+    },
+    "stump": {
+     "rect": [
+      1798,
+      189,
+      147,
+      69
+     ],
+     "base": [
+      1869,
+      256
+     ],
+     "source_rect": [
+      1638,
+      643,
+      147,
+      69
+     ]
+    }
+   }
+  },
+  {
+   "id": "carvalho_ancestral",
+   "name": "Carvalho Ancestral",
+   "sheet": "res://assets/world/user_trees/carvalho_ancestral.png",
+   "source": "1000057163.png",
+   "kind": "tree",
+   "material": "Carvalho",
+   "biomes": {
+    "dense_forest": 0.6,
+    "temperate_forest": 0.3
+   },
+   "states": {
+    "healthy": {
+     "rect": [
+      2,
+      2,
+      114,
+      160
+     ],
+     "base": [
+      57,
+      159
+     ],
+     "source_rect": [
+      3,
+      7,
+      114,
+      160
+     ]
+    },
+    "damaged": {
+     "rect": [
+      118,
+      2,
+      102,
+      151
+     ],
+     "base": [
+      165,
+      151
+     ],
+     "source_rect": [
+      121,
+      14,
+      102,
+      151
+     ]
+    },
+    "bare": {
+     "rect": [
+      222,
+      2,
+      95,
+      140
+     ],
+     "base": [
+      263,
+      140
+     ],
+     "source_rect": [
+      229,
+      25,
+      95,
+      140
+     ]
+    },
+    "fallen": {
+     "rect": [
+      319,
+      2,
+      169,
+      108
+     ],
+     "base": [
+      365,
+      108
+     ],
+     "source_rect": [
+      294,
+      53,
+      169,
+      108
+     ]
+    },
+    "stump": {
+     "rect": [
+      490,
+      2,
+      69,
+      42
+     ],
+     "base": [
+      523,
+      42
+     ],
+     "source_rect": [
+      469,
+      120,
+      69,
+      42
+     ]
+    }
+   }
+  },
+  {
+   "id": "calcario",
+   "name": "Pedra Calcária",
+   "sheet": "res://assets/world/user_stone/rochas_8_tipos.png",
+   "source": "1000054936.jpg",
+   "kind": "rock",
+   "biomes": {
+    "dry": 1,
+    "plains": 0.5,
+    "rocky_highlands": 0.5
+   },
+   "stages": [
+    {
+     "rect": [
+      118,
+      2,
+      101,
+      127
+     ],
+     "base": [
+      174,
+      127
+     ],
+     "source_rect": [
+      64,
+      64,
+      101,
+      127
+     ]
+    },
+    {
+     "rect": [
+      1223,
+      2,
+      69,
+      94
+     ],
+     "base": [
+      1260,
+      94
+     ],
+     "source_rect": [
+      218,
+      83,
+      69,
+      94
+     ]
+    },
+    {
+     "rect": [
+      1663,
+      2,
+      59,
+      69
+     ],
+     "base": [
+      1694,
+      68
+     ],
+     "source_rect": [
+      330,
+      100,
+      59,
+      69
+     ]
+    },
+    {
+     "rect": [
+      358,
+      137,
+      38,
+      49
+     ],
+     "base": [
+      374,
+      184
+     ],
+     "source_rect": [
+      428,
+      112,
+      38,
+      49
+     ]
+    },
+    {
+     "rect": [
+      564,
+      137,
+      30,
+      35
+     ],
+     "base": [
+      578,
+      169
+     ],
+     "source_rect": [
+      502,
+      122,
+      30,
+      35
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quartzo",
+   "name": "Quartzo Branco",
+   "sheet": "res://assets/world/user_stone/rochas_8_tipos.png",
+   "source": "1000054936.jpg",
+   "kind": "rock",
+   "biomes": {
+    "cold": 2,
+    "mountains": 1
+   },
+   "stages": [
+    {
+     "rect": [
+      2,
+      2,
+      114,
+      133
+     ],
+     "base": [
+      70,
+      133
+     ],
+     "source_rect": [
+      688,
+      61,
+      114,
+      133
+     ]
+    },
+    {
+     "rect": [
+      817,
+      2,
+      84,
+      112
+     ],
+     "base": [
+      868,
+      112
+     ],
+     "source_rect": [
+      866,
+      77,
+      84,
+      112
+     ]
+    },
+    {
+     "rect": [
+      1857,
+      2,
+      62,
+      66
+     ],
+     "base": [
+      1879,
+      66
+     ],
+     "source_rect": [
+      1003,
+      100,
+      62,
+      66
+     ]
+    },
+    {
+     "rect": [
+      256,
+      137,
+      45,
+      55
+     ],
+     "base": [
+      270,
+      190
+     ],
+     "source_rect": [
+      1109,
+      107,
+      45,
+      55
+     ]
+    },
+    {
+     "rect": [
+      596,
+      137,
+      28,
+      32
+     ],
+     "base": [
+      610,
+      167
+     ],
+     "source_rect": [
+      1191,
+      117,
+      28,
+      32
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rocha_vermelha",
+   "name": "Rocha Vermelha",
+   "sheet": "res://assets/world/user_stone/rochas_8_tipos.png",
+   "source": "1000054936.jpg",
+   "kind": "rock",
+   "biomes": {
+    "dry": 2
+   },
+   "stages": [
+    {
+     "rect": [
+      466,
+      2,
+      116,
+      119
+     ],
+     "base": [
+      515,
+      119
+     ],
+     "source_rect": [
+      64,
+      265,
+      116,
+      119
+     ]
+    },
+    {
+     "rect": [
+      1294,
+      2,
+      95,
+      93
+     ],
+     "base": [
+      1340,
+      93
+     ],
+     "source_rect": [
+      233,
+      279,
+      95,
+      93
+     ]
+    },
+    {
+     "rect": [
+      1792,
+      2,
+      63,
+      68
+     ],
+     "base": [
+      1827,
+      67
+     ],
+     "source_rect": [
+      368,
+      294,
+      63,
+      68
+     ]
+    },
+    {
+     "rect": [
+      497,
+      137,
+      33,
+      44
+     ],
+     "base": [
+      512,
+      179
+     ],
+     "source_rect": [
+      465,
+      308,
+      33,
+      44
+     ]
+    },
+    {
+     "rect": [
+      719,
+      137,
+      24,
+      30
+     ],
+     "base": [
+      730,
+      164
+     ],
+     "source_rect": [
+      528,
+      318,
+      24,
+      30
+     ]
+    }
+   ]
+  },
+  {
+   "id": "arenito",
+   "name": "Arenito",
+   "sheet": "res://assets/world/user_stone/rochas_8_tipos.png",
+   "source": "1000054936.jpg",
+   "kind": "rock",
+   "biomes": {
+    "dry": 2,
+    "tropical_forest": 0.3
+   },
+   "stages": [
+    {
+     "rect": [
+      584,
+      2,
+      116,
+      119
+     ],
+     "base": [
+      643,
+      119
+     ],
+     "source_rect": [
+      683,
+      264,
+      116,
+      119
+     ]
+    },
+    {
+     "rect": [
+      1391,
+      2,
+      91,
+      91
+     ],
+     "base": [
+      1420,
+      91
+     ],
+     "source_rect": [
+      861,
+      281,
+      91,
+      91
+     ]
+    },
+    {
+     "rect": [
+      1724,
+      2,
+      66,
+      69
+     ],
+     "base": [
+      1762,
+      69
+     ],
+     "source_rect": [
+      999,
+      288,
+      66,
+      69
+     ]
+    },
+    {
+     "rect": [
+      204,
+      137,
+      50,
+      57
+     ],
+     "base": [
+      218,
+      192
+     ],
+     "source_rect": [
+      1108,
+      299,
+      50,
+      57
+     ]
+    },
+    {
+     "rect": [
+      626,
+      137,
+      29,
+      32
+     ],
+     "base": [
+      638,
+      167
+     ],
+     "source_rect": [
+      1196,
+      310,
+      29,
+      32
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rocha_nevada",
+   "name": "Rocha Nevada",
+   "sheet": "res://assets/world/user_stone/rochas_8_tipos.png",
+   "source": "1000054936.jpg",
+   "kind": "rock",
+   "biomes": {
+    "cold": 3,
+    "mountains": 1
+   },
+   "stages": [
+    {
+     "rect": [
+      221,
+      2,
+      109,
+      125
+     ],
+     "base": [
+      286,
+      125
+     ],
+     "source_rect": [
+      73,
+      464,
+      109,
+      125
+     ]
+    },
+    {
+     "rect": [
+      1126,
+      2,
+      95,
+      97
+     ],
+     "base": [
+      1179,
+      97
+     ],
+     "source_rect": [
+      234,
+      479,
+      95,
+      97
+     ]
+    },
+    {
+     "rect": [
+      2,
+      137,
+      64,
+      62
+     ],
+     "base": [
+      33,
+      197
+     ],
+     "source_rect": [
+      380,
+      505,
+      64,
+      62
+     ]
+    },
+    {
+     "rect": [
+      450,
+      137,
+      45,
+      47
+     ],
+     "base": [
+      464,
+      182
+     ],
+     "source_rect": [
+      486,
+      507,
+      45,
+      47
+     ]
+    },
+    {
+     "rect": [
+      657,
+      137,
+      26,
+      32
+     ],
+     "base": [
+      670,
+      167
+     ],
+     "source_rect": [
+      568,
+      519,
+      26,
+      32
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rocha_marrom",
+   "name": "Rocha Marrom",
+   "sheet": "res://assets/world/user_stone/rochas_8_tipos.png",
+   "source": "1000054936.jpg",
+   "kind": "rock",
+   "biomes": {
+    "dry": 1,
+    "plains": 0.6,
+    "rocky_highlands": 0.6
+   },
+   "stages": [
+    {
+     "rect": [
+      702,
+      2,
+      113,
+      115
+     ],
+     "base": [
+      743,
+      115
+     ],
+     "source_rect": [
+      686,
+      467,
+      113,
+      115
+     ]
+    },
+    {
+     "rect": [
+      1484,
+      2,
+      84,
+      88
+     ],
+     "base": [
+      1521,
+      88
+     ],
+     "source_rect": [
+      851,
+      482,
+      84,
+      88
+     ]
+    },
+    {
+     "rect": [
+      303,
+      137,
+      53,
+      53
+     ],
+     "base": [
+      321,
+      188
+     ],
+     "source_rect": [
+      977,
+      500,
+      53,
+      53
+     ]
+    },
+    {
+     "rect": [
+      532,
+      137,
+      30,
+      38
+     ],
+     "base": [
+      551,
+      172
+     ],
+     "source_rect": [
+      1072,
+      512,
+      30,
+      38
+     ]
+    },
+    {
+     "rect": [
+      780,
+      137,
+      21,
+      23
+     ],
+     "base": [
+      790,
+      158
+     ],
+     "source_rect": [
+      1142,
+      521,
+      21,
+      23
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rocha_musgosa_clara",
+   "name": "Rocha Musgosa Clara",
+   "sheet": "res://assets/world/user_stone/rochas_8_tipos.png",
+   "source": "1000054936.jpg",
+   "kind": "rock",
+   "biomes": {
+    "temperate_forest": 1,
+    "dense_forest": 1.5,
+    "tropical_forest": 1
+   },
+   "stages": [
+    {
+     "rect": [
+      903,
+      2,
+      113,
+      109
+     ],
+     "base": [
+      956,
+      109
+     ],
+     "source_rect": [
+      69,
+      673,
+      113,
+      109
+     ]
+    },
+    {
+     "rect": [
+      1570,
+      2,
+      91,
+      83
+     ],
+     "base": [
+      1599,
+      83
+     ],
+     "source_rect": [
+      242,
+      688,
+      91,
+      83
+     ]
+    },
+    {
+     "rect": [
+      1921,
+      2,
+      67,
+      66
+     ],
+     "base": [
+      1959,
+      66
+     ],
+     "source_rect": [
+      375,
+      696,
+      67,
+      66
+     ]
+    },
+    {
+     "rect": [
+      398,
+      137,
+      50,
+      48
+     ],
+     "base": [
+      425,
+      183
+     ],
+     "source_rect": [
+      478,
+      704,
+      50,
+      48
+     ]
+    },
+    {
+     "rect": [
+      745,
+      137,
+      33,
+      30
+     ],
+     "base": [
+      759,
+      165
+     ],
+     "source_rect": [
+      561,
+      720,
+      33,
+      30
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rocha_vulcanica",
+   "name": "Rocha Vulcânica",
+   "sheet": "res://assets/world/user_stone/rochas_8_tipos.png",
+   "source": "1000054936.jpg",
+   "kind": "rock",
+   "biomes": {
+    "mountains": 0.6,
+    "rocky_highlands": 0.3
+   },
+   "stages": [
+    {
+     "rect": [
+      332,
+      2,
+      132,
+      122
+     ],
+     "base": [
+      379,
+      120
+     ],
+     "source_rect": [
+      676,
+      673,
+      132,
+      122
+     ]
+    },
+    {
+     "rect": [
+      1018,
+      2,
+      106,
+      104
+     ],
+     "base": [
+      1053,
+      104
+     ],
+     "source_rect": [
+      859,
+      680,
+      106,
+      104
+     ]
+    },
+    {
+     "rect": [
+      68,
+      137,
+      66,
+      62
+     ],
+     "base": [
+      101,
+      197
+     ],
+     "source_rect": [
+      1003,
+      699,
+      66,
+      62
+     ]
+    },
+    {
+     "rect": [
+      136,
+      137,
+      66,
+      62
+     ],
+     "base": [
+      158,
+      197
+     ],
+     "source_rect": [
+      1108,
+      696,
+      66,
+      62
+     ]
+    },
+    {
+     "rect": [
+      685,
+      137,
+      32,
+      32
+     ],
+     "base": [
+      700,
+      166
+     ],
+     "source_rect": [
+      1205,
+      714,
+      32,
+      32
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rocha_musgosa_alta",
+   "name": "Rocha Musgosa Alta",
+   "sheet": "res://assets/world/user_stone/rochas_cinzentas_a.png",
+   "source": "1000057167.png",
+   "kind": "rock",
+   "biomes": {
+    "temperate_forest": 1,
+    "dense_forest": 1
+   },
+   "stages": [
+    {
+     "rect": [
+      401,
+      2,
+      148,
+      156
+     ],
+     "base": [
+      472,
+      156
+     ],
+     "source_rect": [
+      7,
+      61,
+      148,
+      156
+     ]
+    },
+    {
+     "rect": [
+      171,
+      189,
+      88,
+      114
+     ],
+     "base": [
+      211,
+      301
+     ],
+     "source_rect": [
+      141,
+      98,
+      88,
+      114
+     ]
+    },
+    {
+     "rect": [
+      1049,
+      189,
+      66,
+      97
+     ],
+     "base": [
+      1076,
+      284
+     ],
+     "source_rect": [
+      219,
+      113,
+      66,
+      97
+     ]
+    },
+    {
+     "rect": [
+      490,
+      308,
+      70,
+      74
+     ],
+     "base": [
+      522,
+      380
+     ],
+     "source_rect": [
+      280,
+      132,
+      70,
+      74
+     ]
+    },
+    {
+     "rect": [
+      1737,
+      308,
+      58,
+      43
+     ],
+     "base": [
+      1764,
+      349
+     ],
+     "source_rect": [
+      348,
+      163,
+      58,
+      43
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rocha_pontiaguda",
+   "name": "Rocha Pontiaguda",
+   "sheet": "res://assets/world/user_stone/rochas_cinzentas_a.png",
+   "source": "1000057167.png",
+   "kind": "rock",
+   "biomes": {
+    "mountains": 1,
+    "rocky_highlands": 1
+   },
+   "stages": [
+    {
+     "rect": [
+      551,
+      2,
+      122,
+      156
+     ],
+     "base": [
+      623,
+      156
+     ],
+     "source_rect": [
+      429,
+      59,
+      122,
+      156
+     ]
+    },
+    {
+     "rect": [
+      84,
+      189,
+      85,
+      116
+     ],
+     "base": [
+      128,
+      303
+     ],
+     "source_rect": [
+      546,
+      96,
+      85,
+      116
+     ]
+    },
+    {
+     "rect": [
+      1658,
+      189,
+      74,
+      92
+     ],
+     "base": [
+      1697,
+      279
+     ],
+     "source_rect": [
+      623,
+      117,
+      74,
+      92
+     ]
+    },
+    {
+     "rect": [
+      834,
+      308,
+      66,
+      68
+     ],
+     "base": [
+      858,
+      374
+     ],
+     "source_rect": [
+      697,
+      140,
+      66,
+      68
+     ]
+    },
+    {
+     "rect": [
+      1859,
+      308,
+      63,
+      36
+     ],
+     "base": [
+      1885,
+      342
+     ],
+     "source_rect": [
+      763,
+      172,
+      63,
+      36
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rocha_em_blocos",
+   "name": "Rocha em Blocos",
+   "sheet": "res://assets/world/user_stone/rochas_cinzentas_a.png",
+   "source": "1000057167.png",
+   "kind": "rock",
+   "biomes": {
+    "rocky_highlands": 1,
+    "mountains": 1
+   },
+   "stages": [
+    {
+     "rect": [
+      258,
+      2,
+      141,
+      163
+     ],
+     "base": [
+      328,
+      163
+     ],
+     "source_rect": [
+      842,
+      51,
+      141,
+      163
+     ]
+    },
+    {
+     "rect": [
+      2,
+      189,
+      80,
+      117
+     ],
+     "base": [
+      40,
+      304
+     ],
+     "source_rect": [
+      974,
+      95,
+      80,
+      117
+     ]
+    },
+    {
+     "rect": [
+      1358,
+      189,
+      69,
+      93
+     ],
+     "base": [
+      1386,
+      280
+     ],
+     "source_rect": [
+      1050,
+      118,
+      69,
+      93
+     ]
+    },
+    {
+     "rect": [
+      1086,
+      308,
+      63,
+      60
+     ],
+     "base": [
+      1108,
+      366
+     ],
+     "source_rect": [
+      1119,
+      148,
+      63,
+      60
+     ]
+    },
+    {
+     "rect": [
+      335,
+      390,
+      58,
+      33
+     ],
+     "base": [
+      362,
+      421
+     ],
+     "source_rect": [
+      1180,
+      176,
+      58,
+      33
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rocha_redonda_musgosa",
+   "name": "Rocha Redonda Musgosa",
+   "sheet": "res://assets/world/user_stone/rochas_cinzentas_a.png",
+   "source": "1000057167.png",
+   "kind": "rock",
+   "biomes": {
+    "temperate_forest": 1,
+    "pine_forest": 1
+   },
+   "stages": [
+    {
+     "rect": [
+      835,
+      2,
+      135,
+      143
+     ],
+     "base": [
+      912,
+      143
+     ],
+     "source_rect": [
+      1259,
+      74,
+      135,
+      143
+     ]
+    },
+    {
+     "rect": [
+      354,
+      189,
+      86,
+      110
+     ],
+     "base": [
+      398,
+      297
+     ],
+     "source_rect": [
+      1386,
+      104,
+      86,
+      110
+     ]
+    },
+    {
+     "rect": [
+      1734,
+      189,
+      73,
+      92
+     ],
+     "base": [
+      1767,
+      279
+     ],
+     "source_rect": [
+      1465,
+      120,
+      73,
+      92
+     ]
+    },
+    {
+     "rect": [
+      1151,
+      308,
+      68,
+      58
+     ],
+     "base": [
+      1177,
+      364
+     ],
+     "source_rect": [
+      1539,
+      154,
+      68,
+      58
+     ]
+    },
+    {
+     "rect": [
+      395,
+      390,
+      55,
+      32
+     ],
+     "base": [
+      421,
+      420
+     ],
+     "source_rect": [
+      1610,
+      179,
+      55,
+      32
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rocha_em_camadas",
+   "name": "Rocha em Camadas",
+   "sheet": "res://assets/world/user_stone/rochas_cinzentas_a.png",
+   "source": "1000057167.png",
+   "kind": "rock",
+   "biomes": {
+    "rocky_highlands": 1,
+    "mountains": 1
+   },
+   "stages": [
+    {
+     "rect": [
+      1250,
+      2,
+      162,
+      137
+     ],
+     "base": [
+      1331,
+      137
+     ],
+     "source_rect": [
+      3,
+      307,
+      162,
+      137
+     ]
+    },
+    {
+     "rect": [
+      601,
+      189,
+      82,
+      99
+     ],
+     "base": [
+      640,
+      286
+     ],
+     "source_rect": [
+      155,
+      342,
+      82,
+      99
+     ]
+    },
+    {
+     "rect": [
+      1901,
+      189,
+      75,
+      83
+     ],
+     "base": [
+      1932,
+      270
+     ],
+     "source_rect": [
+      228,
+      358,
+      75,
+      83
+     ]
+    },
+    {
+     "rect": [
+      1361,
+      308,
+      60,
+      52
+     ],
+     "base": [
+      1389,
+      358
+     ],
+     "source_rect": [
+      299,
+      388,
+      60,
+      52
+     ]
+    },
+    {
+     "rect": [
+      1924,
+      308,
+      60,
+      36
+     ],
+     "base": [
+      1951,
+      342
+     ],
+     "source_rect": [
+      354,
+      404,
+      60,
+      36
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rocha_agulha",
+   "name": "Rocha Agulha",
+   "sheet": "res://assets/world/user_stone/rochas_cinzentas_a.png",
+   "source": "1000057167.png",
+   "kind": "rock",
+   "biomes": {
+    "mountains": 1,
+    "rocky_highlands": 1
+   },
+   "stages": [
+    {
+     "rect": [
+      2,
+      2,
+      118,
+      185
+     ],
+     "base": [
+      65,
+      185
+     ],
+     "source_rect": [
+      431,
+      264,
+      118,
+      185
+     ]
+    },
+    {
+     "rect": [
+      1414,
+      2,
+      85,
+      133
+     ],
+     "base": [
+      1460,
+      133
+     ],
+     "source_rect": [
+      542,
+      311,
+      85,
+      133
+     ]
+    },
+    {
+     "rect": [
+      442,
+      189,
+      69,
+      106
+     ],
+     "base": [
+      474,
+      293
+     ],
+     "source_rect": [
+      623,
+      335,
+      69,
+      106
+     ]
+    },
+    {
+     "rect": [
+      712,
+      308,
+      50,
+      69
+     ],
+     "base": [
+      732,
+      375
+     ],
+     "source_rect": [
+      688,
+      372,
+      50,
+      69
+     ]
+    },
+    {
+     "rect": [
+      139,
+      390,
+      91,
+      35
+     ],
+     "base": [
+      183,
+      423
+     ],
+     "source_rect": [
+      734,
+      403,
+      91,
+      35
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rocha_redonda",
+   "name": "Rocha Redonda",
+   "sheet": "res://assets/world/user_stone/rochas_cinzentas_a.png",
+   "source": "1000057167.png",
+   "kind": "rock",
+   "biomes": {
+    "plains": 1,
+    "pine_forest": 1
+   },
+   "stages": [
+    {
+     "rect": [
+      1501,
+      2,
+      141,
+      128
+     ],
+     "base": [
+      1586,
+      128
+     ],
+     "source_rect": [
+      844,
+      316,
+      141,
+      128
+     ]
+    },
+    {
+     "rect": [
+      1809,
+      189,
+      90,
+      92
+     ],
+     "base": [
+      1855,
+      279
+     ],
+     "source_rect": [
+      975,
+      349,
+      90,
+      92
+     ]
+    },
+    {
+     "rect": [
+      562,
+      308,
+      72,
+      74
+     ],
+     "base": [
+      598,
+      380
+     ],
+     "source_rect": [
+      1056,
+      367,
+      72,
+      74
+     ]
+    },
+    {
+     "rect": [
+      1485,
+      308,
+      58,
+      50
+     ],
+     "base": [
+      1507,
+      356
+     ],
+     "source_rect": [
+      1126,
+      390,
+      58,
+      50
+     ]
+    },
+    {
+     "rect": [
+      452,
+      390,
+      59,
+      32
+     ],
+     "base": [
+      478,
+      420
+     ],
+     "source_rect": [
+      1183,
+      409,
+      59,
+      32
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rocha_em_colunas",
+   "name": "Rocha em Colunas",
+   "sheet": "res://assets/world/user_stone/rochas_cinzentas_a.png",
+   "source": "1000057167.png",
+   "kind": "rock",
+   "biomes": {
+    "rocky_highlands": 1
+   },
+   "stages": [
+    {
+     "rect": [
+      122,
+      2,
+      134,
+      177
+     ],
+     "base": [
+      197,
+      177
+     ],
+     "source_rect": [
+      1259,
+      272,
+      134,
+      177
+     ]
+    },
+    {
+     "rect": [
+      1644,
+      2,
+      86,
+      128
+     ],
+     "base": [
+      1683,
+      128
+     ],
+     "source_rect": [
+      1389,
+      313,
+      86,
+      128
+     ]
+    },
+    {
+     "rect": [
+      976,
+      189,
+      71,
+      98
+     ],
+     "base": [
+      1008,
+      285
+     ],
+     "source_rect": [
+      1470,
+      342,
+      71,
+      98
+     ]
+    },
+    {
+     "rect": [
+      961,
+      308,
+      56,
+      64
+     ],
+     "base": [
+      988,
+      370
+     ],
+     "source_rect": [
+      1537,
+      374,
+      56,
+      64
+     ]
+    },
+    {
+     "rect": [
+      2,
+      390,
+      78,
+      36
+     ],
+     "base": [
+      46,
+      424
+     ],
+     "source_rect": [
+      1587,
+      402,
+      78,
+      36
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rocha_achatada",
+   "name": "Rocha Achatada",
+   "sheet": "res://assets/world/user_stone/rochas_cinzentas_a.png",
+   "source": "1000057167.png",
+   "kind": "rock",
+   "biomes": {
+    "plains": 1,
+    "temperate_forest": 1
+   },
+   "stages": [
+    {
+     "rect": [
+      1429,
+      189,
+      144,
+      93
+     ],
+     "base": [
+      1491,
+      280
+     ],
+     "source_rect": [
+      7,
+      561,
+      144,
+      93
+     ]
+    },
+    {
+     "rect": [
+      389,
+      308,
+      99,
+      75
+     ],
+     "base": [
+      440,
+      381
+     ],
+     "source_rect": [
+      132,
+      579,
+      99,
+      75
+     ]
+    },
+    {
+     "rect": [
+      1221,
+      308,
+      67,
+      58
+     ],
+     "base": [
+      1252,
+      364
+     ],
+     "source_rect": [
+      222,
+      596,
+      67,
+      58
+     ]
+    },
+    {
+     "rect": [
+      82,
+      390,
+      55,
+      36
+     ],
+     "base": [
+      103,
+      424
+     ],
+     "source_rect": [
+      290,
+      616,
+      55,
+      36
+     ]
+    },
+    {
+     "rect": [
+      789,
+      390,
+      58,
+      27
+     ],
+     "base": [
+      815,
+      415
+     ],
+     "source_rect": [
+      348,
+      628,
+      58,
+      27
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rocha_blocos_musgo",
+   "name": "Rocha de Blocos com Musgo",
+   "sheet": "res://assets/world/user_stone/rochas_cinzentas_a.png",
+   "source": "1000057167.png",
+   "kind": "rock",
+   "biomes": {
+    "dense_forest": 1,
+    "temperate_forest": 1
+   },
+   "stages": [
+    {
+     "rect": [
+      972,
+      2,
+      132,
+      142
+     ],
+     "base": [
+      1039,
+      142
+     ],
+     "source_rect": [
+      426,
+      520,
+      132,
+      142
+     ]
+    },
+    {
+     "rect": [
+      513,
+      189,
+      86,
+      104
+     ],
+     "base": [
+      559,
+      291
+     ],
+     "source_rect": [
+      553,
+      555,
+      86,
+      104
+     ]
+    },
+    {
+     "rect": [
+      636,
+      308,
+      74,
+      71
+     ],
+     "base": [
+      673,
+      377
+     ],
+     "source_rect": [
+      635,
+      583,
+      74,
+      71
+     ]
+    },
+    {
+     "rect": [
+      1663,
+      308,
+      72,
+      45
+     ],
+     "base": [
+      1693,
+      351
+     ],
+     "source_rect": [
+      712,
+      609,
+      72,
+      45
+     ]
+    },
+    {
+     "rect": [
+      576,
+      390,
+      40,
+      30
+     ],
+     "base": [
+      594,
+      418
+     ],
+     "source_rect": [
+      779,
+      625,
+      40,
+      30
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rocha_arredondada",
+   "name": "Rocha Arredondada",
+   "sheet": "res://assets/world/user_stone/rochas_cinzentas_a.png",
+   "source": "1000057167.png",
+   "kind": "rock",
+   "biomes": {
+    "pine_forest": 1,
+    "plains": 1
+   },
+   "stages": [
+    {
+     "rect": [
+      685,
+      189,
+      143,
+      99
+     ],
+     "base": [
+      765,
+      286
+     ],
+     "source_rect": [
+      842,
+      563,
+      143,
+      99
+     ]
+    },
+    {
+     "rect": [
+      2,
+      308,
+      86,
+      80
+     ],
+     "base": [
+      52,
+      386
+     ],
+     "source_rect": [
+      972,
+      579,
+      86,
+      80
+     ]
+    },
+    {
+     "rect": [
+      764,
+      308,
+      68,
+      69
+     ],
+     "base": [
+      787,
+      375
+     ],
+     "source_rect": [
+      1056,
+      593,
+      68,
+      69
+     ]
+    },
+    {
+     "rect": [
+      1545,
+      308,
+      52,
+      48
+     ],
+     "base": [
+      1566,
+      354
+     ],
+     "source_rect": [
+      1125,
+      608,
+      52,
+      48
+     ]
+    },
+    {
+     "rect": [
+      513,
+      390,
+      61,
+      31
+     ],
+     "base": [
+      543,
+      419
+     ],
+     "source_rect": [
+      1179,
+      628,
+      61,
+      31
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rocha_rachada",
+   "name": "Rocha Rachada",
+   "sheet": "res://assets/world/user_stone/rochas_cinzentas_a.png",
+   "source": "1000057167.png",
+   "kind": "rock",
+   "biomes": {
+    "mountains": 1
+   },
+   "stages": [
+    {
+     "rect": [
+      1877,
+      2,
+      130,
+      120
+     ],
+     "base": [
+      1944,
+      120
+     ],
+     "source_rect": [
+      1265,
+      543,
+      130,
+      120
+     ]
+    },
+    {
+     "rect": [
+      1117,
+      189,
+      82,
+      96
+     ],
+     "base": [
+      1155,
+      283
+     ],
+     "source_rect": [
+      1391,
+      563,
+      82,
+      96
+     ]
+    },
+    {
+     "rect": [
+      90,
+      308,
+      61,
+      80
+     ],
+     "base": [
+      106,
+      386
+     ],
+     "source_rect": [
+      1475,
+      579,
+      61,
+      80
+     ]
+    },
+    {
+     "rect": [
+      1290,
+      308,
+      69,
+      58
+     ],
+     "base": [
+      1319,
+      364
+     ],
+     "source_rect": [
+      1538,
+      599,
+      69,
+      58
+     ]
+    },
+    {
+     "rect": [
+      232,
+      390,
+      45,
+      35
+     ],
+     "base": [
+      247,
+      423
+     ],
+     "source_rect": [
+      1613,
+      621,
+      45,
+      35
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rocha_quadrada",
+   "name": "Rocha Quadrada",
+   "sheet": "res://assets/world/user_stone/rochas_cinzentas_a.png",
+   "source": "1000057167.png",
+   "kind": "rock",
+   "biomes": {
+    "rocky_highlands": 1,
+    "mountains": 1
+   },
+   "stages": [
+    {
+     "rect": [
+      675,
+      2,
+      158,
+      150
+     ],
+     "base": [
+      755,
+      150
+     ],
+     "source_rect": [
+      7,
+      741,
+      158,
+      150
+     ]
+    },
+    {
+     "rect": [
+      261,
+      189,
+      91,
+      113
+     ],
+     "base": [
+      304,
+      300
+     ],
+     "source_rect": [
+      154,
+      774,
+      91,
+      113
+     ]
+    },
+    {
+     "rect": [
+      1285,
+      189,
+      71,
+      94
+     ],
+     "base": [
+      1313,
+      281
+     ],
+     "source_rect": [
+      234,
+      791,
+      71,
+      94
+     ]
+    },
+    {
+     "rect": [
+      902,
+      308,
+      57,
+      65
+     ],
+     "base": [
+      924,
+      371
+     ],
+     "source_rect": [
+      298,
+      817,
+      57,
+      65
+     ]
+    },
+    {
+     "rect": [
+      279,
+      390,
+      54,
+      35
+     ],
+     "base": [
+      302,
+      423
+     ],
+     "source_rect": [
+      352,
+      845,
+      54,
+      35
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rocha_musgosa_redonda",
+   "name": "Rocha Musgosa Redonda",
+   "sheet": "res://assets/world/user_stone/rochas_cinzentas_a.png",
+   "source": "1000057167.png",
+   "kind": "rock",
+   "biomes": {
+    "dense_forest": 1,
+    "tropical_forest": 1
+   },
+   "stages": [
+    {
+     "rect": [
+      1732,
+      2,
+      143,
+      121
+     ],
+     "base": [
+      1800,
+      121
+     ],
+     "source_rect": [
+      429,
+      769,
+      143,
+      121
+     ]
+    },
+    {
+     "rect": [
+      1575,
+      189,
+      81,
+      93
+     ],
+     "base": [
+      1612,
+      280
+     ],
+     "source_rect": [
+      563,
+      791,
+      81,
+      93
+     ]
+    },
+    {
+     "rect": [
+      228,
+      308,
+      73,
+      77
+     ],
+     "base": [
+      260,
+      383
+     ],
+     "source_rect": [
+      639,
+      807,
+      73,
+      77
+     ]
+    },
+    {
+     "rect": [
+      1423,
+      308,
+      60,
+      51
+     ],
+     "base": [
+      1450,
+      357
+     ],
+     "source_rect": [
+      713,
+      832,
+      60,
+      51
+     ]
+    },
+    {
+     "rect": [
+      669,
+      390,
+      57,
+      29
+     ],
+     "base": [
+      695,
+      417
+     ],
+     "source_rect": [
+      777,
+      853,
+      57,
+      29
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rocha_placas_musgo",
+   "name": "Rocha de Placas com Musgo",
+   "sheet": "res://assets/world/user_stone/rochas_cinzentas_a.png",
+   "source": "1000057167.png",
+   "kind": "rock",
+   "biomes": {
+    "temperate_forest": 1,
+    "rocky_highlands": 1
+   },
+   "stages": [
+    {
+     "rect": [
+      1106,
+      2,
+      142,
+      139
+     ],
+     "base": [
+      1169,
+      139
+     ],
+     "source_rect": [
+      848,
+      746,
+      142,
+      139
+     ]
+    },
+    {
+     "rect": [
+      1201,
+      189,
+      82,
+      95
+     ],
+     "base": [
+      1242,
+      282
+     ],
+     "source_rect": [
+      983,
+      789,
+      82,
+      95
+     ]
+    },
+    {
+     "rect": [
+      153,
+      308,
+      73,
+      78
+     ],
+     "base": [
+      197,
+      384
+     ],
+     "source_rect": [
+      1053,
+      805,
+      73,
+      78
+     ]
+    },
+    {
+     "rect": [
+      1599,
+      308,
+      62,
+      48
+     ],
+     "base": [
+      1630,
+      354
+     ],
+     "source_rect": [
+      1127,
+      832,
+      62,
+      48
+     ]
+    },
+    {
+     "rect": [
+      618,
+      390,
+      49,
+      30
+     ],
+     "base": [
+      642,
+      418
+     ],
+     "source_rect": [
+      1193,
+      851,
+      49,
+      30
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rocha_achatada_rachada",
+   "name": "Rocha Achatada Rachada",
+   "sheet": "res://assets/world/user_stone/rochas_cinzentas_a.png",
+   "source": "1000057167.png",
+   "kind": "rock",
+   "biomes": {
+    "plains": 1,
+    "dry": 1
+   },
+   "stages": [
+    {
+     "rect": [
+      830,
+      189,
+      144,
+      99
+     ],
+     "base": [
+      895,
+      286
+     ],
+     "source_rect": [
+      1262,
+      791,
+      144,
+      99
+     ]
+    },
+    {
+     "rect": [
+      303,
+      308,
+      84,
+      77
+     ],
+     "base": [
+      346,
+      383
+     ],
+     "source_rect": [
+      1401,
+      809,
+      84,
+      77
+     ]
+    },
+    {
+     "rect": [
+      1019,
+      308,
+      65,
+      61
+     ],
+     "base": [
+      1058,
+      367
+     ],
+     "source_rect": [
+      1478,
+      823,
+      65,
+      61
+     ]
+    },
+    {
+     "rect": [
+      1797,
+      308,
+      60,
+      42
+     ],
+     "base": [
+      1814,
+      348
+     ],
+     "source_rect": [
+      1547,
+      842,
+      60,
+      42
+     ]
+    },
+    {
+     "rect": [
+      728,
+      390,
+      59,
+      29
+     ],
+     "base": [
+      756,
+      417
+     ],
+     "source_rect": [
+      1607,
+      853,
+      59,
+      29
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pedra_musgosa_alta",
+   "name": "Pedra Musgosa Alta",
+   "sheet": "res://assets/world/user_stone/rochas_cinzentas_b.png",
+   "source": "1000057168.png",
+   "kind": "rock",
+   "biomes": {
+    "temperate_forest": 1,
+    "dense_forest": 1,
+    "tropical_forest": 0.6
+   },
+   "stages": [
+    {
+     "rect": [
+      332,
+      2,
+      125,
+      145
+     ],
+     "base": [
+      393,
+      145
+     ],
+     "source_rect": [
+      9,
+      79,
+      125,
+      145
+     ]
+    },
+    {
+     "rect": [
+      218,
+      169,
+      87,
+      109
+     ],
+     "base": [
+      260,
+      276
+     ],
+     "source_rect": [
+      132,
+      111,
+      87,
+      109
+     ]
+    },
+    {
+     "rect": [
+      1613,
+      169,
+      67,
+      83
+     ],
+     "base": [
+      1642,
+      250
+     ],
+     "source_rect": [
+      217,
+      134,
+      67,
+      83
+     ]
+    },
+    {
+     "rect": [
+      852,
+      288,
+      71,
+      62
+     ],
+     "base": [
+      882,
+      348
+     ],
+     "source_rect": [
+      283,
+      152,
+      71,
+      62
+     ]
+    },
+    {
+     "rect": [
+      1690,
+      288,
+      55,
+      35
+     ],
+     "base": [
+      1714,
+      321
+     ],
+     "source_rect": [
+      350,
+      179,
+      55,
+      35
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pedra_pontiaguda",
+   "name": "Pedra Pontiaguda",
+   "sheet": "res://assets/world/user_stone/rochas_cinzentas_b.png",
+   "source": "1000057168.png",
+   "kind": "rock",
+   "biomes": {
+    "mountains": 1,
+    "pine_forest": 1
+   },
+   "stages": [
+    {
+     "rect": [
+      103,
+      2,
+      110,
+      157
+     ],
+     "base": [
+      153,
+      157
+     ],
+     "source_rect": [
+      430,
+      63,
+      110,
+      157
+     ]
+    },
+    {
+     "rect": [
+      2,
+      169,
+      86,
+      117
+     ],
+     "base": [
+      47,
+      284
+     ],
+     "source_rect": [
+      538,
+      100,
+      86,
+      117
+     ]
+    },
+    {
+     "rect": [
+      476,
+      169,
+      74,
+      100
+     ],
+     "base": [
+      515,
+      267
+     ],
+     "source_rect": [
+      621,
+      120,
+      74,
+      100
+     ]
+    },
+    {
+     "rect": [
+      72,
+      288,
+      84,
+      74
+     ],
+     "base": [
+      94,
+      360
+     ],
+     "source_rect": [
+      698,
+      143,
+      84,
+      74
+     ]
+    },
+    {
+     "rect": [
+      1850,
+      288,
+      45,
+      33
+     ],
+     "base": [
+      1871,
+      319
+     ],
+     "source_rect": [
+      774,
+      178,
+      45,
+      33
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pedra_placas_musgo",
+   "name": "Pedra de Placas com Musgo",
+   "sheet": "res://assets/world/user_stone/rochas_cinzentas_b.png",
+   "source": "1000057168.png",
+   "kind": "rock",
+   "biomes": {
+    "temperate_forest": 1,
+    "dense_forest": 1
+   },
+   "stages": [
+    {
+     "rect": [
+      1771,
+      2,
+      130,
+      121
+     ],
+     "base": [
+      1819,
+      121
+     ],
+     "source_rect": [
+      846,
+      97,
+      130,
+      121
+     ]
+    },
+    {
+     "rect": [
+      1389,
+      169,
+      83,
+      87
+     ],
+     "base": [
+      1427,
+      254
+     ],
+     "source_rect": [
+      970,
+      129,
+      83,
+      87
+     ]
+    },
+    {
+     "rect": [
+      1845,
+      169,
+      65,
+      78
+     ],
+     "base": [
+      1881,
+      245
+     ],
+     "source_rect": [
+      1053,
+      140,
+      65,
+      78
+     ]
+    },
+    {
+     "rect": [
+      494,
+      288,
+      86,
+      68
+     ],
+     "base": [
+      520,
+      354
+     ],
+     "source_rect": [
+      1119,
+      148,
+      86,
+      68
+     ]
+    },
+    {
+     "rect": [
+      1747,
+      288,
+      43,
+      35
+     ],
+     "base": [
+      1766,
+      321
+     ],
+     "source_rect": [
+      1196,
+      172,
+      43,
+      35
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pedra_empilhada",
+   "name": "Pedra Empilhada",
+   "sheet": "res://assets/world/user_stone/rochas_cinzentas_b.png",
+   "source": "1000057168.png",
+   "kind": "rock",
+   "biomes": {
+    "rocky_highlands": 1,
+    "plains": 1
+   },
+   "stages": [
+    {
+     "rect": [
+      967,
+      2,
+      112,
+      132
+     ],
+     "base": [
+      1027,
+      132
+     ],
+     "source_rect": [
+      1263,
+      79,
+      112,
+      132
+     ]
+    },
+    {
+     "rect": [
+      552,
+      169,
+      81,
+      97
+     ],
+     "base": [
+      589,
+      264
+     ],
+     "source_rect": [
+      1374,
+      116,
+      81,
+      97
+     ]
+    },
+    {
+     "rect": [
+      1474,
+      169,
+      69,
+      85
+     ],
+     "base": [
+      1506,
+      252
+     ],
+     "source_rect": [
+      1454,
+      127,
+      69,
+      85
+     ]
+    },
+    {
+     "rect": [
+      356,
+      288,
+      60,
+      71
+     ],
+     "base": [
+      386,
+      357
+     ],
+     "source_rect": [
+      1525,
+      140,
+      60,
+      71
+     ]
+    },
+    {
+     "rect": [
+      1559,
+      288,
+      70,
+      38
+     ],
+     "base": [
+      1595,
+      324
+     ],
+     "source_rect": [
+      1587,
+      169,
+      70,
+      38
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pedra_musgosa",
+   "name": "Pedra Musgosa",
+   "sheet": "res://assets/world/user_stone/rochas_cinzentas_b.png",
+   "source": "1000057168.png",
+   "kind": "rock",
+   "biomes": {
+    "dense_forest": 1,
+    "tropical_forest": 1
+   },
+   "stages": [
+    {
+     "rect": [
+      722,
+      2,
+      119,
+      137
+     ],
+     "base": [
+      778,
+      137
+     ],
+     "source_rect": [
+      12,
+      306,
+      119,
+      137
+     ]
+    },
+    {
+     "rect": [
+      307,
+      169,
+      80,
+      102
+     ],
+     "base": [
+      342,
+      269
+     ],
+     "source_rect": [
+      130,
+      339,
+      80,
+      102
+     ]
+    },
+    {
+     "rect": [
+      1545,
+      169,
+      66,
+      85
+     ],
+     "base": [
+      1580,
+      252
+     ],
+     "source_rect": [
+      213,
+      357,
+      66,
+      85
+     ]
+    },
+    {
+     "rect": [
+      647,
+      288,
+      64,
+      66
+     ],
+     "base": [
+      671,
+      351
+     ],
+     "source_rect": [
+      282,
+      373,
+      64,
+      66
+     ]
+    },
+    {
+     "rect": [
+      1897,
+      288,
+      73,
+      32
+     ],
+     "base": [
+      1932,
+      318
+     ],
+     "source_rect": [
+      329,
+      407,
+      73,
+      32
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pedra_agulha",
+   "name": "Pedra Agulha",
+   "sheet": "res://assets/world/user_stone/rochas_cinzentas_b.png",
+   "source": "1000057168.png",
+   "kind": "rock",
+   "biomes": {
+    "mountains": 1,
+    "rocky_highlands": 1
+   },
+   "stages": [
+    {
+     "rect": [
+      2,
+      2,
+      99,
+      165
+     ],
+     "base": [
+      53,
+      164
+     ],
+     "source_rect": [
+      437,
+      278,
+      99,
+      165
+     ]
+    },
+    {
+     "rect": [
+      1208,
+      2,
+      79,
+      127
+     ],
+     "base": [
+      1243,
+      127
+     ],
+     "source_rect": [
+      538,
+      313,
+      79,
+      127
+     ]
+    },
+    {
+     "rect": [
+      811,
+      169,
+      67,
+      94
+     ],
+     "base": [
+      840,
+      261
+     ],
+     "source_rect": [
+      622,
+      342,
+      67,
+      94
+     ]
+    },
+    {
+     "rect": [
+      582,
+      288,
+      63,
+      68
+     ],
+     "base": [
+      611,
+      354
+     ],
+     "source_rect": [
+      691,
+      370,
+      63,
+      68
+     ]
+    },
+    {
+     "rect": [
+      1972,
+      288,
+      58,
+      31
+     ],
+     "base": [
+      1999,
+      317
+     ],
+     "source_rect": [
+      758,
+      406,
+      58,
+      31
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pedra_redonda",
+   "name": "Pedra Redonda",
+   "sheet": "res://assets/world/user_stone/rochas_cinzentas_b.png",
+   "source": "1000057168.png",
+   "kind": "rock",
+   "biomes": {
+    "plains": 1,
+    "temperate_forest": 1
+   },
+   "stages": [
+    {
+     "rect": [
+      1289,
+      2,
+      118,
+      125
+     ],
+     "base": [
+      1343,
+      125
+     ],
+     "source_rect": [
+      850,
+      318,
+      118,
+      125
+     ]
+    },
+    {
+     "rect": [
+      1304,
+      169,
+      83,
+      90
+     ],
+     "base": [
+      1337,
+      257
+     ],
+     "source_rect": [
+      970,
+      352,
+      83,
+      90
+     ]
+    },
+    {
+     "rect": [
+      158,
+      288,
+      69,
+      74
+     ],
+     "base": [
+      193,
+      360
+     ],
+     "source_rect": [
+      1052,
+      368,
+      69,
+      74
+     ]
+    },
+    {
+     "rect": [
+      1368,
+      288,
+      75,
+      49
+     ],
+     "base": [
+      1401,
+      335
+     ],
+     "source_rect": [
+      1126,
+      390,
+      75,
+      49
+     ]
+    },
+    {
+     "rect": [
+      244,
+      366,
+      43,
+      26
+     ],
+     "base": [
+      267,
+      390
+     ],
+     "source_rect": [
+      1195,
+      412,
+      43,
+      26
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pedra_lajes",
+   "name": "Pedra em Lajes",
+   "sheet": "res://assets/world/user_stone/rochas_cinzentas_b.png",
+   "source": "1000057168.png",
+   "kind": "rock",
+   "biomes": {
+    "rocky_highlands": 1,
+    "plains": 1
+   },
+   "stages": [
+    {
+     "rect": [
+      1409,
+      2,
+      114,
+      125
+     ],
+     "base": [
+      1461,
+      125
+     ],
+     "source_rect": [
+      1263,
+      318,
+      114,
+      125
+     ]
+    },
+    {
+     "rect": [
+      635,
+      169,
+      84,
+      96
+     ],
+     "base": [
+      678,
+      263
+     ],
+     "source_rect": [
+      1378,
+      349,
+      84,
+      96
+     ]
+    },
+    {
+     "rect": [
+      1912,
+      169,
+      66,
+      76
+     ],
+     "base": [
+      1940,
+      243
+     ],
+     "source_rect": [
+      1465,
+      370,
+      66,
+      76
+     ]
+    },
+    {
+     "rect": [
+      991,
+      288,
+      54,
+      58
+     ],
+     "base": [
+      1016,
+      344
+     ],
+     "source_rect": [
+      1537,
+      387,
+      54,
+      58
+     ]
+    },
+    {
+     "rect": [
+      1631,
+      288,
+      57,
+      37
+     ],
+     "base": [
+      1660,
+      323
+     ],
+     "source_rect": [
+      1596,
+      406,
+      57,
+      37
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pedra_em_blocos",
+   "name": "Pedra em Blocos",
+   "sheet": "res://assets/world/user_stone/rochas_cinzentas_b.png",
+   "source": "1000057168.png",
+   "kind": "rock",
+   "biomes": {
+    "mountains": 1,
+    "rocky_highlands": 1
+   },
+   "stages": [
+    {
+     "rect": [
+      843,
+      2,
+      122,
+      133
+     ],
+     "base": [
+      907,
+      133
+     ],
+     "source_rect": [
+      11,
+      535,
+      122,
+      133
+     ]
+    },
+    {
+     "rect": [
+      880,
+      169,
+      81,
+      94
+     ],
+     "base": [
+      923,
+      261
+     ],
+     "source_rect": [
+      135,
+      573,
+      81,
+      94
+     ]
+    },
+    {
+     "rect": [
+      713,
+      288,
+      70,
+      63
+     ],
+     "base": [
+      748,
+      349
+     ],
+     "source_rect": [
+      219,
+      602,
+      70,
+      63
+     ]
+    },
+    {
+     "rect": [
+      1445,
+      288,
+      56,
+      43
+     ],
+     "base": [
+      1472,
+      329
+     ],
+     "source_rect": [
+      290,
+      622,
+      56,
+      43
+     ]
+    },
+    {
+     "rect": [
+      399,
+      366,
+      70,
+      21
+     ],
+     "base": [
+      436,
+      385
+     ],
+     "source_rect": [
+      335,
+      643,
+      70,
+      21
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pedra_achatada",
+   "name": "Pedra Achatada",
+   "sheet": "res://assets/world/user_stone/rochas_cinzentas_b.png",
+   "source": "1000057168.png",
+   "kind": "rock",
+   "biomes": {
+    "plains": 1,
+    "temperate_forest": 1
+   },
+   "stages": [
+    {
+     "rect": [
+      90,
+      169,
+      126,
+      110
+     ],
+     "base": [
+      146,
+      277
+     ],
+     "source_rect": [
+      432,
+      556,
+      126,
+      110
+     ]
+    },
+    {
+     "rect": [
+      1752,
+      169,
+      91,
+      80
+     ],
+     "base": [
+      1800,
+      247
+     ],
+     "source_rect": [
+      547,
+      589,
+      91,
+      80
+     ]
+    },
+    {
+     "rect": [
+      925,
+      288,
+      64,
+      61
+     ],
+     "base": [
+      959,
+      347
+     ],
+     "source_rect": [
+      639,
+      608,
+      64,
+      61
+     ]
+    },
+    {
+     "rect": [
+      1503,
+      288,
+      54,
+      43
+     ],
+     "base": [
+      1530,
+      329
+     ],
+     "source_rect": [
+      705,
+      624,
+      54,
+      43
+     ]
+    },
+    {
+     "rect": [
+      289,
+      366,
+      61,
+      25
+     ],
+     "base": [
+      320,
+      389
+     ],
+     "source_rect": [
+      760,
+      643,
+      61,
+      25
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pedra_musgosa_redonda",
+   "name": "Pedra Musgosa Redonda",
+   "sheet": "res://assets/world/user_stone/rochas_cinzentas_b.png",
+   "source": "1000057168.png",
+   "kind": "rock",
+   "biomes": {
+    "dense_forest": 1,
+    "temperate_forest": 1,
+    "tropical_forest": 0.6
+   },
+   "stages": [
+    {
+     "rect": [
+      588,
+      2,
+      132,
+      140
+     ],
+     "base": [
+      660,
+      140
+     ],
+     "source_rect": [
+      847,
+      527,
+      132,
+      140
+     ]
+    },
+    {
+     "rect": [
+      1217,
+      169,
+      85,
+      91
+     ],
+     "base": [
+      1258,
+      258
+     ],
+     "source_rect": [
+      978,
+      573,
+      85,
+      91
+     ]
+    },
+    {
+     "rect": [
+      418,
+      288,
+      74,
+      69
+     ],
+     "base": [
+      462,
+      355
+     ],
+     "source_rect": [
+      1056,
+      596,
+      74,
+      69
+     ]
+    },
+    {
+     "rect": [
+      1311,
+      288,
+      55,
+      50
+     ],
+     "base": [
+      1342,
+      336
+     ],
+     "source_rect": [
+      1130,
+      617,
+      55,
+      50
+     ]
+    },
+    {
+     "rect": [
+      193,
+      366,
+      49,
+      27
+     ],
+     "base": [
+      216,
+      391
+     ],
+     "source_rect": [
+      1184,
+      638,
+      49,
+      27
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pedra_em_colunas",
+   "name": "Pedra em Colunas",
+   "sheet": "res://assets/world/user_stone/rochas_cinzentas_b.png",
+   "source": "1000057168.png",
+   "kind": "rock",
+   "biomes": {
+    "rocky_highlands": 1,
+    "mountains": 1
+   },
+   "stages": [
+    {
+     "rect": [
+      215,
+      2,
+      115,
+      150
+     ],
+     "base": [
+      280,
+      150
+     ],
+     "source_rect": [
+      1263,
+      519,
+      115,
+      150
+     ]
+    },
+    {
+     "rect": [
+      1903,
+      2,
+      88,
+      119
+     ],
+     "base": [
+      1957,
+      119
+     ],
+     "source_rect": [
+      1377,
+      550,
+      88,
+      119
+     ]
+    },
+    {
+     "rect": [
+      963,
+      169,
+      79,
+      94
+     ],
+     "base": [
+      1003,
+      261
+     ],
+     "source_rect": [
+      1465,
+      575,
+      79,
+      94
+     ]
+    },
+    {
+     "rect": [
+      785,
+      288,
+      65,
+      63
+     ],
+     "base": [
+      813,
+      349
+     ],
+     "source_rect": [
+      1544,
+      606,
+      65,
+      63
+     ]
+    },
+    {
+     "rect": [
+      2,
+      366,
+      61,
+      31
+     ],
+     "base": [
+      34,
+      395
+     ],
+     "source_rect": [
+      1600,
+      637,
+      61,
+      31
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pedra_arredondada",
+   "name": "Pedra Arredondada",
+   "sheet": "res://assets/world/user_stone/rochas_cinzentas_b.png",
+   "source": "1000057168.png",
+   "kind": "rock",
+   "biomes": {
+    "pine_forest": 1,
+    "plains": 1
+   },
+   "stages": [
+    {
+     "rect": [
+      1081,
+      2,
+      125,
+      130
+     ],
+     "base": [
+      1150,
+      130
+     ],
+     "source_rect": [
+      9,
+      764,
+      125,
+      130
+     ]
+    },
+    {
+     "rect": [
+      1044,
+      169,
+      85,
+      94
+     ],
+     "base": [
+      1080,
+      261
+     ],
+     "source_rect": [
+      134,
+      799,
+      85,
+      94
+     ]
+    },
+    {
+     "rect": [
+      229,
+      288,
+      63,
+      73
+     ],
+     "base": [
+      265,
+      359
+     ],
+     "source_rect": [
+      219,
+      818,
+      63,
+      73
+     ]
+    },
+    {
+     "rect": [
+      1108,
+      288,
+      52,
+      56
+     ],
+     "base": [
+      1137,
+      342
+     ],
+     "source_rect": [
+      285,
+      834,
+      52,
+      56
+     ]
+    },
+    {
+     "rect": [
+      125,
+      366,
+      66,
+      29
+     ],
+     "base": [
+      162,
+      393
+     ],
+     "source_rect": [
+      332,
+      861,
+      66,
+      29
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pedra_placas",
+   "name": "Pedra em Placas",
+   "sheet": "res://assets/world/user_stone/rochas_cinzentas_b.png",
+   "source": "1000057168.png",
+   "kind": "rock",
+   "biomes": {
+    "rocky_highlands": 1,
+    "dry": 1
+   },
+   "stages": [
+    {
+     "rect": [
+      1639,
+      2,
+      130,
+      124
+     ],
+     "base": [
+      1694,
+      124
+     ],
+     "source_rect": [
+      424,
+      770,
+      130,
+      124
+     ]
+    },
+    {
+     "rect": [
+      1131,
+      169,
+      84,
+      94
+     ],
+     "base": [
+      1178,
+      260
+     ],
+     "source_rect": [
+      553,
+      799,
+      84,
+      94
+     ]
+    },
+    {
+     "rect": [
+      294,
+      288,
+      60,
+      73
+     ],
+     "base": [
+      324,
+      359
+     ],
+     "source_rect": [
+      638,
+      818,
+      60,
+      73
+     ]
+    },
+    {
+     "rect": [
+      1162,
+      288,
+      65,
+      55
+     ],
+     "base": [
+      1187,
+      341
+     ],
+     "source_rect": [
+      702,
+      835,
+      65,
+      55
+     ]
+    },
+    {
+     "rect": [
+      1792,
+      288,
+      56,
+      34
+     ],
+     "base": [
+      1821,
+      320
+     ],
+     "source_rect": [
+      767,
+      857,
+      56,
+      34
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pedra_pontiaguda_baixa",
+   "name": "Pedra Pontiaguda Baixa",
+   "sheet": "res://assets/world/user_stone/rochas_cinzentas_b.png",
+   "source": "1000057168.png",
+   "kind": "rock",
+   "biomes": {
+    "mountains": 1,
+    "pine_forest": 1
+   },
+   "stages": [
+    {
+     "rect": [
+      459,
+      2,
+      127,
+      144
+     ],
+     "base": [
+      519,
+      143
+     ],
+     "source_rect": [
+      846,
+      750,
+      127,
+      144
+     ]
+    },
+    {
+     "rect": [
+      389,
+      169,
+      85,
+      102
+     ],
+     "base": [
+      434,
+      269
+     ],
+     "source_rect": [
+      972,
+      788,
+      85,
+      102
+     ]
+    },
+    {
+     "rect": [
+      1682,
+      169,
+      68,
+      81
+     ],
+     "base": [
+      1714,
+      248
+     ],
+     "source_rect": [
+      1054,
+      811,
+      68,
+      81
+     ]
+    },
+    {
+     "rect": [
+      1047,
+      288,
+      59,
+      58
+     ],
+     "base": [
+      1078,
+      344
+     ],
+     "source_rect": [
+      1123,
+      834,
+      59,
+      58
+     ]
+    },
+    {
+     "rect": [
+      65,
+      366,
+      58,
+      30
+     ],
+     "base": [
+      93,
+      394
+     ],
+     "source_rect": [
+      1182,
+      860,
+      58,
+      30
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pedra_musgosa_baixa",
+   "name": "Pedra Musgosa Baixa",
+   "sheet": "res://assets/world/user_stone/rochas_cinzentas_b.png",
+   "source": "1000057168.png",
+   "kind": "rock",
+   "biomes": {
+    "temperate_forest": 1,
+    "tropical_forest": 1
+   },
+   "stages": [
+    {
+     "rect": [
+      1525,
+      2,
+      112,
+      125
+     ],
+     "base": [
+      1579,
+      125
+     ],
+     "source_rect": [
+      1263,
+      764,
+      112,
+      125
+     ]
+    },
+    {
+     "rect": [
+      721,
+      169,
+      88,
+      96
+     ],
+     "base": [
+      773,
+      263
+     ],
+     "source_rect": [
+      1376,
+      794,
+      88,
+      96
+     ]
+    },
+    {
+     "rect": [
+      2,
+      288,
+      68,
+      76
+     ],
+     "base": [
+      41,
+      362
+     ],
+     "source_rect": [
+      1465,
+      812,
+      68,
+      76
+     ]
+    },
+    {
+     "rect": [
+      1229,
+      288,
+      80,
+      54
+     ],
+     "base": [
+      1267,
+      339
+     ],
+     "source_rect": [
+      1536,
+      832,
+      80,
+      54
+     ]
+    },
+    {
+     "rect": [
+      352,
+      366,
+      45,
+      24
+     ],
+     "base": [
+      375,
+      388
+     ],
+     "source_rect": [
+      1612,
+      861,
+      45,
+      24
+     ]
+    }
+   ]
+  }
+ ]
+}

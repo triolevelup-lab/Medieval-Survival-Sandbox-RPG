@@ -85,6 +85,9 @@ func _ready() -> void:
 	var world_notice: String = world.get_world_notice()
 	if world_notice != "":
 		Game.notice.emit(world_notice, "warning")
+	var migration_notice: String = world.get_migration_notice()
+	if migration_notice != "":
+		Game.notice.emit(migration_notice, "info")
 
 
 func _to_world(viewport_pos: Vector2) -> Vector2:

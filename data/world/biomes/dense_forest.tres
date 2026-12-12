@@ -1,11 +1,45 @@
-[gd_resource type="Resource" load_steps=7 format=3]
+[gd_resource type="Resource" load_steps=41 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/data/biome_definition.gd" id="1_def"]
-[ext_resource type="Resource" path="res://data/resources/oak_tree_map_a.tres" id="sp_oak_a"]
-[ext_resource type="Resource" path="res://data/resources/oak_tree.tres" id="sp_oak"]
-[ext_resource type="Resource" path="res://data/world/species/pine.tres" id="sp_pine"]
-[ext_resource type="Resource" path="res://data/world/species/mossy_rock.tres" id="sp_mossy"]
+[ext_resource type="Resource" path="res://data/world/species/user/rocha_musgosa_clara_grande.tres" id="3_irjlf"]
+[ext_resource type="Resource" path="res://data/world/species/user/rocha_musgosa_clara_media.tres" id="4_e8ysr"]
+[ext_resource type="Resource" path="res://data/world/species/user/rocha_musgosa_clara_pequena.tres" id="5_ujbqn"]
+[ext_resource type="Resource" path="res://data/world/species/user/rocha_musgosa_alta_grande.tres" id="6_gna26"]
+[ext_resource type="Resource" path="res://data/world/species/user/rocha_musgosa_alta_media.tres" id="7_draxe"]
+[ext_resource type="Resource" path="res://data/world/species/user/carvalho_verde.tres" id="7_exmud"]
+[ext_resource type="Resource" path="res://data/world/species/user/arvore_retorcida.tres" id="8_dovpl"]
+[ext_resource type="Resource" path="res://data/world/species/user/rocha_musgosa_alta_pequena.tres" id="8_f44bo"]
+[ext_resource type="Resource" path="res://data/world/species/user/rocha_blocos_musgo_grande.tres" id="9_gfaub"]
+[ext_resource type="Resource" path="res://data/world/species/user/salgueiro.tres" id="9_lg0sp"]
+[ext_resource type="Resource" path="res://data/world/species/user/arvore_da_selva.tres" id="10_6o78b"]
+[ext_resource type="Resource" path="res://data/world/species/user/rocha_blocos_musgo_media.tres" id="10_yhg5b"]
+[ext_resource type="Resource" path="res://data/world/species/user/rocha_blocos_musgo_pequena.tres" id="11_se8yc"]
+[ext_resource type="Resource" path="res://data/world/species/user/carvalho.tres" id="11_xf2dn"]
+[ext_resource type="Resource" path="res://data/world/species/user/arvore_carmesim.tres" id="12_ct7nw"]
+[ext_resource type="Resource" path="res://data/world/species/user/rocha_musgosa_redonda_grande.tres" id="12_kmgts"]
+[ext_resource type="Resource" path="res://data/world/species/user/rocha_musgosa_redonda_media.tres" id="13_43obf"]
+[ext_resource type="Resource" path="res://data/world/species/user/carvalho_oliva.tres" id="13_ql58u"]
+[ext_resource type="Resource" path="res://data/world/species/user/rocha_musgosa_redonda_pequena.tres" id="14_aiftl"]
+[ext_resource type="Resource" path="res://data/world/species/user/arvore_da_selva_pequena.tres" id="14_cc13r"]
+[ext_resource type="Resource" path="res://data/world/species/user/carvalho_grande.tres" id="15_ax7h7"]
+[ext_resource type="Resource" path="res://data/world/species/user/pedra_musgosa_alta_grande.tres" id="15_kvs42"]
+[ext_resource type="Resource" path="res://data/world/species/user/pedra_musgosa_alta_media.tres" id="16_ntrnb"]
+[ext_resource type="Resource" path="res://data/world/species/user/carvalho_ancestral.tres" id="16_t5thr"]
+[ext_resource type="Resource" path="res://data/world/species/user/pedra_musgosa_alta_pequena.tres" id="17_ov1ov"]
+[ext_resource type="Resource" path="res://data/world/species/user/pedra_placas_musgo_grande.tres" id="18_qk7ee"]
+[ext_resource type="Resource" path="res://data/world/species/user/pedra_placas_musgo_media.tres" id="19_rwkfa"]
+[ext_resource type="Resource" path="res://data/world/species/user/pedra_placas_musgo_pequena.tres" id="20_6nvb8"]
+[ext_resource type="Resource" path="res://data/world/species/user/pedra_musgosa_grande.tres" id="21_ndsoe"]
+[ext_resource type="Resource" path="res://data/world/species/user/pedra_musgosa_media.tres" id="22_seqk4"]
+[ext_resource type="Resource" path="res://data/world/species/user/pedra_musgosa_pequena.tres" id="23_vkxcf"]
+[ext_resource type="Resource" path="res://data/world/species/user/pedra_musgosa_redonda_grande.tres" id="24_1xjlw"]
+[ext_resource type="Resource" path="res://data/world/species/user/pedra_musgosa_redonda_media.tres" id="25_3cpwo"]
+[ext_resource type="Resource" path="res://data/world/species/user/pedra_musgosa_redonda_pequena.tres" id="26_3m1ij"]
 [ext_resource type="Resource" path="res://data/resources/stone_deposit.tres" id="sp_deposit"]
+[ext_resource type="Resource" path="res://data/world/species/mossy_rock.tres" id="sp_mossy"]
+[ext_resource type="Resource" path="res://data/resources/oak_tree.tres" id="sp_oak"]
+[ext_resource type="Resource" path="res://data/resources/oak_tree_map_a.tres" id="sp_oak_a"]
+[ext_resource type="Resource" path="res://data/world/species/pine.tres" id="sp_pine"]
 
 [resource]
 script = ExtResource("1_def")
@@ -13,12 +47,12 @@ biome_id = "dense_forest"
 display_name = "Floresta Densa"
 map_color = Color(0.121569, 0.352941, 0.141176, 1)
 debug_color = Color(0.121569, 0.352941, 0.141176, 0.35)
-tree_species = Array[Resource]([ExtResource("sp_oak_a"), ExtResource("sp_oak"), ExtResource("sp_pine")])
-tree_weights = PackedFloat32Array(3, 2, 1)
+tree_species = Array[Resource]([ExtResource("sp_oak_a"), ExtResource("sp_oak"), ExtResource("sp_pine"), ExtResource("7_exmud"), ExtResource("8_dovpl"), ExtResource("9_lg0sp"), ExtResource("10_6o78b"), ExtResource("11_xf2dn"), ExtResource("12_ct7nw"), ExtResource("13_ql58u"), ExtResource("14_cc13r"), ExtResource("15_ax7h7"), ExtResource("16_t5thr")])
+tree_weights = PackedFloat32Array(3, 2, 1, 3, 0.5, 0.4, 1, 2, 0.3, 1.5, 1, 1.2, 0.6)
 tree_density = 0.62
 tree_terrains = PackedStringArray("grass", "dark_grass")
-rock_species = Array[Resource]([ExtResource("sp_mossy"), ExtResource("sp_deposit")])
-rock_weights = PackedFloat32Array(3, 1)
+rock_species = Array[Resource]([ExtResource("sp_mossy"), ExtResource("sp_deposit"), ExtResource("3_irjlf"), ExtResource("4_e8ysr"), ExtResource("5_ujbqn"), ExtResource("6_gna26"), ExtResource("7_draxe"), ExtResource("8_f44bo"), ExtResource("9_gfaub"), ExtResource("10_yhg5b"), ExtResource("11_se8yc"), ExtResource("12_kmgts"), ExtResource("13_43obf"), ExtResource("14_aiftl"), ExtResource("15_kvs42"), ExtResource("16_ntrnb"), ExtResource("17_ov1ov"), ExtResource("18_qk7ee"), ExtResource("19_rwkfa"), ExtResource("20_6nvb8"), ExtResource("21_ndsoe"), ExtResource("22_seqk4"), ExtResource("23_vkxcf"), ExtResource("24_1xjlw"), ExtResource("25_3cpwo"), ExtResource("26_3m1ij")])
+rock_weights = PackedFloat32Array(3, 1, 0.375, 0.75, 1.5, 0.25, 0.5, 1, 0.25, 0.5, 1, 0.25, 0.5, 1, 0.25, 0.5, 1, 0.25, 0.5, 1, 0.25, 0.5, 1, 0.25, 0.5, 1)
 rock_density = 0.02
 rock_terrains = PackedStringArray("grass", "dark_grass")
 decor_tiles = Array[Vector2i]([Vector2i(8, 0), Vector2i(9, 0)])

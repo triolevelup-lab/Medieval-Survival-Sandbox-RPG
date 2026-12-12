@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.9.0 — Complete World Redesign
+O mapa de teste da 0.7.1 saiu do mundo jogável: camadas, recursos fixos, cercas, colisões, bioma, região e código.
+Mapa novo de 1024 × 1024 tiles, com geografia nova, 11 biomas, rio com afluentes, 6 lagos e as 3 cavernas com entradas
+novas.
+
+O jogador começa no Local do Acidente, ao lado de um avião caído de 22 × 12 tiles, com arte provisória.
+
+As 7 imagens enviadas viraram 45 espécies de árvore (5 estados, queda com o desenho "caindo") e 40 tipos de pedra (a
+pedra diminui a cada golpe). Elas foram acrescentadas aos biomas junto das da 0.8.0.
+
+O save do mundo passa à versão 4 com migração única:
+- cópia de segurança antes de qualquer mudança;
+- o que era do mapa antigo é arquivado;
+- o jogador vai ao Local do Acidente;
+- o personagem não é tocado.
+
+Executado na Godot 4.3 (testes A–F sem falha); não testado no Android nem no editor. Terrenos ainda não enviados. Ver
+`CHANGELOG_090.md` e `docs/090_RELATORIO.md`.
+
 ## 0.8.0 — World & Environment System
 Mundo grande planejado "Terras de Valdora" (384 × 384 tiles; o mapa da 0.7.1 continua no mesmo lugar, como "Vale Inicial"). Inclui:
 - chunks de 16 × 16 tiles que carregam e descarregam com orçamento de 3 ms por quadro;

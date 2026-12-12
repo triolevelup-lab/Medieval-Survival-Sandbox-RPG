@@ -294,7 +294,7 @@ func _build_paint(chunk: Vector2i, rec: Dictionary) -> void:
 	var decor: TileMapLayer = _layer("Decor", base_px)
 	node.add_child(decor)
 	TerrainPainter.paint(origin, n, block, _paint_tables, tiles, {"base": base, "over": over, "paths": paths},
-			src.legacy_tiles, src.def.map_seed)
+			src.def.map_seed)
 	rec["node"] = node
 	rec["block"] = block
 	rec["decor_layer"] = decor
@@ -386,6 +386,7 @@ func _spawn_object(p: Dictionary) -> Node:
 	if _on_resource_changed.is_valid():
 		node.connect("became_exhausted", _on_resource_changed)
 		node.connect("restored", _on_resource_changed)
+		node.connect("footprint_changed", _on_resource_changed)
 	index_add(node)
 	return node
 

@@ -22,19 +22,30 @@ extends Node
 ## - Novas seções: "player" (mapa e posição do jogador) e "maps" (dados de cada mapa, ex.: caverna visitada).
 ## - Chaves desconhecidas do arquivo (de versões futuras) são preservadas.
 ## - Descarregar um chunk NÃO apaga nada: o recurso sai da memória e o registro continua aqui.
+##
+## 0.9.0 (versão 4) — mundo novo: o mapa de teste da 0.7.1 e a superfície da 0.8.0 deixam de existir. Ao abrir um
+## arquivo das versões 1 a 3, UMA vez e antes de qualquer outra gravação (_migrate_pre090):
+## - cópia do arquivo inteiro em user://world_save_v<n>_pre090_backup.json;
+## - os registros antigos ("nodes"), as estruturas fora das cavernas e a posição antiga vão para
+##   user://world/<world_id>/_pre090/archived_world.json e saem do carregamento;
+## - a pasta das regiões da superfície antiga é movida para user://world/<world_id>/_pre090/<mapa>;
+## - as cavernas (que não mudaram) continuam: regiões, estruturas dentro delas e dados dos mapas;
+## - sem posição salva, o jogador começa no ponto inicial do mapa novo (local do acidente);
+## - o arquivo é gravado na versão 4 na hora, e a seção "migrations" registra o que foi feito.
+## O save do personagem (save_game.json: inventário, XP, nível, atributos, equipamentos) não é tocado.
 
 const WorldStateStore = preload("res://scripts/world/world_state_store.gd")
 
 ## Versão do formato do arquivo do mundo. 1 = 0.5 a 0.5.2 (só recursos) | 2 = 0.6 a 0.7.1 (+ estruturas)
-## | 3 = 0.8.0 (+ regiões de armazenamento, jogador, mapas).
-const WORLD_SAVE_VERSION := 3
+## | 3 = 0.8.0 (+ regiões de armazenamento, jogador, mapas) | 4 = 0.9.0 (mundo novo; + "migrations").
+const WORLD_SAVE_VERSION := 4
 ## Versão do formato dos arquivos de região.
 const REGION_FILE_VERSION := 1
 ## Tamanho (em tiles) de uma região de armazenamento. Fica gravado no arquivo: se um dia mudar, os arquivos antigos
 ## continuam sendo lidos com o tamanho com que foram gravados.
 const DEFAULT_STORAGE_REGION_TILES := 32
 ## Chaves do arquivo principal que esta versão entende (o resto é preservado como está).
-const KNOWN_KEYS: Array = ["version", "world_id", "saved_at", "nodes", "structures", "player", "maps", "storage"]
+const KNOWN_KEYS: Array = ["version", "world_id", "saved_at", "nodes", "structures", "player", "maps", "storage", "migrations"]
 ## Quantas regiões limpas (sem nada a gravar) ficam na memória antes de liberar as que não estão em uso.
 const REGION_CACHE_LIMIT := 48
 
@@ -62,6 +73,13 @@ var _maps: Dictionary = {}
 var _extra: Dictionary = {}
 ## Versão do arquivo carregado (0 = não havia arquivo).
 var loaded_version: int = 0
+## 0.9.0: aviso (informativo) para o HUD quando um save antigo acabou de ser levado para o mundo novo.
+var migration_notice: String = ""
+## 0.9.0: o que a migração faz com o mundo antigo: {"archive_maps": [map_id...], "keep_rects": [Rect2 em pixels]}
+## (o mundo informa: a superfície é arquivada e as áreas das cavernas são mantidas).
+var _migration_cfg: Dictionary = {}
+## 0.9.0: migrações já feitas neste arquivo (ex.: {"pre090": {...}}).
+var _migrations: Dictionary = {}
 var _registered: Dictionary = {}
 ## node_id -> chave da região de armazenamento ("" = registro antigo/global).
 var _node_keys: Dictionary = {}
@@ -72,6 +90,8 @@ var _master_dirty: bool = false
 var _timer: Timer
 ## Para os testes e o painel de depuração.
 var stats: Dictionary = {"region_loads": 0, "region_writes": 0, "master_writes": 0, "migrated": 0}
+## 0.9.0: resultado da migração feita nesta abertura ({} = nenhuma). Para os testes e o painel de depuração.
+var last_migration: Dictionary = {}
 
 
 func _ready() -> void:
@@ -79,8 +99,10 @@ func _ready() -> void:
 
 
 ## Prepara o estado do mundo (chame antes de registrar os recursos).
-func setup(id: String) -> void:
+## `migration` (0.9.0): veja _migration_cfg. Vazio = a migração arquiva tudo o que é do mundo antigo.
+func setup(id: String, migration: Dictionary = {}) -> void:
 	world_id = id
+	_migration_cfg = migration.duplicate()
 	_store = WorldStateStore.new()
 	if _timer == null:
 		_timer = Timer.new()
@@ -92,6 +114,9 @@ func setup(id: String) -> void:
 	_player.clear()
 	_maps.clear()
 	_extra.clear()
+	_migrations.clear()
+	last_migration = {}
+	migration_notice = ""
 	_registered.clear()
 	_node_keys.clear()
 	_regions.clear()
@@ -132,7 +157,9 @@ func _load() -> void:
 				if not _store.backup_v2_pre080_once():
 					push_warning("Mundo: não foi possível guardar a cópia do arquivo da 0.7 antes da 0.8.")
 			if loaded_version < WORLD_SAVE_VERSION:
-				_master_dirty = true   # regrava já na versão 3 (as cópias acima vieram antes)
+				_master_dirty = true   # regrava já na versão atual (as cópias acima vieram antes)
+			if loaded_version < 4:
+				_migrate_pre090()
 			return
 	_store.keep_invalid_copy()
 	load_notice = "Save do mundo não pôde ser usado. Uma cópia foi guardada e o mundo começou do zero."
@@ -185,6 +212,9 @@ func _accept(data: Dictionary) -> bool:
 	var raw_maps: Variant = data.get("maps", {})
 	if typeof(raw_maps) == TYPE_DICTIONARY:
 		_maps = (raw_maps as Dictionary).duplicate(true)
+	var raw_migrations: Variant = data.get("migrations", {})
+	if typeof(raw_migrations) == TYPE_DICTIONARY:
+		_migrations = (raw_migrations as Dictionary).duplicate(true)
 	var raw_storage: Variant = data.get("storage", {})
 	if typeof(raw_storage) == TYPE_DICTIONARY:
 		var rt: int = _as_int((raw_storage as Dictionary).get("region_tiles", DEFAULT_STORAGE_REGION_TILES), DEFAULT_STORAGE_REGION_TILES)
@@ -449,6 +479,84 @@ func set_map_value(map_id: String, key: String, value: Variant) -> void:
 	_master_dirty = true
 
 
+# ---------------------------------------------------------------- migração para o mundo novo (0.9.0)
+
+## Leva um save das versões 1 a 3 para o mundo novo. Veja o cabeçalho. Roda uma vez: depois o arquivo é versão 4.
+func _migrate_pre090() -> void:
+	var from: int = loaded_version
+	var now: int = int(Time.get_unix_time_from_system())
+	# 1) cópia do arquivo inteiro, antes de qualquer mudança
+	var backup_ok: bool = _store.backup_pre090_once(from)
+	if not backup_ok:
+		push_warning("Mundo: não foi possível guardar a cópia do arquivo antes da 0.9.0 (%s)." % _store.pre090_backup_path(from))
+	# 2) separa o que é do mundo antigo; o que está dentro das cavernas (que não mudaram) fica
+	var keep_rects: Array = _migration_cfg.get("keep_rects", [])
+	var archived_structures: Dictionary = {}
+	for sid in _structures.keys():
+		var rec: Dictionary = _structures[sid]
+		var p := Vector2(float(rec.get("x", 0.0)), float(rec.get("y", 0.0)))
+		var keep: bool = false
+		for r in keep_rects:
+			if (r as Rect2).has_point(p):
+				keep = true
+				break
+		if not keep:
+			archived_structures[sid] = rec
+	var archive_maps: Array = _migration_cfg.get("archive_maps", [])
+	var archived_maps: Dictionary = {}
+	for map_id in archive_maps:
+		if _maps.has(str(map_id)):
+			archived_maps[str(map_id)] = _maps[str(map_id)]
+	var archive: Dictionary = {
+		"version": 1,
+		"world_id": world_id,
+		"from_world_save_version": from,
+		"archived_at": now,
+		"reason": "0.9.0: mundo novo. Estes registros são do mapa antigo e não são carregados.",
+		"nodes": _records.duplicate(true),
+		"structures": archived_structures.duplicate(true),
+		"player": _player.duplicate(true),
+		"maps": archived_maps.duplicate(true),
+	}
+	var archive_path: String = _store.save_pre090_archive(world_id, archive)
+	if archive_path == "":
+		# sem o arquivo separado, os dados ficam guardados dentro do próprio arquivo do mundo (nada se perde)
+		_extra["pre090_archive"] = archive
+		push_warning("Mundo: o arquivo do mundo antigo não pôde ser gravado à parte; ficou dentro de world_save.json.")
+	# 3) as regiões da superfície antiga saem do carregamento (a pasta é movida inteira)
+	var moved: Dictionary = {}
+	for map_id in archive_maps:
+		var res: Dictionary = _store.archive_map_regions(world_id, str(map_id))
+		moved[str(map_id)] = res
+		if not bool(res.get("ok", false)):
+			push_warning("Mundo: a pasta das regiões de '%s' não pôde ser arquivada por completo." % str(map_id))
+	# 4) o mundo novo começa sem nada disso; o jogador vai para o ponto inicial
+	var info: Dictionary = {
+		"at": now,
+		"from_version": from,
+		"backup": backup_ok,
+		"archive": archive_path if archive_path != "" else "world_save.json/pre090_archive",
+		"archived_nodes": _records.size(),
+		"archived_structures": archived_structures.size(),
+		"kept_structures": _structures.size() - archived_structures.size(),
+		"archived_region_files": 0,
+	}
+	for map_id in moved.keys():
+		info["archived_region_files"] = int(info["archived_region_files"]) + int((moved[map_id] as Dictionary).get("files", 0))
+	_records.clear()
+	for sid in archived_structures.keys():
+		_structures.erase(sid)
+	for map_id in archived_maps.keys():
+		_maps.erase(map_id)
+	_player.clear()
+	_migrations["pre090"] = info
+	last_migration = info.duplicate()
+	migration_notice = "Mundo novo (0.9.0): você está no Local do Acidente. Inventário, nível e equipamentos continuam; o que havia no mapa antigo foi guardado."
+	# 5) grava já na versão 4 (se a gravação falhar agora, tenta de novo na próxima)
+	_master_dirty = true
+	save_now()
+
+
 # ---------------------------------------------------------------- gravação
 
 ## Dados do arquivo principal: só números, textos e booleanos.
@@ -462,6 +570,8 @@ func to_dict() -> Dictionary:
 	out["player"] = _player.duplicate(true)
 	out["maps"] = _maps.duplicate(true)
 	out["storage"] = {"region_tiles": storage_region_tiles}
+	if not _migrations.is_empty():
+		out["migrations"] = _migrations.duplicate(true)
 	return out
 
 

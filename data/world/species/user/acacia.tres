@@ -1,0 +1,78 @@
+[gd_resource type="Resource" load_steps=11 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/world/user_trees/arvores_16_especies.png" id="1_qt7w2"]
+[ext_resource type="Resource" path="res://data/world/loot/wood_5.tres" id="2_5oko7"]
+[ext_resource type="Script" path="res://scripts/data/resource_node_data.gd" id="3_rkppi"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_veuxc"]
+atlas = ExtResource("1_qt7w2")
+region = Rect2(563, 402, 136, 69)
+margin = Rect2(60, 59, 60, 59)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_biywo"]
+atlas = ExtResource("1_qt7w2")
+region = Rect2(336, 148, 134, 127)
+margin = Rect2(0, 0, 62, 1)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ilijo"]
+atlas = ExtResource("1_qt7w2")
+region = Rect2(244, 281, 96, 114)
+margin = Rect2(32, 13, 100, 14)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7n1ad"]
+atlas = ExtResource("1_qt7w2")
+region = Rect2(496, 281, 77, 109)
+margin = Rect2(43, 18, 119, 19)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cu32u"]
+atlas = ExtResource("1_qt7w2")
+region = Rect2(244, 281, 96, 114)
+margin = Rect2(32, 13, 100, 14)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_60bmn"]
+atlas = ExtResource("1_qt7w2")
+region = Rect2(1430, 402, 67, 38)
+margin = Rect2(39, 89, 129, 90)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_50s3k"]
+atlas = ExtResource("1_qt7w2")
+region = Rect2(336, 148, 134, 127)
+margin = Rect2(0, 0, 62, 1)
+filter_clip = true
+
+[resource]
+script = ExtResource("3_rkppi")
+resource_id = "acacia"
+display_name = "Acácia"
+max_hp = 5
+damaged_below_fraction = 0.67
+required_tool = 1
+min_tool_power = 1
+reward_table = ExtResource("2_5oko7")
+texture_healthy = SubResource("AtlasTexture_50s3k")
+texture_damaged = SubResource("AtlasTexture_cu32u")
+texture_exhausted = SubResource("AtlasTexture_60bmn")
+sprite_offset = Vector2(-73, -125)
+exhaust_effect = 1
+chip_colors = PackedColorArray(0.223529, 0.12549, 0.0745098, 1, 0.25098, 0.141176, 0.0823529, 1, 0.4, 0.4, 0.0470588, 1, 0.596078, 0.517647, 0.00784314, 1)
+hit_fx = "chop"
+exhausted_collision_size = Vector2(0, 0)
+select_rect = Rect2(-73, -125, 134, 127)
+footprint_rect = Rect2(-7, -7, 14, 8)
+category = 0
+size_class = 2
+material_label = "Acácia"
+canopy_fade = true
+placeholder = false
+stage_textures = Array[Texture2D]([SubResource("AtlasTexture_biywo"), SubResource("AtlasTexture_ilijo"), SubResource("AtlasTexture_7n1ad")])
+stage_footprints = Array[Rect2]([])
+stage_select_rects = Array[Rect2]([])
+falling_texture = SubResource("AtlasTexture_veuxc")
+respawn_enabled = false
+respawn_seconds = 300.0

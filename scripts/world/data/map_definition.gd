@@ -40,8 +40,6 @@ enum Kind { OVERWORLD, CAVE }
 @export var ambient_color: Color = Color(1, 1, 1, 1)
 ## Permite construções e bancadas neste mapa.
 @export var allows_building: bool = true
-## Região que usa o mapa antigo (0.7.1) em vez do terreno gerado. Rect2i() = nenhuma.
-@export var legacy_rect: Rect2i = Rect2i()
 
 @export_group("Lugares")
 @export var markers: Array[Resource] = []

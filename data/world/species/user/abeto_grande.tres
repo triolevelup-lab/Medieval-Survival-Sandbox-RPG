@@ -1,0 +1,78 @@
+[gd_resource type="Resource" load_steps=11 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/world/user_trees/arvores_4_especies.png" id="1_xiwgn"]
+[ext_resource type="Resource" path="res://data/world/loot/wood_8.tres" id="2_v4usl"]
+[ext_resource type="Script" path="res://scripts/data/resource_node_data.gd" id="3_vfi8l"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dhh7k"]
+atlas = ExtResource("1_xiwgn")
+region = Rect2(1216, 189, 284, 124)
+margin = Rect2(57, 49, 57, 49)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ki856"]
+atlas = ExtResource("1_xiwgn")
+region = Rect2(1765, 2, 160, 173)
+margin = Rect2(12, 0, 181, 0)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qduf6"]
+atlas = ExtResource("1_xiwgn")
+region = Rect2(158, 189, 171, 170)
+margin = Rect2(0, 3, 170, 3)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5koq8"]
+atlas = ExtResource("1_xiwgn")
+region = Rect2(2, 189, 154, 173)
+margin = Rect2(5, 0, 187, 0)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o7ngy"]
+atlas = ExtResource("1_xiwgn")
+region = Rect2(158, 189, 171, 170)
+margin = Rect2(0, 3, 170, 3)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_seisi"]
+atlas = ExtResource("1_xiwgn")
+region = Rect2(2, 364, 144, 64)
+margin = Rect2(22, 109, 197, 109)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s2w6b"]
+atlas = ExtResource("1_xiwgn")
+region = Rect2(1765, 2, 160, 173)
+margin = Rect2(12, 0, 181, 0)
+filter_clip = true
+
+[resource]
+script = ExtResource("3_vfi8l")
+resource_id = "abeto_grande"
+display_name = "Abeto Grande"
+max_hp = 8
+damaged_below_fraction = 0.67
+required_tool = 1
+min_tool_power = 1
+reward_table = ExtResource("2_v4usl")
+texture_healthy = SubResource("AtlasTexture_s2w6b")
+texture_damaged = SubResource("AtlasTexture_o7ngy")
+texture_exhausted = SubResource("AtlasTexture_seisi")
+sprite_offset = Vector2(-85, -171)
+exhaust_effect = 1
+chip_colors = PackedColorArray(0.121569, 0.101961, 0.0941176, 1, 0.188235, 0.129412, 0.101961, 1, 0, 0, 0, 1, 0, 0.0117647, 0, 1)
+hit_fx = "chop"
+exhausted_collision_size = Vector2(0, 0)
+select_rect = Rect2(-73, -171, 160, 173)
+footprint_rect = Rect2(-7, -7, 14, 8)
+category = 0
+size_class = 3
+material_label = "Pinho"
+canopy_fade = true
+placeholder = false
+stage_textures = Array[Texture2D]([SubResource("AtlasTexture_ki856"), SubResource("AtlasTexture_qduf6"), SubResource("AtlasTexture_5koq8")])
+stage_footprints = Array[Rect2]([])
+stage_select_rects = Array[Rect2]([])
+falling_texture = SubResource("AtlasTexture_dhh7k")
+respawn_enabled = false
+respawn_seconds = 300.0

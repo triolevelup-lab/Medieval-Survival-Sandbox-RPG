@@ -1,0 +1,58 @@
+[gd_resource type="Resource" load_steps=8 format=3]
+
+[ext_resource type="Resource" path="res://data/world/loot/stone_2.tres" id="1_cdaym"]
+[ext_resource type="Script" path="res://scripts/data/resource_node_data.gd" id="2_fvpb4"]
+[ext_resource type="Texture2D" path="res://assets/world/user_stone/rochas_cinzentas_b.png" id="3_hj6ld"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cwjlk"]
+atlas = ExtResource("3_hj6ld")
+region = Rect2(1752, 169, 91, 80)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xlleg"]
+atlas = ExtResource("3_hj6ld")
+region = Rect2(925, 288, 64, 61)
+margin = Rect2(14, 19, 27, 19)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mcj04"]
+atlas = ExtResource("3_hj6ld")
+region = Rect2(1503, 288, 54, 43)
+margin = Rect2(21, 37, 37, 37)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_avn45"]
+atlas = ExtResource("3_hj6ld")
+region = Rect2(289, 366, 61, 25)
+margin = Rect2(17, 55, 30, 55)
+filter_clip = true
+
+[resource]
+script = ExtResource("2_fvpb4")
+resource_id = "pedra_achatada_media"
+display_name = "Pedra Achatada (média)"
+max_hp = 4
+damaged_below_fraction = 0.67
+required_tool = 2
+min_tool_power = 1
+reward_table = ExtResource("1_cdaym")
+texture_healthy = SubResource("AtlasTexture_cwjlk")
+texture_damaged = SubResource("AtlasTexture_xlleg")
+texture_exhausted = SubResource("AtlasTexture_avn45")
+sprite_offset = Vector2(-48, -78)
+exhaust_effect = 2
+chip_colors = PackedColorArray(0.301961, 0.278431, 0.290196, 1, 0.337255, 0.313726, 0.321569, 1, 0.67451, 0.611765, 0.580392, 1)
+hit_fx = "spark"
+exhausted_collision_size = Vector2(0, 0)
+select_rect = Rect2(-48, -78, 91, 81)
+footprint_rect = Rect2(-36, -20, 66, 22)
+category = 1
+size_class = 1
+material_label = "Pedra"
+canopy_fade = true
+placeholder = false
+stage_textures = Array[Texture2D]([SubResource("AtlasTexture_cwjlk"), SubResource("AtlasTexture_xlleg"), SubResource("AtlasTexture_mcj04")])
+stage_footprints = Array[Rect2]([Rect2(-36, -20, 66, 22), Rect2(-25, -15, 46, 17), Rect2(-19, -10, 38, 12)])
+stage_select_rects = Array[Rect2]([Rect2(-48, -78, 91, 81), Rect2(-34, -59, 64, 62), Rect2(-27, -41, 54, 44)])
+respawn_enabled = false
+respawn_seconds = 300.0

@@ -29,7 +29,6 @@ default_terrain_id = "cave_wall"
 outside_terrain_id = "cave_wall"
 ambient_color = Color(0.55, 0.52, 0.62, 1)
 allows_building = false
-legacy_rect = Rect2i(0, 0, 0, 0)
 spawn_tile = Vector2i(32, 42)
 terrain_image = ExtResource("img_terrain_image")
 markers = Array[Resource]([SubResource("m_0")])

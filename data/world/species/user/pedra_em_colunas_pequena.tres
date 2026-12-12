@@ -1,0 +1,52 @@
+[gd_resource type="Resource" load_steps=7 format=3]
+
+[ext_resource type="Resource" path="res://data/world/loot/stone_1.tres" id="1_wlkhi"]
+[ext_resource type="Script" path="res://scripts/data/resource_node_data.gd" id="2_yan4f"]
+[ext_resource type="Texture2D" path="res://assets/world/user_stone/rochas_cinzentas_b.png" id="3_585fs"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0fifg"]
+atlas = ExtResource("3_585fs")
+region = Rect2(963, 169, 79, 94)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ckinx"]
+atlas = ExtResource("3_585fs")
+region = Rect2(785, 288, 65, 63)
+margin = Rect2(12, 31, 14, 31)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ea00k"]
+atlas = ExtResource("3_585fs")
+region = Rect2(2, 366, 61, 31)
+margin = Rect2(8, 63, 18, 63)
+filter_clip = true
+
+[resource]
+script = ExtResource("2_yan4f")
+resource_id = "pedra_em_colunas_pequena"
+display_name = "Pedra em Colunas (pequena)"
+max_hp = 2
+damaged_below_fraction = 0.67
+required_tool = 2
+min_tool_power = 1
+reward_table = ExtResource("1_wlkhi")
+texture_healthy = SubResource("AtlasTexture_0fifg")
+texture_damaged = SubResource("AtlasTexture_ckinx")
+texture_exhausted = SubResource("AtlasTexture_ea00k")
+sprite_offset = Vector2(-40, -92)
+exhaust_effect = 2
+chip_colors = PackedColorArray(0.313726, 0.286275, 0.290196, 1, 0.333333, 0.301961, 0.309804, 1, 0.290196, 0.262745, 0.270588, 1)
+hit_fx = "spark"
+exhausted_collision_size = Vector2(0, 0)
+select_rect = Rect2(-40, -92, 79, 95)
+footprint_rect = Rect2(-29, -24, 56, 26)
+category = 1
+size_class = 0
+material_label = "Pedra"
+canopy_fade = false
+placeholder = false
+stage_textures = Array[Texture2D]([SubResource("AtlasTexture_0fifg"), SubResource("AtlasTexture_ckinx")])
+stage_footprints = Array[Rect2]([Rect2(-29, -24, 56, 26), Rect2(-19, -16, 46, 18)])
+stage_select_rects = Array[Rect2]([Rect2(-40, -92, 79, 95), Rect2(-28, -61, 65, 64)])
+respawn_enabled = false
+respawn_seconds = 300.0

@@ -1,0 +1,611 @@
+{
+ "sheet": "res://assets/world/user_stone/rochas_8_tipos.png",
+ "layout": "regions",
+ "kind": "rock",
+ "output_dir": "res://data/world/species/user/",
+ "preview": "user://recorte_1000054936.png",
+ "species": [
+  {
+   "id": "calcario",
+   "name": "Pedra Calcária",
+   "biomes": {
+    "dry": 1,
+    "plains": 0.5,
+    "rocky_highlands": 0.5
+   },
+   "variants": [
+    "grande",
+    "media",
+    "pequena"
+   ],
+   "stages": [
+    {
+     "rect": [
+      118,
+      2,
+      101,
+      127
+     ],
+     "base": [
+      174,
+      127
+     ]
+    },
+    {
+     "rect": [
+      1223,
+      2,
+      69,
+      94
+     ],
+     "base": [
+      1260,
+      94
+     ]
+    },
+    {
+     "rect": [
+      1663,
+      2,
+      59,
+      69
+     ],
+     "base": [
+      1694,
+      68
+     ]
+    },
+    {
+     "rect": [
+      358,
+      137,
+      38,
+      49
+     ],
+     "base": [
+      374,
+      184
+     ]
+    },
+    {
+     "rect": [
+      564,
+      137,
+      30,
+      35
+     ],
+     "base": [
+      578,
+      169
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quartzo",
+   "name": "Quartzo Branco",
+   "biomes": {
+    "cold": 2,
+    "mountains": 1
+   },
+   "variants": [
+    "grande",
+    "media",
+    "pequena"
+   ],
+   "stages": [
+    {
+     "rect": [
+      2,
+      2,
+      114,
+      133
+     ],
+     "base": [
+      70,
+      133
+     ]
+    },
+    {
+     "rect": [
+      817,
+      2,
+      84,
+      112
+     ],
+     "base": [
+      868,
+      112
+     ]
+    },
+    {
+     "rect": [
+      1857,
+      2,
+      62,
+      66
+     ],
+     "base": [
+      1879,
+      66
+     ]
+    },
+    {
+     "rect": [
+      256,
+      137,
+      45,
+      55
+     ],
+     "base": [
+      270,
+      190
+     ]
+    },
+    {
+     "rect": [
+      596,
+      137,
+      28,
+      32
+     ],
+     "base": [
+      610,
+      167
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rocha_vermelha",
+   "name": "Rocha Vermelha",
+   "biomes": {
+    "dry": 2
+   },
+   "variants": [
+    "grande",
+    "media",
+    "pequena"
+   ],
+   "stages": [
+    {
+     "rect": [
+      466,
+      2,
+      116,
+      119
+     ],
+     "base": [
+      515,
+      119
+     ]
+    },
+    {
+     "rect": [
+      1294,
+      2,
+      95,
+      93
+     ],
+     "base": [
+      1340,
+      93
+     ]
+    },
+    {
+     "rect": [
+      1792,
+      2,
+      63,
+      68
+     ],
+     "base": [
+      1827,
+      67
+     ]
+    },
+    {
+     "rect": [
+      497,
+      137,
+      33,
+      44
+     ],
+     "base": [
+      512,
+      179
+     ]
+    },
+    {
+     "rect": [
+      719,
+      137,
+      24,
+      30
+     ],
+     "base": [
+      730,
+      164
+     ]
+    }
+   ]
+  },
+  {
+   "id": "arenito",
+   "name": "Arenito",
+   "biomes": {
+    "dry": 2,
+    "tropical_forest": 0.3
+   },
+   "variants": [
+    "grande",
+    "media",
+    "pequena"
+   ],
+   "stages": [
+    {
+     "rect": [
+      584,
+      2,
+      116,
+      119
+     ],
+     "base": [
+      643,
+      119
+     ]
+    },
+    {
+     "rect": [
+      1391,
+      2,
+      91,
+      91
+     ],
+     "base": [
+      1420,
+      91
+     ]
+    },
+    {
+     "rect": [
+      1724,
+      2,
+      66,
+      69
+     ],
+     "base": [
+      1762,
+      69
+     ]
+    },
+    {
+     "rect": [
+      204,
+      137,
+      50,
+      57
+     ],
+     "base": [
+      218,
+      192
+     ]
+    },
+    {
+     "rect": [
+      626,
+      137,
+      29,
+      32
+     ],
+     "base": [
+      638,
+      167
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rocha_nevada",
+   "name": "Rocha Nevada",
+   "biomes": {
+    "cold": 3,
+    "mountains": 1
+   },
+   "variants": [
+    "grande",
+    "media",
+    "pequena"
+   ],
+   "stages": [
+    {
+     "rect": [
+      221,
+      2,
+      109,
+      125
+     ],
+     "base": [
+      286,
+      125
+     ]
+    },
+    {
+     "rect": [
+      1126,
+      2,
+      95,
+      97
+     ],
+     "base": [
+      1179,
+      97
+     ]
+    },
+    {
+     "rect": [
+      2,
+      137,
+      64,
+      62
+     ],
+     "base": [
+      33,
+      197
+     ]
+    },
+    {
+     "rect": [
+      450,
+      137,
+      45,
+      47
+     ],
+     "base": [
+      464,
+      182
+     ]
+    },
+    {
+     "rect": [
+      657,
+      137,
+      26,
+      32
+     ],
+     "base": [
+      670,
+      167
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rocha_marrom",
+   "name": "Rocha Marrom",
+   "biomes": {
+    "dry": 1,
+    "plains": 0.6,
+    "rocky_highlands": 0.6
+   },
+   "variants": [
+    "grande",
+    "media",
+    "pequena"
+   ],
+   "stages": [
+    {
+     "rect": [
+      702,
+      2,
+      113,
+      115
+     ],
+     "base": [
+      743,
+      115
+     ]
+    },
+    {
+     "rect": [
+      1484,
+      2,
+      84,
+      88
+     ],
+     "base": [
+      1521,
+      88
+     ]
+    },
+    {
+     "rect": [
+      303,
+      137,
+      53,
+      53
+     ],
+     "base": [
+      321,
+      188
+     ]
+    },
+    {
+     "rect": [
+      532,
+      137,
+      30,
+      38
+     ],
+     "base": [
+      551,
+      172
+     ]
+    },
+    {
+     "rect": [
+      780,
+      137,
+      21,
+      23
+     ],
+     "base": [
+      790,
+      158
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rocha_musgosa_clara",
+   "name": "Rocha Musgosa Clara",
+   "biomes": {
+    "temperate_forest": 1,
+    "dense_forest": 1.5,
+    "tropical_forest": 1
+   },
+   "variants": [
+    "grande",
+    "media",
+    "pequena"
+   ],
+   "stages": [
+    {
+     "rect": [
+      903,
+      2,
+      113,
+      109
+     ],
+     "base": [
+      956,
+      109
+     ]
+    },
+    {
+     "rect": [
+      1570,
+      2,
+      91,
+      83
+     ],
+     "base": [
+      1599,
+      83
+     ]
+    },
+    {
+     "rect": [
+      1921,
+      2,
+      67,
+      66
+     ],
+     "base": [
+      1959,
+      66
+     ]
+    },
+    {
+     "rect": [
+      398,
+      137,
+      50,
+      48
+     ],
+     "base": [
+      425,
+      183
+     ]
+    },
+    {
+     "rect": [
+      745,
+      137,
+      33,
+      30
+     ],
+     "base": [
+      759,
+      165
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rocha_vulcanica",
+   "name": "Rocha Vulcânica",
+   "biomes": {
+    "mountains": 0.6,
+    "rocky_highlands": 0.3
+   },
+   "variants": [
+    "grande",
+    "media",
+    "pequena"
+   ],
+   "stages": [
+    {
+     "rect": [
+      332,
+      2,
+      132,
+      122
+     ],
+     "base": [
+      379,
+      120
+     ]
+    },
+    {
+     "rect": [
+      1018,
+      2,
+      106,
+      104
+     ],
+     "base": [
+      1053,
+      104
+     ]
+    },
+    {
+     "rect": [
+      68,
+      137,
+      66,
+      62
+     ],
+     "base": [
+      101,
+      197
+     ]
+    },
+    {
+     "rect": [
+      136,
+      137,
+      66,
+      62
+     ],
+     "base": [
+      158,
+      197
+     ]
+    },
+    {
+     "rect": [
+      685,
+      137,
+      32,
+      32
+     ],
+     "base": [
+      700,
+      166
+     ]
+    }
+   ]
+  }
+ ]
+}

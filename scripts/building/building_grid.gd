@@ -1,7 +1,7 @@
 extends RefCounted
 ## Grade de construção (0.7): quem ocupa cada célula, borda e vértice. Só dados (IDs), nada de nós.
 ##
-## Coordenadas (MapData.TILE_SIZE = 32):
+## Coordenadas (tile do mundo = 32 px):
 ## - célula (x, y): o quadrado de (x*32, y*32) a (x*32+32, y*32+32). Camadas separadas para piso e telhado.
 ## - borda H (x, y): a linha de cima da célula (x, y) — parede leste-oeste. Chave Vector3i(0, x, y).
 ## - borda V (x, y): a linha da esquerda da célula (x, y) — parede norte-sul. Chave Vector3i(1, x, y).

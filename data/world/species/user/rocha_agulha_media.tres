@@ -1,0 +1,59 @@
+[gd_resource type="Resource" load_steps=8 format=3]
+
+[ext_resource type="Resource" path="res://data/world/loot/stone_2.tres" id="1_xi8pf"]
+[ext_resource type="Script" path="res://scripts/data/resource_node_data.gd" id="2_70yfj"]
+[ext_resource type="Texture2D" path="res://assets/world/user_stone/rochas_cinzentas_a.png" id="3_2660i"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w615r"]
+atlas = ExtResource("3_2660i")
+region = Rect2(1414, 2, 85, 133)
+margin = Rect2(0, 0, 8, 0)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8cj2l"]
+atlas = ExtResource("3_2660i")
+region = Rect2(442, 189, 69, 106)
+margin = Rect2(14, 27, 24, 27)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aiy2v"]
+atlas = ExtResource("3_2660i")
+region = Rect2(712, 308, 50, 69)
+margin = Rect2(26, 64, 43, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4gfq6"]
+atlas = ExtResource("3_2660i")
+region = Rect2(139, 390, 91, 35)
+margin = Rect2(2, 98, 2, 98)
+filter_clip = true
+
+[resource]
+script = ExtResource("2_70yfj")
+resource_id = "rocha_agulha_media"
+display_name = "Rocha Agulha (média)"
+max_hp = 4
+damaged_below_fraction = 0.67
+required_tool = 2
+min_tool_power = 1
+reward_table = ExtResource("1_xi8pf")
+texture_healthy = SubResource("AtlasTexture_w615r")
+texture_damaged = SubResource("AtlasTexture_8cj2l")
+texture_exhausted = SubResource("AtlasTexture_4gfq6")
+sprite_offset = Vector2(-46, -131)
+exhaust_effect = 2
+chip_colors = PackedColorArray(0.192157, 0.184314, 0.203922, 1, 0.215686, 0.207843, 0.231373, 1, 0.227451, 0.219608, 0.239216, 1)
+hit_fx = "spark"
+exhausted_collision_size = Vector2(0, 0)
+select_rect = Rect2(-46, -131, 85, 134)
+footprint_rect = Rect2(-34, -35, 60, 37)
+category = 1
+size_class = 1
+material_label = "Pedra"
+canopy_fade = true
+placeholder = false
+stage_textures = Array[Texture2D]([SubResource("AtlasTexture_w615r"), SubResource("AtlasTexture_8cj2l"), SubResource("AtlasTexture_aiy2v")])
+stage_footprints = Array[Rect2]([Rect2(-34, -35, 60, 37), Rect2(-23, -28, 50, 30), Rect2(-13, -17, 36, 19)])
+stage_select_rects = Array[Rect2]([Rect2(-46, -131, 85, 134), Rect2(-32, -104, 69, 107), Rect2(-20, -67, 50, 70)])
+respawn_enabled = false
+respawn_seconds = 300.0

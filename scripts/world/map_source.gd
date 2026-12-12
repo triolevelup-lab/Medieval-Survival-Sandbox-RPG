@@ -27,14 +27,13 @@ var biome_index: Dictionary = {}     # biome_id -> int
 
 ## Retângulo do mapa em tiles GLOBAIS (o tamanho da imagem de terreno).
 var bounds_tiles: Rect2i = Rect2i()
-## Retângulo do mapa antigo em tiles GLOBAIS (Rect2i() = não tem).
-var legacy_tiles: Rect2i = Rect2i()
 
 var outside_terrain: int = 0
 var default_terrain: int = 0
 var default_biome: int = 0
-## Tiles extra que bloqueiam (objetos com colisão do mapa antigo). Preenchido pelo mundo.
-var extra_solid: Dictionary = {}
+## 0.9.0: tiles GLOBAIS cobertos pelas partes sólidas dos lugares grandes (LANDMARK, ex.: o avião). Calculado dos
+## dados (LandmarkDefinition), sem montar a cena: vale para a navegação, a construção e o espalhamento.
+var landmark_blocked: Dictionary = {}
 
 var _t := {}   # imagem de terreno: {"data", "w", "h", "bpp"}
 var _b := {}
@@ -77,10 +76,28 @@ func setup(map_def: MapDefinition, terrain_list: Array, biome_list: Array) -> vo
 		bounds_tiles = Rect2i(def.world_offset, Vector2i(16, 16))
 	else:
 		bounds_tiles = Rect2i(def.world_offset - def.origin_pixel, Vector2i(int(_t["w"]), int(_t["h"])))
-	if def.legacy_rect.size != Vector2i.ZERO:
-		legacy_tiles = Rect2i(def.legacy_rect.position + def.world_offset, def.legacy_rect.size)
 	_region_list = def.regions.duplicate()
 	_marker_list = def.markers.duplicate()
+	_collect_landmark_tiles()
+
+
+## 0.9.0: marca os tiles cobertos (ao menos 8 px em cada direção) pelos retângulos sólidos de cada LANDMARK.
+func _collect_landmark_tiles() -> void:
+	for m in _marker_list:
+		var mk: WorldMarker = m
+		if mk.kind != WorldMarker.Kind.LANDMARK or mk.landmark == null:
+			continue
+		var origin := Vector2((mk.tile + def.world_offset) * TILE)
+		for r in mk.landmark.call("solid_rects"):
+			var rr: Rect2 = r
+			var a := Rect2(origin + rr.position, rr.size)
+			var t0 := Vector2i(floori(a.position.x / TILE), floori(a.position.y / TILE))
+			var t1 := Vector2i(floori((a.end.x - 0.01) / TILE), floori((a.end.y - 0.01) / TILE))
+			for ty in range(t0.y, t1.y + 1):
+				for tx in range(t0.x, t1.x + 1):
+					var cell := Rect2(Vector2(tx, ty) * TILE, Vector2(TILE, TILE)).intersection(a)
+					if cell.size.x >= 8.0 and cell.size.y >= 8.0:
+						landmark_blocked[Vector2i(tx, ty)] = true
 
 
 static func _color_key(c: Color) -> int:
@@ -126,10 +143,6 @@ func world_of(local_tile: Vector2i) -> Vector2i:
 
 func contains_tile(world_tile: Vector2i) -> bool:
 	return bounds_tiles.has_point(world_tile)
-
-
-func is_legacy_tile(world_tile: Vector2i) -> bool:
-	return legacy_tiles.size != Vector2i.ZERO and legacy_tiles.has_point(world_tile)
 
 
 ## Índice do terreno no tile GLOBAL.
@@ -256,11 +269,11 @@ func biome_def(index: int) -> BiomeDefinition:
 	return biomes[index] if index >= 0 and index < biomes.size() else null
 
 
-## O tile GLOBAL bloqueia a passagem (terreno bloqueado, fora do mapa ou objeto sólido do mapa antigo)?
+## O tile GLOBAL bloqueia a passagem (terreno bloqueado, fora do mapa ou parte sólida de um lugar grande)?
 func is_tile_blocked(world_tile: Vector2i) -> bool:
 	if not bounds_tiles.has_point(world_tile):
 		return true
-	if extra_solid.has(world_tile):
+	if landmark_blocked.has(world_tile):
 		return true
 	return terrain_blocks(terrain_at(world_tile))
 
@@ -320,6 +333,15 @@ func find_marker(marker_id: String) -> WorldMarker:
 ## Tile GLOBAL de um marcador.
 func marker_world_tile(m: WorldMarker) -> Vector2i:
 	return m.tile + def.world_offset
+
+
+## 0.9.0: marcadores de um tipo (WorldMarker.Kind).
+func markers_of_kind(kind: int) -> Array:
+	var out: Array = []
+	for m in _marker_list:
+		if int(m.get("kind")) == kind:
+			out.append(m)
+	return out
 
 
 ## Região com nome que contém o tile GLOBAL (a primeira da lista vence), ou null.

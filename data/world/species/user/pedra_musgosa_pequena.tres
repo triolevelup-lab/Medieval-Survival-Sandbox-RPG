@@ -1,0 +1,53 @@
+[gd_resource type="Resource" load_steps=7 format=3]
+
+[ext_resource type="Resource" path="res://data/world/loot/stone_1.tres" id="1_ia04l"]
+[ext_resource type="Script" path="res://scripts/data/resource_node_data.gd" id="2_f7t6r"]
+[ext_resource type="Texture2D" path="res://assets/world/user_stone/rochas_cinzentas_b.png" id="3_8bfmw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_esknb"]
+atlas = ExtResource("3_8bfmw")
+region = Rect2(1545, 169, 66, 85)
+margin = Rect2(0, 0, 9, 1)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rosab"]
+atlas = ExtResource("3_8bfmw")
+region = Rect2(647, 288, 64, 66)
+margin = Rect2(11, 20, 11, 20)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iyv40"]
+atlas = ExtResource("3_8bfmw")
+region = Rect2(1897, 288, 73, 32)
+margin = Rect2(0, 53, 2, 54)
+filter_clip = true
+
+[resource]
+script = ExtResource("2_f7t6r")
+resource_id = "pedra_musgosa_pequena"
+display_name = "Pedra Musgosa (pequena)"
+max_hp = 2
+damaged_below_fraction = 0.67
+required_tool = 2
+min_tool_power = 1
+reward_table = ExtResource("1_ia04l")
+texture_healthy = SubResource("AtlasTexture_esknb")
+texture_damaged = SubResource("AtlasTexture_rosab")
+texture_exhausted = SubResource("AtlasTexture_iyv40")
+sprite_offset = Vector2(-35, -83)
+exhaust_effect = 2
+chip_colors = PackedColorArray(0.270588, 0.254902, 0.258824, 1, 0.309804, 0.290196, 0.294118, 1, 0.27451, 0.258824, 0.262745, 1)
+hit_fx = "spark"
+exhausted_collision_size = Vector2(0, 0)
+select_rect = Rect2(-35, -83, 66, 86)
+footprint_rect = Rect2(-26, -22, 48, 24)
+category = 1
+size_class = 0
+material_label = "Pedra"
+canopy_fade = false
+placeholder = false
+stage_textures = Array[Texture2D]([SubResource("AtlasTexture_esknb"), SubResource("AtlasTexture_rosab")])
+stage_footprints = Array[Rect2]([Rect2(-26, -22, 48, 24), Rect2(-15, -16, 46, 18)])
+stage_select_rects = Array[Rect2]([Rect2(-35, -83, 66, 86), Rect2(-24, -63, 64, 66)])
+respawn_enabled = false
+respawn_seconds = 300.0

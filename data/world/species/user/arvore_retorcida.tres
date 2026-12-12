@@ -1,0 +1,78 @@
+[gd_resource type="Resource" load_steps=11 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/world/user_trees/arvores_16_especies.png" id="1_4y4tg"]
+[ext_resource type="Resource" path="res://data/world/loot/wood_5.tres" id="2_w0fpm"]
+[ext_resource type="Script" path="res://scripts/data/resource_node_data.gd" id="3_63f2y"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yn2t1"]
+atlas = ExtResource("1_4y4tg")
+region = Rect2(1134, 281, 127, 94)
+margin = Rect2(50, 45, 50, 45)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gx82l"]
+atlas = ExtResource("1_4y4tg")
+region = Rect2(423, 2, 117, 139)
+margin = Rect2(0, 0, 60, 0)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_imtep"]
+atlas = ExtResource("1_4y4tg")
+region = Rect2(2, 148, 97, 131)
+margin = Rect2(12, 8, 80, 8)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1n213"]
+atlas = ExtResource("1_4y4tg")
+region = Rect2(1246, 148, 83, 123)
+margin = Rect2(25, 16, 94, 16)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_obq2n"]
+atlas = ExtResource("1_4y4tg")
+region = Rect2(2, 148, 97, 131)
+margin = Rect2(12, 8, 80, 8)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3elxa"]
+atlas = ExtResource("1_4y4tg")
+region = Rect2(994, 402, 87, 39)
+margin = Rect2(14, 100, 90, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_py1hs"]
+atlas = ExtResource("1_4y4tg")
+region = Rect2(423, 2, 117, 139)
+margin = Rect2(0, 0, 60, 0)
+filter_clip = true
+
+[resource]
+script = ExtResource("3_63f2y")
+resource_id = "arvore_retorcida"
+display_name = "Árvore Retorcida"
+max_hp = 5
+damaged_below_fraction = 0.67
+required_tool = 1
+min_tool_power = 1
+reward_table = ExtResource("2_w0fpm")
+texture_healthy = SubResource("AtlasTexture_py1hs")
+texture_damaged = SubResource("AtlasTexture_obq2n")
+texture_exhausted = SubResource("AtlasTexture_3elxa")
+sprite_offset = Vector2(-62, -137)
+exhaust_effect = 1
+chip_colors = PackedColorArray(0.160784, 0.113725, 0.0862745, 1, 0.231373, 0.2, 0.0901961, 1, 0.219608, 0.164706, 0.109804, 1, 0.305882, 0.219608, 0.172549, 1)
+hit_fx = "chop"
+exhausted_collision_size = Vector2(0, 0)
+select_rect = Rect2(-62, -137, 117, 139)
+footprint_rect = Rect2(-14, -7, 28, 8)
+category = 0
+size_class = 2
+material_label = "Madeira Velha"
+canopy_fade = true
+placeholder = false
+stage_textures = Array[Texture2D]([SubResource("AtlasTexture_gx82l"), SubResource("AtlasTexture_imtep"), SubResource("AtlasTexture_1n213")])
+stage_footprints = Array[Rect2]([])
+stage_select_rects = Array[Rect2]([])
+falling_texture = SubResource("AtlasTexture_yn2t1")
+respawn_enabled = false
+respawn_seconds = 300.0
