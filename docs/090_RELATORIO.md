@@ -425,6 +425,17 @@ jogo" é de verdade.
 
 Estão em `docs/090_capturas/`.
 
+**Zip conferido do zero:**
+- o `Projeto_Medieval_Prototipo_090.zip` (feito com `git archive` a partir do commit) foi extraído numa pasta nova e
+  importado pela Godot com `--import`, sem a pasta `.godot`;
+- na **primeira** importação aparecem os mesmos erros da fonte `pixel_font.fnt` da 0.7.1 e da 0.8.0: o tema é lido
+  antes de a fonte ser importada. Na segunda importação há 0 erros;
+- a bateria inteira rodou dentro da pasta extraída: 12 fases, **206 ok, 0 falhas**, o mesmo resultado da cópia de
+  trabalho.
+
+**Editor da Godot: não testado.** O editor não foi aberto (não há tela aqui). A importação foi feita pelo modo
+`--import`, que é a mesma etapa de importação do editor.
+
 **Testes realizados num aparelho Android: nenhum.** Não tenho acesso a um aparelho. Nada deste relatório foi
 conferido num celular.
 
