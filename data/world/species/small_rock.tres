@@ -1,0 +1,42 @@
+[gd_resource type="Resource" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/resource_node_data.gd" id="1_data"]
+[ext_resource type="Resource" path="res://data/world/loot/stone_1.tres" id="2_loot"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/medieval_tileset.png" id="3_atlas"]
+
+[sub_resource type="AtlasTexture" id="Atlas_healthy"]
+atlas = ExtResource("3_atlas")
+region = Rect2(256, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_exhausted"]
+atlas = ExtResource("3_atlas")
+region = Rect2(288, 0, 32, 32)
+
+[resource]
+script = ExtResource("1_data")
+resource_id = "small_rock"
+display_name = "Pedra Pequena"
+max_hp = 2
+damaged_below_fraction = 0.67
+required_tool = 2
+min_tool_power = 1
+reward_table = ExtResource("2_loot")
+texture_healthy = SubResource("Atlas_healthy")
+texture_exhausted = SubResource("Atlas_exhausted")
+sprite_offset = Vector2(-16, -30)
+exhaust_effect = 2
+chip_colors = PackedColorArray(0.725, 0.737, 0.78, 1, 0.553, 0.565, 0.612, 1, 0.408, 0.424, 0.482, 1)
+hit_fx = "spark"
+exhausted_collision_size = Vector2(0, 0)
+select_rect = Rect2(-12, -18, 25, 22)
+footprint_rect = Rect2(-8, -8, 17, 8)
+category = 1
+size_class = 0
+material_label = "Pedra"
+canopy_fade = false
+placeholder = false
+respawn_enabled = false
+respawn_seconds = 300.0
+allowed_biome_ids = PackedStringArray("temperate_forest", "tropical_forest", "pine_forest", "cold", "plains", "dry", "mountains", "rocky_highlands", "colorful_grove", "cave")
+allowed_terrain_ids = PackedStringArray("grass", "dark_grass", "stone_ground", "dirt", "dry_dirt", "sand", "snow", "cave_floor")
+habitat_weight = 1

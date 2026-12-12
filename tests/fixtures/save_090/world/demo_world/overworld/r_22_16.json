@@ -1,0 +1,15 @@
+{
+	"key": "overworld/r_22_16",
+	"nodes": {
+		"overworld:r_714_516": {
+			"exhausted": true,
+			"exhausted_at": 1797080491,
+			"hp": 0,
+			"resource_id": "rocha_quadrada_grande",
+			"visual": "exhausted"
+		}
+	},
+	"saved_at": 1797080491,
+	"version": 1,
+	"world_id": "demo_world"
+}

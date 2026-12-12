@@ -1,0 +1,98 @@
+{
+ "versao": "0.5.2",
+ "personagem": "Player 01 (protagonista, sem nome)",
+ "origem_dos_sprites": "Medieval_Character_Assets_Player_01.zip + Oficina de personagens (mesmos parâmetros e mesmo renderizador)",
+ "quadro": {
+  "largura": 176,
+  "altura": 152,
+  "origem": [
+   88,
+   128
+  ],
+  "motivo": "as folhas 96x128 do pacote cortavam pés (walk, run, attack, harvest) e a espada, o machado e a picareta (laterais e topo). As folhas foram renderizadas de novo pela oficina com a mesma escala (57,23 px/m) e a mesma origem relativa; dentro da janela 96x128 o conteúdo é igual ao do pacote (diferenças só nos pixels que antes eram cortados e em até 17 px de padrão interno do acolchoado por folha da armadura)."
+ },
+ "cena": {
+  "Sprite": {
+   "position": [
+    0,
+    -14
+   ],
+   "scale": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0,
+    -20
+   ]
+  },
+  "camadas_filhas": {
+   "offset": [
+    0,
+    -20
+   ],
+   "escala": "herdada do Sprite (uma vez)"
+  },
+  "GroundShadow": {
+   "position": [
+    0,
+    -14
+   ],
+   "scale": [
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0,
+    -20
+   ]
+  },
+  "pe_no_mundo": "-14 + 0,5 x (-20 + 128 - 76) = +2 (mesmo ponto de apoio da 0.5.1)"
+ },
+ "linhas": [
+  "down",
+  "up",
+  "left",
+  "right"
+ ],
+ "animacoes": {
+  "idle": [
+   4,
+   5,
+   true
+  ],
+  "walk": [
+   6,
+   9,
+   true
+  ],
+  "run": [
+   6,
+   13,
+   true
+  ],
+  "attack": [
+   5,
+   10,
+   false
+  ],
+  "harvest_axe": [
+   5,
+   7,
+   false
+  ],
+  "harvest_pickaxe": [
+   5,
+   7,
+   false
+  ]
+ },
+ "recursos": {
+  "corpo": "assets/characters/player01/player01_base_frames.tres",
+  "armadura": "assets/equipment/player01/player01_armor_frames.tres (inclui harvest_axe e harvest_pickaxe novos)",
+  "espada": "assets/equipment/player01/player01_sword_frames.tres (idle, walk, run, attack)",
+  "machado": "assets/tools/player01/player01_axe_frames.tres (só harvest_axe)",
+  "picareta": "assets/tools/player01/player01_pickaxe_frames.tres (camada nova, só harvest_pickaxe)",
+  "sombra": "assets/characters/player01/shadow/character_shadow_1frame_176x152.png"
+ }
+}

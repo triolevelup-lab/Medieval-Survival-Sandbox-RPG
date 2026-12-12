@@ -1,0 +1,36 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/harvesting/resource_node.gd" id="1_script"]
+[ext_resource type="Resource" path="res://data/resources/stone_deposit.tres" id="2_data"]
+[ext_resource type="Texture2D" path="res://assets/resources/stone_deposit_healthy.png" id="3_tex"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(38, 17)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_select"]
+size = Vector2(52, 40)
+
+[node name="StoneDeposit" type="StaticBody2D" groups=["resource_nodes"]]
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("1_script")
+data = ExtResource("2_data")
+
+[node name="Visual" type="Sprite2D" parent="."]
+texture = ExtResource("3_tex")
+centered = false
+offset = Vector2(-24, -34)
+
+[node name="TrunkShape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -4.5)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="SelectArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="SelectShape" type="CollisionShape2D" parent="SelectArea"]
+position = Vector2(0, -12)
+shape = SubResource("RectangleShape2D_select")

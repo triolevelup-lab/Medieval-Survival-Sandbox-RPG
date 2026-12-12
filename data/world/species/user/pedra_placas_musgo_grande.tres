@@ -1,0 +1,67 @@
+[gd_resource type="Resource" load_steps=9 format=3]
+
+[ext_resource type="Resource" path="res://data/world/loot/stone_3.tres" id="1_00kvo"]
+[ext_resource type="Script" path="res://scripts/data/resource_node_data.gd" id="2_d4758"]
+[ext_resource type="Texture2D" path="res://assets/world/user_stone/rochas_cinzentas_b.png" id="3_ah3rx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_umka1"]
+atlas = ExtResource("3_ah3rx")
+region = Rect2(1771, 2, 130, 121)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_muquv"]
+atlas = ExtResource("3_ah3rx")
+region = Rect2(1389, 169, 83, 87)
+margin = Rect2(10, 34, 47, 34)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_20esb"]
+atlas = ExtResource("3_ah3rx")
+region = Rect2(1845, 169, 65, 78)
+margin = Rect2(12, 43, 65, 43)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qegom"]
+atlas = ExtResource("3_ah3rx")
+region = Rect2(494, 288, 86, 68)
+margin = Rect2(22, 53, 44, 53)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ddcto"]
+atlas = ExtResource("3_ah3rx")
+region = Rect2(1747, 288, 43, 35)
+margin = Rect2(29, 86, 87, 86)
+filter_clip = true
+
+[resource]
+script = ExtResource("2_d4758")
+resource_id = "pedra_placas_musgo_grande"
+display_name = "Pedra de Placas com Musgo (grande)"
+max_hp = 6
+damaged_below_fraction = 0.67
+required_tool = 2
+min_tool_power = 1
+reward_table = ExtResource("1_00kvo")
+texture_healthy = SubResource("AtlasTexture_umka1")
+texture_damaged = SubResource("AtlasTexture_muquv")
+texture_exhausted = SubResource("AtlasTexture_ddcto")
+sprite_offset = Vector2(-48, -119)
+exhaust_effect = 2
+chip_colors = PackedColorArray(0.368627, 0.337255, 0.341176, 1, 0.364706, 0.32549, 0.32549, 1, 0.286275, 0.266667, 0.266667, 1)
+hit_fx = "spark"
+exhausted_collision_size = Vector2(0, 0)
+select_rect = Rect2(-48, -119, 130, 122)
+footprint_rect = Rect2(-30, -32, 94, 34)
+category = 1
+size_class = 3
+material_label = "Pedra"
+canopy_fade = true
+placeholder = false
+stage_textures = Array[Texture2D]([SubResource("AtlasTexture_umka1"), SubResource("AtlasTexture_muquv"), SubResource("AtlasTexture_20esb"), SubResource("AtlasTexture_qegom")])
+stage_footprints = Array[Rect2]([Rect2(-30, -32, 94, 34), Rect2(-27, -22, 60, 24), Rect2(-27, -20, 46, 22), Rect2(-14, -17, 62, 19)])
+stage_select_rects = Array[Rect2]([Rect2(-48, -119, 130, 122), Rect2(-38, -85, 83, 88), Rect2(-36, -76, 65, 79), Rect2(-26, -66, 86, 69)])
+respawn_enabled = false
+respawn_seconds = 300.0
+allowed_biome_ids = PackedStringArray("dense_forest")
+allowed_terrain_ids = PackedStringArray("grass", "dark_grass")
+habitat_weight = 1

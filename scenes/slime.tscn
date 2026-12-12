@@ -1,0 +1,58 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/slime.gd" id="1_script"]
+[ext_resource type="SpriteFrames" path="res://assets/enemies/slime_frames.tres" id="2_frames"]
+[ext_resource type="Texture2D" path="res://assets/ui/target_ring.png" id="3_ring"]
+[ext_resource type="Texture2D" path="res://assets/fx/warning_icon.png" id="4_warning"]
+[ext_resource type="Shader" path="res://assets/shaders/hit_flash.gdshader" id="5_shader"]
+[ext_resource type="Resource" path="res://data/loot/slime_loot.tres" id="6_loot"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 7.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_aggro"]
+resource_local_to_scene = true
+radius = 96.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_flash"]
+resource_local_to_scene = true
+shader = ExtResource("5_shader")
+shader_parameter/flash = 0.0
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+
+[node name="Slime" type="CharacterBody2D" groups=["enemies"]]
+collision_layer = 4
+collision_mask = 7
+motion_mode = 1
+script = ExtResource("1_script")
+enemy_id = "slime"
+loot_table = ExtResource("6_loot")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -7)
+shape = SubResource("CircleShape2D_body")
+
+[node name="AggroArea" type="Area2D" parent="."]
+position = Vector2(0, -7)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AggroArea"]
+shape = SubResource("CircleShape2D_aggro")
+
+[node name="SelectionRing" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(0, -4)
+texture = ExtResource("3_ring")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+material = SubResource("ShaderMaterial_flash")
+position = Vector2(0, -14)
+sprite_frames = ExtResource("2_frames")
+animation = &"idle"
+
+[node name="WarningIcon" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(0, -38)
+texture = ExtResource("4_warning")

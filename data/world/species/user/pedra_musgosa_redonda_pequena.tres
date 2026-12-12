@@ -1,0 +1,55 @@
+[gd_resource type="Resource" load_steps=7 format=3]
+
+[ext_resource type="Resource" path="res://data/world/loot/stone_1.tres" id="1_i8pth"]
+[ext_resource type="Script" path="res://scripts/data/resource_node_data.gd" id="2_67vax"]
+[ext_resource type="Texture2D" path="res://assets/world/user_stone/rochas_cinzentas_b.png" id="3_scqbu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a4dhj"]
+atlas = ExtResource("3_scqbu")
+region = Rect2(418, 288, 74, 69)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3nu7e"]
+atlas = ExtResource("3_scqbu")
+region = Rect2(1311, 288, 55, 50)
+margin = Rect2(13, 19, 19, 19)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_igjok"]
+atlas = ExtResource("3_scqbu")
+region = Rect2(193, 366, 49, 27)
+margin = Rect2(21, 42, 25, 42)
+filter_clip = true
+
+[resource]
+script = ExtResource("2_67vax")
+resource_id = "pedra_musgosa_redonda_pequena"
+display_name = "Pedra Musgosa Redonda (pequena)"
+max_hp = 2
+damaged_below_fraction = 0.67
+required_tool = 2
+min_tool_power = 1
+reward_table = ExtResource("1_i8pth")
+texture_healthy = SubResource("AtlasTexture_a4dhj")
+texture_damaged = SubResource("AtlasTexture_3nu7e")
+texture_exhausted = SubResource("AtlasTexture_igjok")
+sprite_offset = Vector2(-44, -67)
+exhaust_effect = 2
+chip_colors = PackedColorArray(0.301961, 0.278431, 0.290196, 1, 0.305882, 0.282353, 0.294118, 1, 0.305882, 0.286275, 0.294118, 1)
+hit_fx = "spark"
+exhausted_collision_size = Vector2(0, 0)
+select_rect = Rect2(-44, -67, 74, 70)
+footprint_rect = Rect2(-33, -17, 52, 19)
+category = 1
+size_class = 0
+material_label = "Pedra"
+canopy_fade = false
+placeholder = false
+stage_textures = Array[Texture2D]([SubResource("AtlasTexture_a4dhj"), SubResource("AtlasTexture_3nu7e")])
+stage_footprints = Array[Rect2]([Rect2(-33, -17, 52, 19), Rect2(-24, -12, 40, 14)])
+stage_select_rects = Array[Rect2]([Rect2(-44, -67, 74, 70), Rect2(-31, -48, 55, 51)])
+respawn_enabled = false
+respawn_seconds = 300.0
+allowed_biome_ids = PackedStringArray("temperate_forest", "tropical_forest", "dense_forest")
+allowed_terrain_ids = PackedStringArray("grass", "dark_grass")
+habitat_weight = 1

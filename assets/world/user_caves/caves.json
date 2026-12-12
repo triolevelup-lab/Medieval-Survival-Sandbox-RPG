@@ -1,0 +1,408 @@
+{
+ "source": "assets/world/user_caves/source/1000057174.png",
+ "source_name": "Entradas e saídas de cavernas (1000057174)",
+ "rules": "transparência binária (alfa >= 128); redução 1/3 sem filtro: cada pixel novo é um dos pixels do bloco 3x3 da folha (pixel_tools.reduce_medoid); sem cor nova",
+ "reduction": 3,
+ "images": {
+  "rocha_escura": {
+   "file": "parts/rocha_escura.png",
+   "source_rect": [
+    3,
+    13,
+    710,
+    507
+   ],
+   "pixels": 251900,
+   "size": [
+    237,
+    169
+   ],
+   "used_by": [
+    "caverna_rocha_entrada"
+   ]
+  },
+  "rocha_iluminada": {
+   "file": "parts/rocha_iluminada.png",
+   "source_rect": [
+    725,
+    13,
+    711,
+    507
+   ],
+   "pixels": 251950,
+   "size": [
+    237,
+    169
+   ],
+   "used_by": [
+    "caverna_rocha_saida"
+   ]
+  },
+  "raizes_escura": {
+   "file": "parts/raizes_escura.png",
+   "source_rect": [
+    16,
+    553,
+    704,
+    481
+   ],
+   "pixels": 240957,
+   "size": [
+    235,
+    161
+   ],
+   "used_by": [
+    "caverna_raizes_entrada"
+   ]
+  },
+  "raizes_iluminada": {
+   "file": "parts/raizes_iluminada.png",
+   "source_rect": [
+    740,
+    553,
+    704,
+    481
+   ],
+   "pixels": 240874,
+   "size": [
+    235,
+    161
+   ],
+   "used_by": [
+    "caverna_raizes_saida"
+   ]
+  }
+ },
+ "visuals": {
+  "caverna_rocha_entrada": {
+   "resource": "data/world/caves/caverna_rocha_entrada.tres",
+   "image": "rocha_escura",
+   "anchor": [
+    120,
+    142
+   ],
+   "sort_offset": [
+    0,
+    0
+   ],
+   "solid_rects": [
+    [
+     -110,
+     -30,
+     82,
+     36
+    ],
+    [
+     26,
+     -30,
+     84,
+     38
+    ],
+    [
+     -28,
+     -42,
+     54,
+     20
+    ]
+   ],
+   "select_rect": [
+    -30,
+    -80,
+    60,
+    84
+   ],
+   "blocked_tiles_from_marker": [
+    [
+     -3,
+     0
+    ],
+    [
+     -2,
+     0
+    ],
+    [
+     -1,
+     -1
+    ],
+    [
+     -1,
+     0
+    ],
+    [
+     0,
+     -1
+    ],
+    [
+     1,
+     -1
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "used_by": [
+    "overworld: marcador 'cave_medium_entrance' (Caverna da Montanha (cordilheira leste): entrada)",
+    "overworld: marcador 'cave_large_entrance' (Cavernas Profundas (montanhas do norte): entrada)"
+   ]
+  },
+  "caverna_rocha_saida": {
+   "resource": "data/world/caves/caverna_rocha_saida.tres",
+   "image": "rocha_iluminada",
+   "anchor": [
+    124,
+    166
+   ],
+   "sort_offset": [
+    0,
+    -92
+   ],
+   "solid_rects": [
+    [
+     -112,
+     -46,
+     84,
+     40
+    ],
+    [
+     26,
+     -52,
+     82,
+     48
+    ]
+   ],
+   "select_rect": [
+    -30,
+    -94,
+    60,
+    98
+   ],
+   "blocked_tiles_from_marker": [
+    [
+     -3,
+     -1
+    ],
+    [
+     -3,
+     0
+    ],
+    [
+     -2,
+     -1
+    ],
+    [
+     -2,
+     0
+    ],
+    [
+     -1,
+     -1
+    ],
+    [
+     -1,
+     0
+    ],
+    [
+     1,
+     -1
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     -1
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     -1
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "used_by": [
+    "cave_medium: marcador 'exit' (Caverna da Montanha: saída (dentro))",
+    "cave_large: marcador 'exit' (Cavernas Profundas: saída (dentro))"
+   ]
+  },
+  "caverna_raizes_entrada": {
+   "resource": "data/world/caves/caverna_raizes_entrada.tres",
+   "image": "raizes_escura",
+   "anchor": [
+    115,
+    136
+   ],
+   "sort_offset": [
+    0,
+    0
+   ],
+   "solid_rects": [
+    [
+     -103,
+     -32,
+     76,
+     36
+    ],
+    [
+     31,
+     -32,
+     80,
+     40
+    ],
+    [
+     -27,
+     -44,
+     54,
+     22
+    ]
+   ],
+   "select_rect": [
+    -30,
+    -86,
+    60,
+    90
+   ],
+   "blocked_tiles_from_marker": [
+    [
+     -3,
+     0
+    ],
+    [
+     -2,
+     0
+    ],
+    [
+     -1,
+     -1
+    ],
+    [
+     -1,
+     0
+    ],
+    [
+     0,
+     -1
+    ],
+    [
+     1,
+     -1
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "used_by": [
+    "overworld: marcador 'cave_small_entrance' (Gruta do Bosque (floresta): entrada)"
+   ]
+  },
+  "caverna_raizes_saida": {
+   "resource": "data/world/caves/caverna_raizes_saida.tres",
+   "image": "raizes_iluminada",
+   "anchor": [
+    118,
+    160
+   ],
+   "sort_offset": [
+    0,
+    -100
+   ],
+   "solid_rects": [
+    [
+     -100,
+     -40,
+     76,
+     36
+    ],
+    [
+     27,
+     -44,
+     77,
+     38
+    ]
+   ],
+   "select_rect": [
+    -34,
+    -100,
+    68,
+    104
+   ],
+   "blocked_tiles_from_marker": [
+    [
+     -3,
+     -1
+    ],
+    [
+     -3,
+     0
+    ],
+    [
+     -2,
+     -1
+    ],
+    [
+     -2,
+     0
+    ],
+    [
+     -1,
+     -1
+    ],
+    [
+     -1,
+     0
+    ],
+    [
+     1,
+     -1
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     -1
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     -1
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "used_by": [
+    "cave_small: marcador 'exit' (Gruta do Bosque: saída (dentro))"
+   ]
+  }
+ }
+}

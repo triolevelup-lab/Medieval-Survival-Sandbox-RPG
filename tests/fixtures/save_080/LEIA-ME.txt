@@ -1,0 +1,6 @@
+Save de teste da 0.8.0, gerado pelo código REAL da 0.8.0 (commit 78a3e71), não escrito à mão:
+1. tests/world_tests.gd da 0.8.0, fases "clean" e "fresh" (árvore danificada e pedra minerada na superfície,
+   pedra minerada na caverna pequena, bancada e piso de pedra na superfície, termina dentro da caverna média);
+2. um script de rascunho com a API da 0.8.0: XP de 6 slimes (progression.add_xp), espada equipada
+   (equipment.equip_from_inventory) e uma tentativa de construir dentro da caverna (a 0.8.0 recusa).
+Usado pela fase "migrate080" de tests/world_tests.gd (migração para o mundo novo da 0.9.0).

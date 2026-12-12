@@ -1,0 +1,1294 @@
+{
+ "sheet": "res://assets/world/user_trees/arvores_24_especies.png",
+ "layout": "regions",
+ "kind": "tree",
+ "output_dir": "res://data/world/species/user/",
+ "preview": "user://recorte_1000057166.png",
+ "species": [
+  {
+   "id": "carvalho",
+   "name": "Carvalho",
+   "material": "Carvalho",
+   "size": "medium",
+   "biomes": {
+    "temperate_forest": 2,
+    "dense_forest": 2,
+    "plains": 0.6
+   },
+   "healthy": {
+    "rect": [
+     743,
+     2,
+     98,
+     98
+    ]
+   },
+   "damaged": {
+    "rect": [
+     1348,
+     108,
+     83,
+     89
+    ]
+   },
+   "bare": {
+    "rect": [
+     1820,
+     108,
+     68,
+     86
+    ]
+   },
+   "fallen": {
+    "rect": [
+     1326,
+     206,
+     116,
+     79
+    ],
+    "base": [
+     1337,
+     283
+    ]
+   },
+   "stump": {
+    "rect": [
+     898,
+     374,
+     73,
+     33
+    ]
+   }
+  },
+  {
+   "id": "betula_dourada",
+   "name": "Bétula Dourada",
+   "material": "Bétula",
+   "size": "medium",
+   "biomes": {
+    "colorful_grove": 1
+   },
+   "healthy": {
+    "rect": [
+     1045,
+     2,
+     97,
+     97
+    ]
+   },
+   "damaged": {
+    "rect": [
+     960,
+     108,
+     76,
+     90
+    ]
+   },
+   "bare": {
+    "rect": [
+     317,
+     206,
+     70,
+     84
+    ]
+   },
+   "fallen": {
+    "rect": [
+     1185,
+     293,
+     117,
+     62
+    ],
+    "base": [
+     1196,
+     353
+    ]
+   },
+   "stump": {
+    "rect": [
+     1928,
+     374,
+     70,
+     31
+    ]
+   }
+  },
+  {
+   "id": "cerejeira_pequena",
+   "name": "Cerejeira Pequena",
+   "material": "Cerejeira",
+   "size": "medium",
+   "biomes": {
+    "pink_blossom_grove": 1.5
+   },
+   "healthy": {
+    "rect": [
+     1698,
+     2,
+     106,
+     96
+    ]
+   },
+   "damaged": {
+    "rect": [
+     1972,
+     108,
+     74,
+     85
+    ]
+   },
+   "bare": {
+    "rect": [
+     1444,
+     206,
+     64,
+     79
+    ]
+   },
+   "fallen": {
+    "rect": [
+     1304,
+     293,
+     112,
+     62
+    ],
+    "base": [
+     1316,
+     353
+    ]
+   },
+   "stump": {
+    "rect": [
+     1494,
+     374,
+     70,
+     32
+    ]
+   }
+  },
+  {
+   "id": "abeto",
+   "name": "Abeto",
+   "material": "Pinho",
+   "size": "medium",
+   "biomes": {
+    "pine_forest": 3,
+    "mountains": 1
+   },
+   "healthy": {
+    "rect": [
+     228,
+     2,
+     86,
+     101
+    ]
+   },
+   "damaged": {
+    "rect": [
+     1806,
+     2,
+     74,
+     96
+    ]
+   },
+   "bare": {
+    "rect": [
+     1038,
+     108,
+     63,
+     90
+    ]
+   },
+   "fallen": {
+    "rect": [
+     583,
+     374,
+     117,
+     55
+    ],
+    "base": [
+     595,
+     426
+    ]
+   },
+   "stump": {
+    "rect": [
+     1566,
+     374,
+     68,
+     32
+    ]
+   }
+  },
+  {
+   "id": "betula",
+   "name": "Bétula",
+   "material": "Bétula",
+   "size": "medium",
+   "biomes": {
+    "temperate_forest": 2
+   },
+   "healthy": {
+    "rect": [
+     1882,
+     2,
+     91,
+     96
+    ]
+   },
+   "damaged": {
+    "rect": [
+     1103,
+     108,
+     78,
+     90
+    ]
+   },
+   "bare": {
+    "rect": [
+     763,
+     206,
+     68,
+     81
+    ]
+   },
+   "fallen": {
+    "rect": [
+     492,
+     293,
+     111,
+     67
+    ],
+    "base": [
+     504,
+     358
+    ]
+   },
+   "stump": {
+    "rect": [
+     973,
+     374,
+     73,
+     33
+    ]
+   }
+  },
+  {
+   "id": "bordo_vermelho_pequeno",
+   "name": "Bordo Vermelho Pequeno",
+   "material": "Bordo",
+   "size": "medium",
+   "biomes": {
+    "colorful_grove": 1
+   },
+   "healthy": {
+    "rect": [
+     688,
+     108,
+     97,
+     91
+    ]
+   },
+   "damaged": {
+    "rect": [
+     1510,
+     206,
+     70,
+     79
+    ]
+   },
+   "bare": {
+    "rect": [
+     1582,
+     206,
+     69,
+     79
+    ]
+   },
+   "fallen": {
+    "rect": [
+     468,
+     374,
+     113,
+     56
+    ],
+    "base": [
+     479,
+     428
+    ]
+   },
+   "stump": {
+    "rect": [
+     1636,
+     374,
+     71,
+     32
+    ]
+   }
+  },
+  {
+   "id": "glicinia_lilas",
+   "name": "Glicínia Lilás",
+   "material": "Glicínia",
+   "size": "medium",
+   "biomes": {
+    "colorful_grove": 1.5,
+    "pink_blossom_grove": 0.4
+   },
+   "healthy": {
+    "rect": [
+     312,
+     108,
+     106,
+     95
+    ]
+   },
+   "damaged": {
+    "rect": [
+     470,
+     206,
+     75,
+     83
+    ]
+   },
+   "bare": {
+    "rect": [
+     1653,
+     206,
+     58,
+     79
+    ]
+   },
+   "fallen": {
+    "rect": [
+     1763,
+     293,
+     113,
+     60
+    ],
+    "base": [
+     1774,
+     351
+    ]
+   },
+   "stump": {
+    "rect": [
+     356,
+     433,
+     68,
+     30
+    ]
+   }
+  },
+  {
+   "id": "laranjeira_pequena",
+   "name": "Laranjeira Pequena",
+   "material": "Laranjeira",
+   "size": "medium",
+   "biomes": {
+    "plains": 0.6,
+    "tropical_forest": 0.4
+   },
+   "healthy": {
+    "rect": [
+     505,
+     108,
+     104,
+     93
+    ]
+   },
+   "damaged": {
+    "rect": [
+     833,
+     206,
+     76,
+     81
+    ]
+   },
+   "bare": {
+    "rect": [
+     1713,
+     206,
+     64,
+     79
+    ]
+   },
+   "fallen": {
+    "rect": [
+     1647,
+     293,
+     114,
+     61
+    ],
+    "base": [
+     1658,
+     352
+    ]
+   },
+   "stump": {
+    "rect": [
+     1048,
+     374,
+     72,
+     33
+    ]
+   }
+  },
+  {
+   "id": "palmeira",
+   "name": "Palmeira",
+   "material": "Coqueiro",
+   "size": "medium",
+   "biomes": {
+    "tropical_forest": 2
+   },
+   "healthy": {
+    "rect": [
+     2,
+     108,
+     97,
+     96
+    ]
+   },
+   "damaged": {
+    "rect": [
+     911,
+     206,
+     72,
+     81
+    ]
+   },
+   "bare": {
+    "rect": [
+     547,
+     206,
+     67,
+     83
+    ]
+   },
+   "fallen": {
+    "rect": [
+     952,
+     293,
+     113,
+     64
+    ],
+    "base": [
+     963,
+     355
+    ]
+   },
+   "stump": {
+    "rect": [
+     1709,
+     374,
+     72,
+     32
+    ]
+   }
+  },
+  {
+   "id": "baoba_pequeno",
+   "name": "Baobá Pequeno",
+   "material": "Baobá",
+   "size": "medium",
+   "biomes": {
+    "dry": 1
+   },
+   "healthy": {
+    "rect": [
+     316,
+     2,
+     109,
+     100
+    ]
+   },
+   "damaged": {
+    "rect": [
+     787,
+     108,
+     80,
+     91
+    ]
+   },
+   "bare": {
+    "rect": [
+     985,
+     206,
+     69,
+     81
+    ]
+   },
+   "fallen": {
+    "rect": [
+     135,
+     293,
+     118,
+     68
+    ],
+    "base": [
+     146,
+     359
+    ]
+   },
+   "stump": {
+    "rect": [
+     821,
+     374,
+     75,
+     36
+    ]
+   }
+  },
+  {
+   "id": "salgueiro_pequeno",
+   "name": "Salgueiro Pequeno",
+   "material": "Salgueiro",
+   "size": "medium",
+   "biomes": {
+    "temperate_forest": 0.5,
+    "plains": 0.3
+   },
+   "healthy": {
+    "rect": [
+     2,
+     2,
+     110,
+     104
+    ]
+   },
+   "damaged": {
+    "rect": [
+     1183,
+     108,
+     85,
+     90
+    ]
+   },
+   "bare": {
+    "rect": [
+     1779,
+     206,
+     65,
+     79
+    ]
+   },
+   "fallen": {
+    "rect": [
+     605,
+     293,
+     116,
+     65
+    ],
+    "base": [
+     616,
+     356
+    ]
+   },
+   "stump": {
+    "rect": [
+     426,
+     433,
+     68,
+     30
+    ]
+   }
+  },
+  {
+   "id": "oliveira",
+   "name": "Oliveira",
+   "material": "Oliveira",
+   "size": "medium",
+   "biomes": {
+    "dry": 1.5,
+    "rocky_highlands": 1
+   },
+   "healthy": {
+    "rect": [
+     539,
+     2,
+     99,
+     99
+    ]
+   },
+   "damaged": {
+    "rect": [
+     1270,
+     108,
+     76,
+     90
+    ]
+   },
+   "bare": {
+    "rect": [
+     1056,
+     206,
+     66,
+     81
+    ]
+   },
+   "fallen": {
+    "rect": [
+     255,
+     293,
+     119,
+     68
+    ],
+    "base": [
+     266,
+     359
+    ]
+   },
+   "stump": {
+    "rect": [
+     1122,
+     374,
+     74,
+     33
+    ]
+   }
+  },
+  {
+   "id": "pinheiro_nevado",
+   "name": "Pinheiro Nevado",
+   "material": "Pinho",
+   "size": "medium",
+   "biomes": {
+    "cold": 3,
+    "pine_forest": 1,
+    "mountains": 0.6
+   },
+   "healthy": {
+    "rect": [
+     843,
+     2,
+     92,
+     98
+    ]
+   },
+   "damaged": {
+    "rect": [
+     611,
+     108,
+     75,
+     92
+    ]
+   },
+   "bare": {
+    "rect": [
+     1846,
+     206,
+     66,
+     79
+    ]
+   },
+   "fallen": {
+    "rect": [
+     702,
+     374,
+     117,
+     55
+    ],
+    "base": [
+     713,
+     427
+    ]
+   },
+   "stump": {
+    "rect": [
+     1198,
+     374,
+     71,
+     33
+    ]
+   }
+  },
+  {
+   "id": "arvore_de_gelo",
+   "name": "Árvore de Gelo",
+   "material": "Madeira Rara",
+   "size": "medium",
+   "biomes": {
+    "cold": 0.8
+   },
+   "healthy": {
+    "rect": [
+     1144,
+     2,
+     105,
+     97
+    ]
+   },
+   "damaged": {
+    "rect": [
+     1890,
+     108,
+     80,
+     86
+    ]
+   },
+   "bare": {
+    "rect": [
+     1124,
+     206,
+     68,
+     81
+    ]
+   },
+   "fallen": {
+    "rect": [
+     1418,
+     293,
+     111,
+     62
+    ],
+    "base": [
+     1429,
+     353
+    ]
+   },
+   "stump": {
+    "rect": [
+     1783,
+     374,
+     70,
+     32
+    ]
+   }
+  },
+  {
+   "id": "glicinia_escura",
+   "name": "Glicínia Escura",
+   "material": "Glicínia",
+   "size": "medium",
+   "biomes": {
+    "colorful_grove": 1
+   },
+   "healthy": {
+    "rect": [
+     1251,
+     2,
+     108,
+     97
+    ]
+   },
+   "damaged": {
+    "rect": [
+     389,
+     206,
+     79,
+     84
+    ]
+   },
+   "bare": {
+    "rect": [
+     70,
+     293,
+     63,
+     77
+    ]
+   },
+   "fallen": {
+    "rect": [
+     1067,
+     293,
+     116,
+     64
+    ],
+    "base": [
+     1078,
+     355
+    ]
+   },
+   "stump": {
+    "rect": [
+     2,
+     433,
+     69,
+     31
+    ]
+   }
+  },
+  {
+   "id": "carvalho_outono",
+   "name": "Carvalho de Outono",
+   "material": "Carvalho",
+   "size": "medium",
+   "biomes": {
+    "colorful_grove": 1
+   },
+   "healthy": {
+    "rect": [
+     1361,
+     2,
+     109,
+     97
+    ]
+   },
+   "damaged": {
+    "rect": [
+     616,
+     206,
+     78,
+     83
+    ]
+   },
+   "bare": {
+    "rect": [
+     1914,
+     206,
+     66,
+     79
+    ]
+   },
+   "fallen": {
+    "rect": [
+     2,
+     374,
+     118,
+     57
+    ],
+    "base": [
+     14,
+     429
+    ]
+   },
+   "stump": {
+    "rect": [
+     1855,
+     374,
+     71,
+     32
+    ]
+   }
+  },
+  {
+   "id": "arvore_azul",
+   "name": "Árvore Azul",
+   "material": "Madeira Rara",
+   "size": "medium",
+   "biomes": {
+    "colorful_grove": 1
+   },
+   "healthy": {
+    "rect": [
+     1472,
+     2,
+     112,
+     97
+    ]
+   },
+   "damaged": {
+    "rect": [
+     2,
+     206,
+     80,
+     85
+    ]
+   },
+   "bare": {
+    "rect": [
+     1982,
+     206,
+     58,
+     79
+    ]
+   },
+   "fallen": {
+    "rect": [
+     1878,
+     293,
+     104,
+     60
+    ],
+    "base": [
+     1889,
+     351
+    ]
+   },
+   "stump": {
+    "rect": [
+     1271,
+     374,
+     73,
+     33
+    ]
+   }
+  },
+  {
+   "id": "arvore_roxa",
+   "name": "Árvore Roxa",
+   "material": "Madeira Rara",
+   "size": "medium",
+   "biomes": {
+    "colorful_grove": 1
+   },
+   "healthy": {
+    "rect": [
+     1586,
+     2,
+     110,
+     97
+    ]
+   },
+   "damaged": {
+    "rect": [
+     84,
+     206,
+     80,
+     85
+    ]
+   },
+   "bare": {
+    "rect": [
+     1194,
+     206,
+     65,
+     81
+    ]
+   },
+   "fallen": {
+    "rect": [
+     122,
+     374,
+     116,
+     57
+    ],
+    "base": [
+     133,
+     429
+    ]
+   },
+   "stump": {
+    "rect": [
+     73,
+     433,
+     69,
+     31
+    ]
+   }
+  },
+  {
+   "id": "arvore_carmesim",
+   "name": "Árvore Carmesim",
+   "material": "Madeira Rara",
+   "size": "medium",
+   "biomes": {
+    "colorful_grove": 1
+   },
+   "healthy": {
+    "rect": [
+     101,
+     108,
+     109,
+     96
+    ]
+   },
+   "damaged": {
+    "rect": [
+     166,
+     206,
+     81,
+     85
+    ]
+   },
+   "bare": {
+    "rect": [
+     2,
+     293,
+     66,
+     79
+    ]
+   },
+   "fallen": {
+    "rect": [
+     240,
+     374,
+     111,
+     57
+    ],
+    "base": [
+     251,
+     429
+    ]
+   },
+   "stump": {
+    "rect": [
+     144,
+     433,
+     68,
+     31
+    ]
+   }
+  },
+  {
+   "id": "salgueiro_claro",
+   "name": "Salgueiro Claro",
+   "material": "Salgueiro",
+   "size": "medium",
+   "biomes": {
+    "temperate_forest": 0.4,
+    "plains": 0.3
+   },
+   "healthy": {
+    "rect": [
+     212,
+     108,
+     98,
+     96
+    ]
+   },
+   "damaged": {
+    "rect": [
+     1433,
+     108,
+     84,
+     88
+    ]
+   },
+   "bare": {
+    "rect": [
+     1261,
+     206,
+     63,
+     80
+    ]
+   },
+   "fallen": {
+    "rect": [
+     1531,
+     293,
+     114,
+     62
+    ],
+    "base": [
+     1542,
+     353
+    ]
+   },
+   "stump": {
+    "rect": [
+     1346,
+     374,
+     73,
+     33
+    ]
+   }
+  },
+  {
+   "id": "macieira_florida",
+   "name": "Macieira Florida",
+   "material": "Macieira",
+   "size": "medium",
+   "biomes": {
+    "pink_blossom_grove": 1,
+    "plains": 0.5
+   },
+   "healthy": {
+    "rect": [
+     640,
+     2,
+     101,
+     99
+    ]
+   },
+   "damaged": {
+    "rect": [
+     1519,
+     108,
+     80,
+     88
+    ]
+   },
+   "bare": {
+    "rect": [
+     249,
+     206,
+     66,
+     85
+    ]
+   },
+   "fallen": {
+    "rect": [
+     723,
+     293,
+     111,
+     65
+    ],
+    "base": [
+     734,
+     356
+    ]
+   },
+   "stump": {
+    "rect": [
+     214,
+     433,
+     69,
+     31
+    ]
+   }
+  },
+  {
+   "id": "carvalho_oliva",
+   "name": "Carvalho Oliva",
+   "material": "Carvalho",
+   "size": "medium",
+   "biomes": {
+    "dense_forest": 1.5,
+    "temperate_forest": 1
+   },
+   "healthy": {
+    "rect": [
+     427,
+     2,
+     110,
+     100
+    ]
+   },
+   "damaged": {
+    "rect": [
+     1666,
+     108,
+     84,
+     87
+    ]
+   },
+   "bare": {
+    "rect": [
+     1752,
+     108,
+     66,
+     87
+    ]
+   },
+   "fallen": {
+    "rect": [
+     836,
+     293,
+     114,
+     65
+    ],
+    "base": [
+     848,
+     356
+    ]
+   },
+   "stump": {
+    "rect": [
+     496,
+     433,
+     66,
+     30
+    ]
+   }
+  },
+  {
+   "id": "ipe_amarelo",
+   "name": "Ipê Amarelo",
+   "material": "Ipê",
+   "size": "medium",
+   "biomes": {
+    "colorful_grove": 0.6,
+    "dry": 0.5
+   },
+   "healthy": {
+    "rect": [
+     937,
+     2,
+     106,
+     98
+    ]
+   },
+   "damaged": {
+    "rect": [
+     869,
+     108,
+     89,
+     91
+    ]
+   },
+   "bare": {
+    "rect": [
+     696,
+     206,
+     65,
+     82
+    ]
+   },
+   "fallen": {
+    "rect": [
+     353,
+     374,
+     113,
+     57
+    ],
+    "base": [
+     364,
+     429
+    ]
+   },
+   "stump": {
+    "rect": [
+     285,
+     433,
+     69,
+     31
+    ]
+   }
+  },
+  {
+   "id": "arvore_da_selva_pequena",
+   "name": "Árvore da Selva Pequena",
+   "material": "Madeira da Selva",
+   "size": "medium",
+   "biomes": {
+    "tropical_forest": 2
+   },
+   "healthy": {
+    "rect": [
+     114,
+     2,
+     112,
+     103
+    ]
+   },
+   "damaged": {
+    "rect": [
+     420,
+     108,
+     83,
+     94
+    ]
+   },
+   "bare": {
+    "rect": [
+     1601,
+     108,
+     63,
+     88
+    ]
+   },
+   "fallen": {
+    "rect": [
+     376,
+     293,
+     114,
+     68
+    ],
+    "base": [
+     388,
+     359
+    ]
+   },
+   "stump": {
+    "rect": [
+     1421,
+     374,
+     71,
+     33
+    ]
+   }
+  }
+ ]
+}

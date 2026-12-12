@@ -1,0 +1,8 @@
+Save de teste da 0.9.0, gerado pelo código REAL da 0.9.0 (commit 8c948f8), não escrito à mão:
+tests/world_tests.gd da 0.9.0, fases "clean" e "fresh" (115 ok, 0 falhas), numa cópia do projeto naquele commit.
+Tem: árvore cortada até o toco e árvore com dano na superfície, pedra minerada na superfície e na caverna pequena,
+bancada, piso e porta (aberta) prontos, inventário, e o jogador DENTRO da caverna média (com o lugar de volta).
+expect_090.json é o arquivo que a própria fase "fresh" da 0.9.0 gravou com o que deve voltar ao reabrir.
+Usado pelas fases "restart" (tests/world_tests.gd) e "compat090" (tests/world_tests_010.gd) depois de
+"clean --fixture=090": o save da 0.9.0 abre na 0.10.0 sem migração (versão 4), com tudo no lugar, e continua
+versão 4 depois de gravado de novo.

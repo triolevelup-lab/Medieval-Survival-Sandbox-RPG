@@ -1,0 +1,56 @@
+[gd_resource type="Resource" load_steps=7 format=3]
+
+[ext_resource type="Resource" path="res://data/world/loot/stone_1.tres" id="1_ybbf5"]
+[ext_resource type="Script" path="res://scripts/data/resource_node_data.gd" id="2_hef0x"]
+[ext_resource type="Texture2D" path="res://assets/world/user_stone/rochas_cinzentas_b.png" id="3_dxoby"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5mqyw"]
+atlas = ExtResource("3_dxoby")
+region = Rect2(1474, 169, 69, 85)
+margin = Rect2(4, 0, 4, 0)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pw6es"]
+atlas = ExtResource("3_dxoby")
+region = Rect2(356, 288, 60, 71)
+margin = Rect2(6, 14, 13, 14)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0tc1e"]
+atlas = ExtResource("3_dxoby")
+region = Rect2(1559, 288, 70, 38)
+margin = Rect2(0, 47, 3, 47)
+filter_clip = true
+
+[resource]
+script = ExtResource("2_hef0x")
+resource_id = "pedra_empilhada_pequena"
+display_name = "Pedra Empilhada (pequena)"
+max_hp = 2
+damaged_below_fraction = 0.67
+required_tool = 2
+min_tool_power = 1
+reward_table = ExtResource("1_ybbf5")
+texture_healthy = SubResource("AtlasTexture_5mqyw")
+texture_damaged = SubResource("AtlasTexture_pw6es")
+texture_exhausted = SubResource("AtlasTexture_0tc1e")
+sprite_offset = Vector2(-36, -83)
+exhaust_effect = 2
+chip_colors = PackedColorArray(0.337255, 0.301961, 0.309804, 1, 0.294118, 0.27451, 0.27451, 1, 0.286275, 0.258824, 0.266667, 1)
+hit_fx = "spark"
+exhausted_collision_size = Vector2(0, 0)
+select_rect = Rect2(-32, -83, 69, 86)
+footprint_rect = Rect2(-23, -22, 50, 24)
+category = 1
+size_class = 0
+material_label = "Pedra"
+canopy_fade = false
+placeholder = false
+stage_textures = Array[Texture2D]([SubResource("AtlasTexture_5mqyw"), SubResource("AtlasTexture_pw6es")])
+stage_footprints = Array[Rect2]([Rect2(-23, -22, 50, 24), Rect2(-21, -18, 42, 20)])
+stage_select_rects = Array[Rect2]([Rect2(-32, -83, 69, 86), Rect2(-30, -69, 60, 72)])
+respawn_enabled = false
+respawn_seconds = 300.0
+allowed_biome_ids = PackedStringArray("plains", "rocky_highlands")
+allowed_terrain_ids = PackedStringArray("stone_ground", "grass", "dark_grass", "dirt")
+habitat_weight = 1

@@ -1,0 +1,628 @@
+extends Node
+## Estado do mundo: guarda o que mudou nos recursos coletáveis (vida restante, esgotado, aparência, hora
+## do esgotamento) e grava num arquivo PRÓPRIO (user://world_save.json), separado do save do personagem.
+##
+## Cada recurso tem um ID estável (node_id). O mundo tem um world_id. Só recursos que mudaram são gravados;
+## quando um recurso volta ao estado original, o registro dele é apagado. Registros de recursos que não
+## existem mais no mapa (por exemplo, de uma versão futura) são preservados no arquivo.
+##
+## 0.6: seção própria "structures" para as estruturas colocadas pelo jogador (bancada de trabalho).
+## 0.7: a mesma seção guarda a Bancada de Construção e as peças de construção (tipo "building_piece"), sem mudar
+## o formato (continua versão 2). A 0.6.1 preserva esses registros sem mostrar (tipo desconhecido).
+## Cada estrutura tem um ID único e estável e a posição em pixels de mundo. Arquivo da 0.5.1/0.5.2
+## (versão 1, sem estruturas) continua aceito: os recursos são preservados e a lista de estruturas começa vazia.
+## Estruturas de um tipo desconhecido (de uma versão futura) são preservadas no arquivo, sem aparecer.
+##
+## 0.8.0 (versão 3 do arquivo) — mundo grande com chunks:
+## - DADOS ORIGINAIS (terreno, árvores e pedras iniciais) nunca são gravados: vêm dos dados do mapa.
+## - DADOS DA PARTIDA: os registros dos recursos ficam em arquivos por REGIÃO DE ARMAZENAMENTO (chave
+##   "<mapa>/r_<x>_<y>"), carregados só quando aquela região é usada e regravados só quando ela muda.
+## - Os registros antigos (seção "nodes" da 0.5 a 0.7.1) continuam valendo. Na primeira mudança de um recurso
+##   antigo, o registro passa para o arquivo da região e sai de "nodes" (migração preguiçosa, sem perda).
+## - Novas seções: "player" (mapa e posição do jogador) e "maps" (dados de cada mapa, ex.: caverna visitada).
+## - Chaves desconhecidas do arquivo (de versões futuras) são preservadas.
+## - Descarregar um chunk NÃO apaga nada: o recurso sai da memória e o registro continua aqui.
+##
+## 0.9.0 (versão 4) — mundo novo: o mapa de teste da 0.7.1 e a superfície da 0.8.0 deixam de existir. Ao abrir um
+## arquivo das versões 1 a 3, UMA vez e antes de qualquer outra gravação (_migrate_pre090):
+## - cópia do arquivo inteiro em user://world_save_v<n>_pre090_backup.json;
+## - os registros antigos ("nodes"), as estruturas fora das cavernas e a posição antiga vão para
+##   user://world/<world_id>/_pre090/archived_world.json e saem do carregamento;
+## - a pasta das regiões da superfície antiga é movida para user://world/<world_id>/_pre090/<mapa>;
+## - as cavernas (que não mudaram) continuam: regiões, estruturas dentro delas e dados dos mapas;
+## - sem posição salva, o jogador começa no ponto inicial do mapa novo (local do acidente);
+## - o arquivo é gravado na versão 4 na hora, e a seção "migrations" registra o que foi feito.
+## O save do personagem (save_game.json: inventário, XP, nível, atributos, equipamentos) não é tocado.
+
+const WorldStateStore = preload("res://scripts/world/world_state_store.gd")
+
+## Versão do formato do arquivo do mundo. 1 = 0.5 a 0.5.2 (só recursos) | 2 = 0.6 a 0.7.1 (+ estruturas)
+## | 3 = 0.8.0 (+ regiões de armazenamento, jogador, mapas) | 4 = 0.9.0 (mundo novo; + "migrations").
+const WORLD_SAVE_VERSION := 4
+## Versão do formato dos arquivos de região.
+const REGION_FILE_VERSION := 1
+## Tamanho (em tiles) de uma região de armazenamento. Fica gravado no arquivo: se um dia mudar, os arquivos antigos
+## continuam sendo lidos com o tamanho com que foram gravados.
+const DEFAULT_STORAGE_REGION_TILES := 32
+## Chaves do arquivo principal que esta versão entende (o resto é preservado como está).
+const KNOWN_KEYS: Array = ["version", "world_id", "saved_at", "nodes", "structures", "player", "maps", "storage", "migrations"]
+## Quantas regiões limpas (sem nada a gravar) ficam na memória antes de liberar as que não estão em uso.
+const REGION_CACHE_LIMIT := 48
+
+## Emitido logo antes de gravar (o mundo atualiza a posição do jogador nessa hora).
+signal before_save
+
+@export var save_delay: float = 0.6
+
+var world_id: String = "demo_world"
+## Mensagem para o HUD quando o arquivo do mundo não pôde ser usado ("" = tudo certo).
+var load_notice: String = ""
+## Tamanho da região de armazenamento em uso (vem do arquivo, ou o padrão num mundo novo).
+var storage_region_tiles: int = DEFAULT_STORAGE_REGION_TILES
+
+var _store: WorldStateStore
+## Registros antigos (seção "nodes"): node_id -> registro.
+var _records: Dictionary = {}
+## Estruturas colocadas: structure_id -> {"type", "item_id", "x", "y", "placed_at"}.
+var _structures: Dictionary = {}
+## 0.8.0: mapa e posição do jogador {"map_id", "x", "y", "spawn_x", "spawn_y", ...}.
+var _player: Dictionary = {}
+## 0.8.0: dados por mapa (ex.: {"cave_01": {"visited": true, "first_visit_at": 123}}).
+var _maps: Dictionary = {}
+## Chaves do arquivo que esta versão não conhece (preservadas).
+var _extra: Dictionary = {}
+## Versão do arquivo carregado (0 = não havia arquivo).
+var loaded_version: int = 0
+## 0.9.0: aviso (informativo) para o HUD quando um save antigo acabou de ser levado para o mundo novo.
+var migration_notice: String = ""
+## 0.9.0: o que a migração faz com o mundo antigo: {"archive_maps": [map_id...], "keep_rects": [Rect2 em pixels]}
+## (o mundo informa: a superfície é arquivada e as áreas das cavernas são mantidas).
+var _migration_cfg: Dictionary = {}
+## 0.9.0: migrações já feitas neste arquivo (ex.: {"pre090": {...}}).
+var _migrations: Dictionary = {}
+var _registered: Dictionary = {}
+## node_id -> chave da região de armazenamento ("" = registro antigo/global).
+var _node_keys: Dictionary = {}
+## Regiões carregadas: chave -> {"nodes": {id: registro}}.
+var _regions: Dictionary = {}
+var _region_dirty: Dictionary = {}
+var _master_dirty: bool = false
+var _timer: Timer
+## Para os testes e o painel de depuração.
+var stats: Dictionary = {"region_loads": 0, "region_writes": 0, "master_writes": 0, "migrated": 0}
+## 0.9.0: resultado da migração feita nesta abertura ({} = nenhuma). Para os testes e o painel de depuração.
+var last_migration: Dictionary = {}
+
+
+func _ready() -> void:
+	add_to_group("world_state")
+
+
+## Prepara o estado do mundo (chame antes de registrar os recursos).
+## `migration` (0.9.0): veja _migration_cfg. Vazio = a migração arquiva tudo o que é do mundo antigo.
+func setup(id: String, migration: Dictionary = {}) -> void:
+	world_id = id
+	_migration_cfg = migration.duplicate()
+	_store = WorldStateStore.new()
+	if _timer == null:
+		_timer = Timer.new()
+		_timer.one_shot = true
+		add_child(_timer)
+		_timer.timeout.connect(save_now)
+	_records.clear()
+	_structures.clear()
+	_player.clear()
+	_maps.clear()
+	_extra.clear()
+	_migrations.clear()
+	last_migration = {}
+	migration_notice = ""
+	_registered.clear()
+	_node_keys.clear()
+	_regions.clear()
+	_region_dirty.clear()
+	storage_region_tiles = DEFAULT_STORAGE_REGION_TILES
+	loaded_version = 0
+	_master_dirty = false
+	load_notice = ""
+	_load()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		if _store != null:
+			before_save.emit()
+		if is_dirty():
+			save_now()
+
+
+func is_dirty() -> bool:
+	return _master_dirty or not _region_dirty.is_empty()
+
+
+func _load() -> void:
+	var result: Dictionary = _store.load_data()
+	var status: int = int(result["status"])
+	if status == WorldStateStore.Status.MISSING:
+		_master_dirty = true   # mundo novo: o arquivo principal (v3) é criado na primeira gravação
+		return
+	if status == WorldStateStore.Status.OK:
+		var data: Dictionary = result["data"]
+		if _accept(data):
+			if loaded_version < 2 and not _store.backup_v1():
+				push_warning("Mundo: não foi possível guardar uma cópia do arquivo da versão anterior.")
+			if loaded_version == 2:
+				if not _store.backup_v2_once():
+					push_warning("Mundo: não foi possível guardar a cópia de segurança da versão 2.")
+				if not _store.backup_v2_pre080_once():
+					push_warning("Mundo: não foi possível guardar a cópia do arquivo da 0.7 antes da 0.8.")
+			if loaded_version < WORLD_SAVE_VERSION:
+				_master_dirty = true   # regrava já na versão atual (as cópias acima vieram antes)
+			if loaded_version < 4:
+				_migrate_pre090()
+			return
+	_store.keep_invalid_copy()
+	load_notice = "Save do mundo não pôde ser usado. Uma cópia foi guardada e o mundo começou do zero."
+	push_warning("Mundo: save do mundo inválido ou de outro mundo; começando do zero (uma cópia foi guardada).")
+	_records.clear()
+	_structures.clear()
+	_player.clear()
+	_maps.clear()
+	_extra.clear()
+	_master_dirty = true
+
+
+## Valida o conteúdo carregado. Retorna false se o arquivo inteiro não deve ser usado.
+func _accept(data: Dictionary) -> bool:
+	var version: int = _as_int(data.get("version", 0), 0)
+	if version < 1 or version > WORLD_SAVE_VERSION:
+		return false
+	if str(data.get("world_id", "")) != world_id:
+		return false
+	var raw: Variant = data.get("nodes", {})
+	if typeof(raw) != TYPE_DICTIONARY:
+		return false
+	var raw_structures: Variant = data.get("structures", {})
+	if version >= 2 and typeof(raw_structures) != TYPE_DICTIONARY:
+		return false
+	var nodes: Dictionary = raw
+	for key in nodes.keys():
+		var rec: Variant = nodes[key]
+		if typeof(rec) != TYPE_DICTIONARY:
+			push_warning("Mundo: registro inválido ignorado: " + str(key))
+			continue
+		_records[str(key)] = rec
+	# Versão 1 (0.5.1/0.5.2) não tem estruturas: a lista começa vazia e o arquivo passa à versão atual no próximo salvamento.
+	if typeof(raw_structures) == TYPE_DICTIONARY:
+		var structures: Dictionary = raw_structures
+		for key in structures.keys():
+			var srec: Variant = structures[key]
+			if typeof(srec) != TYPE_DICTIONARY:
+				push_warning("Mundo: estrutura inválida ignorada: " + str(key))
+				continue
+			var sd: Dictionary = srec
+			if str(key) == "" or str(sd.get("type", "")) == "" or not _is_number(sd.get("x")) or not _is_number(sd.get("y")):
+				push_warning("Mundo: estrutura incompleta ignorada: " + str(key))
+				continue
+			_structures[str(key)] = sd
+	# 0.8.0
+	var raw_player: Variant = data.get("player", {})
+	if typeof(raw_player) == TYPE_DICTIONARY:
+		_player = (raw_player as Dictionary).duplicate(true)
+	var raw_maps: Variant = data.get("maps", {})
+	if typeof(raw_maps) == TYPE_DICTIONARY:
+		_maps = (raw_maps as Dictionary).duplicate(true)
+	var raw_migrations: Variant = data.get("migrations", {})
+	if typeof(raw_migrations) == TYPE_DICTIONARY:
+		_migrations = (raw_migrations as Dictionary).duplicate(true)
+	var raw_storage: Variant = data.get("storage", {})
+	if typeof(raw_storage) == TYPE_DICTIONARY:
+		var rt: int = _as_int((raw_storage as Dictionary).get("region_tiles", DEFAULT_STORAGE_REGION_TILES), DEFAULT_STORAGE_REGION_TILES)
+		storage_region_tiles = rt if rt >= 4 else DEFAULT_STORAGE_REGION_TILES
+	for key in data.keys():
+		if not KNOWN_KEYS.has(str(key)):
+			_extra[str(key)] = data[key]
+	loaded_version = version
+	return true
+
+
+# ---------------------------------------------------------------- regiões de armazenamento (0.8.0)
+
+## Chave da região de armazenamento de um ponto, em pixels LOCAIS do mapa (o mundo faz a conversão).
+func storage_key_for(map_id: String, local_px: Vector2) -> String:
+	var size: float = float(storage_region_tiles * 32)
+	return "%s/r_%d_%d" % [map_id, floori(local_px.x / size), floori(local_px.y / size)]
+
+
+func _region(key: String) -> Dictionary:
+	if _regions.has(key):
+		return _regions[key]
+	var region: Dictionary = {"nodes": {}}
+	var result: Dictionary = _store.load_region(world_id, key)
+	var status: int = int(result["status"])
+	stats["region_loads"] = int(stats["region_loads"]) + 1
+	if status == WorldStateStore.Status.OK:
+		var data: Dictionary = result["data"]
+		var raw_nodes: Variant = data.get("nodes", {})
+		var file_version: int = _as_int(data.get("version", 0), 0)
+		if typeof(raw_nodes) == TYPE_DICTIONARY and file_version >= 1 and file_version <= REGION_FILE_VERSION:
+			var nodes: Dictionary = raw_nodes
+			for id in nodes.keys():
+				if typeof(nodes[id]) == TYPE_DICTIONARY:
+					region["nodes"][str(id)] = nodes[id]
+				else:
+					push_warning("Mundo: registro inválido ignorado na região %s: %s" % [key, str(id)])
+			for extra_key in data.keys():
+				if not ["version", "world_id", "key", "nodes", "saved_at"].has(str(extra_key)):
+					region[str(extra_key)] = data[extra_key]
+		else:
+			status = WorldStateStore.Status.INVALID
+	if status == WorldStateStore.Status.INVALID:
+		_store.keep_invalid_region_copy(world_id, key)
+		push_warning("Mundo: o arquivo da região %s não pôde ser lido; uma cópia foi guardada e a região começou do estado original." % key)
+		if load_notice == "":
+			load_notice = "Uma parte do mundo não pôde ser lida. Uma cópia foi guardada."
+	_regions[key] = region
+	return region
+
+
+## Libera da memória as regiões já gravadas que não estão em `keep` (as com mudanças pendentes ficam).
+func release_regions_except(keep: Dictionary) -> void:
+	if _regions.size() <= REGION_CACHE_LIMIT:
+		return
+	var in_use: Dictionary = keep.duplicate()
+	for id in _node_keys.keys():
+		in_use[_node_keys[id]] = true
+	for key in _regions.keys():
+		if not in_use.has(key) and not _region_dirty.has(key):
+			_regions.erase(key)
+
+
+func loaded_region_count() -> int:
+	return _regions.size()
+
+
+# ---------------------------------------------------------------- recursos
+
+## Um recurso do mapa se apresenta ao estado do mundo. Verifica o ID e aplica o que foi salvo.
+## `storage_key` (0.8.0): região de armazenamento do recurso ("" = registro global, como na 0.7.1).
+## Retorna false se o ID é vazio ou repetido (nesse caso o recurso NÃO é persistido, para não corromper o save).
+func register_node(node: Node, storage_key: String = "") -> bool:
+	var id: String = str(node.get("node_id"))
+	if id == "":
+		push_error("Mundo: recurso sem node_id (%s). Ele não será salvo." % node.name)
+		node.set("persistence_enabled", false)
+		return false
+	if _registered.has(id):
+		push_error("Mundo: node_id DUPLICADO '%s': '%s' repete o ID de '%s'. O segundo NÃO será salvo nem restaurado (não pega o estado do primeiro)." % [id, node.name, str(_registered[id])])
+		node.set("persistence_enabled", false)
+		return false
+	_registered[id] = str(node.name)
+	_node_keys[id] = storage_key
+	node.set("persistence_enabled", true)
+	var cb: Callable = _on_node_changed.bind(node)
+	if not node.is_connected("state_changed", cb):
+		node.connect("state_changed", cb)
+	var rec: Dictionary = get_record(id)
+	if not rec.is_empty():
+		var data: Resource = node.get("data") as Resource
+		var expected: String = str(data.get("resource_id")) if data != null else ""
+		var saved_type: String = str(rec.get("resource_id", ""))
+		if saved_type != "" and saved_type != expected:
+			push_warning("Mundo: o registro '%s' é de '%s', mas o recurso do mapa é '%s'. Registro ignorado." % [id, saved_type, expected])
+		else:
+			node.call("apply_saved_state", rec)
+	return true
+
+
+## 0.8.0: o recurso vai sair da memória (chunk descarregado). O registro dele CONTINUA salvo.
+func unregister_node(node: Node) -> void:
+	var id: String = str(node.get("node_id"))
+	if id == "" or not _registered.has(id) or str(_registered[id]) != str(node.name):
+		return
+	_registered.erase(id)
+	_node_keys.erase(id)
+	var cb: Callable = _on_node_changed.bind(node)
+	if node.is_connected("state_changed", cb):
+		node.disconnect("state_changed", cb)
+
+
+func is_registered(node_id: String) -> bool:
+	return _registered.has(node_id)
+
+
+func registered_count() -> int:
+	return _registered.size()
+
+
+func _on_node_changed(node: Node) -> void:
+	update_node(node)
+
+
+## Atualiza (ou apaga) o registro de um recurso e agenda a gravação.
+func update_node(node: Node) -> void:
+	if not bool(node.get("persistence_enabled")):
+		return
+	var id: String = str(node.get("node_id"))
+	if id == "":
+		return
+	var key: String = str(_node_keys.get(id, ""))
+	var pristine: bool = bool(node.call("is_pristine"))
+	if key == "":
+		if pristine:
+			_records.erase(id)
+		else:
+			_records[id] = node.call("to_record")
+		_master_dirty = true
+	else:
+		var region: Dictionary = _region(key)
+		var nodes: Dictionary = region["nodes"]
+		if pristine:
+			nodes.erase(id)
+		else:
+			nodes[id] = node.call("to_record")
+		_region_dirty[key] = true
+		# Migração preguiçosa: o registro antigo sai de "nodes" (o novo já está na região e vai junto na gravação).
+		if _records.has(id):
+			_records.erase(id)
+			_master_dirty = true
+			stats["migrated"] = int(stats["migrated"]) + 1
+	_schedule_save()
+
+
+## Registro de um recurso: primeiro o da região (0.8.0), depois o antigo ("nodes").
+func get_record(node_id: String) -> Dictionary:
+	var key: String = str(_node_keys.get(node_id, ""))
+	if key != "":
+		var region: Dictionary = _region(key)
+		var nodes: Dictionary = region["nodes"]
+		if nodes.has(node_id):
+			return nodes[node_id]
+	if _records.has(node_id):
+		return _records[node_id]
+	return {}
+
+
+## 0.10.0: todos os registros de recursos de uma região de armazenamento ({id: registro}). Só leitura: quem monta
+## um chunk usa para que o que o jogador mudou valha mais que o plano gerado ("o registro manda").
+func region_records(storage_key: String) -> Dictionary:
+	return _region(storage_key)["nodes"]
+
+
+## Registro de um recurso numa região específica (ferramentas e testes; não precisa estar registrado).
+func get_region_record(storage_key: String, node_id: String) -> Dictionary:
+	var nodes: Dictionary = _region(storage_key)["nodes"]
+	return nodes.get(node_id, {})
+
+
+## Quantos registros antigos ("nodes") ainda existem.
+func record_count() -> int:
+	return _records.size()
+
+
+func _schedule_save() -> void:
+	if _timer != null and _timer.is_stopped():
+		_timer.start(save_delay)
+
+
+# ---------------------------------------------------------------- estruturas (0.6)
+
+## Cópia das estruturas salvas: {structure_id: registro}.
+func get_structures() -> Dictionary:
+	return _structures.duplicate(true)
+
+
+func has_structure(structure_id: String) -> bool:
+	return _structures.has(structure_id)
+
+
+func structure_count() -> int:
+	return _structures.size()
+
+
+## Novo ID único e estável para uma estrutura, ex.: "workbench_1765400000_0412".
+func new_structure_id(structure_type: String) -> String:
+	var stamp: int = int(Time.get_unix_time_from_system())
+	var n: int = randi() % 10000
+	var id: String = "%s_%d_%04d" % [structure_type, stamp, n]
+	while _structures.has(id) or _registered.has(id):
+		n = (n + 1) % 10000
+		id = "%s_%d_%04d" % [structure_type, stamp, n]
+	return id
+
+
+## Registra (ou atualiza) uma estrutura. Não grava sozinho: quem coloca chama save_now() logo depois.
+func add_structure(structure_id: String, record: Dictionary) -> bool:
+	if structure_id == "" or str(record.get("type", "")) == "":
+		return false
+	_structures[structure_id] = record.duplicate(true)
+	_master_dirty = true
+	return true
+
+
+func remove_structure(structure_id: String) -> void:
+	if _structures.erase(structure_id):
+		_master_dirty = true
+
+
+# ---------------------------------------------------------------- jogador e mapas (0.8.0)
+
+## Onde o jogador estava: {"map_id", "x", "y", "spawn_x", "spawn_y", ...} ({} = nunca gravado).
+func get_player_location() -> Dictionary:
+	return _player.duplicate(true)
+
+
+## Atualiza a posição do jogador. Só marca para gravar se mudou de mapa ou andou pelo menos `min_move` pixels
+## (a gravação de verdade acontece junto com a próxima, ou ao fechar/minimizar o app).
+func set_player_location(map_id: String, pos: Vector2, spawn: Vector2, extra: Dictionary = {}, min_move: float = 32.0) -> void:
+	var old_map: String = str(_player.get("map_id", ""))
+	var old_pos := Vector2(float(_player.get("x", 0.0)), float(_player.get("y", 0.0)))
+	var changed: bool = old_map != map_id or old_pos.distance_to(pos) >= min_move
+	changed = changed or float(_player.get("spawn_x", 0.0)) != spawn.x or float(_player.get("spawn_y", 0.0)) != spawn.y
+	for k in extra.keys():
+		if str(_player.get(k, "")) != str(extra[k]):
+			changed = true
+	if not changed:
+		return
+	_player = {"map_id": map_id, "x": snappedf(pos.x, 0.5), "y": snappedf(pos.y, 0.5), "spawn_x": spawn.x, "spawn_y": spawn.y}
+	for k in extra.keys():
+		_player[k] = extra[k]
+	_master_dirty = true
+
+
+func get_map_data(map_id: String) -> Dictionary:
+	var raw: Variant = _maps.get(map_id, {})
+	return (raw as Dictionary).duplicate(true) if typeof(raw) == TYPE_DICTIONARY else {}
+
+
+func set_map_value(map_id: String, key: String, value: Variant) -> void:
+	var raw: Variant = _maps.get(map_id, {})
+	var d: Dictionary = raw if typeof(raw) == TYPE_DICTIONARY else {}
+	if d.has(key) and d[key] == value:
+		return
+	d[key] = value
+	_maps[map_id] = d
+	_master_dirty = true
+
+
+# ---------------------------------------------------------------- migração para o mundo novo (0.9.0)
+
+## Leva um save das versões 1 a 3 para o mundo novo. Veja o cabeçalho. Roda uma vez: depois o arquivo é versão 4.
+func _migrate_pre090() -> void:
+	var from: int = loaded_version
+	var now: int = int(Time.get_unix_time_from_system())
+	# 1) cópia do arquivo inteiro, antes de qualquer mudança
+	var backup_ok: bool = _store.backup_pre090_once(from)
+	if not backup_ok:
+		push_warning("Mundo: não foi possível guardar a cópia do arquivo antes da 0.9.0 (%s)." % _store.pre090_backup_path(from))
+	# 2) separa o que é do mundo antigo; o que está dentro das cavernas (que não mudaram) fica
+	var keep_rects: Array = _migration_cfg.get("keep_rects", [])
+	var archived_structures: Dictionary = {}
+	for sid in _structures.keys():
+		var rec: Dictionary = _structures[sid]
+		var p := Vector2(float(rec.get("x", 0.0)), float(rec.get("y", 0.0)))
+		var keep: bool = false
+		for r in keep_rects:
+			if (r as Rect2).has_point(p):
+				keep = true
+				break
+		if not keep:
+			archived_structures[sid] = rec
+	var archive_maps: Array = _migration_cfg.get("archive_maps", [])
+	var archived_maps: Dictionary = {}
+	for map_id in archive_maps:
+		if _maps.has(str(map_id)):
+			archived_maps[str(map_id)] = _maps[str(map_id)]
+	var archive: Dictionary = {
+		"version": 1,
+		"world_id": world_id,
+		"from_world_save_version": from,
+		"archived_at": now,
+		"reason": "0.9.0: mundo novo. Estes registros são do mapa antigo e não são carregados.",
+		"nodes": _records.duplicate(true),
+		"structures": archived_structures.duplicate(true),
+		"player": _player.duplicate(true),
+		"maps": archived_maps.duplicate(true),
+	}
+	var archive_path: String = _store.save_pre090_archive(world_id, archive)
+	if archive_path == "":
+		# sem o arquivo separado, os dados ficam guardados dentro do próprio arquivo do mundo (nada se perde)
+		_extra["pre090_archive"] = archive
+		push_warning("Mundo: o arquivo do mundo antigo não pôde ser gravado à parte; ficou dentro de world_save.json.")
+	# 3) as regiões da superfície antiga saem do carregamento (a pasta é movida inteira)
+	var moved: Dictionary = {}
+	for map_id in archive_maps:
+		var res: Dictionary = _store.archive_map_regions(world_id, str(map_id))
+		moved[str(map_id)] = res
+		if not bool(res.get("ok", false)):
+			push_warning("Mundo: a pasta das regiões de '%s' não pôde ser arquivada por completo." % str(map_id))
+	# 4) o mundo novo começa sem nada disso; o jogador vai para o ponto inicial
+	var info: Dictionary = {
+		"at": now,
+		"from_version": from,
+		"backup": backup_ok,
+		"archive": archive_path if archive_path != "" else "world_save.json/pre090_archive",
+		"archived_nodes": _records.size(),
+		"archived_structures": archived_structures.size(),
+		"kept_structures": _structures.size() - archived_structures.size(),
+		"archived_region_files": 0,
+	}
+	for map_id in moved.keys():
+		info["archived_region_files"] = int(info["archived_region_files"]) + int((moved[map_id] as Dictionary).get("files", 0))
+	_records.clear()
+	for sid in archived_structures.keys():
+		_structures.erase(sid)
+	for map_id in archived_maps.keys():
+		_maps.erase(map_id)
+	_player.clear()
+	_migrations["pre090"] = info
+	last_migration = info.duplicate()
+	migration_notice = "Mundo novo (0.9.0): você está no Local do Acidente. Inventário, nível e equipamentos continuam; o que havia no mapa antigo foi guardado."
+	# 5) grava já na versão 4 (se a gravação falhar agora, tenta de novo na próxima)
+	_master_dirty = true
+	save_now()
+
+
+# ---------------------------------------------------------------- gravação
+
+## Dados do arquivo principal: só números, textos e booleanos.
+func to_dict() -> Dictionary:
+	var out: Dictionary = _extra.duplicate(true)
+	out["version"] = WORLD_SAVE_VERSION
+	out["world_id"] = world_id
+	out["saved_at"] = int(Time.get_unix_time_from_system())
+	out["nodes"] = _records.duplicate(true)
+	out["structures"] = _structures.duplicate(true)
+	out["player"] = _player.duplicate(true)
+	out["maps"] = _maps.duplicate(true)
+	out["storage"] = {"region_tiles": storage_region_tiles}
+	if not _migrations.is_empty():
+		out["migrations"] = _migrations.duplicate(true)
+	return out
+
+
+func _region_dict(key: String) -> Dictionary:
+	var region: Dictionary = _regions.get(key, {"nodes": {}})
+	var out: Dictionary = {}
+	for k in region.keys():
+		if str(k) != "nodes":
+			out[k] = region[k]
+	out["version"] = REGION_FILE_VERSION
+	out["world_id"] = world_id
+	out["key"] = key
+	out["saved_at"] = int(Time.get_unix_time_from_system())
+	out["nodes"] = (region.get("nodes", {}) as Dictionary).duplicate(true)
+	return out
+
+
+## Grava o que mudou: primeiro as regiões, depois o arquivo principal (se mudou).
+## Se uma gravação falhar, ela continua pendente (tenta de novo na próxima). Retorna true se tudo foi gravado.
+func save_now() -> bool:
+	if _store == null:
+		return false
+	if _timer != null:
+		_timer.stop()
+	var ok: bool = true
+	for key in _region_dirty.keys():
+		if _store.save_region(world_id, str(key), _region_dict(str(key))):
+			_region_dirty.erase(key)
+			stats["region_writes"] = int(stats["region_writes"]) + 1
+		else:
+			ok = false
+	if _master_dirty:
+		if _store.save_data(to_dict()):
+			_master_dirty = false
+			stats["master_writes"] = int(stats["master_writes"]) + 1
+		else:
+			ok = false
+	return ok
+
+
+func _is_number(value: Variant) -> bool:
+	return typeof(value) == TYPE_INT or typeof(value) == TYPE_FLOAT
+
+
+func _as_int(value: Variant, fallback: int) -> int:
+	if typeof(value) == TYPE_INT or typeof(value) == TYPE_FLOAT:
+		return int(value)
+	return fallback

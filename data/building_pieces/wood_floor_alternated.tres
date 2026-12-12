@@ -1,0 +1,45 @@
+[gd_resource type="Resource" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/build_piece_data.gd" id="1_data"]
+[ext_resource type="Texture2D" path="res://assets/building/icons/wood_floor_alternated.png" id="2_icon"]
+[ext_resource type="Texture2D" path="res://assets/building/previews/wood_floor_alternated.png" id="3_preview"]
+[ext_resource type="Texture2D" path="res://assets/building/floors/wood_floor_alternated_atlas.png" id="4_atlas"]
+
+[resource]
+script = ExtResource("1_data")
+piece_id = "wood_floor_alternated"
+display_name = "Tábuas Alternadas"
+description = "Tábuas em trama de cesto, alternando a direção a cada quadrado."
+category = 0
+subcategory = "Madeira"
+material_type = "wood"
+material_costs = {
+"wood_plank": 2
+}
+icon = ExtResource("2_icon")
+preview_texture = ExtResource("3_preview")
+tile_atlas = ExtResource("4_atlas")
+tile_size = Vector2i(32, 32)
+tile_draw_offset = Vector2(0, 0)
+construction_frames = 4
+render_layer = 0
+placement_mode = 0
+footprint_size = Vector2(32, 32)
+collision_kind = 0
+blocks_player = false
+blocks_enemies = false
+blocks_navigation = false
+rotation_steps = 1
+autotile_group = "floor"
+wall_height = 56
+support_requirements = 0
+replaces_walls = false
+is_interactive = false
+interaction_type = 0
+interaction_speed = 10.0
+can_mirror = false
+can_be_rotated = false
+demolition_refund_ratio = 0.50
+build_time = 0.35
+construction_hits_required = 2
+enabled = true

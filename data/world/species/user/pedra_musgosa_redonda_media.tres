@@ -1,0 +1,62 @@
+[gd_resource type="Resource" load_steps=8 format=3]
+
+[ext_resource type="Resource" path="res://data/world/loot/stone_2.tres" id="1_nqm2y"]
+[ext_resource type="Script" path="res://scripts/data/resource_node_data.gd" id="2_ibuvv"]
+[ext_resource type="Texture2D" path="res://assets/world/user_stone/rochas_cinzentas_b.png" id="3_282im"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ku21"]
+atlas = ExtResource("3_282im")
+region = Rect2(1217, 169, 85, 91)
+margin = Rect2(3, 0, 3, 0)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xhcj2"]
+atlas = ExtResource("3_282im")
+region = Rect2(418, 288, 74, 69)
+margin = Rect2(0, 22, 14, 22)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7fls3"]
+atlas = ExtResource("3_282im")
+region = Rect2(1311, 288, 55, 50)
+margin = Rect2(13, 41, 33, 41)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pvsqt"]
+atlas = ExtResource("3_282im")
+region = Rect2(193, 366, 49, 27)
+margin = Rect2(21, 64, 39, 64)
+filter_clip = true
+
+[resource]
+script = ExtResource("2_ibuvv")
+resource_id = "pedra_musgosa_redonda_media"
+display_name = "Pedra Musgosa Redonda (média)"
+max_hp = 4
+damaged_below_fraction = 0.67
+required_tool = 2
+min_tool_power = 1
+reward_table = ExtResource("1_nqm2y")
+texture_healthy = SubResource("AtlasTexture_1ku21")
+texture_damaged = SubResource("AtlasTexture_xhcj2")
+texture_exhausted = SubResource("AtlasTexture_pvsqt")
+sprite_offset = Vector2(-44, -89)
+exhaust_effect = 2
+chip_colors = PackedColorArray(0.25098, 0.235294, 0.243137, 1, 0.32549, 0.298039, 0.309804, 1, 0.282353, 0.266667, 0.27451, 1)
+hit_fx = "spark"
+exhausted_collision_size = Vector2(0, 0)
+select_rect = Rect2(-41, -89, 85, 92)
+footprint_rect = Rect2(-29, -23, 60, 25)
+category = 1
+size_class = 1
+material_label = "Pedra"
+canopy_fade = true
+placeholder = false
+stage_textures = Array[Texture2D]([SubResource("AtlasTexture_1ku21"), SubResource("AtlasTexture_xhcj2"), SubResource("AtlasTexture_7fls3")])
+stage_footprints = Array[Rect2]([Rect2(-29, -23, 60, 25), Rect2(-33, -17, 52, 19), Rect2(-24, -12, 40, 14)])
+stage_select_rects = Array[Rect2]([Rect2(-41, -89, 85, 92), Rect2(-44, -67, 74, 70), Rect2(-31, -48, 55, 51)])
+respawn_enabled = false
+respawn_seconds = 300.0
+allowed_biome_ids = PackedStringArray("temperate_forest", "tropical_forest", "dense_forest")
+allowed_terrain_ids = PackedStringArray("grass", "dark_grass")
+habitat_weight = 1

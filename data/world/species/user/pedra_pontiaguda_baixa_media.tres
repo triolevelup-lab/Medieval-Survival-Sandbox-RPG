@@ -1,0 +1,61 @@
+[gd_resource type="Resource" load_steps=8 format=3]
+
+[ext_resource type="Resource" path="res://data/world/loot/stone_2.tres" id="1_04vsx"]
+[ext_resource type="Script" path="res://scripts/data/resource_node_data.gd" id="2_6wou4"]
+[ext_resource type="Texture2D" path="res://assets/world/user_stone/rochas_cinzentas_b.png" id="3_0u1wt"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c5ky2"]
+atlas = ExtResource("3_0u1wt")
+region = Rect2(389, 169, 85, 102)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h75q2"]
+atlas = ExtResource("3_0u1wt")
+region = Rect2(1682, 169, 68, 81)
+margin = Rect2(13, 21, 17, 21)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d4ncb"]
+atlas = ExtResource("3_0u1wt")
+region = Rect2(1047, 288, 59, 58)
+margin = Rect2(14, 44, 26, 44)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fbtyi"]
+atlas = ExtResource("3_0u1wt")
+region = Rect2(65, 366, 58, 30)
+margin = Rect2(17, 72, 27, 72)
+filter_clip = true
+
+[resource]
+script = ExtResource("2_6wou4")
+resource_id = "pedra_pontiaguda_baixa_media"
+display_name = "Pedra Pontiaguda Baixa (média)"
+max_hp = 4
+damaged_below_fraction = 0.67
+required_tool = 2
+min_tool_power = 1
+reward_table = ExtResource("1_04vsx")
+texture_healthy = SubResource("AtlasTexture_c5ky2")
+texture_damaged = SubResource("AtlasTexture_h75q2")
+texture_exhausted = SubResource("AtlasTexture_fbtyi")
+sprite_offset = Vector2(-45, -100)
+exhaust_effect = 2
+chip_colors = PackedColorArray(0.321569, 0.298039, 0.305882, 1, 0.32549, 0.294118, 0.298039, 1, 0.305882, 0.286275, 0.298039, 1)
+hit_fx = "spark"
+exhausted_collision_size = Vector2(0, 0)
+select_rect = Rect2(-45, -100, 85, 103)
+footprint_rect = Rect2(-33, -27, 60, 29)
+category = 1
+size_class = 1
+material_label = "Pedra"
+canopy_fade = true
+placeholder = false
+stage_textures = Array[Texture2D]([SubResource("AtlasTexture_c5ky2"), SubResource("AtlasTexture_h75q2"), SubResource("AtlasTexture_d4ncb")])
+stage_footprints = Array[Rect2]([Rect2(-33, -27, 60, 29), Rect2(-22, -21, 48, 23), Rect2(-23, -14, 42, 16)])
+stage_select_rects = Array[Rect2]([Rect2(-45, -100, 85, 103), Rect2(-32, -79, 68, 82), Rect2(-31, -56, 59, 59)])
+respawn_enabled = false
+respawn_seconds = 300.0
+allowed_biome_ids = PackedStringArray("pine_forest", "mountains")
+allowed_terrain_ids = PackedStringArray("stone_ground", "grass", "dark_grass", "dirt")
+habitat_weight = 1

@@ -1,0 +1,42 @@
+[gd_resource type="Resource" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/resource_node_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/world/user_biomes/pink_blossom/objects/rocha_rosa_dupla.png" id="2_tex"]
+[ext_resource type="Resource" path="res://data/world/loot/stone_2.tres" id="3_loot"]
+[ext_resource type="Texture2D" path="res://assets/world/user_biomes/pink_blossom/decor/pink_decor.png" id="4_stump"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_stump"]
+atlas = ExtResource("4_stump")
+region = Rect2(164, 13, 23, 17)
+margin = Rect2(28, 35, 56, 35)
+filter_clip = true
+
+[resource]
+script = ExtResource("1_script")
+resource_id = "rocha_rosa_dupla"
+display_name = "Rocha Rosa Dupla"
+max_hp = 4
+damaged_below_fraction = 0.67
+required_tool = 2
+min_tool_power = 1
+reward_table = ExtResource("3_loot")
+texture_healthy = ExtResource("2_tex")
+texture_damaged = ExtResource("2_tex")
+texture_exhausted = SubResource("AtlasTexture_stump")
+sprite_offset = Vector2(-39, -49)
+exhaust_effect = 2
+chip_colors = PackedColorArray(0.376471, 0.27451, 0.34902, 1, 0.713725, 0.486275, 0.588235, 1, 0.490196, 0.352941, 0.423529, 1)
+hit_fx = "spark"
+exhausted_collision_size = Vector2(0, 0)
+select_rect = Rect2(-39, -49, 79, 52)
+footprint_rect = Rect2(-39, -18, 79, 21)
+category = 1
+size_class = 1
+material_label = "Pedra"
+canopy_fade = true
+placeholder = false
+respawn_enabled = false
+respawn_seconds = 300.0
+allowed_biome_ids = PackedStringArray("pink_blossom_grove")
+allowed_terrain_ids = PackedStringArray("pink_grass")
+habitat_weight = 1

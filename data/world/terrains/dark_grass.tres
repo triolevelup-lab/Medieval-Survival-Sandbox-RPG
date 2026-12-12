@@ -1,0 +1,25 @@
+[gd_resource type="Resource" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/data/terrain_definition.gd" id="1_def"]
+[ext_resource type="Texture2D" path="res://assets/world/placeholder/terrain/dark_grass.png" id="tex_1"]
+
+[resource]
+script = ExtResource("1_def")
+terrain_id = "dark_grass"
+display_name = "Grama escura"
+map_color = Color(0.184314, 0.419608, 0.184314, 1)
+priority = 7
+mode = 0
+base_terrain_id = ""
+full_texture = ExtResource("tex_1")
+full_tiles = Array[Vector2i]([Vector2i(0, 1), Vector2i(1, 1), Vector2i(2, 1), Vector2i(3, 1)])
+edge_texture = ExtResource("tex_1")
+edge_origin = Vector2i(0, 0)
+animation_frames = 1
+frame_offset = Vector2i(0, 2)
+animation_fps = 3.0
+blocks_movement = false
+water_depth = 0
+allows_building = true
+full_placeholder = true
+edge_placeholder = true

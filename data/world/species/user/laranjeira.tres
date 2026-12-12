@@ -1,0 +1,81 @@
+[gd_resource type="Resource" load_steps=11 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/world/user_trees/arvores_16_especies.png" id="1_ptrcr"]
+[ext_resource type="Resource" path="res://data/world/loot/wood_5.tres" id="2_ygqfe"]
+[ext_resource type="Script" path="res://scripts/data/resource_node_data.gd" id="3_bfxjy"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sg0gv"]
+atlas = ExtResource("1_ptrcr")
+region = Rect2(1394, 281, 138, 87)
+margin = Rect2(42, 49, 42, 50)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1rtfg"]
+atlas = ExtResource("1_ptrcr")
+region = Rect2(1098, 2, 120, 136)
+margin = Rect2(0, 0, 60, 1)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h1xde"]
+atlas = ExtResource("1_ptrcr")
+region = Rect2(1683, 148, 91, 120)
+margin = Rect2(15, 16, 89, 17)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ff0e0"]
+atlas = ExtResource("1_ptrcr")
+region = Rect2(420, 281, 74, 113)
+margin = Rect2(23, 24, 106, 24)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_52tyf"]
+atlas = ExtResource("1_ptrcr")
+region = Rect2(1683, 148, 91, 120)
+margin = Rect2(15, 16, 89, 17)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r1fhi"]
+atlas = ExtResource("1_ptrcr")
+region = Rect2(1223, 402, 72, 38)
+margin = Rect2(9, 98, 108, 99)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_84o3k"]
+atlas = ExtResource("1_ptrcr")
+region = Rect2(1098, 2, 120, 136)
+margin = Rect2(0, 0, 60, 1)
+filter_clip = true
+
+[resource]
+script = ExtResource("3_bfxjy")
+resource_id = "laranjeira"
+display_name = "Laranjeira"
+max_hp = 5
+damaged_below_fraction = 0.67
+required_tool = 1
+min_tool_power = 1
+reward_table = ExtResource("2_ygqfe")
+texture_healthy = SubResource("AtlasTexture_84o3k")
+texture_damaged = SubResource("AtlasTexture_52tyf")
+texture_exhausted = SubResource("AtlasTexture_r1fhi")
+sprite_offset = Vector2(-58, -134)
+exhaust_effect = 1
+chip_colors = PackedColorArray(0.654902, 0.368627, 0.215686, 1, 0.513726, 0.290196, 0.156863, 1, 0.117647, 0.192157, 0.12549, 1, 0.0705882, 0.109804, 0.109804, 1)
+hit_fx = "chop"
+exhausted_collision_size = Vector2(0, 0)
+select_rect = Rect2(-58, -134, 120, 136)
+footprint_rect = Rect2(-14, -7, 28, 8)
+category = 0
+size_class = 2
+material_label = "Laranjeira"
+canopy_fade = true
+placeholder = false
+stage_textures = Array[Texture2D]([SubResource("AtlasTexture_1rtfg"), SubResource("AtlasTexture_h1xde"), SubResource("AtlasTexture_ff0e0")])
+stage_footprints = Array[Rect2]([])
+stage_select_rects = Array[Rect2]([])
+falling_texture = SubResource("AtlasTexture_sg0gv")
+respawn_enabled = false
+respawn_seconds = 300.0
+allowed_biome_ids = PackedStringArray("tropical_forest", "plains")
+allowed_terrain_ids = PackedStringArray("grass")
+habitat_weight = 1

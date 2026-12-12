@@ -1,0 +1,15 @@
+[gd_resource type="Resource" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/data/link_visual.gd" id="1_vis"]
+[ext_resource type="Texture2D" path="res://assets/world/user_caves/parts/raizes_escura.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_vis")
+visual_id = "caverna_raizes_entrada"
+texture = ExtResource("2_tex")
+sprite_offset = Vector2(-115, -136)
+sort_offset = Vector2(0, 0)
+solid_rects = Array[Rect2]([Rect2(-103, -32, 76, 36), Rect2(31, -32, 80, 40), Rect2(-27, -44, 54, 22)])
+select_rect = Rect2(-30, -86, 60, 90)
+fade_when_behind = true
+placeholder = false

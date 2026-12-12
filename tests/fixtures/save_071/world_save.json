@@ -1,0 +1,55 @@
+{
+	"nodes": {
+		"oak_02": {
+			"exhausted": false,
+			"exhausted_at": 0,
+			"hp": 2,
+			"resource_id": "oak_tree",
+			"visual": "damaged"
+		},
+		"oak_map_02_01": {
+			"exhausted": true,
+			"exhausted_at": 1797020180,
+			"hp": 0,
+			"resource_id": "oak_tree",
+			"visual": "exhausted"
+		},
+		"stone_01": {
+			"exhausted": true,
+			"exhausted_at": 1797020180,
+			"hp": 0,
+			"resource_id": "stone_deposit",
+			"visual": "exhausted"
+		}
+	},
+	"saved_at": 1797020180,
+	"structures": {
+		"bp_1797020180_7452": {
+			"cell_x": 14,
+			"cell_y": 20,
+			"construction_hits_required": 2,
+			"construction_progress": 0,
+			"construction_state": "UNDER_CONSTRUCTION",
+			"material_type": "stone",
+			"mirror": false,
+			"piece_id": "stone_floor_bricks",
+			"placed_at": 1797020180,
+			"room_id": 0,
+			"rotation": 0,
+			"structure_id": "bp_1797020180_7452",
+			"type": "building_piece",
+			"variant": 0,
+			"x": 448,
+			"y": 640
+		},
+		"workbench_1797020180_4406": {
+			"item_id": "workbench",
+			"placed_at": 1797020180,
+			"type": "workbench",
+			"x": 464,
+			"y": 600
+		}
+	},
+	"version": 2,
+	"world_id": "demo_world"
+}

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/crafting_recipe.gd" id="1_recipe"]
+
+[resource]
+script = ExtResource("1_recipe")
+recipe_id = "wooden_sword"
+display_name = "Espada de Madeira"
+station_type = 1
+grid_width = 1
+grid_height = 3
+pattern = PackedStringArray("P", "P", "G")
+ingredients = {
+"P": "wood_plank",
+"G": "stick"
+}
+output_item_id = "wooden_sword"
+output_amount = 1
+allow_mirror = false
+shapeless = false
+shapeless_items = PackedStringArray()
+enabled = true
+category = "armas"

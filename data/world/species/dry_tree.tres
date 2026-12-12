@@ -1,0 +1,37 @@
+[gd_resource type="Resource" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/resource_node_data.gd" id="1_data"]
+[ext_resource type="Resource" path="res://data/world/loot/wood_2.tres" id="2_loot"]
+[ext_resource type="Texture2D" path="res://assets/world/placeholder/trees/dry_tree_healthy.png" id="4_healthy"]
+[ext_resource type="Texture2D" path="res://assets/world/placeholder/trees/dry_tree_damaged.png" id="5_damaged"]
+[ext_resource type="Texture2D" path="res://assets/world/placeholder/trees/dry_tree_stump.png" id="6_exhausted"]
+
+[resource]
+script = ExtResource("1_data")
+resource_id = "dry_tree"
+display_name = "Árvore Seca"
+max_hp = 2
+damaged_below_fraction = 0.67
+required_tool = 1
+min_tool_power = 1
+reward_table = ExtResource("2_loot")
+texture_healthy = ExtResource("4_healthy")
+texture_damaged = ExtResource("5_damaged")
+texture_exhausted = ExtResource("6_exhausted")
+sprite_offset = Vector2(-32, -64)
+exhaust_effect = 1
+chip_colors = PackedColorArray(0.431, 0.275, 0.165, 1, 0.553, 0.365, 0.216, 1, 0.62, 0.58, 0.3, 1, 0.5, 0.46, 0.22, 1)
+hit_fx = "chop"
+exhausted_collision_size = Vector2(0, 0)
+select_rect = Rect2(-26, -60, 52, 66)
+footprint_rect = Rect2(-7, -7, 14, 8)
+category = 0
+size_class = 0
+material_label = "Madeira seca"
+canopy_fade = true
+placeholder = true
+respawn_enabled = false
+respawn_seconds = 300.0
+allowed_biome_ids = PackedStringArray("dry", "rocky_highlands")
+allowed_terrain_ids = PackedStringArray("dry_dirt", "sand", "stone_ground", "grass")
+habitat_weight = 1

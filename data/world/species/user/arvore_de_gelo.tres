@@ -1,0 +1,81 @@
+[gd_resource type="Resource" load_steps=11 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/world/user_trees/arvores_24_especies.png" id="1_s4ax0"]
+[ext_resource type="Resource" path="res://data/world/loot/wood_3.tres" id="2_shuun"]
+[ext_resource type="Script" path="res://scripts/data/resource_node_data.gd" id="3_frush"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gbv0t"]
+atlas = ExtResource("1_s4ax0")
+region = Rect2(1418, 293, 111, 62)
+margin = Rect2(42, 35, 42, 35)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7qvgn"]
+atlas = ExtResource("1_s4ax0")
+region = Rect2(1144, 2, 105, 97)
+margin = Rect2(0, 0, 48, 0)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o240p"]
+atlas = ExtResource("1_s4ax0")
+region = Rect2(1890, 108, 80, 86)
+margin = Rect2(13, 11, 73, 11)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_us6s0"]
+atlas = ExtResource("1_s4ax0")
+region = Rect2(1124, 206, 68, 81)
+margin = Rect2(23, 16, 85, 16)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xlrs5"]
+atlas = ExtResource("1_s4ax0")
+region = Rect2(1890, 108, 80, 86)
+margin = Rect2(13, 11, 73, 11)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ekg85"]
+atlas = ExtResource("1_s4ax0")
+region = Rect2(1783, 374, 70, 32)
+margin = Rect2(17, 65, 83, 65)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l7mfw"]
+atlas = ExtResource("1_s4ax0")
+region = Rect2(1144, 2, 105, 97)
+margin = Rect2(0, 0, 48, 0)
+filter_clip = true
+
+[resource]
+script = ExtResource("3_frush")
+resource_id = "arvore_de_gelo"
+display_name = "Árvore de Gelo"
+max_hp = 3
+damaged_below_fraction = 0.67
+required_tool = 1
+min_tool_power = 1
+reward_table = ExtResource("2_shuun")
+texture_healthy = SubResource("AtlasTexture_l7mfw")
+texture_damaged = SubResource("AtlasTexture_xlrs5")
+texture_exhausted = SubResource("AtlasTexture_ekg85")
+sprite_offset = Vector2(-53, -95)
+exhaust_effect = 1
+chip_colors = PackedColorArray(0.294118, 0.207843, 0.184314, 1, 0.227451, 0.168627, 0.152941, 1, 1, 1, 1, 1, 0.980392, 1, 1, 1)
+hit_fx = "chop"
+exhausted_collision_size = Vector2(0, 0)
+select_rect = Rect2(-53, -95, 105, 97)
+footprint_rect = Rect2(-14, -7, 28, 8)
+category = 0
+size_class = 1
+material_label = "Madeira Rara"
+canopy_fade = true
+placeholder = false
+stage_textures = Array[Texture2D]([SubResource("AtlasTexture_7qvgn"), SubResource("AtlasTexture_o240p"), SubResource("AtlasTexture_us6s0")])
+stage_footprints = Array[Rect2]([])
+stage_select_rects = Array[Rect2]([])
+falling_texture = SubResource("AtlasTexture_gbv0t")
+respawn_enabled = false
+respawn_seconds = 300.0
+allowed_biome_ids = PackedStringArray("cold")
+allowed_terrain_ids = PackedStringArray("snow")
+habitat_weight = 1

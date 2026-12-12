@@ -1,0 +1,62 @@
+[gd_resource type="Resource" load_steps=8 format=3]
+
+[ext_resource type="Resource" path="res://data/world/loot/stone_2.tres" id="1_h3vrv"]
+[ext_resource type="Script" path="res://scripts/data/resource_node_data.gd" id="2_rkngb"]
+[ext_resource type="Texture2D" path="res://assets/world/user_stone/rochas_8_tipos.png" id="3_syvar"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n5yvs"]
+atlas = ExtResource("3_syvar")
+region = Rect2(1570, 2, 91, 83)
+margin = Rect2(9, 0, 9, 0)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l37og"]
+atlas = ExtResource("3_syvar")
+region = Rect2(1921, 2, 67, 66)
+margin = Rect2(0, 17, 33, 17)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nm1pk"]
+atlas = ExtResource("3_syvar")
+region = Rect2(398, 137, 50, 48)
+margin = Rect2(11, 35, 50, 35)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ia3ic"]
+atlas = ExtResource("3_syvar")
+region = Rect2(745, 137, 33, 30)
+margin = Rect2(24, 53, 67, 53)
+filter_clip = true
+
+[resource]
+script = ExtResource("2_rkngb")
+resource_id = "rocha_musgosa_clara_media"
+display_name = "Rocha Musgosa Clara (média)"
+max_hp = 4
+damaged_below_fraction = 0.67
+required_tool = 2
+min_tool_power = 1
+reward_table = ExtResource("1_h3vrv")
+texture_healthy = SubResource("AtlasTexture_n5yvs")
+texture_damaged = SubResource("AtlasTexture_l37og")
+texture_exhausted = SubResource("AtlasTexture_ia3ic")
+sprite_offset = Vector2(-38, -81)
+exhaust_effect = 2
+chip_colors = PackedColorArray(0.615686, 0.576471, 0.537255, 1, 0.611765, 0.572549, 0.537255, 1, 0.290196, 0.27451, 0.270588, 1)
+hit_fx = "spark"
+exhausted_collision_size = Vector2(0, 0)
+select_rect = Rect2(-29, -81, 91, 84)
+footprint_rect = Rect2(-17, -21, 66, 23)
+category = 1
+size_class = 1
+material_label = "Pedra"
+canopy_fade = true
+placeholder = false
+stage_textures = Array[Texture2D]([SubResource("AtlasTexture_n5yvs"), SubResource("AtlasTexture_l37og"), SubResource("AtlasTexture_nm1pk")])
+stage_footprints = Array[Rect2]([Rect2(-17, -21, 66, 23), Rect2(-29, -16, 48, 18), Rect2(-20, -11, 36, 13)])
+stage_select_rects = Array[Rect2]([Rect2(-29, -81, 91, 84), Rect2(-38, -64, 67, 67), Rect2(-27, -46, 50, 49)])
+respawn_enabled = false
+respawn_seconds = 300.0
+allowed_biome_ids = PackedStringArray("temperate_forest", "tropical_forest", "dense_forest")
+allowed_terrain_ids = PackedStringArray("grass", "dark_grass")
+habitat_weight = 1

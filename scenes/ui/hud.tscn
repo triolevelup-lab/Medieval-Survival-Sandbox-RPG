@@ -1,0 +1,659 @@
+[gd_scene load_steps=28 format=3]
+
+[ext_resource type="Script" path="res://scripts/hud.gd" id="1_hud"]
+[ext_resource type="Script" path="res://scripts/touch_controls.gd" id="2_touch"]
+[ext_resource type="Texture2D" path="res://assets/ui/panel_frame.png" id="3_panel"]
+[ext_resource type="Texture2D" path="res://assets/ui/heart_icon.png" id="4_heart"]
+[ext_resource type="Texture2D" path="res://assets/ui/bar_under.png" id="5_under"]
+[ext_resource type="Texture2D" path="res://assets/ui/bar_fill_green.png" id="6_green"]
+[ext_resource type="Texture2D" path="res://assets/ui/bar_fill_red.png" id="7_red"]
+[ext_resource type="Texture2D" path="res://assets/ui/icon_slime.png" id="8_slime"]
+[ext_resource type="Texture2D" path="res://assets/ui/joystick_base.png" id="9_joy_base"]
+[ext_resource type="Texture2D" path="res://assets/ui/joystick_knob.png" id="10_joy_knob"]
+[ext_resource type="Texture2D" path="res://assets/ui/attack_button.png" id="11_atk"]
+[ext_resource type="Texture2D" path="res://assets/ui/attack_button_pressed.png" id="12_atk_pressed"]
+[ext_resource type="Texture2D" path="res://assets/ui/xp_under.png" id="13_xp_under"]
+[ext_resource type="Texture2D" path="res://assets/ui/xp_fill.png" id="14_xp_fill"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_inventory.png" id="15_btn_inv"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_character.png" id="16_btn_char"]
+[ext_resource type="Script" path="res://scripts/ui/ui_touch.gd" id="17_uitouch"]
+[ext_resource type="PackedScene" path="res://scenes/ui/inventory_window.tscn" id="18_invwin"]
+[ext_resource type="PackedScene" path="res://scenes/ui/character_window.tscn" id="19_charwin"]
+[ext_resource type="Texture2D" path="res://assets/ui/bar_fill_amber.png" id="20_amber"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_harvest.png" id="21_harvest"]
+[ext_resource type="PackedScene" path="res://scenes/ui/crafting_table_window.tscn" id="22_tablewin"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_action.png" id="23_btn"]
+[ext_resource type="PackedScene" path="res://scenes/ui/recipe_book_window.tscn" id="24_bookwin"]
+[ext_resource type="PackedScene" path="res://scenes/ui/construction_window.tscn" id="25_conswin"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_build.png" id="26_build"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_panel"]
+texture = ExtResource("3_panel")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+
+[node name="HUD" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1_hud")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PlayerPanel" type="Panel" parent="Root"]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 152.0
+offset_bottom = 52.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_panel")
+
+[node name="Heart" type="TextureRect" parent="Root/PlayerPanel"]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 14.0
+offset_right = 23.0
+offset_bottom = 30.0
+mouse_filter = 2
+texture = ExtResource("4_heart")
+
+[node name="NameLabel" type="Label" parent="Root/PlayerPanel"]
+layout_mode = 0
+offset_left = 27.0
+offset_top = 5.0
+offset_right = 95.0
+offset_bottom = 16.0
+theme_override_colors/font_color = Color(0.96, 0.85, 0.54, 1)
+theme_override_colors/font_shadow_color = Color(0.13, 0.1, 0.17, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+text = "GUERREIRO"
+mouse_filter = 2
+
+[node name="HpBar" type="TextureProgressBar" parent="Root/PlayerPanel"]
+layout_mode = 0
+offset_left = 27.0
+offset_top = 17.0
+offset_right = 139.0
+offset_bottom = 29.0
+value = 100.0
+texture_under = ExtResource("5_under")
+texture_progress = ExtResource("6_green")
+texture_progress_offset = Vector2(2, 2)
+mouse_filter = 2
+
+[node name="HpLabel" type="Label" parent="Root/PlayerPanel"]
+layout_mode = 0
+offset_left = 27.0
+offset_top = 17.0
+offset_right = 139.0
+offset_bottom = 29.0
+theme_override_colors/font_shadow_color = Color(0.13, 0.1, 0.17, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+text = "100/100"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="LevelLabel" type="Label" parent="Root/PlayerPanel"]
+layout_mode = 0
+offset_left = 95.0
+offset_top = 5.0
+offset_right = 139.0
+offset_bottom = 16.0
+theme_override_colors/font_color = Color(1, 0.88, 0.42, 1)
+theme_override_colors/font_shadow_color = Color(0.13, 0.1, 0.17, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+text = "Nv 1"
+horizontal_alignment = 2
+mouse_filter = 2
+
+[node name="XpBar" type="TextureProgressBar" parent="Root/PlayerPanel"]
+layout_mode = 0
+offset_left = 27.0
+offset_top = 31.0
+offset_right = 139.0
+offset_bottom = 41.0
+max_value = 100.0
+texture_under = ExtResource("13_xp_under")
+texture_progress = ExtResource("14_xp_fill")
+texture_progress_offset = Vector2(2, 2)
+mouse_filter = 2
+
+[node name="XpLabel" type="Label" parent="Root/PlayerPanel"]
+layout_mode = 0
+offset_left = 27.0
+offset_top = 30.0
+offset_right = 139.0
+offset_bottom = 42.0
+theme_override_colors/font_shadow_color = Color(0.13, 0.1, 0.17, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+text = "0/100"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="TargetPanel" type="Panel" parent="Root"]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -80.0
+offset_top = 6.0
+offset_right = 80.0
+offset_bottom = 40.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_panel")
+
+[node name="Icon" type="TextureRect" parent="Root/TargetPanel"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 12.0
+offset_right = 36.0
+offset_bottom = 30.0
+mouse_filter = 2
+texture = ExtResource("8_slime")
+
+[node name="NameLabel" type="Label" parent="Root/TargetPanel"]
+layout_mode = 0
+offset_left = 41.0
+offset_top = 5.0
+offset_right = 153.0
+offset_bottom = 16.0
+theme_override_colors/font_color = Color(1, 0.62, 0.5, 1)
+theme_override_colors/font_shadow_color = Color(0.13, 0.1, 0.17, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+text = "ALVO"
+mouse_filter = 2
+
+[node name="HpBar" type="TextureProgressBar" parent="Root/TargetPanel"]
+layout_mode = 0
+offset_left = 41.0
+offset_top = 17.0
+offset_right = 153.0
+offset_bottom = 29.0
+value = 100.0
+texture_under = ExtResource("5_under")
+texture_progress = ExtResource("7_red")
+texture_progress_offset = Vector2(2, 2)
+mouse_filter = 2
+
+[node name="HpLabel" type="Label" parent="Root/TargetPanel"]
+layout_mode = 0
+offset_left = 41.0
+offset_top = 17.0
+offset_right = 153.0
+offset_bottom = 29.0
+theme_override_colors/font_shadow_color = Color(0.13, 0.1, 0.17, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+text = "30/30"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="ResourcePanel" type="Panel" parent="Root"]
+visible = false
+layout_mode = 0
+offset_left = 6.0
+offset_top = 56.0
+offset_right = 152.0
+offset_bottom = 114.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_panel")
+
+[node name="NameLabel" type="Label" parent="Root/ResourcePanel"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 5.0
+offset_right = 138.0
+offset_bottom = 16.0
+theme_override_colors/font_color = Color(0.96, 0.85, 0.54, 1)
+theme_override_colors/font_shadow_color = Color(0.13, 0.1, 0.17, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+text = "RECURSO"
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="HpBar" type="TextureProgressBar" parent="Root/ResourcePanel"]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 17.0
+offset_right = 129.0
+offset_bottom = 29.0
+max_value = 3.0
+value = 3.0
+texture_under = ExtResource("5_under")
+texture_progress = ExtResource("20_amber")
+texture_progress_offset = Vector2(2, 2)
+mouse_filter = 2
+
+[node name="HpLabel" type="Label" parent="Root/ResourcePanel"]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 17.0
+offset_right = 129.0
+offset_bottom = 29.0
+theme_override_colors/font_shadow_color = Color(0.13, 0.1, 0.17, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+text = "3/3"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="ToolLabel" type="Label" parent="Root/ResourcePanel"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 31.0
+offset_right = 138.0
+offset_bottom = 42.0
+theme_override_colors/font_shadow_color = Color(0.13, 0.1, 0.17, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+text = "Ferramenta: Machado"
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="StatusLabel" type="Label" parent="Root/ResourcePanel"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 43.0
+offset_right = 138.0
+offset_bottom = 54.0
+theme_override_colors/font_shadow_color = Color(0.13, 0.1, 0.17, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+text = "Pronto para coletar"
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="ConstructionPanel" type="Panel" parent="Root"]
+visible = false
+layout_mode = 0
+offset_left = 6.0
+offset_top = 56.0
+offset_right = 190.0
+offset_bottom = 142.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_panel")
+
+[node name="NameLabel" type="Label" parent="Root/ConstructionPanel"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 5.0
+offset_right = 174.0
+offset_bottom = 16.0
+theme_override_colors/font_color = Color(0.96, 0.85, 0.54, 1)
+theme_override_colors/font_shadow_color = Color(0.13, 0.1, 0.17, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+text = "CONSTRUÇÃO"
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="MaterialLabel" type="Label" parent="Root/ConstructionPanel"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 17.0
+offset_right = 174.0
+offset_bottom = 28.0
+theme_override_colors/font_shadow_color = Color(0.13, 0.1, 0.17, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+text = "Material: Madeira"
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="ProgressBar" type="TextureProgressBar" parent="Root/ConstructionPanel"]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 30.0
+offset_right = 148.0
+offset_bottom = 42.0
+max_value = 3.0
+value = 0.0
+texture_under = ExtResource("5_under")
+texture_progress = ExtResource("20_amber")
+texture_progress_offset = Vector2(2, 2)
+mouse_filter = 2
+
+[node name="ProgressLabel" type="Label" parent="Root/ConstructionPanel"]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 30.0
+offset_right = 148.0
+offset_bottom = 42.0
+theme_override_colors/font_shadow_color = Color(0.13, 0.1, 0.17, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+text = "Construção: 0/3"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="RemainingLabel" type="Label" parent="Root/ConstructionPanel"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 44.0
+offset_right = 174.0
+offset_bottom = 55.0
+theme_override_colors/font_shadow_color = Color(0.13, 0.1, 0.17, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+text = "Faltam 3 marteladas"
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="ToolLabel" type="Label" parent="Root/ConstructionPanel"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 56.0
+offset_right = 174.0
+offset_bottom = 67.0
+theme_override_colors/font_shadow_color = Color(0.13, 0.1, 0.17, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+text = "Ferramenta: Martelo"
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="StatusLabel" type="Label" parent="Root/ConstructionPanel"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 68.0
+offset_right = 174.0
+offset_bottom = 79.0
+theme_override_colors/font_shadow_color = Color(0.13, 0.1, 0.17, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+text = "Pronta para construir"
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="HintLabel" type="Label" parent="Root"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -170.0
+offset_top = -22.0
+offset_right = 170.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.98, 0.93, 0.8, 1)
+theme_override_colors/font_shadow_color = Color(0.13, 0.1, 0.17, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+text = "Toque no slime para mirar. Evite o círculo vermelho!"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="JoystickBase" type="TextureRect" parent="Root"]
+modulate = Color(1, 1, 1, 0.9)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = -114.0
+offset_right = 114.0
+offset_bottom = -18.0
+grow_vertical = 0
+mouse_filter = 2
+texture = ExtResource("9_joy_base")
+
+[node name="Knob" type="TextureRect" parent="Root/JoystickBase"]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 28.0
+offset_right = 68.0
+offset_bottom = 68.0
+mouse_filter = 2
+texture = ExtResource("10_joy_knob")
+
+[node name="AttackButton" type="TextureRect" parent="Root"]
+modulate = Color(1, 1, 1, 0.92)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -100.0
+offset_top = -100.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+texture = ExtResource("11_atk")
+
+[node name="HarvestButton" type="TextureRect" parent="Root"]
+visible = false
+modulate = Color(1, 1, 1, 0.95)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -176.0
+offset_top = -98.0
+offset_right = -112.0
+offset_bottom = -34.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+texture = ExtResource("21_harvest")
+
+[node name="Caption" type="Label" parent="Root/HarvestButton"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 64.0
+offset_right = 64.0
+offset_bottom = 75.0
+theme_override_colors/font_color = Color(1, 0.9, 0.55, 1)
+theme_override_colors/font_shadow_color = Color(0.13, 0.1, 0.17, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+text = "HARVEST"
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="BuildActionButton" type="TextureRect" parent="Root"]
+visible = false
+modulate = Color(1, 1, 1, 0.95)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -176.0
+offset_top = -98.0
+offset_right = -112.0
+offset_bottom = -34.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+texture = ExtResource("26_build")
+
+[node name="Caption" type="Label" parent="Root/BuildActionButton"]
+layout_mode = 0
+offset_left = -8.0
+offset_top = 64.0
+offset_right = 72.0
+offset_bottom = 75.0
+theme_override_colors/font_color = Color(1, 0.9, 0.55, 1)
+theme_override_colors/font_shadow_color = Color(0.13, 0.1, 0.17, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+text = "CONSTRUIR"
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="TouchControls" type="Node" parent="Root"]
+script = ExtResource("2_touch")
+attack_normal_texture = ExtResource("11_atk")
+attack_pressed_texture = ExtResource("12_atk_pressed")
+
+[node name="InventoryButton" type="TextureRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -42.0
+offset_top = 6.0
+offset_right = -6.0
+offset_bottom = 42.0
+grow_horizontal = 0
+mouse_filter = 2
+texture = ExtResource("15_btn_inv")
+
+[node name="CharacterButton" type="TextureRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -82.0
+offset_top = 6.0
+offset_right = -46.0
+offset_bottom = 42.0
+grow_horizontal = 0
+mouse_filter = 2
+texture = ExtResource("16_btn_char")
+
+[node name="LootFeed" type="VBoxContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -196.0
+offset_top = 48.0
+offset_right = -6.0
+offset_bottom = 48.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 0
+
+[node name="InventoryWindow" parent="Root" instance=ExtResource("18_invwin")]
+
+[node name="CharacterWindow" parent="Root" instance=ExtResource("19_charwin")]
+
+[node name="CraftingTableWindow" parent="Root" instance=ExtResource("22_tablewin")]
+
+[node name="RecipeBookWindow" parent="Root" instance=ExtResource("24_bookwin")]
+
+[node name="ConstructionWindow" parent="Root" instance=ExtResource("25_conswin")]
+
+[node name="PlacementBar" type="PanelContainer" parent="Root"]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -124.0
+offset_top = -86.0
+offset_right = 124.0
+offset_bottom = -26.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_panel")
+
+[node name="Layout" type="VBoxContainer" parent="Root/PlacementBar"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="StatusLabel" type="Label" parent="Root/PlacementBar/Layout"]
+layout_mode = 2
+mouse_filter = 2
+text = ""
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.96, 0.93, 0.84, 1)
+theme_override_colors/font_shadow_color = Color(0.13, 0.1, 0.17, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+
+[node name="Buttons" type="HBoxContainer" parent="Root/PlacementBar/Layout"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 8
+
+[node name="ConfirmButton" type="NinePatchRect" parent="Root/PlacementBar/Layout/Buttons"]
+custom_minimum_size = Vector2(96, 28)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("23_btn")
+patch_margin_left = 6
+patch_margin_top = 6
+patch_margin_right = 6
+patch_margin_bottom = 6
+
+[node name="Label" type="Label" parent="Root/PlacementBar/Layout/Buttons/ConfirmButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "CONFIRMAR"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.96, 0.85, 0.54, 1)
+theme_override_colors/font_shadow_color = Color(0.13, 0.1, 0.17, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+
+[node name="CancelButton" type="NinePatchRect" parent="Root/PlacementBar/Layout/Buttons"]
+custom_minimum_size = Vector2(96, 28)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("23_btn")
+patch_margin_left = 6
+patch_margin_top = 6
+patch_margin_right = 6
+patch_margin_bottom = 6
+
+[node name="Label" type="Label" parent="Root/PlacementBar/Layout/Buttons/CancelButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "CANCELAR"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.96, 0.85, 0.54, 1)
+theme_override_colors/font_shadow_color = Color(0.13, 0.1, 0.17, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+
+[node name="UiTouch" type="Node" parent="Root"]
+script = ExtResource("17_uitouch")

@@ -1,0 +1,1077 @@
+{
+ "source": "source/1000057175.png",
+ "source_sha256": "a968e286d227e34f4e56e2476b25322a696c4cbf1090ac65f502926d7b2ed109",
+ "source_size": [
+  1672,
+  941
+ ],
+ "scale": "1/2 por medoide (cada pixel novo é um pixel da folha; nenhuma cor nova; sem suavização)",
+ "alpha": "binária (alfa >= 128 opaco)",
+ "pieces": {
+  "grama_a": {
+   "source_rect": [
+    16,
+    20,
+    221,
+    215
+   ],
+   "half_size": [
+    110,
+    108
+   ],
+   "used_by": [
+    "pink_grass (tile cheio base)",
+    "pink_grass (tile cheio miolo)",
+    "pink_grass (tile cheio miolo)",
+    "pink_grass (tile cheio flores)"
+   ]
+  },
+  "canto_no": {
+   "source_rect": [
+    257,
+    20,
+    223,
+    212
+   ],
+   "half_size": [
+    112,
+    106
+   ],
+   "used_by": []
+  },
+  "reta_h_a": {
+   "source_rect": [
+    501,
+    19,
+    194,
+    215
+   ],
+   "half_size": [
+    98,
+    108
+   ],
+   "used_by": [
+    "pink_dirt_path (tile cheio)",
+    "pink_dirt_path (tile cheio)"
+   ]
+  },
+  "curva_no_tufo": {
+   "source_rect": [
+    717,
+    18,
+    181,
+    216
+   ],
+   "half_size": [
+    91,
+    108
+   ],
+   "used_by": [
+    "pink_grass (borda máscara 7)"
+   ]
+  },
+  "reta_h_b": {
+   "source_rect": [
+    922,
+    19,
+    177,
+    216
+   ],
+   "half_size": [
+    89,
+    109
+   ],
+   "used_by": [
+    "pink_grass (borda máscara 3)",
+    "pink_grass (borda máscara 12)"
+   ]
+  },
+  "curva_ne_tufo": {
+   "source_rect": [
+    1125,
+    20,
+    165,
+    214
+   ],
+   "half_size": [
+    83,
+    107
+   ],
+   "used_by": [
+    "pink_grass (borda máscara 4)"
+   ]
+  },
+  "arvore_rosa_grande": {
+   "source_rect": [
+    1308,
+    9,
+    355,
+    384
+   ],
+   "half_size": [
+    178,
+    193
+   ],
+   "used_by": [
+    "espécie arvore_rosa_grande"
+   ]
+  },
+  "grama_b": {
+   "source_rect": [
+    16,
+    248,
+    221,
+    193
+   ],
+   "half_size": [
+    111,
+    97
+   ],
+   "used_by": [
+    "pink_grass (tile cheio miolo)",
+    "pink_grass (tile cheio miolo)"
+   ]
+  },
+  "borda_o_tufos": {
+   "source_rect": [
+    258,
+    250,
+    220,
+    191
+   ],
+   "half_size": [
+    110,
+    96
+   ],
+   "used_by": []
+  },
+  "curva_no_larga": {
+   "source_rect": [
+    501,
+    248,
+    194,
+    191
+   ],
+   "half_size": [
+    98,
+    96
+   ],
+   "used_by": []
+  },
+  "reta_v_a": {
+   "source_rect": [
+    716,
+    251,
+    183,
+    189
+   ],
+   "half_size": [
+    92,
+    95
+   ],
+   "used_by": [
+    "pink_grass (borda máscara 10)"
+   ]
+  },
+  "reta_h_c": {
+   "source_rect": [
+    922,
+    248,
+    178,
+    192
+   ],
+   "half_size": [
+    89,
+    96
+   ],
+   "used_by": []
+  },
+  "curva_se_tufo": {
+   "source_rect": [
+    1126,
+    251,
+    164,
+    190
+   ],
+   "half_size": [
+    82,
+    96
+   ],
+   "used_by": [
+    "pink_grass (borda máscara 1)"
+   ]
+  },
+  "arvore_rosa_pequena": {
+   "source_rect": [
+    1542,
+    288,
+    116,
+    114
+   ],
+   "half_size": [
+    58,
+    57
+   ],
+   "used_by": [
+    "espécie arvore_rosa_pequena"
+   ]
+  },
+  "arbusto_rosa": {
+   "source_rect": [
+    1325,
+    417,
+    99,
+    71
+   ],
+   "half_size": [
+    50,
+    36
+   ],
+   "used_by": [
+    "decoração do bioma"
+   ]
+  },
+  "tufo_a": {
+   "source_rect": [
+    1439,
+    426,
+    59,
+    52
+   ],
+   "half_size": [
+    30,
+    26
+   ],
+   "used_by": [
+    "decoração do bioma"
+   ]
+  },
+  "rocha_rosa_dupla": {
+   "source_rect": [
+    1503,
+    436,
+    156,
+    103
+   ],
+   "half_size": [
+    79,
+    52
+   ],
+   "used_by": [
+    "espécie rocha_rosa_dupla"
+   ]
+  },
+  "tufo_b": {
+   "source_rect": [
+    1507,
+    401,
+    48,
+    37
+   ],
+   "half_size": [
+    25,
+    18
+   ],
+   "used_by": [
+    "decoração do bioma"
+   ]
+  },
+  "reta_h_d": {
+   "source_rect": [
+    26,
+    463,
+    194,
+    187
+   ],
+   "half_size": [
+    97,
+    94
+   ],
+   "used_by": []
+  },
+  "reta_v_b": {
+   "source_rect": [
+    276,
+    463,
+    168,
+    218
+   ],
+   "half_size": [
+    84,
+    110
+   ],
+   "used_by": [
+    "pink_grass (borda máscara 5)"
+   ]
+  },
+  "cruz_a": {
+   "source_rect": [
+    499,
+    460,
+    257,
+    223
+   ],
+   "half_size": [
+    129,
+    112
+   ],
+   "used_by": [
+    "pink_dirt_path (tile cheio)",
+    "pink_grass (borda máscara 2)",
+    "pink_grass (borda máscara 8)"
+   ]
+  },
+  "cruz_b": {
+   "source_rect": [
+    789,
+    460,
+    257,
+    227
+   ],
+   "half_size": [
+    129,
+    114
+   ],
+   "used_by": [
+    "pink_dirt_path (tile cheio)"
+   ]
+  },
+  "curva_larga": {
+   "source_rect": [
+    1075,
+    460,
+    187,
+    226
+   ],
+   "half_size": [
+    94,
+    113
+   ],
+   "used_by": [
+    "pink_grass (borda máscara 14)"
+   ]
+  },
+  "flores_caule": {
+   "source_rect": [
+    1310,
+    583,
+    77,
+    65
+   ],
+   "half_size": [
+    39,
+    33
+   ],
+   "used_by": [
+    "decoração do bioma"
+   ]
+  },
+  "flores_maco": {
+   "source_rect": [
+    1329,
+    512,
+    60,
+    40
+   ],
+   "half_size": [
+    31,
+    20
+   ],
+   "used_by": [
+    "decoração do bioma"
+   ]
+  },
+  "tufo_c": {
+   "source_rect": [
+    1415,
+    507,
+    68,
+    51
+   ],
+   "half_size": [
+    35,
+    26
+   ],
+   "used_by": [
+    "decoração do bioma"
+   ]
+  },
+  "pedrinha_a": {
+   "source_rect": [
+    1450,
+    581,
+    55,
+    40
+   ],
+   "half_size": [
+    28,
+    21
+   ],
+   "used_by": [
+    "decoração do bioma"
+   ]
+  },
+  "pedrinha_b": {
+   "source_rect": [
+    1415,
+    605,
+    35,
+    26
+   ],
+   "half_size": [
+    18,
+    14
+   ],
+   "used_by": [
+    "decoração do bioma"
+   ]
+  },
+  "pedrinha_c": {
+   "source_rect": [
+    1446,
+    639,
+    46,
+    33
+   ],
+   "half_size": [
+    23,
+    17
+   ],
+   "used_by": [
+    "decoração do bioma"
+   ]
+  },
+  "rocha_rosa_florida": {
+   "source_rect": [
+    1510,
+    568,
+    146,
+    115
+   ],
+   "half_size": [
+    73,
+    58
+   ],
+   "used_by": [
+    "espécie rocha_rosa_florida"
+   ]
+  },
+  "curva_so_larga": {
+   "source_rect": [
+    25,
+    705,
+    219,
+    212
+   ],
+   "half_size": [
+    110,
+    107
+   ],
+   "used_by": []
+  },
+  "curva_se_larga": {
+   "source_rect": [
+    275,
+    704,
+    214,
+    213
+   ],
+   "half_size": [
+    108,
+    107
+   ],
+   "used_by": []
+  },
+  "t_baixo_a": {
+   "source_rect": [
+    526,
+    703,
+    249,
+    211
+   ],
+   "half_size": [
+    125,
+    106
+   ],
+   "used_by": []
+  },
+  "t_baixo_b": {
+   "source_rect": [
+    808,
+    703,
+    206,
+    213
+   ],
+   "half_size": [
+    103,
+    107
+   ],
+   "used_by": []
+  },
+  "tufos_cantos": {
+   "source_rect": [
+    1076,
+    707,
+    173,
+    193
+   ],
+   "half_size": [
+    87,
+    97
+   ],
+   "used_by": [
+    "pink_dirt_path (tile cheio)"
+   ]
+  },
+  "canto_no_reto": {
+   "source_rect": [
+    1286,
+    708,
+    159,
+    190
+   ],
+   "half_size": [
+    80,
+    95
+   ],
+   "used_by": [
+    "pink_grass (borda máscara 11)"
+   ]
+  },
+  "moldura_a": {
+   "source_rect": [
+    1487,
+    713,
+    133,
+    96
+   ],
+   "half_size": [
+    67,
+    49
+   ],
+   "used_by": []
+  },
+  "moldura_b": {
+   "source_rect": [
+    1487,
+    835,
+    133,
+    90
+   ],
+   "half_size": [
+    67,
+    46
+   ],
+   "used_by": [
+    "pink_grass (borda máscara 13)"
+   ]
+  }
+ },
+ "terrain": {
+  "pink_grass": {
+   "file": "terrain/pink_grass.png",
+   "edges_row": 0,
+   "full_row": 1,
+   "full_tiles": [
+    {
+     "kind": "base",
+     "source": "grama_a",
+     "window": [
+      45,
+      35
+     ],
+     "seam_cost": 853
+    },
+    {
+     "kind": "miolo",
+     "source": "grama_a",
+     "window": [
+      35,
+      15
+     ]
+    },
+    {
+     "kind": "miolo",
+     "source": "grama_a",
+     "window": [
+      70,
+      50
+     ]
+    },
+    {
+     "kind": "miolo",
+     "source": "grama_b",
+     "window": [
+      48,
+      28
+     ]
+    },
+    {
+     "kind": "miolo",
+     "source": "grama_b",
+     "window": [
+      43,
+      6
+     ]
+    },
+    {
+     "kind": "flores",
+     "source": "grama_a",
+     "window": [
+      9,
+      15
+     ]
+    }
+   ],
+   "full_weights": {
+    "base": 10,
+    "miolo": 3,
+    "flores": 1
+   },
+   "edges": [
+    {
+     "mask": 3,
+     "source": "reta_h_b",
+     "window": [
+      48,
+      16
+     ],
+     "transposed": false
+    },
+    {
+     "mask": 12,
+     "source": "reta_h_b",
+     "window": [
+      13,
+      64
+     ],
+     "transposed": false
+    },
+    {
+     "mask": 5,
+     "source": "reta_v_b",
+     "window": [
+      51,
+      5
+     ],
+     "transposed": true
+    },
+    {
+     "mask": 10,
+     "source": "reta_v_a",
+     "window": [
+      12,
+      49
+     ],
+     "transposed": true
+    },
+    {
+     "mask": 1,
+     "source": "curva_se_tufo",
+     "window": [
+      2,
+      8
+     ],
+     "score": 0.0
+    },
+    {
+     "mask": 2,
+     "source": "cruz_a",
+     "window": [
+      73,
+      25
+     ],
+     "score": 0.0
+    },
+    {
+     "mask": 4,
+     "source": "curva_ne_tufo",
+     "window": [
+      1,
+      63
+     ],
+     "score": 0.0
+    },
+    {
+     "mask": 8,
+     "source": "cruz_a",
+     "window": [
+      75,
+      64
+     ],
+     "score": 0.0
+    },
+    {
+     "mask": 7,
+     "source": "curva_no_tufo",
+     "window": [
+      23,
+      19
+     ],
+     "score": 0.0
+    },
+    {
+     "mask": 11,
+     "source": "canto_no_reto",
+     "window": [
+      40,
+      7
+     ],
+     "score": 1.0
+    },
+    {
+     "mask": 13,
+     "source": "moldura_b",
+     "window": [
+      8,
+      7
+     ],
+     "score": 0.0
+    },
+    {
+     "mask": 14,
+     "source": "curva_larga",
+     "window": [
+      49,
+      66
+     ],
+     "score": 1.0
+    },
+    {
+     "mask": 6,
+     "composed_of": [
+      2,
+      4
+     ]
+    },
+    {
+     "mask": 9,
+     "composed_of": [
+      1,
+      8
+     ]
+    }
+   ]
+  },
+  "pink_dirt_path": {
+   "file": "terrain/pink_dirt_path.png",
+   "full_tiles": [
+    {
+     "kind": "base",
+     "source": "cruz_a",
+     "window": [
+      57,
+      55
+     ],
+     "seam_cost": 384
+    },
+    {
+     "kind": "miolo",
+     "source": "reta_h_a",
+     "window": [
+      55,
+      49
+     ]
+    },
+    {
+     "kind": "miolo",
+     "source": "cruz_b",
+     "window": [
+      49,
+      47
+     ]
+    },
+    {
+     "kind": "miolo",
+     "source": "tufos_cantos",
+     "window": [
+      29,
+      41
+     ]
+    },
+    {
+     "kind": "miolo",
+     "source": "reta_h_a",
+     "window": [
+      24,
+      53
+     ]
+    }
+   ]
+  }
+ },
+ "decor": {
+  "file": "decor/pink_decor.png",
+  "cell": 32,
+  "items": [
+   {
+    "piece": "tufo_a",
+    "cell": [
+     0,
+     0
+    ],
+    "cells": [
+     1,
+     1
+    ],
+    "weight": 3.0,
+    "pixel_rect": [
+     1,
+     4,
+     30,
+     26
+    ]
+   },
+   {
+    "piece": "tufo_b",
+    "cell": [
+     1,
+     0
+    ],
+    "cells": [
+     1,
+     1
+    ],
+    "weight": 3.0,
+    "pixel_rect": [
+     35,
+     12,
+     25,
+     18
+    ]
+   },
+   {
+    "piece": "flores_maco",
+    "cell": [
+     2,
+     0
+    ],
+    "cells": [
+     1,
+     1
+    ],
+    "weight": 2.0,
+    "pixel_rect": [
+     64,
+     10,
+     31,
+     20
+    ]
+   },
+   {
+    "piece": "pedrinha_a",
+    "cell": [
+     3,
+     0
+    ],
+    "cells": [
+     1,
+     1
+    ],
+    "weight": 1.0,
+    "pixel_rect": [
+     98,
+     9,
+     28,
+     21
+    ]
+   },
+   {
+    "piece": "pedrinha_b",
+    "cell": [
+     4,
+     0
+    ],
+    "cells": [
+     1,
+     1
+    ],
+    "weight": 1.5,
+    "pixel_rect": [
+     135,
+     16,
+     18,
+     14
+    ]
+   },
+   {
+    "piece": "pedrinha_c",
+    "cell": [
+     5,
+     0
+    ],
+    "cells": [
+     1,
+     1
+    ],
+    "weight": 1.5,
+    "pixel_rect": [
+     164,
+     13,
+     23,
+     17
+    ]
+   },
+   {
+    "piece": "tufo_c",
+    "cell": [
+     6,
+     0
+    ],
+    "cells": [
+     2,
+     1
+    ],
+    "weight": 2.0,
+    "pixel_rect": [
+     206,
+     4,
+     35,
+     26
+    ]
+   },
+   {
+    "piece": "flores_caule",
+    "cell": [
+     0,
+     1
+    ],
+    "cells": [
+     2,
+     2
+    ],
+    "weight": 1.0,
+    "pixel_rect": [
+     12,
+     61,
+     39,
+     33
+    ]
+   },
+   {
+    "piece": "arbusto_rosa",
+    "cell": [
+     2,
+     1
+    ],
+    "cells": [
+     2,
+     2
+    ],
+    "weight": 0.8,
+    "pixel_rect": [
+     71,
+     58,
+     50,
+     36
+    ]
+   }
+  ]
+ },
+ "objects": {
+  "arvore_rosa_grande": {
+   "file": "objects/arvore_rosa_grande.png",
+   "size": [
+    178,
+    193
+   ],
+   "origin": [
+    64,
+    185
+   ],
+   "exhausted": {
+    "atlas": "res://assets/world/user_trees/arvores_16_especies.png",
+    "region": [
+     1563,
+     402,
+     65,
+     37
+    ],
+    "margin": [
+     32,
+     149,
+     113,
+     156
+    ]
+   }
+  },
+  "arvore_rosa_pequena": {
+   "file": "objects/arvore_rosa_pequena.png",
+   "size": [
+    58,
+    57
+   ],
+   "origin": [
+    30,
+    52
+   ],
+   "exhausted": {
+    "atlas": "self",
+    "region": [
+     18,
+     40,
+     27,
+     17
+    ],
+    "margin": [
+     18,
+     40,
+     31,
+     40
+    ]
+   }
+  },
+  "rocha_rosa_dupla": {
+   "file": "objects/rocha_rosa_dupla.png",
+   "size": [
+    79,
+    52
+   ],
+   "origin": [
+    39,
+    49
+   ],
+   "exhausted": {
+    "atlas": "res://assets/world/user_biomes/pink_blossom/decor/pink_decor.png",
+    "region": [
+     164,
+     13,
+     23,
+     17
+    ],
+    "margin": [
+     28,
+     35,
+     56,
+     35
+    ]
+   }
+  },
+  "rocha_rosa_florida": {
+   "file": "objects/rocha_rosa_florida.png",
+   "size": [
+    73,
+    58
+   ],
+   "origin": [
+    36,
+    55
+   ],
+   "exhausted": {
+    "atlas": "res://assets/world/user_biomes/pink_blossom/decor/pink_decor.png",
+    "region": [
+     98,
+     9,
+     28,
+     21
+    ],
+    "margin": [
+     22,
+     37,
+     45,
+     37
+    ]
+   }
+  }
+ }
+}

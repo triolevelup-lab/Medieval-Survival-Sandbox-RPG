@@ -1,0 +1,24 @@
+[gd_resource type="Resource" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://assets/items/wooden_sword.png" id="2_icon"]
+[ext_resource type="SpriteFrames" path="res://assets/equipment/player01/player01_wooden_sword_frames.tres" id="3_frames"]
+
+[resource]
+script = ExtResource("1_item")
+item_id = "wooden_sword"
+display_name = "Espada de Madeira"
+description = "Espada de treino entalhada em madeira. Leve, mas bate pouco."
+icon = ExtResource("2_icon")
+item_type = 1
+stackable = false
+max_stack = 1
+equip_slot = 1
+stat_bonuses = {
+"attack_damage": 1
+}
+visual_layer = 2
+visual_frames = ExtResource("3_frames")
+visual_offset = Vector2(0, 0)
+visual_direction_offsets = {}
+visual_behind_directions = PackedStringArray()

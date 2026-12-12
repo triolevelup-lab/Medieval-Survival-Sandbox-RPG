@@ -1,0 +1,24 @@
+[gd_resource type="Resource" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://assets/items/construction_hammer.png" id="2_icon"]
+[ext_resource type="SpriteFrames" path="res://assets/tools/player01/player01_hammer_frames.tres" id="3_frames"]
+
+[resource]
+script = ExtResource("1_item")
+item_id = "construction_hammer"
+display_name = "Martelo de Construção"
+description = "Martelo utilizado para montar, ajustar e concluir estruturas."
+icon = ExtResource("2_icon")
+item_type = 3
+stackable = false
+max_stack = 1
+equip_slot = 3
+stat_bonuses = {}
+tool_type = 3
+tool_power = 1
+visual_layer = 3
+visual_frames = ExtResource("3_frames")
+visual_offset = Vector2(0, 0)
+visual_direction_offsets = {}
+visual_behind_directions = PackedStringArray()

@@ -1,0 +1,81 @@
+[gd_resource type="Resource" load_steps=11 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/world/user_trees/arvores_24_especies.png" id="1_ro11a"]
+[ext_resource type="Resource" path="res://data/world/loot/wood_3.tres" id="2_mk78n"]
+[ext_resource type="Script" path="res://scripts/data/resource_node_data.gd" id="3_53gi6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s8tbm"]
+atlas = ExtResource("1_ro11a")
+region = Rect2(255, 293, 119, 68)
+margin = Rect2(39, 31, 39, 31)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_etwy2"]
+atlas = ExtResource("1_ro11a")
+region = Rect2(539, 2, 99, 99)
+margin = Rect2(0, 0, 59, 0)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mixf2"]
+atlas = ExtResource("1_ro11a")
+region = Rect2(1270, 108, 76, 90)
+margin = Rect2(13, 9, 82, 9)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n026q"]
+atlas = ExtResource("1_ro11a")
+region = Rect2(1056, 206, 66, 81)
+margin = Rect2(20, 18, 92, 18)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mwona"]
+atlas = ExtResource("1_ro11a")
+region = Rect2(1270, 108, 76, 90)
+margin = Rect2(13, 9, 82, 9)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_omrpg"]
+atlas = ExtResource("1_ro11a")
+region = Rect2(1122, 374, 74, 33)
+margin = Rect2(15, 66, 84, 66)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hkrju"]
+atlas = ExtResource("1_ro11a")
+region = Rect2(539, 2, 99, 99)
+margin = Rect2(0, 0, 59, 0)
+filter_clip = true
+
+[resource]
+script = ExtResource("3_53gi6")
+resource_id = "oliveira"
+display_name = "Oliveira"
+max_hp = 3
+damaged_below_fraction = 0.67
+required_tool = 1
+min_tool_power = 1
+reward_table = ExtResource("2_mk78n")
+texture_healthy = SubResource("AtlasTexture_hkrju")
+texture_damaged = SubResource("AtlasTexture_mwona")
+texture_exhausted = SubResource("AtlasTexture_omrpg")
+sprite_offset = Vector2(-50, -97)
+exhaust_effect = 1
+chip_colors = PackedColorArray(0.14902, 0.113725, 0.0784314, 1, 0.356863, 0.25098, 0.172549, 1, 0.290196, 0.313726, 0.105882, 1, 0.27451, 0.317647, 0.101961, 1)
+hit_fx = "chop"
+exhausted_collision_size = Vector2(0, 0)
+select_rect = Rect2(-50, -97, 99, 99)
+footprint_rect = Rect2(-14, -7, 28, 8)
+category = 0
+size_class = 1
+material_label = "Oliveira"
+canopy_fade = true
+placeholder = false
+stage_textures = Array[Texture2D]([SubResource("AtlasTexture_etwy2"), SubResource("AtlasTexture_mixf2"), SubResource("AtlasTexture_n026q")])
+stage_footprints = Array[Rect2]([])
+stage_select_rects = Array[Rect2]([])
+falling_texture = SubResource("AtlasTexture_s8tbm")
+respawn_enabled = false
+respawn_seconds = 300.0
+allowed_biome_ids = PackedStringArray("dry", "rocky_highlands")
+allowed_terrain_ids = PackedStringArray("dry_dirt", "stone_ground", "grass")
+habitat_weight = 1

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/crafting_recipe.gd" id="1_recipe"]
+
+[resource]
+script = ExtResource("1_recipe")
+recipe_id = "workbench"
+display_name = "Bancada de Trabalho"
+station_type = 0
+grid_width = 2
+grid_height = 2
+pattern = PackedStringArray("PP", "PP")
+ingredients = {
+"P": "wood_plank"
+}
+output_item_id = "workbench"
+output_amount = 1
+allow_mirror = false
+shapeless = false
+shapeless_items = PackedStringArray()
+enabled = true
+category = "estruturas"

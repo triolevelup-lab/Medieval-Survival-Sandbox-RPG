@@ -1,0 +1,62 @@
+[gd_resource type="Resource" load_steps=8 format=3]
+
+[ext_resource type="Resource" path="res://data/world/loot/stone_2.tres" id="1_aqu0f"]
+[ext_resource type="Script" path="res://scripts/data/resource_node_data.gd" id="2_5n2o0"]
+[ext_resource type="Texture2D" path="res://assets/world/user_stone/rochas_cinzentas_a.png" id="3_cr73n"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yudd3"]
+atlas = ExtResource("3_cr73n")
+region = Rect2(1117, 189, 82, 96)
+margin = Rect2(0, 0, 1, 0)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d58oj"]
+atlas = ExtResource("3_cr73n")
+region = Rect2(90, 308, 61, 80)
+margin = Rect2(22, 16, 22, 16)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wfuky"]
+atlas = ExtResource("3_cr73n")
+region = Rect2(1290, 308, 69, 58)
+margin = Rect2(9, 38, 14, 38)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4vtp5"]
+atlas = ExtResource("3_cr73n")
+region = Rect2(232, 390, 45, 35)
+margin = Rect2(23, 61, 38, 61)
+filter_clip = true
+
+[resource]
+script = ExtResource("2_5n2o0")
+resource_id = "rocha_rachada_media"
+display_name = "Rocha Rachada (média)"
+max_hp = 4
+damaged_below_fraction = 0.67
+required_tool = 2
+min_tool_power = 1
+reward_table = ExtResource("1_aqu0f")
+texture_healthy = SubResource("AtlasTexture_yudd3")
+texture_damaged = SubResource("AtlasTexture_d58oj")
+texture_exhausted = SubResource("AtlasTexture_4vtp5")
+sprite_offset = Vector2(-38, -94)
+exhaust_effect = 2
+chip_colors = PackedColorArray(0.2, 0.184314, 0.203922, 1, 0.611765, 0.541176, 0.529412, 1, 0.2, 0.184314, 0.2, 1)
+hit_fx = "spark"
+exhausted_collision_size = Vector2(0, 0)
+select_rect = Rect2(-38, -94, 82, 97)
+footprint_rect = Rect2(-26, -25, 58, 27)
+category = 1
+size_class = 1
+material_label = "Pedra"
+canopy_fade = true
+placeholder = false
+stage_textures = Array[Texture2D]([SubResource("AtlasTexture_yudd3"), SubResource("AtlasTexture_d58oj"), SubResource("AtlasTexture_wfuky")])
+stage_footprints = Array[Rect2]([Rect2(-26, -25, 58, 27), Rect2(-8, -20, 44, 22), Rect2(-20, -14, 50, 16)])
+stage_select_rects = Array[Rect2]([Rect2(-38, -94, 82, 97), Rect2(-16, -78, 61, 81), Rect2(-29, -56, 69, 59)])
+respawn_enabled = false
+respawn_seconds = 300.0
+allowed_biome_ids = PackedStringArray("mountains")
+allowed_terrain_ids = PackedStringArray("stone_ground", "grass", "dark_grass", "dirt")
+habitat_weight = 1

@@ -1,0 +1,43 @@
+[gd_resource type="Resource" load_steps=23 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/data/biome_definition.gd" id="1_def"]
+[ext_resource type="Resource" path="res://data/world/species/user/laranjeira.tres" id="t1"]
+[ext_resource type="Resource" path="res://data/world/species/user/laranjeira_pequena.tres" id="t2"]
+[ext_resource type="Resource" path="res://data/world/species/tropical_tree.tres" id="t3"]
+[ext_resource type="Resource" path="res://data/world/species/user/coqueiro.tres" id="t4"]
+[ext_resource type="Resource" path="res://data/world/species/user/palmeira.tres" id="t5"]
+[ext_resource type="Resource" path="res://data/world/species/user/arvore_da_selva.tres" id="t6"]
+[ext_resource type="Resource" path="res://data/world/species/user/arvore_da_selva_pequena.tres" id="t7"]
+[ext_resource type="Resource" path="res://data/world/species/small_rock.tres" id="r1"]
+[ext_resource type="Resource" path="res://data/world/species/mossy_rock.tres" id="r2"]
+[ext_resource type="Resource" path="res://data/world/species/user/rocha_musgosa_clara_media.tres" id="r3"]
+[ext_resource type="Resource" path="res://data/world/species/user/rocha_musgosa_clara_pequena.tres" id="r4"]
+[ext_resource type="Resource" path="res://data/world/species/user/rocha_musgosa_redonda_media.tres" id="r5"]
+[ext_resource type="Resource" path="res://data/world/species/user/rocha_musgosa_redonda_pequena.tres" id="r6"]
+[ext_resource type="Resource" path="res://data/world/species/user/pedra_musgosa_alta_media.tres" id="r7"]
+[ext_resource type="Resource" path="res://data/world/species/user/pedra_musgosa_alta_pequena.tres" id="r8"]
+[ext_resource type="Resource" path="res://data/world/species/user/pedra_musgosa_media.tres" id="r9"]
+[ext_resource type="Resource" path="res://data/world/species/user/pedra_musgosa_pequena.tres" id="r10"]
+[ext_resource type="Resource" path="res://data/world/species/user/pedra_musgosa_redonda_media.tres" id="r11"]
+[ext_resource type="Resource" path="res://data/world/species/user/pedra_musgosa_redonda_pequena.tres" id="r12"]
+[ext_resource type="Resource" path="res://data/world/species/user/pedra_musgosa_baixa_media.tres" id="r13"]
+[ext_resource type="Resource" path="res://data/world/species/user/pedra_musgosa_baixa_pequena.tres" id="r14"]
+
+[resource]
+script = ExtResource("1_def")
+biome_id = "tropical_forest"
+display_name = "Floresta Tropical"
+map_color = Color(0.184314, 0.639216, 0.419608, 1)
+debug_color = Color(0.184314, 0.639216, 0.419608, 0.35)
+tree_species = Array[Resource]([ExtResource("t1"), ExtResource("t2"), ExtResource("t3"), ExtResource("t4"), ExtResource("t5"), ExtResource("t6"), ExtResource("t7")])
+tree_weights = PackedFloat32Array(0.6, 0.4, 4, 3, 2, 3, 2)
+tree_terrains = PackedStringArray("grass", "dark_grass", "sand")
+rock_species = Array[Resource]([ExtResource("r1"), ExtResource("r2"), ExtResource("r3"), ExtResource("r4"), ExtResource("r5"), ExtResource("r6"), ExtResource("r7"), ExtResource("r8"), ExtResource("r9"), ExtResource("r10"), ExtResource("r11"), ExtResource("r12"), ExtResource("r13"), ExtResource("r14")])
+rock_weights = PackedFloat32Array(1, 2, 0.5, 1, 0.5, 1, 0.3, 0.6, 0.5, 1, 0.3, 0.6, 0.5, 1)
+rock_terrains = PackedStringArray("grass", "dark_grass", "sand")
+tree_density = 0.4
+rock_density = 0.02
+decor_tiles = Array[Vector2i]([Vector2i(6, 0), Vector2i(7, 0), Vector2i(8, 0)])
+decor_weights = PackedFloat32Array(2, 2, 2)
+decor_density = 0.05
+decor_terrains = PackedStringArray("grass", "dark_grass")
