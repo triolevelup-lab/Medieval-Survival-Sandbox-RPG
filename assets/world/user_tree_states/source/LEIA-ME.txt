@@ -1,0 +1,6 @@
+Imagem ORIGINAL enviada pelo dono do projeto (0.10.1): 1000057182.png, "Árvore rosa — cinco estados".
+Guardada sem nenhuma alteração (como chegou: 2216 x 709, RGB, fundo branco; a tabela do pedido fala em 1536 x 491,
+mas o arquivo recebido tem 2216 x 709 — o envio reescalou a imagem).
+O Godot não importa esta pasta (arquivo .gdignore). O jogo usa as imagens geradas por
+tools/world_authoring/user_states_0101.py (fundo tirado por ligação com a borda, redução 1/3 por medoide), na pasta de cima.
+Não apague: é a fonte para gerar tudo de novo.

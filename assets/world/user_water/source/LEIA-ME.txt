@@ -1,0 +1,10 @@
+Imagens ORIGINAIS enviadas pelo dono do projeto (0.10.1), guardadas sem nenhuma alteração, como chegaram:
+  1000057184.png  água dourada, 4 quadros        2172 x 724 RGB, fundo preto
+  1000057185.png  água dourada (2ª variação)      2172 x 724 RGB, fundo preto
+  1000057186.png  bordas floridas (10 peças)      1774 x 887 RGB, fundo branco/xadrez claro
+  1000057187.png  água azul (2ª variação)         2172 x 724 RGB, fundo preto
+  1000057188.png  água azul, 4 quadros            2172 x 724 RGBA, fundo transparente com brilho
+(A tabela do pedido fala em 1536 x 512 e 1536 x 768 para as imagens RGB; os arquivos recebidos têm os tamanhos
+acima — o envio reescalou as imagens para ~1,57 megapixel.)
+O Godot não importa esta pasta (arquivo .gdignore). O jogo usa as imagens geradas por
+tools/world_authoring/user_water_0101.py, na pasta de cima. Não apague: é a fonte para gerar tudo de novo.
