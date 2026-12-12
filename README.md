@@ -1,3 +1,41 @@
+# Medieval MMORPG 2D — Protótipo 0.10.0
+**Expansão do mundo, Bosque das Cerejeiras, Rio Dourado e sprites definitivos.** O mundo da 0.9.0 continua igual,
+pixel a pixel, e ganhou 256 colunas a oeste: o mapa agora tem 1280 × 1024 tiles.
+
+Novidades:
+- **Terra nova a oeste**, ligada ao norte gelado pelo **Istmo do Oeste**.
+- **Bosque das Cerejeiras** (`pink_blossom_grove`), feito com a sua folha de grama e estrada rosa:
+  - estradas de terra rosa com cruzamentos;
+  - cerejeiras, glicínias, macieiras e as duas árvores rosa novas;
+  - pedras rosa mineráveis e flores.
+- **Rio Dourado:** nasce numa lagoa no bosque e corre até o mar, com 4 vaus. A arte da água dourada é **provisória**
+  (a água azul com outra paleta).
+- **Cada árvore e cada pedra só nasce no seu habitat:** acabou pinheiro nevado na grama e palmeira na floresta
+  temperada. A resistência segue o tamanho: pequena 2, média 3, grande 5 e gigante 8 golpes e madeiras.
+- **Avião definitivo**, montado com a sua folha de destroços: 68 partes, colisão que segue o desenho e o início livre.
+- **Entradas e saídas das cavernas** com a sua folha:
+  - raízes na floresta e rocha nas montanhas;
+  - escura do lado de fora, iluminada do lado de dentro.
+
+Detalhes:
+- `CHANGELOG_010.md`;
+- relatório com os 17 itens: `docs/010_RELATORIO.md`;
+- assets integrados, sem uso e pendentes: `docs/010_ASSETS_PENDENTES.md`;
+- medições: `docs/010_MEDICOES.md`;
+- capturas: `docs/010_capturas/`.
+
+**Executado na Godot 4.3** (testes automáticos, medições e capturas num computador Linux: 22 fases, 537 verificações,
+0 falhas). **Não testado no Android nem no editor:** o roteiro para o celular está no relatório, item 14.6.
+
+Para importar: importe o `project.godot` no Godot Android (4.3+), como nas versões anteriores. O nome interno é o
+mesmo (mesma pasta de save). Na primeira abertura a Godot importa as imagens novas, o que pode levar mais tempo.
+
+**O seu save da 0.9.0 continua valendo:** a versão do save continua 4, nada é migrado, e o que você já cortou,
+minerou e construiu continua no lugar. Isso foi testado com um save real gravado pela 0.9.0. O personagem não é
+tocado. **Voltar para a 0.9.0 depois de jogar a 0.10.0 não foi testado.**
+
+---
+
 # Medieval MMORPG 2D — Protótipo 0.9.0
 **Complete World Redesign.** O mapa de teste da 0.7.1 saiu do jogo. O mundo agora é um mapa novo de 1024 × 1024 tiles
 com:

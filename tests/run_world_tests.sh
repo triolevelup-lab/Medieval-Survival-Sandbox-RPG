@@ -51,6 +51,8 @@ run010 --phase=records_b
 run --phase=clean
 run010 --phase=persist010
 run010 --phase=persist010_b
+run --phase=clean
+run010 --phase=play010
 # save REAL da 0.9.0 (tests/fixtures/save_090) aberto pela 0.10.0
 run --phase=clean --fixture=090
 run --phase=restart

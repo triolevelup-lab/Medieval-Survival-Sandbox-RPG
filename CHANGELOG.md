@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.10.0 — Expansão do mundo, Bosque das Cerejeiras, Rio Dourado e sprites definitivos
+O mapa da 0.9.0 continua igual, pixel a pixel, com os mesmos IDs e coordenadas. Ele ganhou 256 colunas a oeste e
+passou a 1280 × 1024 tiles: uma terra nova ligada pelo Istmo do Oeste.
+
+Novidades:
+- Bosque das Cerejeiras (`pink_blossom_grove`), com grama e estradas rosa da folha enviada, árvores e pedras rosa
+  novas e decoração própria.
+- Rio Dourado: água funda que bloqueia e rasa que se atravessa, 4 vaus, arte provisória.
+- Habitat por espécie: 0 combinações inválidas em 61 012 posições.
+- Resistência por tamanho: árvores pequena, média, grande e gigante com 2, 3, 5 e 8 golpes e madeiras.
+- Avião definitivo: 68 partes da folha enviada, com colisão por parte.
+- Entradas e saídas das cavernas da folha enviada: raízes na floresta, rocha nas montanhas; escura fora, iluminada
+  dentro.
+
+O save continua na versão 4, sem migração: o registro salvo vale mais que a geração. Um save real da 0.9.0 foi
+testado.
+
+Executado na Godot 4.3 (22 fases, 537 verificações, 0 falhas); não testado no Android nem no editor. Ver
+`CHANGELOG_010.md` e `docs/010_RELATORIO.md`.
+
 ## 0.9.0 — Complete World Redesign
 O mapa de teste da 0.7.1 saiu do mundo jogável: camadas, recursos fixos, cercas, colisões, bioma, região e código.
 Mapa novo de 1024 × 1024 tiles, com geografia nova, 11 biomas, rio com afluentes, 6 lagos e as 3 cavernas com entradas

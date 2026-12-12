@@ -30,6 +30,8 @@ extends "res://tests/world_tests.gd"
 ##   persist010_b  I/J: reabre o jogo: tudo continua igual (toco, pedra, dano, construções, cômodo e telhado, itens)
 ##   compat090     J: depois de "clean --fixture=090" e "restart": o save REAL da 0.9.0 continua versão 4, sem
 ##                 migração, com as regiões no mesmo lugar, e gravado de novo pela 0.10.0 continua versão 4
+##   play010       J: livro de receitas pela interface (inventário 2x2 e bancada 3x3), combate com a espada contra um
+##                 slime do mapa (dano, morte, XP e loot uma vez só, volta do slime), slime ferindo o jogador, save
 ##   digest        só imprime o resumo do plano de objetos da área antiga e das cavernas (gera PLAN_090 e CAVES_090)
 
 const ObjectScatter = preload("res://scripts/world/object_scatter.gd")
@@ -76,6 +78,8 @@ func _run() -> void:
 			await _phase_persist010_b()
 		"compat090":
 			await _phase_compat090()
+		"play010":
+			await _phase_play010()
 		"map010":
 			await _phase_map010()
 		"digest":
@@ -2029,4 +2033,132 @@ func _phase_compat090() -> void:
 	check("J save 0.9.0: gravado de novo pela 0.10.0 continua versão 4 (sem v5), mesmo world_id", int(after.get("version", 0)) == 4
 			and str(after.get("world_id", "")) == "demo_world" and not after.has("migrations"))
 	check("J save 0.9.0: save_game.json do personagem com os mesmos campos da 0.9.0", k0 == k1, "%s | %s" % [str(k0), str(k1)])
+	await finish()
+
+
+# ---------------------------------------------------------------- J: livro de receitas, combate e slimes
+
+## J (pedido, item 14): o livro de receitas pela interface de verdade (inventário 2x2 e bancada 3x3), o combate com a
+## espada contra um slime do mapa (dano, morte, XP e loot uma vez só, slime voltando) e o slime ferindo o jogador.
+func _phase_play010() -> void:
+	await start_game()
+	var hud: CanvasLayer = main.get_node("HUD")
+	var book: Control = hud.get("recipe_book_window")
+	# ---- livro de receitas no inventário (2x2)
+	game.inventory.add_item("wood", 6)
+	hud.call("_toggle_inventory")
+	await frames(2)
+	check("J livro: inventário aberto pelo HUD", bool(hud.get("inventory_window").call("is_open")))
+	hud.call("open_recipe_book", "inventory")
+	await frames(2)
+	check("J livro: abre a partir do inventário (2x2) e trava o personagem", bool(book.call("is_open")) and bool(player.get("input_locked")))
+	var ids: Array = []
+	for e in (book.get("controller").call("get_entries") as Array):
+		ids.append(str(e["recipe_id"]))
+	check("J livro 2x2: mostra as tábuas (há madeira) e não mostra receita só da bancada (gravetos)",
+			ids.has("wood_planks") and not ids.has("sticks"), str(ids))
+	var wood0: int = game.inventory.get_count("wood")
+	var planks0: int = game.inventory.get_count("wood_plank")
+	var r: Dictionary = book.get("controller").call("craft", "wood_planks")
+	check("J livro 2x2: CRIAR fabrica as tábuas e gasta a madeira", bool(r.get("ok", false))
+			and game.inventory.get_count("wood_plank") > planks0 and game.inventory.get_count("wood") < wood0,
+			"madeira %d -> %d, tábuas %d -> %d" % [wood0, game.inventory.get_count("wood"), planks0, game.inventory.get_count("wood_plank")])
+	book.call("close")
+	await frames(2)
+	check("J livro: fechar o livro volta para o inventário", not bool(book.call("is_open")) and bool(hud.get("inventory_window").get("visible")))
+	hud.call("close_all_windows")
+	await frames(2)
+	# ---- bancada colocada perto do início e o livro da bancada (3x3)
+	game.inventory.add_item("workbench", 1)
+	var base: Vector2 = player.global_position
+	var bench: Node = null
+	for dy in range(-3, 4):
+		for dx in range(-3, 4):
+			player.global_position = base + Vector2(dx * 64, dy * 64)
+			await frames(1)
+			if bool((world.call("place_structure", "workbench", player.global_position + Vector2(64, 0)) as Dictionary)["ok"]):
+				for st in get_nodes_in_group("structures"):
+					if str(st.get("item_id")) == "workbench":
+						bench = st
+				break
+		if bench != null:
+			break
+	check("J bancada: colocada no mundo", bench != null)
+	if bench != null:
+		hud.call("open_crafting_table", bench)
+		await frames(2)
+		check("J bancada: janela 3x3 aberta e personagem travado", bool(hud.call("is_crafting_table_open")) and bool(player.get("input_locked")))
+		hud.call("open_recipe_book", "table")
+		await frames(2)
+		ids.clear()
+		for e in (book.get("controller").call("get_entries") as Array):
+			ids.append(str(e["recipe_id"]))
+		check("J livro 3x3: abre a partir da bancada e mostra os gravetos (há tábuas)", bool(book.call("is_open")) and ids.has("sticks"), str(ids))
+		var sticks0: int = game.inventory.get_count("stick")
+		r = book.get("controller").call("craft", "sticks")
+		check("J livro 3x3: CRIAR fabrica os gravetos", bool(r.get("ok", false)) and game.inventory.get_count("stick") == sticks0 + 4,
+				"%d -> %d" % [sticks0, game.inventory.get_count("stick")])
+		hud.call("close_all_windows")
+		await frames(2)
+		check("J bancada: fechar tudo destrava o personagem", not bool(player.get("input_locked")) and not bool(hud.call("any_window_open")))
+	# ---- combate e slimes
+	var slimes: Array = get_nodes_in_group("enemies")
+	check("J slimes: os 4 slimes do mapa existem", slimes.size() == 4, str(slimes.size()))
+	if slimes.is_empty():
+		await finish()
+		return
+	var slime: Node2D = slimes[0]
+	for s in slimes:
+		if (s as Node2D).global_position.distance_to(player.global_position) < slime.global_position.distance_to(player.global_position):
+			slime = s
+	await go_to(slime.global_position + Vector2(14, 0))
+	var hp0: int = int(player.get("health"))
+	var hurt: bool = await wait_until(func(): return int(player.get("health")) < hp0, 12.0)
+	check("J slime: percebe o jogador, ataca e fere (vida do jogador cai)", hurt, "%d -> %d" % [hp0, int(player.get("health"))])
+	check("J slime: a vida do jogador vai para o HUD (Game.current_health)", int(game.current_health) == int(player.get("health")),
+			"%d / %d" % [int(game.current_health), int(player.get("health"))])
+	var dmg_bare: Vector2i = player.call("get_damage_range")
+	var sword: int = inv_index("simple_sword")
+	check("J combate: espada equipada", sword >= 0 and bool(game.equip_item(sword)) and str(game.equipment.get_equipped_id("weapon")) == "simple_sword")
+	var dmg_sword: Vector2i = player.call("get_damage_range")
+	check("J combate: a espada aumenta o dano", dmg_sword.y > dmg_bare.y, "%s -> %s" % [str(dmg_bare), str(dmg_sword)])
+	var xp0: int = int(game.progression.xp) + int(game.progression.level) * 100000
+	var gel0: int = game.inventory.get_count("slime_gel")
+	var max_hp: int = int(slime.get("max_health"))
+	var first_hit: int = -1
+	var swings: int = 0
+	while not bool(slime.get("is_dead")) and swings < 40:
+		player.global_position = slime.global_position + Vector2(18, 0)
+		player.call("set_target", slime)
+		player.call("try_attack", true)
+		swings += 1
+		await seconds(float(player.get("attack_cooldown")) + 0.05)
+		if first_hit < 0 and int(slime.get("health")) < max_hp:
+			first_hit = max_hp - int(slime.get("health"))
+	check("J combate: o golpe tira vida do slime (dentro do dano da espada)", first_hit >= dmg_sword.x and first_hit <= dmg_sword.y,
+			"%d (espada %s)" % [first_hit, str(dmg_sword)])
+	check("J combate: slime morto pela espada", bool(slime.get("is_dead")), "%d golpes, vida %d de %d" % [swings, int(slime.get("health")), max_hp])
+	await frames(5)
+	var xp1: int = int(game.progression.xp) + int(game.progression.level) * 100000
+	var gel1: int = game.inventory.get_count("slime_gel")
+	check("J slime: XP entregue", xp1 > xp0, "nível %d, xp %d" % [int(game.progression.level), int(game.progression.xp)])
+	check("J slime: gel de slime entregue (loot 100%)", gel1 == gel0 + 1, "%d -> %d" % [gel0, gel1])
+	player.call("try_attack", true)
+	await seconds(1.0)
+	check("J slime: sem recompensa repetida depois de morto",
+			int(game.progression.xp) + int(game.progression.level) * 100000 == xp1 and game.inventory.get_count("slime_gel") == gel1)
+	player.global_position = slime.get("home_position") + Vector2(400, 0)
+	var back: bool = await wait_until(func(): return not bool(slime.get("is_dead")), 15.0)
+	check("J slime: volta depois de um tempo, com a vida cheia", back and int(slime.get("health")) == max_hp,
+			"%d de %d" % [int(slime.get("health")), max_hp])
+	# ---- o que aconteceu vai para o save do personagem
+	game.save_now()
+	await frames(2)
+	var sg: Dictionary = read_json(SANDBOX + "save_game.json")
+	var saved: Dictionary = saved_inventory_counts(sg)
+	check("J save: XP, nível, gel, gravetos e espada equipada gravados no personagem",
+			int(sg.get("xp", -1)) == int(game.progression.xp) and int(sg.get("level", -1)) == int(game.progression.level)
+			and int(saved.get("slime_gel", 0)) == gel1 and int(saved.get("stick", 0)) == game.inventory.get_count("stick")
+			and str((sg.get("equipment", {}) as Dictionary).get("weapon", "")) == "simple_sword",
+			"xp %s nível %s" % [str(sg.get("xp")), str(sg.get("level"))])
 	await finish()
