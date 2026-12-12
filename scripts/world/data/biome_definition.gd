@@ -37,6 +37,20 @@ extends Resource
 @export var decor_weights: PackedFloat32Array = PackedFloat32Array()
 @export_range(0.0, 1.0, 0.01) var decor_density: float = 0.04
 @export var decor_terrains: PackedStringArray = PackedStringArray(["grass"])
+## 0.10.0: imagem própria da decoração deste bioma (vazio = tileset original). As coordenadas de decor_tiles passam a
+## ser nesta imagem.
+@export var decor_texture: Texture2D
+## 0.10.0: tamanho, em células de 32 px, de cada tile de decor_tiles (mesma ordem; faltando = 1x1). Desenho maior que
+## um tile usa um tile de várias células (sem reduzir o desenho), apoiado na base da célula onde nasce e centrado nela.
+@export var decor_tile_sizes: Array[Vector2i] = []
+
+
+## 0.10.0: tamanho (células) do tile de decoração `atlas` deste bioma.
+func decor_size(atlas: Vector2i) -> Vector2i:
+	var i: int = decor_tiles.find(atlas)
+	if i >= 0 and i < decor_tile_sizes.size():
+		return decor_tile_sizes[i]
+	return Vector2i.ONE
 
 
 ## 0.10.0: espécies da lista que podem nascer neste bioma e terreno, com o peso do bioma vezes o habitat_weight.

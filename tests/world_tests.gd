@@ -7,8 +7,9 @@ extends SceneTree
 ## Fases:
 ##   clean        apaga user://test_sandbox/ (com --fixture=071 ou --fixture=080 copia o save REAL daquela versão,
 ##                de tests/fixtures/save_<versão>, gerado pelo código daquela versão)
-##   fresh        jogo novo: A (nada do mapa antigo), B (mundo 1024 x 1024), C (local do acidente e avião),
-##                D (as suas árvores e pedras), E (cortar, minerar, descarregar, cavernas); termina DENTRO de uma caverna
+##   fresh        jogo novo: A (nada do mapa antigo), B (mundo 1024 x 1024 da 0.9.0; 1280 x 1024 com a expansão da
+##                0.10.0), C (local do acidente e avião), D (as suas árvores e pedras), E (cortar, minerar,
+##                descarregar, cavernas); termina DENTRO de uma caverna
 ##   restart      reabre o jogo e confere tudo o que a fase fresh deixou (E: persistência depois de fechar o jogo)
 ##   migrate071   F: abre o save da 0.7.1 e confere a migração para o mundo novo
 ##   migrate071b  F: reabre: a migração não se repete, nada duplicado, nada perdido
@@ -478,7 +479,10 @@ func terrain_root_has(n: Node) -> bool:
 func _test_b_world() -> void:
 	var s: RefCounted = src()
 	var b: Rect2i = s.get("bounds_tiles")
-	check("B: superfície com 1024 x 1024 tiles", b.size == Vector2i(1024, 1024), str(b))
+	# 0.10.0: a superfície da 0.9.0 (1024 x 1024 tiles, de (0, 128)) continua inteira; a expansão pedida acrescentou
+	# 256 colunas a oeste (x -256 a -1), então o mapa agora tem 1280 x 1024
+	check("B: superfície da 0.9.0 (1024 x 1024 tiles) inteira no mapa, mais a expansão a oeste da 0.10.0",
+			b.encloses(Rect2i(0, 128, 1024, 1024)) and b.size == Vector2i(1280, 1024), str(b))
 	check("B: cavernas no mesmo lugar (as regiões salvas delas continuam valendo)",
 			(world.call("get_map_source", "cave_small") as RefCounted).get("bounds_tiles").position == Vector2i(800, 0)
 			and (world.call("get_map_source", "cave_medium") as RefCounted).get("bounds_tiles").position == Vector2i(896, 0)

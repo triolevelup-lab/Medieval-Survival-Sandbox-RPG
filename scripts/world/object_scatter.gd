@@ -50,7 +50,7 @@ static func make_tables(src: MapSource) -> Dictionary:
 		rock_cands.append(_candidates(src, bio, bio.rock_species, bio.rock_weights, bio.rock_terrains))
 	var path_like := PackedByteArray()
 	for t in src.terrains:
-		path_like.append(1 if int(t.get("mode")) == 1 else 0)
+		path_like.append(1 if t.call("is_path_like") else 0)
 	# zonas sem objetos: em volta dos marcadores (0.9.0: o mapa de teste da 0.7.1 não existe mais)
 	var clear: Array = []
 	for m in src.markers():
@@ -93,7 +93,7 @@ static func _cleared(tile: Vector2i, clear: Array) -> bool:
 	return false
 
 
-## Lista de objetos do chunk: [{"id", "kind", "species", "tile", "pos"}...] e decoração [{"tile", "atlas"}...].
+## Lista de objetos do chunk: [{"id", "kind", "species", "tile", "pos"}...] e decoração [{"tile", "atlas", "biome"}...].
 ## `block` = terrenos a partir de (origin - PAD), lado n + 2*PAD (o mesmo bloco da pintura).
 static func plan(src: MapSource, origin: Vector2i, n: int, block: PackedByteArray, tables: Dictionary) -> Dictionary:
 	var objects: Array = []
@@ -188,7 +188,10 @@ static func plan(src: MapSource, origin: Vector2i, n: int, block: PackedByteArra
 			if (decor_ok[bi2] as PackedByteArray)[t2] != 1:
 				continue
 			var pick: Variant = BiomeDefinition.pick_weighted(bio2.decor_tiles, bio2.decor_weights, TerrainPainter.hash01(seed_value, tile2.x, tile2.y, 22))
-			decor.append({"tile": tile2, "atlas": pick})
+			# 0.10.0: decoração de várias células passa da borda do tile: longe de estradas (como árvores e rochas)
+			if bio2.decor_size(pick) != Vector2i.ONE and _near_path(block, bw, i + PAD, j + PAD, path_like):
+				continue
+			decor.append({"tile": tile2, "atlas": pick, "biome": bi2})
 	return {"objects": objects, "decor": decor}
 
 

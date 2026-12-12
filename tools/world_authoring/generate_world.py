@@ -15,7 +15,8 @@ Coordenadas: 1 pixel das imagens = 1 tile. Na superfície, tile global = pixel +
 y < 128 do espaço do jogo fica para as cavernas (x 800-1088, y 0-72), que já estavam lá.
 
 Depois de gerar, as imagens podem ser editadas à mão (use exatamente as cores da paleta). ATENÇÃO: rodar este
-script de novo SOBRESCREVE as imagens e os .tres dos mapas.
+script de novo SOBRESCREVE as imagens e os .tres dos mapas. 0.10.0: a superfície foi expandida para o oeste por
+expand_world_010.py; este script se recusa a escrever por cima (veja --force-090).
 
 Uso:  python3 tools/world_authoring/generate_world.py [--preview caminho.png] [--only-preview]
 """
@@ -688,7 +689,15 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--preview", default="/tmp/world_preview.png")
     ap.add_argument("--only-preview", action="store_true")
+    ap.add_argument("--force-090", action="store_true", help="sobrescreve mesmo com o mapa expandido (0.10.0)")
     args = ap.parse_args()
+    if not args.only_preview:
+        # 0.10.0: a superfície foi EXPANDIDA para o oeste (tools/world_authoring/expand_world_010.py). Gerar de novo
+        # aqui apagaria a expansão (as imagens voltariam a 1024 x 1024 e origin_pixel a (0, 0)).
+        cur = Image.open(os.path.join(MAPS_DIR, "overworld", "terrain.png"))
+        if cur.width != SIZE and not args.force_090:
+            raise SystemExit("o mapa foi expandido na 0.10.0 (%dx%d): este gerador escreveria o mapa da 0.9.0 por cima. "
+                             "Use --only-preview, ou --force-090 e depois rode expand_world_010.py." % cur.size)
     ter, biome, dens = build_overworld()
     caves = []
     for cave in CAVES:

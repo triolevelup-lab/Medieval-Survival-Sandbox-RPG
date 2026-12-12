@@ -1,0 +1,93 @@
+{
+ "version": "0.10.0",
+ "added_columns_west": 256,
+ "image_size": [
+  1280,
+  1024
+ ],
+ "origin_pixel": [
+  256,
+  0
+ ],
+ "old_area_pixel_rect": [
+  256,
+  0,
+  1024,
+  1024
+ ],
+ "old_area_sha256": {
+  "terrain": "c2f5b47761824f3334a8b59b80ef32e26d2ac3c6967710708f9da851bb58608a",
+  "biome": "f826575fb93c5deb153ed904ff6eaafd60c388edf27db4103e3406039f27c5b3",
+  "density": "4ee4f8e3e6c8339d029a34f67853dba22cd763f56a8fa3995dfb79620df81a2e"
+ },
+ "old_area_changed_tiles": [],
+ "new_strip_local_rect": [
+  -256,
+  0,
+  256,
+  1024
+ ],
+ "grove_bbox_local": [
+  -238,
+  293,
+  227,
+  450
+ ],
+ "grove_tiles": 80471,
+ "new_land_tiles": 126233,
+ "terrain_tiles_new_strip": {
+  "deep_water": 131542,
+  "shallow_water": 4369,
+  "sand": 4192,
+  "stone_ground": 849,
+  "grass": 9508,
+  "dark_grass": 18386,
+  "snow": 12912,
+  "pink_grass": 73336,
+  "pink_dirt_path": 3331,
+  "golden_deep_water": 1657,
+  "golden_shallow_water": 2062
+ },
+ "biome_tiles_new_land": {
+  "temperate_forest": 10258,
+  "tropical_forest": 5953,
+  "pine_forest": 25061,
+  "cold": 4490,
+  "pink_blossom_grove": 80471
+ },
+ "fords_local": [
+  [
+   -165,
+   362,
+   "ramal_da_nascente"
+  ],
+  [
+   -143,
+   469,
+   "estrada_leste_oeste"
+  ],
+  [
+   -152,
+   618,
+   "ramal_da_clareira"
+  ],
+  [
+   -166,
+   716,
+   "ramal_do_sul"
+  ]
+ ],
+ "markers_added": [
+  "nascente_dourada",
+  "bosque_das_cerejeiras",
+  "istmo_do_oeste",
+  "vau_dourado_da_nascente",
+  "vau_dourado_do_meio",
+  "vau_dourado_da_clareira",
+  "vau_dourado_do_sul"
+ ],
+ "regions_added": [
+  "bosque_das_cerejeiras",
+  "terras_do_oeste"
+ ]
+}

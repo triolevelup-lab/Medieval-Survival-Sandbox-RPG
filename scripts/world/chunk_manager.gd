@@ -363,7 +363,7 @@ func _build_plan(chunk: Vector2i, rec: Dictionary) -> void:
 	var plan: Dictionary = ObjectScatter.plan(src, origin, n, block, _scatter_tables)
 	for d in plan["decor"]:
 		var dd: Dictionary = d
-		decor.set_cell(Vector2i(dd["tile"]) - origin, tiles.decor_source, dd["atlas"])
+		decor.set_cell(Vector2i(dd["tile"]) - origin, tiles.decor_source_for(src.biome_def(int(dd["biome"]))), dd["atlas"])
 	var objects: Array = plan["objects"]
 	_drop_under_buildings(chunk, objects)
 	merge_saved_records(chunk, objects)

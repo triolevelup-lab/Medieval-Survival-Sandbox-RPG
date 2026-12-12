@@ -183,10 +183,12 @@ func link_at(world_pos: Vector2) -> Node:
 func _setup_world_maps() -> void:
 	var decor_tiles: Dictionary = {}
 	for b in config.biomes:
+		if b.get("decor_texture") != null:
+			continue   # 0.10.0: bioma com imagem própria de decoração (o TerrainTileset monta a fonte dele)
 		for t in b.get("decor_tiles"):
 			decor_tiles[t] = true
 	terrain_tiles = TerrainTileset.new()
-	terrain_tiles.build(config.terrains, DECOR_TEXTURE, decor_tiles.keys())
+	terrain_tiles.build(config.terrains, DECOR_TEXTURE, decor_tiles.keys(), config.biomes)
 	for p in terrain_tiles.problems:
 		push_warning("Terrenos 0.8.0: " + str(p))
 	for m in config.maps:

@@ -182,9 +182,16 @@ BIOME_TERRAINS = {
 }
 # biomas cujas listas não são reescritas
 KEEP_BIOMES = [CV]
-# espécies novas da 0.10.0 entram aqui (ver etapa 3: Bosque das Cerejeiras)
-EXTRA_TREES = {}
-EXTRA_ROCKS = {}
+# espécies novas da 0.10.0: desenhos da folha rosa do usuário (tools/world_authoring/user_pink_blossom.py)
+EXTRA_TREES = {
+    "arvore_rosa_grande":  (None, [PG], {PB: 0.6}),     # gigante
+    "arvore_rosa_pequena": (None, [PG], {PB: 2}),       # pequena
+}
+# pedras de um desenho só (sem variantes grande/média/pequena): id -> (arquivo ou None, terrenos, {bioma: peso})
+EXTRA_ROCKS = {
+    "rocha_rosa_dupla":  (None, [PG], {PB: 1}),
+    "rocha_rosa_florida": (None, [PG], {PB: 1}),
+}
 
 
 def tree_rows():
@@ -199,7 +206,9 @@ def rock_rows():
     out = []
     for sid, (path, terr, biomes) in OLD_ROCKS.items():
         out.append((sid, path, list(terr), dict(biomes)))
-    for sid, (fam, biomes) in list(ROCKS.items()) + list(EXTRA_ROCKS.items()):
+    for sid, (path, terr, biomes) in EXTRA_ROCKS.items():
+        out.append((sid, path or USER_DIR + sid + ".tres", list(terr), dict(biomes)))
+    for sid, (fam, biomes) in ROCKS.items():
         terr, big_ok = FAMILIES[fam]
         for vname, vw in VARIANTS:
             vb = {}
@@ -222,7 +231,7 @@ def rock_biomes(sid):
     """{bioma: peso} de um tipo de pedra (peso da variante pequena; média x0,5, grande x0,25 onde permitido)."""
     if sid in ROCKS:
         return dict(ROCKS[sid][1])
-    return dict(EXTRA_ROCKS[sid][1])
+    return dict(EXTRA_ROCKS[sid][2])
 
 
 # ------------------------------------------------------------------ escrita dos .tres
@@ -398,7 +407,10 @@ def main():
     for sid, path, terr, biomes in trows + rrows:
         if not os.path.exists(os.path.join(ROOT, path)):
             raise SystemExit("espécie sem arquivo: %s (%s)" % (sid, path))
-        ok &= write_species(path, biomes, terr, 1.0, args.check)
+        # sem bioma nenhum (ex.: variante _grande de uma família sem bioma rochoso na lista): lista vazia quer dizer
+        # "sem restrição", então o peso 0 é que diz que ela não nasce em lugar nenhum (um registro salvo dela ainda
+        # volta pelo species_catalog)
+        ok &= write_species(path, biomes, terr, 1.0 if biomes else 0.0, args.check)
     # a caverna não muda (as rochas dela, na mesma ordem e com os mesmos pesos, são o progresso salvo lá dentro):
     # só as espécies dela recebem o habitat "cave" / "cave_floor"
     biome_ids = sorted(f[:-5] for f in os.listdir(BIOME_DIR) if f.endswith(".tres") and f[:-5] not in KEEP_BIOMES)

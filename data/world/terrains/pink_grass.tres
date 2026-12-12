@@ -1,0 +1,26 @@
+[gd_resource type="Resource" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/data/terrain_definition.gd" id="1_def"]
+[ext_resource type="Texture2D" path="res://assets/world/user_biomes/pink_blossom/terrain/pink_grass.png" id="tex_1"]
+
+[resource]
+script = ExtResource("1_def")
+terrain_id = "pink_grass"
+display_name = "Grama rosa"
+map_color = Color(0.937255, 0.443137, 0.709804, 1)
+priority = 13
+mode = 0
+base_terrain_id = ""
+full_texture = ExtResource("tex_1")
+full_tiles = Array[Vector2i]([Vector2i(0, 1), Vector2i(0, 1), Vector2i(0, 1), Vector2i(0, 1), Vector2i(0, 1), Vector2i(0, 1), Vector2i(0, 1), Vector2i(0, 1), Vector2i(0, 1), Vector2i(0, 1), Vector2i(1, 1), Vector2i(1, 1), Vector2i(1, 1), Vector2i(2, 1), Vector2i(2, 1), Vector2i(2, 1), Vector2i(3, 1), Vector2i(3, 1), Vector2i(3, 1), Vector2i(4, 1), Vector2i(4, 1), Vector2i(4, 1), Vector2i(5, 1)])
+edge_texture = ExtResource("tex_1")
+edge_origin = Vector2i(0, 0)
+animation_frames = 1
+frame_offset = Vector2i(0, 2)
+animation_fps = 3.0
+blocks_movement = false
+water_depth = 0
+allows_building = true
+is_road = false
+full_placeholder = false
+edge_placeholder = false

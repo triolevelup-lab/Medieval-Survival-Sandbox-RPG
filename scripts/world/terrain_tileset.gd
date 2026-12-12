@@ -12,6 +12,8 @@ const TILE := Vector2i(32, 32)
 var tileset: TileSet
 ## Fonte do atlas do tileset original (decoração: flores, tufos, pedrinhas).
 var decor_source: int = -1
+## 0.10.0: fonte da decoração dos biomas que têm imagem própria (biome_id -> id da fonte).
+var decor_source_by_biome: Dictionary = {}
 
 var _source_by_texture: Dictionary = {}   # caminho/ID da textura -> id da fonte
 ## Por índice de terreno:
@@ -22,7 +24,7 @@ var edge_origin: Array = []   # Array[Vector2i]
 var problems: Array = []
 
 
-func build(terrains: Array, decor_texture: Texture2D, decor_tiles: Array) -> TileSet:
+func build(terrains: Array, decor_texture: Texture2D, decor_tiles: Array, biomes: Array = []) -> TileSet:
 	tileset = TileSet.new()
 	tileset.tile_size = TILE
 	for i in terrains.size():
@@ -51,7 +53,43 @@ func build(terrains: Array, decor_texture: Texture2D, decor_tiles: Array) -> Til
 		decor_source = _source_for(decor_texture)
 		for c in decor_tiles:
 			_ensure_tile(decor_source, c, null)
+	# 0.10.0: decoração com imagem própria do bioma; tiles de várias células para desenhos maiores que 32 px
+	for b in biomes:
+		var tex: Texture2D = b.get("decor_texture")
+		if tex == null:
+			continue
+		var sid: int = _source_for(tex)
+		decor_source_by_biome[str(b.get("biome_id"))] = sid
+		var list: Array = b.get("decor_tiles")
+		for c in list:
+			_ensure_sized_tile(sid, c, b.call("decor_size", c))
 	return tileset
+
+
+## 0.10.0: fonte de decoração de um bioma (a imagem dele ou, sem imagem própria, o tileset original).
+func decor_source_for(biome: Resource) -> int:
+	if biome == null:
+		return decor_source
+	return int(decor_source_by_biome.get(str(biome.get("biome_id")), decor_source))
+
+
+## 0.10.0: tile de `size` células. O Godot desenha um tile grande centrado na célula; texture_origin sobe o desenho
+## para a base dele coincidir com a base da célula (o desenho fica "em pé" na célula onde nasceu).
+func _ensure_sized_tile(source_id: int, coords: Vector2i, size: Vector2i) -> bool:
+	var src := tileset.get_source(source_id) as TileSetAtlasSource
+	var grid: Vector2i = src.get_atlas_grid_size()
+	if coords.x < 0 or coords.y < 0 or coords.x + size.x > grid.x or coords.y + size.y > grid.y:
+		problems.append("tile %s (%s) fora da imagem %s" % [coords, size, src.texture.resource_path])
+		return false
+	if src.has_tile(coords):
+		return true
+	if not src.has_room_for_tile(coords, size, 1, Vector2i.ZERO, 1):
+		problems.append("tile %s (%s) ocupado em %s" % [coords, size, src.texture.resource_path])
+		return false
+	src.create_tile(coords, size)
+	if size.y > 1:
+		src.get_tile_data(coords, 0).texture_origin = Vector2i(0, (size.y - 1) * TILE.y / 2)
+	return true
 
 
 func _source_for(tex: Texture2D) -> int:

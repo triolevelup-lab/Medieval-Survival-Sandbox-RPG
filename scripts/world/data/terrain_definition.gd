@@ -46,12 +46,20 @@ enum Mode { CORNER16, EDGE4 }
 @export_range(0, 2, 1) var water_depth: int = 0
 ## Pode construir em cima.
 @export var allows_building: bool = true
+## 0.10.0: estrada desenhada como terreno da grade dupla (ex.: pink_dirt_path). Como os caminhos EDGE4, nada nasce
+## em cima nem a 1 tile dela (árvores e rochas).
+@export var is_road: bool = false
 
 @export_group("Situação da arte")
 ## Tiles cheios provisórios (gerados a partir da arte existente).
 @export var full_placeholder: bool = false
 ## Bordas provisórias.
 @export var edge_placeholder: bool = true
+
+
+## Nada nasce em cima nem a 1 tile: caminhos EDGE4 (sempre) e terrenos marcados como estrada.
+func is_path_like() -> bool:
+	return mode == Mode.EDGE4 or is_road
 
 
 func is_water() -> bool:

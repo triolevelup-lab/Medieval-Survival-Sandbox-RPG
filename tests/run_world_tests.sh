@@ -37,6 +37,7 @@ run010() {
 	total=$((total + code))
 }
 run --phase=clean
+run010 --phase=map010
 run010 --phase=habitat
 run010 --phase=durability
 run010 --phase=durability_b

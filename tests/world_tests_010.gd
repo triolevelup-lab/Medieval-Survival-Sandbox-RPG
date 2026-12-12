@@ -15,6 +15,11 @@ extends "res://tests/world_tests.gd"
 ##                 plano e mantém o dano; um toco salvo onde o plano não gera mais nada volta (e tira o objeto planejado
 ##                 do mesmo quadradinho); construção em cima de objeto planejado tira o objeto
 ##   records_b     I/J: reabre o jogo e confere o mesmo
+##   map010        A/B/C/D: o mapa da 0.9.0 continua igual (pixels, marcadores, regiões e plano de objetos da área
+##                 antiga), a expansão a oeste (tamanho, cores, emenda, caminho a pé), o Bosque das Cerejeiras (terreno,
+##                 estradas, espécies, decoração) e o rio dourado (regras das margens, foz, vaus); no jogo: chunks com
+##                 x negativo carregam, o chão é pintado e a água dourada funda tem colisão
+##   digest        só imprime o resumo do plano de objetos da área antiga (gera PLAN_090; ver docs/010_MEDICOES.md)
 
 const ObjectScatter = preload("res://scripts/world/object_scatter.gd")
 const EXPECT_010 := "user://test_sandbox/expect_010.json"
@@ -50,6 +55,10 @@ func _run() -> void:
 			await _phase_records()
 		"records_b":
 			await _phase_records_b()
+		"map010":
+			await _phase_map010()
+		"digest":
+			await _phase_digest()
 		_:
 			await super._run()
 
@@ -500,3 +509,733 @@ func _phase_records_b() -> void:
 	var master: Dictionary = read_json(SANDBOX + "world_save.json")
 	check("J reabrir: save do mundo continua na versão 4 (sem migração nova)", int(master.get("version", 0)) == 4 and not master.has("migrations"))
 	await finish()
+
+
+# ---------------------------------------------------------------- A-D: mapa antigo, expansão, bosque, rio dourado
+
+## Área da 0.9.0 em tiles GLOBAIS e em pixels das imagens novas (1280x1024: a faixa nova ocupa os pixels 0-255).
+const OLD_AREA := Rect2i(0, 128, 1024, 1024)
+const OLD_PIXELS := Rect2i(256, 0, 1024, 1024)
+const NEW_BOUNDS := Rect2i(-256, 128, 1280, 1024)
+## sha256 dos pixels das imagens da 0.9.0 (terreno e bioma em RGB8, densidade em L8), as mesmas guardadas em
+## data/world/maps/overworld/expansion_010.json pela ferramenta da expansão.
+const SHA_090 := {
+	"terrain": "c2f5b47761824f3334a8b59b80ef32e26d2ac3c6967710708f9da851bb58608a",
+	"biome": "f826575fb93c5deb153ed904ff6eaafd60c388edf27db4103e3406039f27c5b3",
+	"density": "4ee4f8e3e6c8339d029a34f67853dba22cd763f56a8fa3995dfb79620df81a2e",
+}
+## Plano de objetos e decoração da área antiga (todos os 4096 chunks), calculado com o mapa da 0.9.0 (as imagens e o
+## overworld.tres de antes da expansão) e o código atual: a fase "digest" imprime o mesmo resumo (ver docs/010_MEDICOES.md).
+const PLAN_090 := "8c6520944cb9e5d35966ecbb56d975a1c7052b721cdce5579f7ee82b807e8dc2"
+const PLAN_090_COUNTS := Vector3i(53302, 27878, 0)
+## As imagens da água azul (não podem mudar: o dourado é arquivo novo).
+const BLUE_WATER_SHA := {
+	"res://assets/world/placeholder/terrain/deep_water.png": "24e20a1029d4c7554c8741c8b78a722d43a7a0607ec44c721493dfc68376c0e8",
+	"res://assets/world/placeholder/terrain/shallow_water.png": "cc9d14d289b2bfcad8e6e7151c15ec3b02a8125160edb4600883057615cc6f2d",
+}
+const PINK_SPECIES := ["arvore_rosa_grande", "arvore_rosa_pequena", "rocha_rosa_dupla", "rocha_rosa_florida"]
+const GOLDEN_FORDS := ["vau_dourado_da_nascente", "vau_dourado_do_meio", "vau_dourado_da_clareira", "vau_dourado_do_sul"]
+const DIRS4 := [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]
+## 0.9.0 (data/world/maps/overworld.tres antes da expansão): marcador -> [tipo, tile local]
+const MARKERS_090 := {
+	"spawn": [3, Vector2i(247, 473)],
+	"crashed_plane": [5, Vector2i(239, 461)],
+	"cave_small_entrance": [1, Vector2i(322, 409)],
+	"cave_medium_entrance": [1, Vector2i(842, 402)],
+	"cave_large_entrance": [1, Vector2i(412, 168)],
+	"local_do_acidente": [0, Vector2i(250, 468)],
+	"coracao_da_floresta": [0, Vector2i(425, 560)],
+	"clareira_antiga": [0, Vector2i(118, 560)],
+	"mirante_da_cordilheira": [0, Vector2i(868, 590)],
+	"pico_gelado": [0, Vector2i(480, 52)],
+	"planalto_rochoso": [0, Vector2i(712, 372)],
+	"bosque_colorido": [0, Vector2i(625, 715)],
+	"praia_do_sul": [0, Vector2i(300, 978)],
+	"desfiladeiro_seco": [0, Vector2i(905, 885)],
+	"lago_do_norte": [0, Vector2i(600, 235)],
+	"lago_azul": [0, Vector2i(318, 300)],
+	"lago_da_clareira": [0, Vector2i(330, 545)],
+	"lago_grande": [0, Vector2i(655, 565)],
+	"lago_congelado": [0, Vector2i(205, 120)],
+	"oasis": [0, Vector2i(800, 865)],
+	"vau_norte": [0, Vector2i(575, 300)],
+	"vau_do_meio": [0, Vector2i(530, 465)],
+	"vau_do_sul": [0, Vector2i(492, 655)],
+	"vau_da_costa": [0, Vector2i(438, 822)],
+	"vau_do_bosque": [0, Vector2i(228, 390)],
+	"vau_oeste": [0, Vector2i(106, 452)],
+	"vau_da_cordilheira": [0, Vector2i(760, 489)],
+	"vau_do_lago": [0, Vector2i(585, 545)],
+	"slime_1": [4, Vector2i(292, 508)],
+	"slime_2": [4, Vector2i(196, 438)],
+	"slime_3": [4, Vector2i(300, 424)],
+	"slime_4": [4, Vector2i(186, 520)],
+}
+## 0.9.0: as 12 regiões com nome, na mesma ordem (a primeira da lista vence em region_at)
+const REGIONS_090 := [
+	["local_do_acidente", Rect2i(222, 446, 60, 46)],
+	["terras_geladas", Rect2i(0, 0, 1024, 150)],
+	["montanhas_do_norte", Rect2i(300, 140, 400, 90)],
+	["cordilheira_leste", Rect2i(820, 150, 204, 650)],
+	["pinheiral", Rect2i(0, 150, 820, 190)],
+	["planalto_rochoso", Rect2i(640, 330, 180, 110)],
+	["bosque_colorido", Rect2i(585, 680, 80, 70)],
+	["floresta_do_oeste", Rect2i(0, 340, 400, 360)],
+	["planicies_centrais", Rect2i(400, 340, 420, 340)],
+	["costa_tropical", Rect2i(0, 700, 380, 324)],
+	["terras_secas", Rect2i(560, 760, 464, 264)],
+	["vale_do_rio", Rect2i(380, 680, 180, 344)],
+]
+
+
+func _img_sha(res: Resource, rect: Rect2i, fmt: int) -> String:
+	var img: Image = (res as Image) if res is Image else (res as Texture2D).get_image()
+	img = img.duplicate() as Image
+	if img.is_compressed():
+		img.decompress()
+	var part: Image = img.get_region(rect)
+	if part.get_format() != fmt:
+		part.convert(fmt)
+	var hc := HashingContext.new()
+	hc.start(HashingContext.HASH_SHA256)
+	hc.update(part.get_data())
+	return hc.finish().hex_encode()
+
+
+func _img_size(res: Resource) -> Vector2i:
+	if res is Image:
+		return (res as Image).get_size()
+	return (res as Texture2D).get_size()
+
+
+## Resumo (sha256) do plano de objetos e decoração dos chunks de `area` (tiles globais, múltiplos do chunk).
+func _plan_digest(s: RefCounted, area: Rect2i) -> Dictionary:
+	var tables: Dictionary = ObjectScatter.make_tables(s)
+	var n: int = int(world.config.chunk_tiles)
+	var hc := HashingContext.new()
+	hc.start(HashingContext.HASH_SHA256)
+	var n_obj: int = 0
+	var n_dec: int = 0
+	for cy in range(area.position.y / n, area.end.y / n):
+		for cx in range(area.position.x / n, area.end.x / n):
+			var origin := Vector2i(cx, cy) * n
+			var block: PackedByteArray = s.call("terrain_block", origin - Vector2i.ONE, Vector2i(n + 2, n + 2))
+			var plan: Dictionary = ObjectScatter.plan(s, origin, n, block, tables)
+			var parts := PackedStringArray(["#%d,%d" % [cx, cy]])
+			for o in plan["objects"]:
+				var p: Vector2 = o["pos"]
+				parts.append("%s|%s|%.2f,%.2f" % [o["id"], o["species"].get("resource_id"), p.x, p.y])
+			for d in plan["decor"]:
+				var t: Vector2i = d["tile"]
+				var a: Vector2i = d["atlas"]
+				parts.append("d%d,%d|%d,%d|%d" % [t.x, t.y, a.x, a.y, int(d["biome"])])
+			n_obj += (plan["objects"] as Array).size()
+			n_dec += (plan["decor"] as Array).size()
+			hc.update(";".join(parts).to_utf8_buffer())
+	return {"sha": hc.finish().hex_encode(), "objects": n_obj, "decor": n_dec}
+
+
+## Fase "digest": só imprime o resumo do plano da área antiga (para gerar PLAN_090 com o mapa da 0.9.0).
+func _phase_digest() -> void:
+	await start_game()
+	var dg: Dictionary = _plan_digest(src(), OLD_AREA)
+	print("[DIGEST] mapa %s, plano da área antiga: %s objetos %d decoração %d chunks %d" % [str(src().get("bounds_tiles")),
+			dg["sha"], dg["objects"], dg["decor"], (OLD_AREA.size.x / 16) * (OLD_AREA.size.y / 16)])
+	await finish()
+
+
+## Terreno de todo o mapa num só bloco (índices), começando em bounds.position.
+func _all_terrain(s: RefCounted) -> PackedByteArray:
+	var b: Rect2i = s.get("bounds_tiles")
+	return s.call("terrain_block", b.position, b.size)
+
+
+## Inundação a pé (4 vizinhos) no mapa inteiro: 1 = alcançável. Usa o terreno e os tiles dos landmarks.
+func _walk_flood(s: RefCounted, ter: PackedByteArray, start: Vector2i) -> PackedByteArray:
+	var b: Rect2i = s.get("bounds_tiles")
+	var w: int = b.size.x
+	var h: int = b.size.y
+	var blocked := PackedByteArray()
+	blocked.resize(s.get("terrains").size())
+	for i in blocked.size():
+		blocked[i] = 1 if bool(s.call("terrain_blocks", i)) else 0
+	var lm: Dictionary = s.get("landmark_blocked")
+	var seen := PackedByteArray()
+	seen.resize(w * h)
+	var q := PackedInt32Array()
+	q.resize(w * h)
+	var s0: Vector2i = start - b.position
+	var i0: int = s0.y * w + s0.x
+	if blocked[ter[i0]] == 1:
+		return seen
+	seen[i0] = 1
+	q[0] = i0
+	var head: int = 0
+	var tail: int = 1
+	while head < tail:
+		var i: int = q[head]
+		head += 1
+		var x: int = i % w
+		var y: int = i / w
+		for d in 4:
+			var nx: int = x + (1 if d == 0 else (-1 if d == 1 else 0))
+			var ny: int = y + (1 if d == 2 else (-1 if d == 3 else 0))
+			if nx < 0 or ny < 0 or nx >= w or ny >= h:
+				continue
+			var j: int = ny * w + nx
+			if seen[j] == 1 or blocked[ter[j]] == 1:
+				continue
+			if not lm.is_empty() and lm.has(Vector2i(nx, ny) + b.position):
+				continue
+			seen[j] = 1
+			q[tail] = j
+			tail += 1
+	return seen
+
+
+func _tid(s: RefCounted, index: int) -> String:
+	return str(s.get("terrains")[index].get("terrain_id"))
+
+
+func _feet_of(tile: Vector2i) -> Vector2:
+	return world.call("_cell_to_feet", tile)
+
+
+## Tile livre (não bloqueado) mais perto de `t` (anéis até r), ou `t`.
+func _free_near(s: RefCounted, t: Vector2i, r: int) -> Vector2i:
+	for k in range(0, r + 1):
+		for dy in range(-k, k + 1):
+			for dx in range(-k, k + 1):
+				if maxi(absi(dx), absi(dy)) == k and not bool(s.call("is_tile_blocked", t + Vector2i(dx, dy))):
+					return t + Vector2i(dx, dy)
+	return t
+
+
+## Chunk carregado com o tile: {"node", "decor_layer", ...} ou {}.
+func _chunk_rec(tile: Vector2i) -> Dictionary:
+	var c: Vector2i = cm().call("chunk_of_tile", tile)
+	var recs: Dictionary = cm().get("_chunks")
+	return recs.get(c, {})
+
+
+## Alguma camada de chão do chunk usa a fonte `source_id` do tileset?
+func _chunk_uses_source(rec: Dictionary, source_id: int) -> bool:
+	var node: Node = rec.get("node")
+	if node == null or source_id < 0:
+		return false
+	for l in node.get_children():
+		if l is TileMapLayer:
+			for c in (l as TileMapLayer).get_used_cells():
+				if (l as TileMapLayer).get_cell_source_id(c) == source_id:
+					return true
+	return false
+
+
+## A colisão do chunk cobre o centro do tile?
+func _collision_covers(rec: Dictionary, tile: Vector2i) -> bool:
+	var node: Node = rec.get("node")
+	if node == null or not node.has_node("Collision"):
+		return false
+	var body: Node2D = node.get_node("Collision")
+	var p: Vector2 = Vector2(tile * TILE) + Vector2(TILE, TILE) * 0.5 - body.position
+	for sh in body.get_children():
+		var cs: CollisionShape2D = sh
+		var r := Rect2(cs.position - (cs.shape as RectangleShape2D).size * 0.5, (cs.shape as RectangleShape2D).size)
+		if r.has_point(p):
+			return true
+	return false
+
+
+func _phase_map010() -> void:
+	await start_game()
+	var s: RefCounted = src()
+	var d: Resource = s.get("def")
+	var t_start: int = Time.get_ticks_msec()
+	# ------------------------------------------------ A: o mapa da 0.9.0 continua igual
+	check("A mapa: mesmo map_id, semente e deslocamento", str(d.get("map_id")) == "overworld" and int(d.get("map_seed")) == 9090
+			and d.get("world_offset") == Vector2i(0, 128), "%s %d %s" % [d.get("map_id"), d.get("map_seed"), d.get("world_offset")])
+	check("A mapa: as coordenadas antigas não mudaram (a faixa nova fica à esquerda: origin_pixel (256, 0))",
+			d.get("origin_pixel") == Vector2i(256, 0) and s.call("local_of", Vector2i(0, 128)) == Vector2i.ZERO,
+			str(d.get("origin_pixel")))
+	check("A mapa: nascimento no mesmo tile (247, 473)", d.get("spawn_tile") == Vector2i(247, 473), str(d.get("spawn_tile")))
+	for key in ["terrain", "biome", "density"]:
+		var res: Resource = d.get(key + "_image")
+		var fmt: int = Image.FORMAT_L8 if key == "density" else Image.FORMAT_RGB8
+		var sha: String = _img_sha(res, OLD_PIXELS, fmt)
+		check("A mapa: pixels da área antiga de %s idênticos aos da 0.9.0 (sha256)" % key, sha == str(SHA_090[key]),
+				sha.substr(0, 16))
+	var moved: Array = []
+	var missing: Array = []
+	for mid in MARKERS_090.keys():
+		var mk: Resource = s.call("find_marker", mid)
+		if mk == null:
+			missing.append(mid)
+		elif int(mk.get("kind")) != int(MARKERS_090[mid][0]) or mk.get("tile") != MARKERS_090[mid][1]:
+			moved.append("%s %s" % [mid, mk.get("tile")])
+	check("A mapa: os 32 marcadores da 0.9.0 continuam (mesmo tipo e tile)", missing.is_empty() and moved.is_empty(),
+			"faltando %s, mudados %s" % [str(missing), str(moved)])
+	var regs: Array = s.get("_region_list")
+	var reg_bad: Array = []
+	for i in REGIONS_090.size():
+		var r: Resource = regs[i] if i < regs.size() else null
+		if r == null or str(r.get("region_id")) != str(REGIONS_090[i][0]) or r.get("rect") != REGIONS_090[i][1]:
+			reg_bad.append(str(REGIONS_090[i][0]))
+	check("A mapa: as 12 regiões da 0.9.0 continuam iguais e na frente da lista", reg_bad.is_empty(), str(reg_bad))
+	var t0: int = Time.get_ticks_msec()
+	var dg: Dictionary = _plan_digest(s, OLD_AREA)
+	check("A mapa: plano de objetos e decoração da área antiga idêntico ao do mapa da 0.9.0 (4096 chunks)",
+			str(dg["sha"]) == PLAN_090 and int(dg["objects"]) == PLAN_090_COUNTS.x and int(dg["decor"]) == PLAN_090_COUNTS.y,
+			"%s: %d objetos, %d decorações (%d ms)" % [str(dg["sha"]).substr(0, 16), dg["objects"], dg["decor"], Time.get_ticks_msec() - t0])
+	# ------------------------------------------------ B: expansão
+	var b: Rect2i = s.get("bounds_tiles")
+	check("B expansão: mapa 1280x1024 tiles, a faixa nova a oeste (x -256 a -1)", b == NEW_BOUNDS, str(b))
+	var new_tiles: int = (b.size.x * b.size.y) - OLD_AREA.size.x * OLD_AREA.size.y
+	check("B expansão: %d tiles novos (pedido: 256 ou mais; bioma novo 200x200 ou mais)" % new_tiles, new_tiles >= 256 * 1024)
+	for key in ["terrain", "biome", "density"]:
+		check("B expansão: imagem de %s com 1280x1024" % key, _img_size(d.get(key + "_image")) == Vector2i(1280, 1024))
+	var ter: PackedByteArray = _all_terrain(s)
+	var w: int = b.size.x
+	# cores: todo pixel de terreno e de bioma é uma cor da paleta (nada de cor "parecida")
+	var tbc: Dictionary = s.get("_terrain_by_color")
+	var bbc: Dictionary = s.get("_biome_by_color")
+	var off_t: int = 0
+	var off_b: int = 0
+	for pair in [["terrain_image", tbc], ["biome_image", bbc]]:
+		var img: Image = d.get(pair[0])
+		img = img.duplicate() as Image
+		if img.get_format() != Image.FORMAT_RGB8:
+			img.convert(Image.FORMAT_RGB8)
+		var data: PackedByteArray = img.get_data()
+		var table: Dictionary = pair[1]
+		var bad: int = 0
+		var i: int = 0
+		while i < data.size():
+			if not table.has((data[i] << 16) | (data[i + 1] << 8) | data[i + 2]):
+				bad += 1
+			i += 3
+		if pair[0] == "terrain_image":
+			off_t = bad
+		else:
+			off_b = bad
+	check("B expansão: todo pixel de terreno é uma cor de terreno conhecida", off_t == 0, "%d fora da paleta" % off_t)
+	check("B expansão: todo pixel de bioma é uma cor de bioma conhecida", off_b == 0, "%d fora da paleta" % off_b)
+	# emenda: a coluna x=-1 continua a coluna x=0 (terra com terra, água com água, sem parede na borda antiga)
+	var seam_bad: Array = []
+	var seam_land: int = 0
+	for y in range(b.position.y, b.end.y):
+		var tw: int = ter[(y - b.position.y) * w + (-1 - b.position.x)]
+		var te: int = ter[(y - b.position.y) * w + (0 - b.position.x)]
+		var w_water: bool = int(s.call("terrain_water_depth", tw)) > 0
+		var e_water: bool = int(s.call("terrain_water_depth", te)) > 0
+		if w_water != e_water:
+			seam_bad.append(y)
+		if not e_water:
+			seam_land += 1
+			if bool(s.call("terrain_blocks", tw)):
+				seam_bad.append(y)
+	check("B expansão: emenda na borda antiga sem degrau (x=-1 continua x=0 em todas as 1024 linhas)",
+			seam_bad.is_empty() and seam_land >= 60, "%d linhas de terra na emenda, problemas em %s" % [seam_land, str(seam_bad.slice(0, 5))])
+	# a pé: do nascimento até o bosque, o istmo, a nascente e a costa oeste
+	t0 = Time.get_ticks_msec()
+	var reach: PackedByteArray = _walk_flood(s, ter, s.call("spawn_tile_world"))
+	var n_reach: int = reach.count(1)
+	var new_reach: int = 0
+	for y in b.size.y:
+		for x in 256:
+			new_reach += reach[y * w + x]
+	print("    a pé a partir do nascimento: %d tiles (%d na faixa nova) em %d ms" % [n_reach, new_reach, Time.get_ticks_msec() - t0])
+	check("B expansão: a faixa nova é alcançável a pé a partir do nascimento (pela terra, sem buraco)", new_reach > 100000,
+			"%d tiles" % new_reach)
+	for mid in ["bosque_das_cerejeiras", "istmo_do_oeste", "nascente_dourada"] + GOLDEN_FORDS:
+		var mk: Resource = s.call("find_marker", mid)
+		if not check("B expansão: marcador novo %s existe" % mid, mk != null):
+			continue
+		var t: Vector2i = s.call("marker_world_tile", mk)
+		var ok: bool = false
+		for dy in range(-6, 7):
+			for dx in range(-6, 7):
+				var u: Vector2i = t + Vector2i(dx, dy) - b.position
+				if u.x >= 0 and u.y >= 0 and u.x < w and u.y < b.size.y and reach[u.y * w + u.x] == 1:
+					ok = true
+		check("B expansão: %s alcançável a pé (até 6 tiles)" % mid, ok, str(t))
+	var reg_new: Resource = s.call("region_at", Vector2i(-127, 650))
+	check("B expansão: região nova no bosque", reg_new != null and str(reg_new.get("region_id")) == "bosque_das_cerejeiras",
+			str(reg_new.get("region_id")) if reg_new != null else "nenhuma")
+	var reg_old: Resource = s.call("region_at", s.call("spawn_tile_world"))
+	check("B expansão: região do nascimento continua a mesma", reg_old != null and str(reg_old.get("region_id")) == "local_do_acidente")
+	# ------------------------------------------------ C: Bosque das Cerejeiras
+	var cfg: Resource = world.get("config")
+	var grove: Resource = null
+	var gi: int = int(s.get("biome_index").get("pink_blossom_grove", -1))
+	if gi >= 0:
+		grove = s.call("biome_def", gi)
+	check("C bosque: bioma pink_blossom_grove no mundo", grove != null)
+	var pg: int = int(s.get("terrain_index").get("pink_grass", -1))
+	var road: int = int(s.get("terrain_index").get("pink_dirt_path", -1))
+	var pgd: Resource = s.call("terrain_def", pg) if pg >= 0 else null
+	var rdd: Resource = s.call("terrain_def", road) if road >= 0 else null
+	check("C bosque: grama rosa com bordas (16 cantos) e 6 variações cheias da sua folha", pgd != null and pgd.get("edge_texture") != null
+			and not bool(pgd.get("edge_placeholder")) and not bool(pgd.get("full_placeholder")) and _distinct(pgd.get("full_tiles")) >= 6,
+			"%d variações" % (_distinct(pgd.get("full_tiles")) if pgd != null else 0))
+	check("C bosque: estrada de terra rosa é estrada (nada nasce nela) e fica embaixo da grama (a grama desenha a borda)",
+			rdd != null and bool(rdd.get("is_road")) and bool(rdd.call("is_path_like")) and int(rdd.get("priority")) < int(pgd.get("priority")))
+	check("C bosque: arquivos da sua folha (não placeholder)", pgd != null and str(pgd.get("full_texture").resource_path).begins_with("res://assets/world/user_biomes/pink_blossom/")
+			and str(rdd.get("full_texture").resource_path).begins_with("res://assets/world/user_biomes/pink_blossom/"))
+	var bimg: Image = (d.get("biome_image") as Image).duplicate() as Image
+	if bimg.get_format() != Image.FORMAT_RGB8:
+		bimg.convert(Image.FORMAT_RGB8)
+	var gc: Color = grove.get("map_color") if grove != null else Color.BLACK
+	var gkey: int = (gc.r8 << 16) | (gc.g8 << 8) | gc.b8
+	var bdata: PackedByteArray = bimg.get_data()
+	var g_n: int = 0
+	var g0 := Vector2i(99999, 99999)
+	var g1 := Vector2i(-99999, -99999)
+	for y in bimg.get_height():
+		for x in bimg.get_width():
+			var i: int = (y * bimg.get_width() + x) * 3
+			if ((bdata[i] << 16) | (bdata[i + 1] << 8) | bdata[i + 2]) == gkey:
+				g_n += 1
+				g0 = Vector2i(mini(g0.x, x), mini(g0.y, y))
+				g1 = Vector2i(maxi(g1.x, x), maxi(g1.y, y))
+	var gsize: Vector2i = g1 - g0 + Vector2i.ONE
+	check("C bosque: %d tiles, caixa %dx%d (pedido: 200x200 ou mais)" % [g_n, gsize.x, gsize.y], g_n >= 40000 and gsize.x >= 200 and gsize.y >= 200)
+	check("C bosque: fica só na faixa nova (nada do mapa antigo virou bosque)", g1.x < 256, "pixel x máx %d" % g1.x)
+	# estradas: os 14 encaixes de borda aparecem (retas, curvas por fora e por dentro, pontas), rede ligada pelos vaus
+	var masks: Dictionary = {}
+	var n_road: int = 0
+	var gs_i: int = int(s.get("terrain_index").get("golden_shallow_water", -1))
+	for y in range(0, b.size.y - 1):
+		for x in range(0, 255):
+			var a: int = ter[y * w + x]
+			var bb: int = ter[y * w + x + 1]
+			var c: int = ter[(y + 1) * w + x]
+			var dd: int = ter[(y + 1) * w + x + 1]
+			if a == road:
+				n_road += 1
+			var all_in: bool = true
+			var m: int = 0
+			var k: int = 0
+			for t in [a, bb, c, dd]:
+				if t == pg:
+					m |= 1 << k
+				elif t != road:
+					all_in = false
+				k += 1
+			if all_in and m != 0 and m != 15:
+				masks[m] = int(masks.get(m, 0)) + 1
+	check("C bosque: %d tiles de estrada rosa" % n_road, n_road >= 2000)
+	# 12 encaixes: 4 retas (3, 5, 10, 12), 4 curvas por fora (1, 2, 4, 8) e 4 por dentro (7, 11, 13, 14); os 2 em
+	# diagonal (6, 9) só aparecem quando duas estradas se encostam pela ponta, o que o desenho das estradas evita
+	var need: Array = [1, 2, 3, 4, 5, 7, 8, 10, 11, 12, 13, 14]
+	var lacking: Array = need.filter(func(m): return not masks.has(m))
+	check("C bosque: bordas da estrada com os 12 encaixes de retas, curvas por fora e cantos por dentro", lacking.is_empty(),
+			"faltam %s; presentes %s" % [str(lacking), str(masks)])
+	var net_comps: Array = _components(ter, w, b.size.y, 256, [road, gs_i])
+	check("C bosque: rede de estradas ligada (uma só, atravessando o rio pelos vaus)", net_comps.size() == 1, str(net_comps))
+	var junctions: Array = _junctions(ter, w, b.size.y, road, gs_i)
+	check("C bosque: estradas com cruzamentos e ramificações (3+ pontos com 3 ou mais saídas)", junctions.size() >= 3,
+			"%d: %s" % [junctions.size(), str(junctions.slice(0, 6))])
+	# objetos: espécies rosas só no bosque e na grama rosa; nada na estrada nem encostado nela
+	t0 = Time.get_ticks_msec()
+	var objs: Array = plan_all(s)
+	var pink_counts: Dictionary = {}
+	var pink_bad: Array = []
+	var on_road: Array = []
+	var grove_species: Dictionary = {}
+	for o in objs:
+		var od: Dictionary = o
+		var rid: String = str(od["species"].get("resource_id"))
+		var tile: Vector2i = od["tile"]
+		var bt: Resource = s.call("biome_def", int(s.call("biome_at", tile)))
+		var tt: String = _tid(s, int(s.call("terrain_at", tile)))
+		if str(bt.get("biome_id")) == "pink_blossom_grove":
+			grove_species[rid] = int(grove_species.get(rid, 0)) + 1
+		if PINK_SPECIES.has(rid):
+			pink_counts[rid] = int(pink_counts.get(rid, 0)) + 1
+			if str(bt.get("biome_id")) != "pink_blossom_grove" or tt != "pink_grass":
+				pink_bad.append("%s %s" % [rid, tile])
+		for dy in [-1, 0, 1]:
+			for dx in [-1, 0, 1]:
+				var nb: int = int(s.call("terrain_at", tile + Vector2i(dx, dy)))
+				if nb == road:
+					on_road.append("%s %s" % [rid, tile])
+	print("    espécies no bosque: ", grove_species, " (plano em %d ms)" % (Time.get_ticks_msec() - t0))
+	for rid in PINK_SPECIES:
+		check("C bosque: %s nasce no bosque" % rid, int(pink_counts.get(rid, 0)) > 0, "%d" % int(pink_counts.get(rid, 0)))
+	check("C bosque: espécies rosas só no bosque e na grama rosa", pink_bad.is_empty(), str(pink_bad.slice(0, 4)))
+	check("C bosque: nenhuma árvore ou pedra na estrada nem encostada nela", on_road.is_empty(), str(on_road.slice(0, 4)))
+	check("C bosque: cerejeiras e glicínias também moram no bosque", int(grove_species.get("cerejeira", 0)) > 0
+			and int(grove_species.get("glicinia", 0)) + int(grove_species.get("glicinia_lilas", 0)) > 0)
+	var cherry_out: int = 0
+	for o in objs:
+		if BLOSSOM.has(str(o["species"].get("resource_id"))) and _tid(s, int(s.call("terrain_at", o["tile"]))) != "pink_grass":
+			cherry_out += 1
+	check("C bosque: cerejeira só na grama rosa", cherry_out == 0, "%d fora" % cherry_out)
+	# decoração do bosque: atlas próprio, peças de 1x1, 2x1 e 2x2, nunca na estrada, sem física
+	var tiles: RefCounted = cm().get("tiles")
+	var ts: TileSet = tiles.get("tileset")
+	var gsrc: int = int(tiles.call("decor_source_for", grove))
+	check("C bosque: decoração com atlas próprio (a sua folha), separada da decoração antiga",
+			gsrc >= 0 and gsrc != int(tiles.get("decor_source")) and grove.get("decor_texture") != null
+			and str(grove.get("decor_texture").resource_path).begins_with("res://assets/world/user_biomes/pink_blossom/"))
+	var atlas: TileSetAtlasSource = ts.get_source(gsrc) if gsrc >= 0 else null
+	var size_bad: Array = []
+	var sizes: Dictionary = {}
+	for a in grove.get("decor_tiles"):
+		var want: Vector2i = grove.call("decor_size", a)
+		sizes[want] = true
+		if atlas == null or not atlas.has_tile(a) or atlas.get_tile_size_in_atlas(a) != want:
+			size_bad.append(str(a))
+	check("C bosque: %d decorações, tamanhos 1x1/2x1/2x2 certos no atlas" % (grove.get("decor_tiles") as Array).size(),
+			size_bad.is_empty() and sizes.size() == 3, str(size_bad))
+	check("C bosque: decoração sem física (o tileset do chão não tem camada de colisão)", ts.get_physics_layers_count() == 0,
+			"%d camadas" % ts.get_physics_layers_count())
+	# ------------------------------------------------ D: rio dourado
+	var gd_i: int = int(s.get("terrain_index").get("golden_deep_water", -1))
+	var gdd: Resource = s.call("terrain_def", gd_i) if gd_i >= 0 else null
+	var gsd: Resource = s.call("terrain_def", gs_i) if gs_i >= 0 else null
+	check("D rio: água dourada funda bloqueia (profundidade 2), rasa passa (1), animadas (4 quadros)",
+			gdd != null and gsd != null and bool(gdd.get("blocks_movement")) and int(gdd.get("water_depth")) == 2
+			and not bool(gsd.get("blocks_movement")) and int(gsd.get("water_depth")) == 1
+			and int(gdd.get("animation_frames")) == 4 and int(gsd.get("animation_frames")) == 4)
+	check("D rio: arquivos próprios (a água azul não foi trocada)", gdd != null and str(gdd.get("full_texture").resource_path).ends_with("golden_deep_water.png")
+			and str(gsd.get("full_texture").resource_path).ends_with("golden_shallow_water.png"))
+	for path in BLUE_WATER_SHA.keys():
+		check("D rio: %s igual ao da 0.9.0 (sha256)" % path.get_file(), FileAccess.get_sha256(path) == str(BLUE_WATER_SHA[path]))
+	var bd_i: int = int(s.get("terrain_index").get("deep_water", -1))
+	var bs_i: int = int(s.get("terrain_index").get("shallow_water", -1))
+	var rules: Dictionary = {}
+	var mouth: int = 0
+	var gy0: int = 99999
+	var gy1: int = -99999
+	var n_gd: int = 0
+	var n_gs: int = 0
+	for y in range(1, b.size.y - 1):
+		for x in range(1, w - 1):
+			var t: int = ter[y * w + x]
+			if t != gd_i and t != gs_i:
+				continue
+			if t == gd_i:
+				n_gd += 1
+			else:
+				n_gs += 1
+			gy0 = mini(gy0, y)
+			gy1 = maxi(gy1, y)
+			for dy in [-1, 0, 1]:
+				for dx in [-1, 0, 1]:
+					var nb: int = ter[(y + dy) * w + x + dx]
+					if nb == bd_i:
+						rules["dourada encosta em azul funda"] = Vector2i(x, y) + b.position
+					if t == gd_i and nb == bs_i:
+						rules["dourada funda encosta em azul"] = Vector2i(x, y) + b.position
+					if t == gd_i and nb == road:
+						rules["dourada funda encosta na estrada"] = Vector2i(x, y) + b.position
+					if t == gd_i and nb != gd_i and nb != gs_i:
+						rules["dourada funda encosta em terra (sem margem rasa)"] = Vector2i(x, y) + b.position
+					if nb == bs_i and absi(dx) + absi(dy) == 1:
+						mouth += 1
+	check("D rio: %d tiles de água dourada funda e %d de rasa" % [n_gd, n_gs], n_gd > 500 and n_gs > 500)
+	check("D rio: margens certas (funda sempre com margem rasa, sem encostar no azul nem na estrada)", rules.is_empty(), str(rules))
+	check("D rio: tem foz (a água dourada rasa encontra a água azul rasa)", mouth > 0, "%d encontros" % mouth)
+	check("D rio: atravessa o bosque de norte a sul (%d linhas)" % (gy1 - gy0 + 1), gy1 - gy0 + 1 >= 300)
+	var widths: Dictionary = {}
+	for y in range(gy0, gy1 + 1, 8):
+		var cnt: int = 0
+		for x in range(0, 256):
+			if ter[y * w + x] == gd_i or ter[y * w + x] == gs_i:
+				cnt += 1
+		widths[cnt] = true
+	check("D rio: largura variável (%d larguras diferentes)" % widths.size(), widths.size() >= 4)
+	for mid in GOLDEN_FORDS:
+		var mk: Resource = s.call("find_marker", mid)
+		if mk == null:
+			check("D rio: vau %s existe" % mid, false)
+			continue
+		var t: Vector2i = s.call("marker_world_tile", mk)
+		var cross: String = _ford_cross(s, t, gd_i, gs_i)
+		check("D rio: %s atravessa de margem a margem a pé (água rasa)" % mid, cross.begins_with("ok"), cross)
+	# ------------------------------------------------ B/C/D no jogo: chunks carregados, chão pintado, colisão
+	var cerej: Resource = s.call("find_marker", "bosque_das_cerejeiras")
+	var spots: Array = [
+		["istmo", s.call("marker_world_tile", s.call("find_marker", "istmo_do_oeste"))],
+		["bosque", s.call("marker_world_tile", cerej)],
+		["vau", s.call("marker_world_tile", s.call("find_marker", "vau_dourado_do_meio"))],
+		["costa oeste", _west_coast(s, ter, 650)],
+	]
+	for sp in spots:
+		var label: String = sp[0]
+		var tile: Vector2i = _free_near(s, sp[1], 8)
+		var feet: Vector2 = _feet_of(tile)
+		var loaded: bool = await go_to(feet)
+		var rec: Dictionary = _chunk_rec(tile)
+		var painted: int = 0
+		if rec.has("node"):
+			for l in (rec["node"] as Node).get_children():
+				if l is TileMapLayer:
+					painted += (l as TileMapLayer).get_used_cells().size()
+		check("B jogo (%s %s): chunk carregado e chão pintado" % [label, tile], loaded and painted > 0, "%d células" % painted)
+		check("B jogo (%s): chave do save com x negativo" % label,
+				str(ws().call("storage_key_for", "overworld", feet)).contains("r_-"), str(ws().call("storage_key_for", "overworld", feet)))
+		if label == "bosque":
+			check("C jogo: grama rosa pintada com a sua folha", _chunk_uses_source(rec, int(tiles.get("full_source")[pg]))
+					or _chunk_uses_source(rec, int(tiles.get("edge_source")[pg])))
+			var dec_ok: bool = false
+			var dec_phys: int = 0
+			for c in cm().call("loaded_chunks"):
+				var r2: Dictionary = cm().get("_chunks")[c]
+				var cn: Node = r2.get("node")
+				var dl: TileMapLayer = cn.get_node_or_null("Decor") if cn != null else null
+				if dl == null:
+					continue
+				if dl.collision_enabled:
+					dec_phys += 1
+				for cell in dl.get_used_cells():
+					if dl.get_cell_source_id(cell) == gsrc:
+						dec_ok = true
+						break
+			check("C jogo: decoração rosa nos chunks do bosque", dec_ok)
+			check("C jogo: camadas de decoração sem colisão", dec_phys == 0, "%d com colisão" % dec_phys)
+			var pr: Node = null
+			for o in objs:
+				if str(o["species"].get("resource_id")).begins_with("rocha_rosa") and (o["pos"] as Vector2).distance_to(feet) < 20 * TILE:
+					pr = node_by_id(str(o["id"]))
+					if pr != null:
+						break
+			check("C jogo: pedra rosa minerável montada como recurso (picareta, pedra)", pr != null and int(pr.get("data").get("required_tool")) == 2
+					and str(pr.get("data").get("reward_table").get("entries")[0].get("item_id")) == "stone")
+		if label == "vau":
+			check("D jogo: água dourada pintada", _chunk_uses_source(rec, int(tiles.get("full_source")[gs_i]))
+					or _chunk_uses_source(rec, int(tiles.get("full_source")[gd_i])))
+			var deep_t := Vector2i(999999, 0)
+			for r in range(1, 20):
+				for dy in range(-r, r + 1):
+					for dx in range(-r, r + 1):
+						if deep_t.x == 999999 and int(s.call("terrain_at", tile + Vector2i(dx, dy))) == gd_i:
+							deep_t = tile + Vector2i(dx, dy)
+			var rec2: Dictionary = _chunk_rec(deep_t)
+			check("D jogo: água dourada funda tem colisão no chunk %s" % deep_t, deep_t.x != 999999 and bool(s.call("is_tile_blocked", deep_t))
+					and _collision_covers(rec2, deep_t))
+			check("D jogo: o vau não tem colisão (dá para ficar em pé nele)", not _collision_covers(rec, tile) and not bool(s.call("is_tile_blocked", tile)))
+	print("    fase map010 em %d ms" % (Time.get_ticks_msec() - t_start))
+	await finish()
+
+
+func _distinct(arr: Variant) -> int:
+	var seen: Dictionary = {}
+	for v in arr:
+		seen[v] = true
+	return seen.size()
+
+
+## Componentes (4 vizinhos) dos tiles com terreno em `kinds`, só nas colunas 0..cols-1 do bloco. Devolve os tamanhos.
+func _components(ter: PackedByteArray, w: int, h: int, cols: int, kinds: Array) -> Array:
+	var seen := PackedByteArray()
+	seen.resize(w * h)
+	var sizes: Array = []
+	var q := PackedInt32Array()
+	q.resize(w * h)
+	for y in h:
+		for x in cols:
+			var i0: int = y * w + x
+			if seen[i0] == 1 or not kinds.has(int(ter[i0])):
+				continue
+			seen[i0] = 1
+			q[0] = i0
+			var head: int = 0
+			var tail: int = 1
+			while head < tail:
+				var i: int = q[head]
+				head += 1
+				var cx: int = i % w
+				var cy: int = i / w
+				for dd in DIRS4:
+					var nx: int = cx + dd.x
+					var ny: int = cy + dd.y
+					if nx < 0 or ny < 0 or nx >= cols or ny >= h:
+						continue
+					var j: int = ny * w + nx
+					if seen[j] == 0 and kinds.has(int(ter[j])):
+						seen[j] = 1
+						q[tail] = j
+						tail += 1
+			sizes.append(tail)
+	return sizes
+
+
+## Pontos da estrada com 3 ou mais saídas: no círculo de raio 6 em volta do tile, a estrada (ou o vau) aparece em 3+
+## trechos separados. Pontos a menos de 10 tiles uns dos outros contam uma vez. Devolve os tiles (globais).
+func _junctions(ter: PackedByteArray, w: int, h: int, road: int, ford: int) -> Array:
+	var ring: Array = []
+	for i in 96:
+		var a: float = TAU * i / 96.0
+		ring.append(Vector2i(roundi(6.0 * cos(a)), roundi(6.0 * sin(a))))
+	var out: Array = []
+	for y in range(6, h - 6):
+		for x in range(6, 250):
+			if ter[y * w + x] != road:
+				continue
+			var arcs: int = 0
+			var prev: bool = false
+			var first: bool = false
+			for k in 96:
+				var o: Vector2i = ring[k]
+				var t: int = ter[(y + o.y) * w + x + o.x]
+				var on: bool = t == road or t == ford
+				if k == 0:
+					first = on
+				elif on and not prev:
+					arcs += 1
+				prev = on
+			if first and not prev:
+				arcs += 1
+			if arcs < 3:
+				continue
+			var p := Vector2i(x - 256, y + 128)
+			var near: bool = false
+			for q in out:
+				if absi(q.x - p.x) <= 10 and absi(q.y - p.y) <= 10:
+					near = true
+					break
+			if not near:
+				out.append(p)
+	return out
+
+
+## Atravessa o rio na linha do vau, de oeste para leste: "ok ..." se toda a água dourada da linha é rasa e há terra
+## livre dos dois lados (até 14 tiles do marcador).
+func _ford_cross(s: RefCounted, t: Vector2i, gd_i: int, gs_i: int) -> String:
+	for dy in range(-2, 3):
+		var row: int = t.y + dy
+		var x0: int = t.x
+		while x0 > t.x - 14 and [gd_i, gs_i].has(int(s.call("terrain_at", Vector2i(x0, row)))):
+			x0 -= 1
+		var x1: int = t.x
+		while x1 < t.x + 14 and [gd_i, gs_i].has(int(s.call("terrain_at", Vector2i(x1, row)))):
+			x1 += 1
+		if not [gd_i, gs_i].has(int(s.call("terrain_at", Vector2i(t.x, row)))):
+			continue
+		var all_free: bool = not bool(s.call("is_tile_blocked", Vector2i(x0, row))) and not bool(s.call("is_tile_blocked", Vector2i(x1, row)))
+		for x in range(x0, x1 + 1):
+			if bool(s.call("is_tile_blocked", Vector2i(x, row))):
+				all_free = false
+		if all_free and x1 - x0 >= 3:
+			# o vau é atalho de verdade: perto dele, rio acima ou abaixo, a água é funda
+			var deep_near: bool = false
+			for yy in range(row - 16, row + 17):
+				for xx in range(x0 - 4, x1 + 5):
+					if int(s.call("terrain_at", Vector2i(xx, yy))) == gd_i:
+						deep_near = true
+			if not deep_near:
+				return "sem água funda perto do vau (não é travessia)"
+			return "ok linha %d, x %d a %d (%d tiles de água)" % [row, x0, x1, x1 - x0 - 1]
+	return "nenhuma linha atravessável perto de %s" % str(t)
+
+
+## Primeiro tile livre de terra vindo do oeste na linha global `gy`.
+func _west_coast(s: RefCounted, ter: PackedByteArray, gy: int) -> Vector2i:
+	var b: Rect2i = s.get("bounds_tiles")
+	for x in range(b.position.x, 0):
+		var t: int = ter[(gy - b.position.y) * b.size.x + (x - b.position.x)]
+		if int(s.call("terrain_water_depth", t)) == 0 and not bool(s.call("terrain_blocks", t)):
+			return Vector2i(x, gy)
+	return Vector2i(-200, gy)
