@@ -25,6 +25,11 @@ extends "res://tests/world_tests.gd"
 ##                 fora, iluminada dentro; pixels vindos da folha), colisão, tiles livres, área de toque, transparência,
 ##                 ida e volta das três cavernas (chegada e volta no lugar certo) e nada das cavernas mudou
 ##   caves010_b    H: reabre o jogo dentro da caverna grande: mesmo lugar, saída com a arte, volta para a entrada certa
+##   persist010    I/J: na expansão (x negativo): corta uma árvore rosa, minera uma pedra rosa, constrói bancada, piso,
+##                 porta e uma casa pronta, fabrica, entra na gruta e mexe numa pedra, descarrega o bosque e volta, grava
+##   persist010_b  I/J: reabre o jogo: tudo continua igual (toco, pedra, dano, construções, cômodo e telhado, itens)
+##   compat090     J: depois de "clean --fixture=090" e "restart": o save REAL da 0.9.0 continua versão 4, sem
+##                 migração, com as regiões no mesmo lugar, e gravado de novo pela 0.10.0 continua versão 4
 ##   digest        só imprime o resumo do plano de objetos da área antiga e das cavernas (gera PLAN_090 e CAVES_090)
 
 const ObjectScatter = preload("res://scripts/world/object_scatter.gd")
@@ -65,6 +70,12 @@ func _run() -> void:
 			await _phase_caves010()
 		"caves010_b":
 			await _phase_caves010_b()
+		"persist010":
+			await _phase_persist010()
+		"persist010_b":
+			await _phase_persist010_b()
+		"compat090":
+			await _phase_compat090()
 		"map010":
 			await _phase_map010()
 		"digest":
@@ -118,6 +129,7 @@ func _phase_habitat() -> void:
 	var large_tiles: Array = []
 	var giant_tiles: Array = []
 	var blossom: int = 0
+	var dist: Dictionary = {}         # bioma -> {espécie: quantidade} (para docs/010_RELATORIO.md)
 	for o in objs:
 		var od: Dictionary = o
 		var sp: Resource = od["species"]
@@ -126,6 +138,9 @@ func _phase_habitat() -> void:
 		var bid: String = str(bio.get("biome_id"))
 		var tid: String = str(s.get("terrains")[int(s.call("terrain_at", tile))].get("terrain_id"))
 		var rid: String = str(sp.get("resource_id"))
+		if not dist.has(bid):
+			dist[bid] = {}
+		dist[bid][rid] = int(dist[bid].get(rid, 0)) + 1
 		var tag: String = "%s em %s/%s %s" % [rid, bid, tid, str(tile)]
 		var rules: Array = []
 		if not bool(sp.call("allows_habitat", bid, tid)):
@@ -201,7 +216,18 @@ func _phase_habitat() -> void:
 			str(temperate_counts))
 	check("E habitat: o pinheiral é floresta de coníferas (pinheiros e abetos na grama dele)",
 			trees_pf_green > 0 and green_pines_pf == trees_pf_green, "%d de %d" % [green_pines_pf, trees_pf_green])
-	print("    cerejeiras no plano: %d (o Bosque das Cerejeiras entra na etapa 3)" % blossom)
+	print("    cerejeiras no plano: %d" % blossom)
+	var biome_ids: Array = dist.keys()
+	biome_ids.sort()
+	for bid in biome_ids:
+		var pairs: Array = []
+		for rid in dist[bid].keys():
+			pairs.append([int(dist[bid][rid]), str(rid)])
+		pairs.sort_custom(func(a, b): return a[0] > b[0] or (a[0] == b[0] and a[1] < b[1]))
+		var txt: PackedStringArray = []
+		for pr in pairs:
+			txt.append("%s %d" % [pr[1], pr[0]])
+		print("    distribuição %s: %s" % [bid, ", ".join(txt)])
 	# florestas densas continuam densas: árvores por tile de cada bioma
 	var tiles_by_biome: Dictionary = _tiles_by_biome(s)
 	var dens: Dictionary = {}
@@ -1732,4 +1758,275 @@ func _phase_caves010_b() -> void:
 			"%s / %s" % [str(player.global_position), str(back)])
 	var ent: Node = link_by_marker("cave_large_entrance")
 	check("H reabrir: entrada com a arte escura de rocha", ent != null and str(ent.get("_sprite").texture.resource_path).ends_with("/rocha_escura.png"))
+	await finish()
+
+
+# ---------------------------------------------------------------- I/J: persistência e compatibilidade na expansão (0.10.0)
+
+const EXPECT_PERSIST := "user://test_sandbox/expect_persist010.json"
+const PINK_TREES := ["arvore_rosa_pequena", "arvore_rosa_grande"]
+const PINK_ROCKS := ["rocha_rosa_dupla", "rocha_rosa_florida"]
+
+
+## Nó de recurso montado mais perto de `pos` cuja espécie está em `ids` (só os que ainda não foram coletados).
+func _nearest_of(pos: Vector2, ids: Array, skip: Array = []) -> Node:
+	var best: Node = null
+	var best_d: float = INF
+	for n in get_nodes_in_group("resource_nodes"):
+		if n.is_queued_for_deletion() or bool(n.call("is_exhausted")) or str(n.get("node_id")) in skip:
+			continue
+		var d: Resource = n.get("data")
+		if d == null or not ids.has(str(d.get("resource_id"))):
+			continue
+		var dist: float = pos.distance_to(n.global_position)
+		if dist < best_d:
+			best_d = dist
+			best = n
+	return best
+
+
+func _region_file(map_id: String, pos: Vector2) -> String:
+	return SANDBOX + "world/demo_world/%s.json" % str(ws().call("storage_key_for", map_id, pos))
+
+
+func _phase_persist010() -> void:
+	await start_game()
+	var expect: Dictionary = {}
+	var grove: Vector2 = marker_pos("overworld", "bosque_das_cerejeiras")
+	await go_to(grove)
+	var gchunk: Vector2i = cm().call("chunk_of_pos", grove)
+	check("I oeste: chunk de x negativo (%s) carregado no Bosque das Cerejeiras" % str(gchunk), grove.x < 0 and gchunk.x < 0
+			and bool(cm().call("is_loaded", gchunk)))
+	# ---- árvore rosa: corta até virar toco
+	equip_tool("basic_axe")
+	var tree: Node = _nearest_of(grove, PINK_TREES)
+	check("I oeste: uma árvore rosa perto do bosque", tree != null)
+	if tree == null:
+		await finish()
+		return
+	var tree_id: String = str(tree.get("node_id"))
+	var tree_pos: Vector2 = tree.global_position
+	var wood_before: int = game.inventory.get_count("wood")
+	var reward: Resource = tree.call("get_reward_table")
+	var hits: int = await harvest_until_exhausted(tree, 20)
+	await seconds(1.6)
+	var max_hp: int = int(tree.get("data").get("max_hp"))
+	check("I oeste: árvore rosa (%s, vida %d) caiu em %d golpes e virou toco" % [tree.get("data").get("resource_id"), max_hp, hits],
+			bool(tree.call("is_exhausted")) and hits == max_hp and texture_of(tree) == tree.get("data").get("texture_exhausted"))
+	var wood_got: int = game.inventory.get_count("wood") - wood_before
+	check("I oeste: madeira da árvore rosa entregue uma vez (+%d)" % wood_got, wood_got >= int(reward.entries[0].min_amount)
+			and wood_got <= int(reward.entries[0].max_amount))
+	# ---- segunda árvore rosa só com 1 golpe
+	var tree2: Node = _nearest_of(grove, PINK_TREES, [tree_id])
+	var tree2_rec: Dictionary = {"id": "", "hp": -1, "x": 0.0, "y": 0.0}
+	if tree2 != null:
+		await harvest_hit(tree2)
+		# (o nó é recriado ao recarregar o chunk: guarda os dados agora)
+		tree2_rec = {"id": str(tree2.get("node_id")), "hp": int(tree2.get("hp")), "x": tree2.global_position.x,
+				"y": tree2.global_position.y}
+	check("I oeste: segunda árvore rosa com dano parcial", tree2 != null and int(tree2.get("hp")) == int(tree2.get("data").get("max_hp")) - 1)
+	# ---- pedra rosa: minera até o fim
+	equip_tool("basic_pickaxe")
+	var rock: Node = _nearest_of(grove, PINK_ROCKS)
+	if rock == null:
+		for off in [Vector2(-40, 0), Vector2(40, 0), Vector2(0, 40), Vector2(0, -40)]:
+			await go_to(grove + off * TILE)
+			rock = _nearest_of(player.global_position, PINK_ROCKS)
+			if rock != null:
+				break
+	check("I oeste: uma pedra rosa encontrada", rock != null)
+	var rock_id: String = ""
+	var rock_pos := Vector2.ZERO
+	if rock != null:
+		rock_id = str(rock.get("node_id"))
+		rock_pos = rock.global_position
+		var stone_before: int = game.inventory.get_count("stone")
+		var rhits: int = await harvest_until_exhausted(rock, 20)
+		check("I oeste: pedra rosa (%s) minerada até o fim em %d golpes, com pedra no inventário" % [rock.get("data").get("resource_id"), rhits],
+				bool(rock.call("is_exhausted")) and game.inventory.get_count("stone") > stone_before)
+	# ---- construção em x negativo: bancada, piso e porta (pelo sistema de verdade)
+	game.inventory.add_item("workbench", 1)
+	var base: Vector2 = player.global_position
+	var wb_pos := Vector2.ZERO
+	for dy in range(-3, 4):
+		for dx in range(-3, 4):
+			player.global_position = base + Vector2(dx * 64, dy * 64)
+			await frames(1)
+			var target: Vector2 = player.global_position + Vector2(64, 0)
+			if bool((world.call("place_structure", "workbench", target) as Dictionary)["ok"]):
+				wb_pos = target
+				break
+		if wb_pos != Vector2.ZERO:
+			break
+	var wb_id: String = ""
+	for st in get_nodes_in_group("structures"):
+		if str(st.get("item_id")) == "workbench":
+			wb_id = str(st.get("structure_id"))
+	check("J oeste: bancada colocada em x negativo (%.0f, %.0f) e registrada" % [wb_pos.x, wb_pos.y], wb_pos.x < 0 and wb_id != ""
+			and bool(ws().call("has_structure", wb_id)))
+	game.inventory.add_item("wood", 4)
+	var planks_before: int = game.inventory.get_count("wood_plank")
+	player.global_position = wb_pos + Vector2(0, 40)
+	await frames(2)
+	var craft: Dictionary = game.craft_recipe("wood_planks", 0)
+	check("J oeste: fabricar tábuas no bioma novo (com a bancada colocada ao lado)", bool(craft.get("ok", false))
+			and game.inventory.get_count("wood_plank") > planks_before, str(craft))
+	var b: Node = world.call("get_building")
+	for piece_id in ["stone_floor_bricks", "wood_door_plank"]:
+		var data: Resource = game.building_pieces.get_piece(piece_id)
+		for k in data.material_costs.keys():
+			game.inventory.add_item(str(k), int(data.material_costs[k]))
+	var pc := Vector2i(floori(player.global_position.x / TILE), floori(player.global_position.y / TILE))
+	var floor_sid: String = ""
+	var door_sid: String = ""
+	for d in [Vector2i(0, 2), Vector2i(2, 2), Vector2i(-2, 2), Vector2i(3, 0), Vector2i(-3, 0), Vector2i(0, -3)]:
+		var r: Dictionary = b.call("place_piece", "stone_floor_bricks", pc + d, 0, false)
+		if bool(r["ok"]):
+			floor_sid = str(r["sid"])
+			break
+	for d in [Vector2i(0, 4), Vector2i(3, 3), Vector2i(-3, 3), Vector2i(4, 0), Vector2i(-4, 0), Vector2i(0, -5)]:
+		var r2: Dictionary = b.call("place_piece", "wood_door_plank", pc + d, 0, false)
+		if bool(r2["ok"]):
+			door_sid = str(r2["sid"])
+			break
+	check("J oeste: piso e porta colocados em células de x negativo", floor_sid != "" and door_sid != "" and pc.x < 0,
+			"piso %s porta %s célula %s" % [floor_sid, door_sid, str(pc)])
+	if inv_index("construction_hammer") < 0 and str(game.equipment.get_equipped_id("tool")) != "construction_hammer":
+		game.inventory.add_item("construction_hammer", 1)
+	equip_tool("construction_hammer")
+	if floor_sid != "":
+		check("J oeste: o piso fica pronto a marteladas", await _hammer_until_done(b, floor_sid))
+	if door_sid != "":
+		check("J oeste: a porta fica pronta e abre", await _hammer_until_done(b, door_sid)
+				and bool((b.call("toggle_open", door_sid) as Dictionary).get("ok", false)))
+	# ---- casa pronta (cômodo e telhado) no bioma novo, gravada como as casas da 0.9.0 (rooms_setup)
+	var gt := Vector2i(floori(grove.x / TILE), floori(grove.y / TILE))
+	var house: Vector2i = _house_spot(gt + Vector2i(10, 8), [gt, pc])
+	check("J oeste: lugar livre para uma casa no bosque", house.x > -9999 and house.x < 0, str(house))
+	var recs: Dictionary = _house_records(house, "rosa")
+	for sid in recs:
+		ws().call("add_structure", sid, recs[sid])
+	# ---- caverna: entra, mexe numa pedra, sai
+	await go_to(marker_pos("overworld", "cave_small_entrance") + Vector2(0, 30))
+	check("I caverna: entrar na gruta", await travel("cave_small_entrance", "cave_small"))
+	equip_tool("basic_pickaxe")
+	var cave_rock: Node = nearest_generated(player.global_position, 1)
+	var cave_rock_id: String = ""
+	var cave_rock_pos := Vector2.ZERO
+	if cave_rock != null:
+		cave_rock_id = str(cave_rock.get("node_id"))
+		cave_rock_pos = cave_rock.global_position
+		await harvest_hit(cave_rock)
+	check("I caverna: uma pedra da gruta com dano", cave_rock != null and int(cave_rock.get("hp")) == int(cave_rock.get("data").get("max_hp")) - 1)
+	var cave_hp: int = int(cave_rock.get("hp")) if cave_rock != null else -1
+	await go_to(marker_pos("cave_small", "exit") + Vector2(0, -20))
+	check("I caverna: sair da gruta", await travel("exit", "overworld"))
+	# ---- descarrega o bosque (longe, a leste) e volta
+	await go_to(grove + Vector2(200 * TILE, 0))
+	check("I oeste: o chunk do bosque foi descarregado", not bool(cm().call("is_loaded", gchunk)) and node_by_id(tree_id) == null)
+	await go_to(tree_pos + Vector2(0, 18))
+	var t2: Node = node_by_id(tree_id)
+	check("I oeste: depois de voltar, a árvore rosa continua toco", t2 != null and bool(t2.call("is_exhausted")))
+	if rock_id != "":
+		await go_to(rock_pos + Vector2(0, 18))
+		var r3: Node = node_by_id(rock_id)
+		check("I oeste: depois de voltar, a pedra rosa continua minerada", r3 != null and bool(r3.call("is_exhausted")))
+	check("I oeste: a bancada continua no lugar", wb_id != "" and bool(ws().call("has_structure", wb_id)))
+	# ---- grava (regiões com coordenada negativa no nome do arquivo) e termina no bosque
+	await go_to(grove)
+	save_all()
+	var tree_file: String = _region_file("overworld", tree_pos)
+	check("I save: região do toco gravada em %s" % tree_file.get_file(), tree_file.get_file().contains("-")
+			and FileAccess.file_exists(tree_file))
+	expect = {"tree": {"id": tree_id, "x": tree_pos.x, "y": tree_pos.y}, "rock": {"id": rock_id, "x": rock_pos.x, "y": rock_pos.y},
+			"tree2": tree2_rec,
+			"workbench": wb_id, "floor": floor_sid, "door": door_sid, "house": [house.x, house.y],
+			"cave_rock": {"id": cave_rock_id, "hp": cave_hp, "x": cave_rock_pos.x, "y": cave_rock_pos.y},
+			"player": {"x": player.global_position.x, "y": player.global_position.y}, "inventory": owned_counts()}
+	write_json(EXPECT_PERSIST, expect)
+	await finish()
+
+
+func _phase_persist010_b() -> void:
+	await start_game()
+	var e: Dictionary = read_json(EXPECT_PERSIST)
+	check("I reabrir: dados da fase anterior", not e.is_empty())
+	if e.is_empty():
+		await finish()
+		return
+	check("I reabrir: o jogador abre no Bosque das Cerejeiras, no mesmo lugar", world.call("current_map_id") == "overworld"
+			and player.global_position.distance_to(Vector2(e["player"]["x"], e["player"]["y"])) < 1.0, str(player.global_position))
+	check("J reabrir: itens do personagem iguais (sem duplicar nem perder)", counts_key(owned_counts()) == counts_key(e["inventory"]),
+			"%s | %s" % [counts_key(owned_counts()), counts_key(e["inventory"])])
+	await go_to(Vector2(e["tree"]["x"], e["tree"]["y"]) + Vector2(0, 18))
+	var n: Node = node_by_id(str(e["tree"]["id"]))
+	check("I reabrir: árvore rosa continua toco", n != null and bool(n.call("is_exhausted")))
+	if str(e["tree2"]["id"]) != "":
+		await go_to(Vector2(e["tree2"]["x"], e["tree2"]["y"]) + Vector2(0, 18))
+		n = node_by_id(str(e["tree2"]["id"]))
+		check("I reabrir: segunda árvore rosa com o mesmo dano", n != null and int(n.get("hp")) == int(e["tree2"]["hp"])
+				and int(n.get("hp")) < int(n.get("data").get("max_hp")))
+	if str(e["rock"]["id"]) != "":
+		await go_to(Vector2(e["rock"]["x"], e["rock"]["y"]) + Vector2(0, 18))
+		n = node_by_id(str(e["rock"]["id"]))
+		check("I reabrir: pedra rosa continua minerada", n != null and bool(n.call("is_exhausted")))
+	var b: Node = world.call("get_building")
+	var pieces: Dictionary = b.get("pieces")
+	var wb_node: Node = null
+	for st in get_nodes_in_group("structures"):
+		if str(st.get("structure_id")) == str(e["workbench"]):
+			wb_node = st
+	check("J reabrir: bancada em x negativo restaurada", wb_node != null and wb_node.global_position.x < 0)
+	check("J reabrir: piso pronto restaurado", pieces.has(str(e["floor"])) and int(pieces[str(e["floor"])].get("state")) == 2)
+	check("J reabrir: porta pronta e aberta como foi deixada", pieces.has(str(e["door"]))
+			and int(pieces[str(e["door"])].get("state")) == 2 and bool(pieces[str(e["door"])].get("is_open")))
+	var house := Vector2i(int(e["house"][0]), int(e["house"][1]))
+	await _stand_in_cell(house + Vector2i(1, 1))
+	var rooms: RefCounted = b.get("rooms")
+	check("J reabrir: a casa no bosque virou cômodo e o telhado fica transparente com o jogador dentro",
+			int(rooms.call("room_at", house + Vector2i(1, 1))) != 0 and _roofs_faded(b, house) == 9, str(_roofs_faded(b, house)))
+	await _stand_in_cell(house + Vector2i(1, 12))
+	check("J reabrir: fora da casa o telhado volta ao normal", _roofs_faded(b, house) == 0)
+	if str(e["cave_rock"]["id"]) != "":
+		await go_to(marker_pos("overworld", "cave_small_entrance") + Vector2(0, 30))
+		check("I reabrir: entrar na gruta", await travel("cave_small_entrance", "cave_small"))
+		await go_to(Vector2(e["cave_rock"]["x"], e["cave_rock"]["y"]) + Vector2(0, 18))
+		n = node_by_id(str(e["cave_rock"]["id"]))
+		check("I reabrir: pedra da gruta com o mesmo dano (%d)" % int(e["cave_rock"]["hp"]), n != null
+				and int(n.get("hp")) == int(e["cave_rock"]["hp"]) and int(n.get("hp")) < int(n.get("data").get("max_hp")))
+	await finish()
+
+
+# ---------------------------------------------------------------- J: save real da 0.9.0 (tests/fixtures/save_090)
+
+## Roda depois de "clean --fixture=090" e da fase "restart" (que abriu o save da 0.9.0, saiu da caverna e conferiu
+## tudo): abre de novo, grava, e confere que os arquivos continuam no formato da 0.9.0 (versão 4, sem migração).
+func _phase_compat090() -> void:
+	var fx := "res://tests/fixtures/save_090/"
+	var before: Dictionary = read_json(SANDBOX + "world_save.json")
+	check("J save 0.9.0: o arquivo do mundo continua na versão 4 depois de aberto na 0.10.0", int(before.get("version", 0)) == 4
+			and not before.has("migrations"), str(before.get("version")))
+	await start_game()
+	check("J save 0.9.0: nenhuma migração ao abrir (loaded_version 4)", int(ws().get("loaded_version")) == 4
+			and (ws().get("last_migration") as Dictionary).is_empty() and not DirAccess.dir_exists_absolute(PRE090))
+	var missing: Array = []
+	for f in ["world/demo_world/overworld/r_7_19.json", "world/demo_world/overworld/r_22_16.json", "world/demo_world/cave_small/r_25_0.json"]:
+		if not FileAccess.file_exists(SANDBOX + f):
+			missing.append(f)
+	check("J save 0.9.0: as regiões gravadas pela 0.9.0 continuam no mesmo lugar e com o mesmo nome", missing.is_empty(), str(missing))
+	var ex: Dictionary = read_json(fx + "expect_090.json")
+	var ct: Dictionary = ex.get("cut_tree", {})
+	var rec: Dictionary = ws().call("get_region_record", str(ct.get("key", "")), str(ct.get("id", "")))
+	check("J save 0.9.0: registro da árvore cortada na 0.9.0 continua esgotado", bool(rec.get("exhausted", false)), str(rec))
+	save_all()
+	var after: Dictionary = read_json(SANDBOX + "world_save.json")
+	var c0: Dictionary = read_json(fx + "save_game.json")
+	var c1: Dictionary = read_json(SANDBOX + "save_game.json")
+	var k0: Array = c0.keys()
+	var k1: Array = c1.keys()
+	k0.sort()
+	k1.sort()
+	check("J save 0.9.0: gravado de novo pela 0.10.0 continua versão 4 (sem v5), mesmo world_id", int(after.get("version", 0)) == 4
+			and str(after.get("world_id", "")) == "demo_world" and not after.has("migrations"))
+	check("J save 0.9.0: save_game.json do personagem com os mesmos campos da 0.9.0", k0 == k1, "%s | %s" % [str(k0), str(k1)])
 	await finish()

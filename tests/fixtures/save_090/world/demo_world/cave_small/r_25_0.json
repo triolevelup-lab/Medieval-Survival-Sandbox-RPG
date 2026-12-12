@@ -1,0 +1,15 @@
+{
+	"key": "cave_small/r_25_0",
+	"nodes": {
+		"cave_small:r_816_28": {
+			"exhausted": true,
+			"exhausted_at": 1797080495,
+			"hp": 0,
+			"resource_id": "small_rock",
+			"visual": "exhausted"
+		}
+	},
+	"saved_at": 1797080495,
+	"version": 1,
+	"world_id": "demo_world"
+}

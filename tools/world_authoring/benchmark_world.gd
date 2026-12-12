@@ -314,6 +314,25 @@ func _part_b(cfg: Resource, n: int, speed: float, original: Dictionary) -> void:
 	var chunks: Node = world.call("get_chunk_manager")
 	player.set_process(false)
 	player.set_physics_process(false)
+	# Quando o trajeto começa longe do ponto inicial (rota oeste), o jogador é levado de uma vez até o começo.
+	# Esses quadros de espera (como uma tela de carregamento) são contados à parte, não como buraco andando.
+	var wait_frames := 0
+	player.global_position = ROUTE[0]
+	while wait_frames < 600:
+		var ready := true
+		for c in chunks.call("chunks_in_px", Rect2(ROUTE[0] - Vector2(320, 180), Vector2(640, 360))):
+			if not bool(chunks.call("is_loaded", c)):
+				ready = false
+				break
+		if ready:
+			break
+		await process_frame
+		wait_frames += 1
+	if wait_frames > 0:
+		for k in ["max_step_ms", "max_build_ms", "max_unload_ms", "max_globals_ms"]:
+			chunks.stats[k] = 0.0
+		chunks.stats["built_total"] = 0
+		chunks.stats["unloaded_total"] = 0
 	var frames: int = int(walk_seconds * 60.0)
 	var step: float = 88.0 * speed / 60.0
 	var seg := 0
@@ -322,6 +341,7 @@ func _part_b(cfg: Resource, n: int, speed: float, original: Dictionary) -> void:
 	var over3 := 0
 	var over8 := 0
 	var holes := 0
+	var hole_frames: Array = []
 	var loaded_sum := 0
 	var loaded_max := 0
 	var nodes_max := 0
@@ -351,6 +371,7 @@ func _part_b(cfg: Resource, n: int, speed: float, original: Dictionary) -> void:
 		for c in chunks.call("chunks_in_px", view):
 			if not bool(chunks.call("is_loaded", c)):
 				holes += 1
+				hole_frames.append(f)
 				break
 		var lc: int = int(chunks.stats["loaded"])
 		loaded_sum += lc
@@ -363,8 +384,12 @@ func _part_b(cfg: Resource, n: int, speed: float, original: Dictionary) -> void:
 	print("[Bench] PARTE B — chunk %2d tiles (limite %3d chunks), velocidade %.0fx, %.0f s, %.0f px andados:" % [n, cfg.get("max_loaded_chunks"), speed, walk_seconds, dist])
 	print("[Bench]   trabalho dos chunks por quadro: média %.2f ms, p95 %.2f, p99 %.2f, máx %.2f | quadros >3 ms: %d, >8 ms: %d de %d" % [
 			_avg(work), work[int(work.size() * 0.95)], work[int(work.size() * 0.99)], work[-1], over3, over8, frames])
+	if wait_frames > 0:
+		print("[Bench]   início longe do ponto inicial: %d quadros até a tela ficar pronta (como uma tela de carregamento; fora da contagem abaixo)" % wait_frames)
 	print("[Bench]   quadros com BURACO visível: %d | chunks carregados: média %.1f, máx %d | objetos máx %d | nós máx %d | memória máx %.1f MB" % [
 			holes, float(loaded_sum) / frames, loaded_max, objs_max, nodes_max, mem_max])
+	if holes > 0:
+		print("[Bench]   quadros com buraco: %s" % str(hole_frames.slice(0, 20)))
 	print("[Bench]   montagem: maior passo %.2f ms, maior chunk inteiro %.2f ms, chunks montados %d, descarregados %d | maior descarga num quadro %.2f ms, maior atualização dos nós globais %.2f ms" % [
 			float(chunks.stats["max_step_ms"]), float(chunks.stats["max_build_ms"]), int(chunks.stats["built_total"]), int(chunks.stats["unloaded_total"]),
 			float(chunks.stats.get("max_unload_ms", 0.0)), float(chunks.stats.get("max_globals_ms", 0.0))])
