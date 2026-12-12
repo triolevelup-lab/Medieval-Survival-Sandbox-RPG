@@ -23,7 +23,7 @@ mudanças: `docs/090_AUDITORIA_E_PLANO.md`. Assets integrados e pendentes: `docs
   - o bioma `starting_valley`, a região "Vale Inicial" e o `legacy_rect`;
   - o código que desenhava e consultava o mapa antigo.
 
-  Os arquivos removidos continuam no histórico do Git: tag `v0.7.1-baseline`, commit `108aca6`.
+  Os arquivos removidos continuam no histórico do Git: commit `108aca6` ("Baseline: Projeto Medieval Prototipo 0.7.1").
 - **Mundo novo de 1024 × 1024 tiles**, com geografia nova:
   - norte gelado e montanhas;
   - pinheiral;
@@ -46,7 +46,7 @@ mudanças: `docs/090_AUDITORIA_E_PLANO.md`. Assets integrados e pendentes: `docs
   - a arte do avião é **provisória** e está marcada como provisória.
 - **As suas árvores e pedras** (7 imagens):
   - 45 espécies de árvore, com 5 estados cada: inteira, com corte, sem folhas, caindo e toco;
-  - 40 tipos de pedra, que quebram em 5 tamanhos (a pedra e a colisão diminuem a cada golpe);
+  - 40 tipos de pedra, com até 5 desenhos, do maior às pedrinhas (a pedra e a colisão diminuem a cada golpe);
   - cada tipo de pedra nasce grande, média ou pequena.
 
   Foram acrescentadas aos biomas junto das árvores e rochas da 0.8.0, que continuam. Os recortes foram feitos sem

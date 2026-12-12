@@ -108,5 +108,16 @@ divido nas partes.
 | Pinheiro, pinheiro nevado, árvore tropical, árvore seca | `assets/world/placeholder/trees/*.png` | provisórios (`placeholder = true`), **mantidos** a seu pedido, junto das suas espécies |
 | Entrada e saída das cavernas | `assets/world/placeholder/caves/*.png` | provisórias |
 
-## 5. Nada mais
+## 5. Pendente: CARVALHO ANCESTRAL em escala do jogo
+
+O carvalho ancestral (1000057163.png) é a única imagem sua que foi reduzida:
+- no tamanho original, a árvore teria cerca de 650 px de altura (20 tiles, 13 vezes o personagem);
+- ela foi reduzida a 1/4 pela média de cada bloco de 4 × 4 px;
+- o desenho original **não está numa grade de 4 × 4** (medido: só 40% dos blocos de 2 × 2 px são de uma cor só);
+- por isso a redução mistura cores vizinhas, e esta árvore pode parecer mais suave que as outras.
+
+Se quiser a pixel art exata, envie uma versão desenhada na escala do jogo (cerca de 110 × 160 px por desenho, os
+mesmos 5 estados). Ela entra no lugar de `assets/world/user_trees/carvalho_ancestral.png` sem mudar o resto.
+
+## 6. Nada mais
 Não há som, música, interface ou personagem novo nesta versão.

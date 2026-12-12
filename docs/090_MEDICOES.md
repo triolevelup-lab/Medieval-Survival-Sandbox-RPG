@@ -94,8 +94,8 @@ Comando:
 
 ## 3. Leitura
 
-**Abertura.** A primeira abertura leva 480 ms até a tela pronta: a cena é carregada do disco e os 9 chunks em volta
-do avião são montados de uma vez. As outras duas levam 70 a 90 ms, com os recursos já na memória. Não inclui a
+**Abertura.** A primeira abertura leva 488 ms até a tela pronta (480 ms até a cena): a cena é carregada do disco e os 9 chunks em volta
+do avião são montados de uma vez. As outras duas levam 77 a 87 ms até a tela pronta, com os recursos já na memória. Não inclui a
 inicialização do motor nem a importação das imagens na primeira vez.
 
 **Memória.** Com o jogo aberto:
@@ -135,8 +135,11 @@ por quadro continua dentro do orçamento, porque a montagem é dividida em passo
 | Máximo por quadro | 8,22 ms | 11,21 ms |
 | Quadros acima de 8 ms | 1 de 2400 | 2 de 2400 |
 
-**Por que 16 continua sendo o melhor tamanho:**
-- o chunk de 32 monta um chunk inteiro em até 21 ms e tem passos de até 6 ms;
-- o chunk de 8 carrega mais chunks (até 47) e faz mais trabalho médio por quadro correndo (0,22 ms).
+**Por que o tamanho continua 16:**
+- o chunk de 32 monta um chunk inteiro em até 21 ms e tem passos de até 6 ms: foi o pior;
+- 8 e 16 ficaram praticamente empatados:
+  - o máximo do 8 foi um pouco menor (3,35 contra 3,59 ms andando; 4,09 contra 4,19 ms correndo);
+  - o trabalho médio do 8 foi um pouco maior correndo (0,22 contra 0,19 ms), com até 47 chunks carregados contra 16;
+- como o 8 não foi melhor de forma clara, ficou o tamanho da 0.8.0 (16).
 
 O tamanho do chunk não muda o mundo: os mesmos 1189 objetos aparecem, com os mesmos IDs, em qualquer tamanho.

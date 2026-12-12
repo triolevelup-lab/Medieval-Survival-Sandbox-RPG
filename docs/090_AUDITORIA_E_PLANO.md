@@ -1,7 +1,7 @@
 # 0.9.0 — Complete World Redesign: auditoria e plano
 
 Escrito **antes** de qualquer mudança no código, sobre o commit `78a3e71` (0.8.0). O ponto de recuperação da 0.7.1
-continua no histórico (tag `v0.7.1-baseline`, commit `108aca6`) e não é carregado pelo jogo.
+continua no histórico (commit `108aca6`; a tag `v0.7.1-baseline` existe só na cópia local) e não é carregado pelo jogo.
 
 ## 1. Onde o mapa de teste (0.7.1) entra no jogo hoje
 

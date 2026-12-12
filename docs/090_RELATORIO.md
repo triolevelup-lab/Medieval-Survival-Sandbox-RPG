@@ -10,8 +10,10 @@ Ordem do trabalho:
 5. migração do save;
 6. testes.
 
-O ponto de recuperação da 0.7.1 continua no histórico do Git: tag `v0.7.1-baseline`, commit `108aca6`. O da 0.8.0
-também: commit `78a3e71`.
+O ponto de recuperação da 0.7.1 continua no histórico do Git: commit `108aca6` ("Baseline: Projeto Medieval Prototipo
+0.7.1"), presente na branch `claude/exciting-gates-7vdupq` no GitHub. A tag `v0.7.1-baseline` existe só na cópia local
+do repositório neste ambiente; ela não foi enviada, porque só envio a branch de trabalho. O ponto da 0.8.0 também
+continua: commit `78a3e71`.
 
 > **Onde foi testado:**
 > - **Na Godot 4.3** (Linux na nuvem, sem janela) rodaram os testes automáticos, o validador do mundo, o medidor de
@@ -250,10 +252,15 @@ reaproveitados. Resumo com a configuração do jogo (chunk de 16):
 | Aparelho 4× mais lento, andando | 0 | máx 8,22 ms | 1 de 2400 |
 | Aparelho 4× mais lento, correndo | 0 | máx 11,21 ms | 2 de 2400 |
 
-- **Abertura do jogo:** tela pronta em 480 ms na primeira vez e 80 ms nas seguintes (9 chunks, 213 objetos, 1584 nós).
+- **Abertura do jogo:** tela pronta em 488 ms na primeira vez e entre 77 e 87 ms nas seguintes (9 chunks, 213 objetos,
+  1584 nós).
 - **Memória:** cerca de 229 MB ao abrir e até 239 MB andando. As imagens do mapa ocupam 7 MB.
-- **Comparação de tamanhos de chunk:** 16 continua melhor que 8 e 32. O mundo é o mesmo com qualquer tamanho
-  (1189 objetos iguais).
+- **Comparação de tamanhos de chunk:**
+  - 8 e 16 ficaram praticamente empatados: máximo de 3,35 contra 3,59 ms andando e 4,09 contra 4,19 ms correndo;
+  - o chunk de 8 mantém até 47 chunks carregados, contra 16;
+  - o chunk de 32 foi pior: até 6,17 ms e mais memória;
+  - o tamanho continua 16, o da 0.8.0, porque o de 8 não foi melhor de forma clara;
+  - o mundo é o mesmo com qualquer tamanho (1189 objetos iguais).
 
 Esses tempos são de um computador, não de um celular.
 
@@ -302,6 +309,10 @@ Lista completa em `docs/090_ASSETS_PENDENTES.md`:
   escura, terra seca, neve, chão de pedra, paredão, água funda e rasa (4 quadros) e chão e parede de caverna. Os
   terrenos continuam como na 0.8.0;
 - **Avião:** arte provisória feita por mim, com 7 partes, cada uma com caminho e tamanho para a troca;
+- **Carvalho ancestral em escala do jogo:**
+  - a sua imagem foi reduzida a 1/4 para caber no jogo;
+  - como o desenho original não está numa grade de 4 × 4 px, a redução mistura cores vizinhas;
+  - uma versão desenhada na escala do jogo deixaria a pixel art exata (detalhes na seção 5 do documento de assets);
 - **Da 0.8.0, ainda provisórios:**
   - pinheiro, pinheiro nevado, árvore tropical e árvore seca (mantidos a seu pedido, junto das suas espécies);
   - imagens da entrada e da saída das cavernas.
@@ -430,7 +441,7 @@ conferido num celular.
      depuração ligado (três dedos), olhando as linhas "chunks", "montagem" e FPS;
    - no computador, o maior trabalho por quadro foi 4,2 ms (11,2 ms imitando um aparelho 4× mais lento). O celular
      pode ser mais lento que isso;
-   - as florestas novas têm até 615 objetos carregados, quase o dobro do mapa antigo.
+   - as florestas novas têm até 553 objetos carregados andando e 615 correndo, contra 267 e 376 na medição da 0.8.0.
 2. **Memória:** no computador sem janela foram cerca de 230–240 MB, sem contar as texturas na placa de vídeo. No
    celular entram os 7 atlas novos, de até 2048 × 483 px cada. Conferir se o jogo não fecha em aparelhos com pouca
    memória.
@@ -450,8 +461,10 @@ conferido num celular.
 7. **Efeito de queda:** a inclinação e a troca para o desenho "caindo", com a árvore virada para o lado oposto ao
    jogador.
 8. **Cavernas:** entrar e sair pelas 3 entradas novas, e confirmar que as pedras mineradas antes continuam mineradas.
-9. **Pixel art:** os sprites novos em telas de densidades diferentes (filtro Nearest). Conferir que não aparece borda
-   ou halo e que nada fica borrado.
+9. **Pixel art:**
+   - ver os sprites novos em telas de densidades diferentes (filtro Nearest);
+   - conferir que não aparece borda ou halo e que nada fica borrado;
+   - olhar com atenção o carvalho ancestral, o único reduzido.
 10. **Sistemas da 0.7.1 no mundo novo:**
     - construir uma casa completa na clareira (piso, paredes, porta, telhado) e testar a transparência do telhado;
     - fazer a mesma casa longe dali;
