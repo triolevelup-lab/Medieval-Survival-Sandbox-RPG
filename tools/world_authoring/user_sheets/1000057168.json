@@ -461,7 +461,7 @@
    "name": "Pedra Redonda",
    "biomes": {
     "plains": 1,
-    "temperate_forest": 1
+    "rocky_highlands": 0.6
    },
    "variants": [
     "grande",
@@ -686,7 +686,7 @@
    "name": "Pedra Achatada",
    "biomes": {
     "plains": 1,
-    "temperate_forest": 1
+    "rocky_highlands": 0.6
    },
    "variants": [
     "grande",
@@ -986,8 +986,9 @@
    "id": "pedra_placas",
    "name": "Pedra em Placas",
    "biomes": {
-    "rocky_highlands": 1,
-    "dry": 1
+    "temperate_forest": 0.6,
+    "colorful_grove": 0.6,
+    "pine_forest": 0.6
    },
    "variants": [
     "grande",
@@ -1137,7 +1138,8 @@
    "name": "Pedra Musgosa Baixa",
    "biomes": {
     "temperate_forest": 1,
-    "tropical_forest": 1
+    "tropical_forest": 1,
+    "colorful_grove": 0.6
    },
    "variants": [
     "grande",

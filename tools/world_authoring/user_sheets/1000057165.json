@@ -66,8 +66,7 @@
    "material": "Bétula",
    "size": "large",
    "biomes": {
-    "temperate_forest": 2,
-    "pine_forest": 1
+    "colorful_grove": 1
    },
    "healthy": {
     "rect": [
@@ -120,9 +119,7 @@
    "material": "Pinho",
    "size": "large",
    "biomes": {
-    "pine_forest": 3,
-    "mountains": 1,
-    "cold": 0.6
+    "pine_forest": 3
    },
    "healthy": {
     "rect": [
@@ -175,9 +172,7 @@
    "material": "Cerejeira",
    "size": "large",
    "biomes": {
-    "colorful_grove": 2,
-    "temperate_forest": 0.4,
-    "plains": 0.3
+    "pink_blossom_grove": 2
    },
    "healthy": {
     "rect": [
@@ -231,8 +226,7 @@
    "size": "large",
    "biomes": {
     "dry": 2,
-    "rocky_highlands": 1,
-    "dense_forest": 0.5
+    "rocky_highlands": 1
    },
    "healthy": {
     "rect": [
@@ -338,9 +332,7 @@
    "material": "Bordo",
    "size": "large",
    "biomes": {
-    "temperate_forest": 1,
-    "colorful_grove": 1,
-    "pine_forest": 0.5
+    "colorful_grove": 1
    },
    "healthy": {
     "rect": [
@@ -394,8 +386,7 @@
    "size": "large",
    "biomes": {
     "plains": 1,
-    "tropical_forest": 0.6,
-    "temperate_forest": 0.3
+    "tropical_forest": 0.6
    },
    "healthy": {
     "rect": [
@@ -448,8 +439,7 @@
    "material": "Baobá",
    "size": "large",
    "biomes": {
-    "dry": 1.5,
-    "plains": 0.5
+    "dry": 1.5
    },
    "healthy": {
     "rect": [
@@ -557,7 +547,8 @@
    "material": "Glicínia",
    "size": "large",
    "biomes": {
-    "colorful_grove": 2
+    "colorful_grove": 2,
+    "pink_blossom_grove": 0.4
    },
    "healthy": {
     "rect": [
@@ -610,7 +601,6 @@
    "material": "Cipreste",
    "size": "large",
    "biomes": {
-    "pine_forest": 1,
     "mountains": 1,
     "rocky_highlands": 0.6
    },
@@ -665,8 +655,7 @@
    "material": "Madeira da Selva",
    "size": "large",
    "biomes": {
-    "tropical_forest": 3,
-    "dense_forest": 1
+    "tropical_forest": 3
    },
    "healthy": {
     "rect": [
@@ -720,7 +709,8 @@
    "size": "large",
    "biomes": {
     "cold": 3,
-    "pine_forest": 0.6
+    "pine_forest": 0.6,
+    "mountains": 0.4
    },
    "healthy": {
     "rect": [
@@ -773,8 +763,7 @@
    "material": "Acácia",
    "size": "large",
    "biomes": {
-    "dry": 2,
-    "plains": 0.8
+    "dry": 2
    },
    "healthy": {
     "rect": [

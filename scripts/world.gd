@@ -300,6 +300,14 @@ func _start_location() -> Dictionary:
 		var pos := Vector2(float(loc.get("x", 0.0)), float(loc.get("y", 0.0)))
 		var src: MapSource = _sources[map_id]
 		var tile: Vector2i = _world_to_cell(pos)
+		if src.contains_tile(tile) and src.is_tile_blocked(tile):
+			# 0.10.0: o lugar salvo ficou bloqueado (ex.: a arte nova de um lugar grande ocupa o tile): o jogador fica
+			# no tile livre mais perto, em vez de voltar ao início do mapa
+			var free: Vector2i = _nearest_unblocked_tile(src, tile, 8)
+			if free != NO_CELL:
+				push_warning("Mundo: posição salva bloqueada (%s em %s). O jogador vai para o tile livre mais perto %s." % [pos, map_id, free])
+				pos = _cell_to_feet(free)
+				tile = free
 		if src.contains_tile(tile) and not src.is_tile_blocked(tile):
 			for k in ["return_map", "return_x", "return_y"]:
 				if loc.has(k):
@@ -309,6 +317,19 @@ func _start_location() -> Dictionary:
 	var start_id: String = config.start_map_id if _sources.has(config.start_map_id) else str(_sources.keys()[0])
 	var start_src: MapSource = _sources[start_id]
 	return {"map_id": start_id, "pos": _cell_to_feet(start_src.spawn_tile_world())}
+
+
+## 0.10.0: tile não bloqueado mais perto (anéis até `max_radius` tiles), só pelos dados do mapa. NO_CELL se não houver.
+func _nearest_unblocked_tile(src: MapSource, tile: Vector2i, max_radius: int) -> Vector2i:
+	for radius in range(1, max_radius + 1):
+		for dy in range(-radius, radius + 1):
+			for dx in range(-radius, radius + 1):
+				if maxi(absi(dx), absi(dy)) != radius:
+					continue
+				var c := Vector2i(tile.x + dx, tile.y + dy)
+				if src.contains_tile(c) and not src.is_tile_blocked(c):
+					return c
+	return NO_CELL
 
 
 ## Monta o mapa `map_id` com o jogador em `pos` (pixels). Descarrega o mapa anterior.

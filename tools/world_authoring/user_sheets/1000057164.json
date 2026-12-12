@@ -65,8 +65,7 @@
    "material": "Bétula",
    "size": "giant",
    "biomes": {
-    "temperate_forest": 0.5,
-    "pine_forest": 0.3
+    "colorful_grove": 0.4
    },
    "healthy": {
     "rect": [

@@ -62,3 +62,6 @@ stage_footprints = Array[Rect2]([Rect2(-37, -33, 84, 35), Rect2(-22, -23, 60, 25
 stage_select_rects = Array[Rect2]([Rect2(-54, -123, 118, 126), Rect2(-33, -88, 83, 91), Rect2(-35, -72, 69, 75), Rect2(-33, -47, 75, 50)])
 respawn_enabled = false
 respawn_seconds = 300.0
+allowed_biome_ids = PackedStringArray("rocky_highlands")
+allowed_terrain_ids = PackedStringArray("stone_ground", "grass", "dark_grass", "dirt")
+habitat_weight = 1

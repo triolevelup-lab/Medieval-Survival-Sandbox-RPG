@@ -11,6 +11,9 @@ extends Resource
 ## Todos os terrenos e biomas (a ordem não importa: cada um tem o seu ID).
 @export var terrains: Array[Resource] = []
 @export var biomes: Array[Resource] = []
+## 0.10.0: catálogo de TODAS as espécies de árvore e pedra (escrito por tools/world_authoring/habitats.py). Um registro
+## salvo de uma espécie que o mapa não gera mais naquele lugar (habitat novo) continua carregando por aqui.
+@export var species_catalog: Array[Resource] = []
 
 @export_group("Chunks")
 ## Lado de um chunk em tiles (16 tiles = 512 px). Mudar isto NÃO muda nada salvo: o save usa regiões fixas.

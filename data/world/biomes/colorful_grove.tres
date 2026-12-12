@@ -1,23 +1,28 @@
-[gd_resource type="Resource" load_steps=19 format=3]
+[gd_resource type="Resource" load_steps=24 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/data/biome_definition.gd" id="1_def"]
-[ext_resource type="Resource" path="res://data/world/species/user/cerejeira.tres" id="5_e6d3j"]
-[ext_resource type="Resource" path="res://data/world/species/user/bordo_vermelho.tres" id="6_n1htq"]
-[ext_resource type="Resource" path="res://data/world/species/user/glicinia.tres" id="7_8lwuv"]
-[ext_resource type="Resource" path="res://data/world/species/user/arvore_turquesa.tres" id="8_s8h14"]
-[ext_resource type="Resource" path="res://data/world/species/user/cerejeira_pequena.tres" id="9_fxros"]
-[ext_resource type="Resource" path="res://data/world/species/user/bordo_vermelho_pequeno.tres" id="10_6wkqd"]
-[ext_resource type="Resource" path="res://data/world/species/user/glicinia_lilas.tres" id="11_0ar74"]
-[ext_resource type="Resource" path="res://data/world/species/user/arvore_de_gelo.tres" id="12_wp2ah"]
-[ext_resource type="Resource" path="res://data/world/species/user/glicinia_escura.tres" id="13_hk3pk"]
-[ext_resource type="Resource" path="res://data/world/species/user/arvore_azul.tres" id="14_ch5yd"]
-[ext_resource type="Resource" path="res://data/world/species/user/arvore_roxa.tres" id="15_8ff55"]
-[ext_resource type="Resource" path="res://data/world/species/user/arvore_carmesim.tres" id="16_f28ox"]
-[ext_resource type="Resource" path="res://data/world/species/user/macieira_florida.tres" id="17_v5cy1"]
-[ext_resource type="Resource" path="res://data/world/species/user/ipe_amarelo.tres" id="18_8dce6"]
-[ext_resource type="Resource" path="res://data/world/species/mossy_rock.tres" id="sp_mossy"]
-[ext_resource type="Resource" path="res://data/resources/oak_tree.tres" id="sp_oak"]
-[ext_resource type="Resource" path="res://data/world/species/small_rock.tres" id="sp_small"]
+[ext_resource type="Resource" path="res://data/world/species/user/betula_outono.tres" id="t1"]
+[ext_resource type="Resource" path="res://data/world/species/user/betula_outono_grande.tres" id="t2"]
+[ext_resource type="Resource" path="res://data/world/species/user/betula_dourada.tres" id="t3"]
+[ext_resource type="Resource" path="res://data/world/species/user/carvalho_outono.tres" id="t4"]
+[ext_resource type="Resource" path="res://data/world/species/user/bordo_vermelho.tres" id="t5"]
+[ext_resource type="Resource" path="res://data/world/species/user/bordo_vermelho_pequeno.tres" id="t6"]
+[ext_resource type="Resource" path="res://data/world/species/user/arvore_azul.tres" id="t7"]
+[ext_resource type="Resource" path="res://data/world/species/user/arvore_turquesa.tres" id="t8"]
+[ext_resource type="Resource" path="res://data/world/species/user/arvore_roxa.tres" id="t9"]
+[ext_resource type="Resource" path="res://data/world/species/user/arvore_carmesim.tres" id="t10"]
+[ext_resource type="Resource" path="res://data/world/species/user/glicinia_escura.tres" id="t11"]
+[ext_resource type="Resource" path="res://data/world/species/user/glicinia.tres" id="t12"]
+[ext_resource type="Resource" path="res://data/world/species/user/glicinia_lilas.tres" id="t13"]
+[ext_resource type="Resource" path="res://data/world/species/user/ipe_amarelo.tres" id="t14"]
+[ext_resource type="Resource" path="res://data/world/species/small_rock.tres" id="r1"]
+[ext_resource type="Resource" path="res://data/world/species/mossy_rock.tres" id="r2"]
+[ext_resource type="Resource" path="res://data/world/species/user/rocha_placas_musgo_media.tres" id="r3"]
+[ext_resource type="Resource" path="res://data/world/species/user/rocha_placas_musgo_pequena.tres" id="r4"]
+[ext_resource type="Resource" path="res://data/world/species/user/pedra_placas_media.tres" id="r5"]
+[ext_resource type="Resource" path="res://data/world/species/user/pedra_placas_pequena.tres" id="r6"]
+[ext_resource type="Resource" path="res://data/world/species/user/pedra_musgosa_baixa_media.tres" id="r7"]
+[ext_resource type="Resource" path="res://data/world/species/user/pedra_musgosa_baixa_pequena.tres" id="r8"]
 
 [resource]
 script = ExtResource("1_def")
@@ -25,14 +30,14 @@ biome_id = "colorful_grove"
 display_name = "Bosque Colorido"
 map_color = Color(0.729412, 0.407843, 0.784314, 1)
 debug_color = Color(0.729412, 0.407843, 0.784314, 0.35)
-tree_species = Array[Resource]([ExtResource("sp_oak"), ExtResource("5_e6d3j"), ExtResource("6_n1htq"), ExtResource("7_8lwuv"), ExtResource("8_s8h14"), ExtResource("9_fxros"), ExtResource("10_6wkqd"), ExtResource("11_0ar74"), ExtResource("12_wp2ah"), ExtResource("13_hk3pk"), ExtResource("14_ch5yd"), ExtResource("15_8ff55"), ExtResource("16_f28ox"), ExtResource("17_v5cy1"), ExtResource("18_8dce6")])
-tree_weights = PackedFloat32Array(1, 2, 1, 2, 1.5, 1, 1, 1.5, 0.6, 1, 1, 1, 1, 0.6, 0.6)
-tree_density = 0.38
+tree_species = Array[Resource]([ExtResource("t1"), ExtResource("t2"), ExtResource("t3"), ExtResource("t4"), ExtResource("t5"), ExtResource("t6"), ExtResource("t7"), ExtResource("t8"), ExtResource("t9"), ExtResource("t10"), ExtResource("t11"), ExtResource("t12"), ExtResource("t13"), ExtResource("t14")])
+tree_weights = PackedFloat32Array(1, 0.4, 1, 1, 1, 1, 1, 1.5, 1, 1, 1, 2, 1.5, 0.6)
 tree_terrains = PackedStringArray("grass", "dark_grass")
-rock_species = Array[Resource]([ExtResource("sp_mossy"), ExtResource("sp_small")])
-rock_weights = PackedFloat32Array(1, 1)
-rock_density = 0.02
+rock_species = Array[Resource]([ExtResource("r1"), ExtResource("r2"), ExtResource("r3"), ExtResource("r4"), ExtResource("r5"), ExtResource("r6"), ExtResource("r7"), ExtResource("r8")])
+rock_weights = PackedFloat32Array(1, 1, 0.3, 0.6, 0.3, 0.6, 0.3, 0.6)
 rock_terrains = PackedStringArray("grass", "dark_grass", "dirt")
+tree_density = 0.38
+rock_density = 0.02
 decor_tiles = Array[Vector2i]([Vector2i(8, 0), Vector2i(6, 0)])
 decor_weights = PackedFloat32Array(3, 2)
 decor_density = 0.06

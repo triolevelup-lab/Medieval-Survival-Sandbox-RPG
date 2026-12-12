@@ -1,7 +1,7 @@
 [gd_resource type="Resource" load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/resource_node_data.gd" id="1_data"]
-[ext_resource type="Resource" path="res://data/loot/oak_loot.tres" id="2_loot"]
+[ext_resource type="Resource" path="res://data/world/loot/wood_2.tres" id="2_loot"]
 [ext_resource type="Texture2D" path="res://assets/resources/oak_tree_healthy.png" id="3_healthy"]
 [ext_resource type="Texture2D" path="res://assets/resources/oak_tree_damaged.png" id="4_damaged"]
 [ext_resource type="Texture2D" path="res://assets/resources/oak_tree_stump.png" id="5_stump"]
@@ -10,7 +10,7 @@
 script = ExtResource("1_data")
 resource_id = "oak_tree"
 display_name = "Carvalho"
-max_hp = 3
+max_hp = 2
 damaged_below_fraction = 0.67
 required_tool = 1
 min_tool_power = 1
@@ -26,8 +26,11 @@ exhausted_collision_size = Vector2(0, 0)
 select_rect = Rect2(-26, -60, 52, 66)
 footprint_rect = Rect2(-7, -7, 14, 8)
 category = 0
-size_class = 1
+size_class = 0
 material_label = "Carvalho"
 canopy_fade = true
 respawn_enabled = false
 respawn_seconds = 300.0
+allowed_biome_ids = PackedStringArray("temperate_forest", "dense_forest", "plains")
+allowed_terrain_ids = PackedStringArray("grass", "dark_grass")
+habitat_weight = 1

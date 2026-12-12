@@ -6,6 +6,8 @@ extends Resource
 ##   o mapa é dividido em quadradinhos de 2x2 tiles. Cada quadradinho recebe NO MÁXIMO um objeto:
 ##   árvore (chance tree_density), rocha (chance rock_density) ou nada. Isso garante espaço entre os objetos.
 ##   A decoração (flores, tufos) é decidida tile a tile (decor_density) e nunca bloqueia nada.
+## 0.10.0: a espécie só nasce onde o habitat dela permite (allowed_biome_ids / allowed_terrain_ids em
+## ResourceNodeData). O sorteio é feito só entre as espécies válidas para o bioma E o terreno do tile.
 
 @export var biome_id: String = ""
 @export var display_name: String = ""
@@ -35,6 +37,28 @@ extends Resource
 @export var decor_weights: PackedFloat32Array = PackedFloat32Array()
 @export_range(0.0, 1.0, 0.01) var decor_density: float = 0.04
 @export var decor_terrains: PackedStringArray = PackedStringArray(["grass"])
+
+
+## 0.10.0: espécies da lista que podem nascer neste bioma e terreno, com o peso do bioma vezes o habitat_weight.
+## Retorna [lista, pesos]. Uma espécie sem os campos de habitat (outro tipo de recurso) passa sem filtro.
+static func habitat_candidates(list: Array, weights: PackedFloat32Array, biome_id: String, terrain_id: String) -> Array:
+	var out: Array = []
+	var w := PackedFloat32Array()
+	for i in list.size():
+		var sp: Resource = list[i]
+		if sp == null:
+			continue
+		var hw: float = 1.0
+		if sp.has_method("allows_habitat"):
+			if not bool(sp.call("allows_habitat", biome_id, terrain_id)):
+				continue
+			hw = float(sp.get("habitat_weight"))
+		var bw: float = weights[i] if i < weights.size() else 1.0
+		if bw * hw <= 0.0:
+			continue
+		out.append(sp)
+		w.append(bw * hw)
+	return [out, w]
 
 
 static func pick_weighted(list: Array, weights: PackedFloat32Array, r: float) -> Variant:

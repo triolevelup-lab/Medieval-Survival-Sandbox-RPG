@@ -9,7 +9,9 @@ extends RefCounted
 ## Objetos grandes pedem espaço (spacing_step): árvore grande (size_class 2) só nos quadradinhos com X e Y pares
 ## (grade de 4x4 tiles, a regra da 0.8.0) e gigante (3) numa grade de 6x6 tiles; rocha pela largura do desenho
 ## (até 2 tiles: qualquer quadradinho; até 4 tiles: 4x4; mais: 6x6). Num quadradinho que não serve para a espécie
-## sorteada, o sorteio se refaz entre as espécies do bioma que cabem ali (mesmos pesos).
+## sorteada, o sorteio se refaz entre as espécies válidas que cabem ali (mesmos pesos).
+## 0.10.0 (habitat): antes do sorteio, a lista do bioma é filtrada pelo habitat de cada espécie (bioma E terreno do
+## tile, ResourceNodeData.allows_habitat). O sorteio é só entre as válidas; nenhuma válida = nada nasce.
 ## Não nasce nada: no mapa antigo (e 1 tile em volta), perto de marcadores, em estradas (e 1 tile em volta),
 ## onde a imagem de densidade é 0 (preto),
 ## em terreno não listado no bioma, em água ou em terreno bloqueado.
@@ -32,15 +34,20 @@ const LARGE_SIZE_CLASS := 2
 
 
 ## Tabelas por bioma (feito uma vez por mapa): terrenos permitidos em forma de lista de bytes por índice de terreno.
+## 0.10.0: tree_cands[bioma][terreno] / rock_cands[bioma][terreno] = [espécies válidas, pesos] (habitat já filtrado).
 static func make_tables(src: MapSource) -> Dictionary:
 	var tree_ok: Array = []
 	var rock_ok: Array = []
 	var decor_ok: Array = []
+	var tree_cands: Array = []
+	var rock_cands: Array = []
 	for b in src.biomes:
 		var bio: BiomeDefinition = b
 		tree_ok.append(_allowed(src, bio.tree_terrains))
 		rock_ok.append(_allowed(src, bio.rock_terrains))
 		decor_ok.append(_allowed(src, bio.decor_terrains))
+		tree_cands.append(_candidates(src, bio, bio.tree_species, bio.tree_weights, bio.tree_terrains))
+		rock_cands.append(_candidates(src, bio, bio.rock_species, bio.rock_weights, bio.rock_terrains))
 	var path_like := PackedByteArray()
 	for t in src.terrains:
 		path_like.append(1 if int(t.get("mode")) == 1 else 0)
@@ -52,7 +59,22 @@ static func make_tables(src: MapSource) -> Dictionary:
 			var c: Vector2i = src.marker_world_tile(mk)
 			var r: int = mk.clear_radius_tiles
 			clear.append(Rect2i(c - Vector2i(r, r), Vector2i(r * 2 + 1, r * 2 + 1)))
-	return {"tree_ok": tree_ok, "rock_ok": rock_ok, "decor_ok": decor_ok, "path_like": path_like, "clear": clear}
+	return {"tree_ok": tree_ok, "rock_ok": rock_ok, "decor_ok": decor_ok, "path_like": path_like, "clear": clear,
+		"tree_cands": tree_cands, "rock_cands": rock_cands}
+
+
+## 0.10.0: para cada terreno do mapa, as espécies do bioma válidas ali ([lista, pesos]); terreno que o bioma não
+## aceita = lista vazia.
+static func _candidates(src: MapSource, bio: BiomeDefinition, list: Array, weights: PackedFloat32Array,
+		terrains: PackedStringArray) -> Array:
+	var out: Array = []
+	for t in src.terrains:
+		var tid: String = str(t.get("terrain_id"))
+		if not terrains.has(tid):
+			out.append([[], PackedFloat32Array()])
+			continue
+		out.append(BiomeDefinition.habitat_candidates(list, weights, bio.biome_id, tid))
+	return out
 
 
 static func _allowed(src: MapSource, ids: PackedStringArray) -> PackedByteArray:
@@ -84,6 +106,8 @@ static func plan(src: MapSource, origin: Vector2i, n: int, block: PackedByteArra
 	var decor_ok: Array = tables["decor_ok"]
 	var path_like: PackedByteArray = tables["path_like"]
 	var clear: Array = tables["clear"]
+	var tree_cands: Array = tables["tree_cands"]
+	var rock_cands: Array = tables["rock_cands"]
 	var gx0: int = floori(origin.x / 2.0)
 	var gy0: int = floori(origin.y / 2.0)
 	var gx1: int = floori((origin.x + n - 1) / 2.0)
@@ -115,7 +139,10 @@ static func plan(src: MapSource, origin: Vector2i, n: int, block: PackedByteArra
 			var lx: int = tile.x - origin.x + PAD
 			var ly: int = tile.y - origin.y + PAD
 			var t: int = block[ly * bw + lx]
-			var allowed: PackedByteArray = tree_ok[bi] if kind == KIND_TREE else rock_ok[bi]
+			# 0.10.0: o habitat vale para o bioma do PRÓPRIO tile (na borda entre biomas o tile sorteado pode ser de
+			# outro bioma que o canto do quadradinho, que só decide a chance)
+			var bt: int = bi if tile == cell0 else src.biome_at(tile)
+			var allowed: PackedByteArray = tree_ok[bt] if kind == KIND_TREE else rock_ok[bt]
 			if allowed[t] != 1 or src.terrain_blocks(t) or src.terrain_water_depth(t) > 0:
 				continue
 			if _near_path(block, bw, lx, ly, path_like):
@@ -127,20 +154,20 @@ static func plan(src: MapSource, origin: Vector2i, n: int, block: PackedByteArra
 			var r2: float = TerrainPainter.hash01(seed_value, tile.x, tile.y, 13)
 			var species: Resource
 			var id: String
-			var pos := Vector2(tile.x * TILE + 16, tile.y * TILE + 28)
-			if kind == KIND_TREE:
-				species = BiomeDefinition.pick_weighted(bio.tree_species, bio.tree_weights, r2)
-				# árvores grandes/gigantes (copa de 3-6 tiles) só nascem na grade delas, para não se amontoarem;
-				# nos outros quadradinhos o sorteio se refaz entre as que cabem (ou nenhuma árvore).
-				if species != null and not _fits(species, KIND_TREE, gx, gy):
-					species = _pick_fitting(bio.tree_species, bio.tree_weights, r2, gx, gy, KIND_TREE)
-				id = "%s:t_%d_%d" % [src.map_id, tile.x, tile.y]
-				pos.x += float(TerrainPainter.hash4(seed_value, tile.x, tile.y, 14) % 7) - 3.0
-			else:
-				species = BiomeDefinition.pick_weighted(bio.rock_species, bio.rock_weights, r2)
-				if species != null and not _fits(species, KIND_ROCK, gx, gy):
-					species = _pick_fitting(bio.rock_species, bio.rock_weights, r2, gx, gy, KIND_ROCK)
-				id = "%s:r_%d_%d" % [src.map_id, tile.x, tile.y]
+			var pos: Vector2
+			# 0.10.0: só as espécies cujo habitat aceita este bioma e este terreno entram no sorteio
+			var cands: Array = (tree_cands[bt] if kind == KIND_TREE else rock_cands[bt])[t]
+			var cl: Array = cands[0]
+			var cw: PackedFloat32Array = cands[1]
+			if cl.is_empty():
+				continue
+			species = BiomeDefinition.pick_weighted(cl, cw, r2)
+			# árvores grandes/gigantes (copa de 3-6 tiles) e rochas largas só nascem na grade delas, para não se
+			# amontoarem; nos outros quadradinhos o sorteio se refaz entre as válidas que cabem (ou nada).
+			if species != null and not _fits(species, kind, gx, gy):
+				species = _pick_fitting(cl, cw, r2, gx, gy, kind)
+			id = object_id(src.map_id, kind, tile)
+			pos = object_pos(seed_value, kind, tile)
 			if species == null:
 				continue
 			occupied[tile] = true
@@ -163,6 +190,30 @@ static func plan(src: MapSource, origin: Vector2i, n: int, block: PackedByteArra
 			var pick: Variant = BiomeDefinition.pick_weighted(bio2.decor_tiles, bio2.decor_weights, TerrainPainter.hash01(seed_value, tile2.x, tile2.y, 22))
 			decor.append({"tile": tile2, "atlas": pick})
 	return {"objects": objects, "decor": decor}
+
+
+## ID estável do objeto: "<mapa>:t_<x>_<y>" (árvore) ou "<mapa>:r_<x>_<y>" (rocha), tile GLOBAL da base.
+static func object_id(map_id: String, kind: int, tile: Vector2i) -> String:
+	return "%s:%s_%d_%d" % [map_id, "t" if kind == KIND_TREE else "r", tile.x, tile.y]
+
+
+## Posição (pixels) do objeto no tile: base no pé do tile; árvore com deslocamento de -3 a +3 px no X.
+static func object_pos(seed_value: int, kind: int, tile: Vector2i) -> Vector2:
+	var pos := Vector2(tile.x * TILE + 16, tile.y * TILE + 28)
+	if kind == KIND_TREE:
+		pos.x += float(TerrainPainter.hash4(seed_value, tile.x, tile.y, 14) % 7) - 3.0
+	return pos
+
+
+## 0.10.0: o contrário de object_id: {"kind", "tile"} ou {} se o ID não for de objeto espalhado deste mapa.
+static func parse_object_id(map_id: String, id: String) -> Dictionary:
+	var prefix: String = map_id + ":"
+	if not id.begins_with(prefix):
+		return {}
+	var parts: PackedStringArray = id.substr(prefix.length()).split("_")
+	if parts.size() != 3 or not (parts[0] == "t" or parts[0] == "r") or not parts[1].is_valid_int() or not parts[2].is_valid_int():
+		return {}
+	return {"kind": KIND_TREE if parts[0] == "t" else KIND_ROCK, "tile": Vector2i(int(parts[1]), int(parts[2]))}
 
 
 ## 0.9.0: lado da grade (em quadradinhos de 2x2 tiles) que o objeto exige; 1 = qualquer quadradinho.

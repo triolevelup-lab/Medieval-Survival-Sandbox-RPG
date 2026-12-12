@@ -76,3 +76,6 @@ stage_select_rects = Array[Rect2]([])
 falling_texture = SubResource("AtlasTexture_361cd")
 respawn_enabled = false
 respawn_seconds = 300.0
+allowed_biome_ids = PackedStringArray("colorful_grove")
+allowed_terrain_ids = PackedStringArray("grass", "dark_grass")
+habitat_weight = 1

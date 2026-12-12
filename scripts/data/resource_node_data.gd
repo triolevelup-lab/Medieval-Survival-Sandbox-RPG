@@ -77,6 +77,16 @@ const EXHAUST_CRUMBLE := 2
 ## Árvore deitada no chão, mostrada na queda (exhaust_effect = Tombar). Vazio = a imagem inteira gira, como na 0.8.0.
 @export var falling_texture: Texture2D
 
+@export_group("Habitat (0.10.0)")
+## Biomas onde a espécie pode nascer (biome_id). Vazio = qualquer bioma que a liste (como antes da 0.10.0).
+## A geração filtra primeiro as espécies válidas para o bioma E o terreno do tile e só depois sorteia entre elas;
+## sem nenhuma válida, nada nasce. A matriz completa fica em tools/world_authoring/habitats.py.
+@export var allowed_biome_ids: PackedStringArray = PackedStringArray()
+## Terrenos onde a espécie pode nascer (terrain_id). Vazio = qualquer terreno que o bioma aceite.
+@export var allowed_terrain_ids: PackedStringArray = PackedStringArray()
+## Multiplica o peso que o bioma dá à espécie (1 = sem mudança; 0 = nunca nasce, mas continua carregando do save).
+@export var habitat_weight: float = 1.0
+
 @export_group("Renascimento (desligado por padrão)")
 ## Se ligado, o recurso esgotado volta ao normal depois de respawn_seconds (também vale após reabrir o jogo).
 @export var respawn_enabled: bool = false
@@ -148,6 +158,17 @@ func required_tool_name() -> String:
 		2:
 			return "Picareta"
 	return ""
+
+
+## 0.10.0: a espécie pode nascer neste bioma e neste terreno? (listas vazias não restringem)
+func allows_habitat(biome_id: String, terrain_id: String) -> bool:
+	if habitat_weight <= 0.0:
+		return false
+	if not allowed_biome_ids.is_empty() and not allowed_biome_ids.has(biome_id):
+		return false
+	if not allowed_terrain_ids.is_empty() and not allowed_terrain_ids.has(terrain_id):
+		return false
+	return true
 
 
 ## 0.8.0: nome da classe de tamanho (painel e relatórios).

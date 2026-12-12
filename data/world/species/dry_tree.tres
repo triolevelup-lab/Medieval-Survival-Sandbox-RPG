@@ -32,3 +32,6 @@ canopy_fade = true
 placeholder = true
 respawn_enabled = false
 respawn_seconds = 300.0
+allowed_biome_ids = PackedStringArray("dry", "rocky_highlands")
+allowed_terrain_ids = PackedStringArray("dry_dirt", "sand", "stone_ground", "grass")
+habitat_weight = 1

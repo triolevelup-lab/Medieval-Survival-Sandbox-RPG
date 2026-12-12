@@ -66,8 +66,7 @@
    "material": "Bétula",
    "size": "medium",
    "biomes": {
-    "temperate_forest": 1,
-    "pine_forest": 0.6
+    "colorful_grove": 1
    },
    "healthy": {
     "rect": [
@@ -120,8 +119,7 @@
    "material": "Cerejeira",
    "size": "medium",
    "biomes": {
-    "colorful_grove": 1,
-    "plains": 0.3
+    "pink_blossom_grove": 1.5
    },
    "healthy": {
     "rect": [
@@ -175,8 +173,7 @@
    "size": "medium",
    "biomes": {
     "pine_forest": 3,
-    "mountains": 1,
-    "cold": 0.8
+    "mountains": 1
    },
    "healthy": {
     "rect": [
@@ -229,8 +226,7 @@
    "material": "Bétula",
    "size": "medium",
    "biomes": {
-    "temperate_forest": 2,
-    "pine_forest": 1
+    "temperate_forest": 2
    },
    "healthy": {
     "rect": [
@@ -283,7 +279,6 @@
    "material": "Bordo",
    "size": "medium",
    "biomes": {
-    "temperate_forest": 0.8,
     "colorful_grove": 1
    },
    "healthy": {
@@ -337,7 +332,8 @@
    "material": "Glicínia",
    "size": "medium",
    "biomes": {
-    "colorful_grove": 1.5
+    "colorful_grove": 1.5,
+    "pink_blossom_grove": 0.4
    },
    "healthy": {
     "rect": [
@@ -605,8 +601,7 @@
    "size": "medium",
    "biomes": {
     "dry": 1.5,
-    "rocky_highlands": 1,
-    "plains": 0.3
+    "rocky_highlands": 1
    },
    "healthy": {
     "rect": [
@@ -660,6 +655,7 @@
    "size": "medium",
    "biomes": {
     "cold": 3,
+    "pine_forest": 1,
     "mountains": 0.6
    },
    "healthy": {
@@ -713,8 +709,7 @@
    "material": "Madeira Rara",
    "size": "medium",
    "biomes": {
-    "cold": 0.8,
-    "colorful_grove": 0.6
+    "cold": 0.8
    },
    "healthy": {
     "rect": [
@@ -820,8 +815,7 @@
    "material": "Carvalho",
    "size": "medium",
    "biomes": {
-    "temperate_forest": 1,
-    "pine_forest": 0.5
+    "colorful_grove": 1
    },
    "healthy": {
     "rect": [
@@ -980,8 +974,7 @@
    "material": "Madeira Rara",
    "size": "medium",
    "biomes": {
-    "colorful_grove": 1,
-    "dense_forest": 0.3
+    "colorful_grove": 1
    },
    "healthy": {
     "rect": [
@@ -1034,8 +1027,8 @@
    "material": "Salgueiro",
    "size": "medium",
    "biomes": {
-    "tropical_forest": 0.6,
-    "temperate_forest": 0.4
+    "temperate_forest": 0.4,
+    "plains": 0.3
    },
    "healthy": {
     "rect": [
@@ -1088,8 +1081,8 @@
    "material": "Macieira",
    "size": "medium",
    "biomes": {
-    "plains": 0.8,
-    "colorful_grove": 0.6
+    "pink_blossom_grove": 1,
+    "plains": 0.5
    },
    "healthy": {
     "rect": [
@@ -1143,8 +1136,7 @@
    "size": "medium",
    "biomes": {
     "dense_forest": 1.5,
-    "temperate_forest": 1,
-    "tropical_forest": 0.5
+    "temperate_forest": 1
    },
    "healthy": {
     "rect": [
@@ -1197,9 +1189,8 @@
    "material": "Ipê",
    "size": "medium",
    "biomes": {
-    "plains": 0.6,
-    "tropical_forest": 0.6,
-    "colorful_grove": 0.6
+    "colorful_grove": 0.6,
+    "dry": 0.5
    },
    "healthy": {
     "rect": [
@@ -1252,8 +1243,7 @@
    "material": "Madeira da Selva",
    "size": "medium",
    "biomes": {
-    "tropical_forest": 2,
-    "dense_forest": 1
+    "tropical_forest": 2
    },
    "healthy": {
     "rect": [

@@ -383,6 +383,12 @@ func get_record(node_id: String) -> Dictionary:
 	return {}
 
 
+## 0.10.0: todos os registros de recursos de uma região de armazenamento ({id: registro}). Só leitura: quem monta
+## um chunk usa para que o que o jogador mudou valha mais que o plano gerado ("o registro manda").
+func region_records(storage_key: String) -> Dictionary:
+	return _region(storage_key)["nodes"]
+
+
 ## Registro de um recurso numa região específica (ferramentas e testes; não precisa estar registrado).
 func get_region_record(storage_key: String, node_id: String) -> Dictionary:
 	var nodes: Dictionary = _region(storage_key)["nodes"]

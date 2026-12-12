@@ -44,6 +44,8 @@ var chunk_tiles: int = 16
 var _chunks: Dictionary = {}          # Vector2i -> Dictionary (registro do chunk)
 var _paint_tables: Dictionary = {}
 var _scatter_tables: Dictionary = {}
+## 0.10.0: resource_id -> espécie (biomas + catálogo do mundo), para montar o que um registro salvo pede.
+var _species_by_id: Dictionary = {}
 ## Índice espacial: chunk -> Array de nós (recursos, estruturas, passagens). Inclui os nós globais.
 var _index: Dictionary = {}
 var _index_chunk: Dictionary = {}     # id da instância -> chunk
@@ -78,6 +80,28 @@ func set_map(map_source: MapSource) -> void:
 	src = map_source
 	_paint_tables = TerrainPainter.make_tables(src.terrains, src.terrain_index)
 	_scatter_tables = ObjectScatter.make_tables(src)
+	if _species_by_id.is_empty():
+		_species_by_id = species_index(config)
+
+
+## 0.10.0: resource_id -> espécie. Primeiro as listas dos biomas, depois o catálogo; a primeira com o ID vale (os três
+## carvalhos originais têm o mesmo resource_id "oak_tree": são a mesma espécie com desenhos diferentes).
+static func species_index(cfg: WorldConfig) -> Dictionary:
+	var out: Dictionary = {}
+	var lists: Array = []
+	for b in cfg.biomes:
+		if b != null:
+			lists.append(b.get("tree_species"))
+			lists.append(b.get("rock_species"))
+	lists.append(cfg.species_catalog)
+	for list in lists:
+		for sp in list:
+			if sp == null:
+				continue
+			var rid: String = str(sp.get("resource_id"))
+			if rid != "" and not out.has(rid):
+				out[rid] = sp
+	return out
 
 
 # ---------------------------------------------------------------- coordenadas
@@ -341,6 +365,8 @@ func _build_plan(chunk: Vector2i, rec: Dictionary) -> void:
 		var dd: Dictionary = d
 		decor.set_cell(Vector2i(dd["tile"]) - origin, tiles.decor_source, dd["atlas"])
 	var objects: Array = plan["objects"]
+	_drop_under_buildings(chunk, objects)
+	merge_saved_records(chunk, objects)
 	# passagens (entradas/saídas de caverna) deste chunk
 	var rect: Rect2i = chunk_rect_tiles(chunk)
 	for m in src.markers():
@@ -351,6 +377,101 @@ func _build_plan(chunk: Vector2i, rec: Dictionary) -> void:
 	rec["next"] = 0
 	rec.erase("block")
 	rec.erase("decor_layer")
+
+
+## 0.10.0 ("o registro manda"): o que o jogador mudou vale mais que o plano gerado. Para cada registro salvo deste
+## chunk: se o plano tem o mesmo ID com outra espécie (o habitat mudou), monta a espécie salva; se o plano não tem
+## mais esse objeto, ele volta (mesma posição do sorteio) e o objeto planejado no mesmo quadradinho 2x2 sai. Assim
+## uma árvore machucada, um toco ou uma pedra minerada nunca somem nem passam o estado para outra espécie.
+## Retorna quantos objetos o registro trocou ou trouxe de volta.
+func merge_saved_records(chunk: Vector2i, objects: Array) -> int:
+	if world_state == null or src == null:
+		return 0
+	var rect: Rect2i = chunk_rect_tiles(chunk)
+	var px: Rect2 = chunk_rect_px(chunk)
+	var keys: Dictionary = {}
+	for corner in [px.position, Vector2(px.end.x - 1, px.position.y), Vector2(px.position.x, px.end.y - 1), px.end - Vector2.ONE]:
+		keys[str(world_state.call("storage_key_for", src.map_id, corner))] = true
+	var by_id: Dictionary = {}
+	for i in objects.size():
+		var o: Dictionary = objects[i]
+		if o.has("id"):
+			by_id[str(o["id"])] = i
+	var changed: int = 0
+	var drop_cells: Dictionary = {}
+	var added: Array = []
+	for key in keys.keys():
+		var recs: Dictionary = world_state.call("region_records", key)
+		for id in recs.keys():
+			var info: Dictionary = ObjectScatter.parse_object_id(src.map_id, str(id))
+			if info.is_empty() or not rect.has_point(info["tile"]):
+				continue
+			var rec: Variant = recs[id]
+			if typeof(rec) != TYPE_DICTIONARY:
+				continue
+			var rid: String = str((rec as Dictionary).get("resource_id", ""))
+			var sp: Resource = _species_by_id.get(rid)
+			if sp == null:
+				continue   # espécie desconhecida: o registro fica guardado e o register_node avisa
+			if by_id.has(str(id)):
+				var o: Dictionary = objects[by_id[str(id)]]
+				if str((o["species"] as Resource).get("resource_id")) != rid:
+					o["species"] = sp
+					changed += 1
+				continue
+			var tile: Vector2i = info["tile"]
+			drop_cells[Vector2i(floori(tile.x / 2.0), floori(tile.y / 2.0))] = true
+			added.append({"id": str(id), "kind": int(info["kind"]), "species": sp, "tile": tile,
+					"pos": ObjectScatter.object_pos(src.def.map_seed, int(info["kind"]), tile), "saved": true})
+	if not added.is_empty():
+		for i in range(objects.size() - 1, -1, -1):
+			var o: Dictionary = objects[i]
+			if o.has("tile") and not o.has("saved"):
+				var t: Vector2i = o["tile"]
+				if drop_cells.has(Vector2i(floori(t.x / 2.0), floori(t.y / 2.0))):
+					objects.remove_at(i)
+		objects.append_array(added)
+		changed += added.size()
+	stats["records_merged"] = int(stats.get("records_merged", 0)) + changed
+	return changed
+
+
+## 0.10.0: objeto planejado embaixo de uma construção do jogador (bancada, parede, piso...) não nasce. Com o habitat
+## novo, uma árvore pode ser planejada onde antes não havia nada e o jogador construiu.
+func _drop_under_buildings(chunk: Vector2i, objects: Array) -> void:
+	var area: Rect2 = chunk_rect_px(chunk).grow(64.0)
+	var blockers: Array = []
+	if entities == null or not entities.is_inside_tree():
+		return
+	# pelos grupos (as peças restauradas ao abrir o jogo ficam fora do índice espacial)
+	for nd in entities.get_tree().get_nodes_in_group("building_pieces"):
+		if not area.has_point((nd as Node2D).global_position) or (nd as Node).is_queued_for_deletion():
+			continue
+		var r: Rect2 = nd.call("get_footprint_rect")
+		var pd: Resource = nd.get("data")
+		if r.size == Vector2.ZERO and pd != null and pd.call("is_cell") and not pd.call("is_roof"):
+			r = nd.call("get_touch_rect")   # piso: a célula inteira (o telhado fica no alto e não conta)
+		if r.size != Vector2.ZERO:
+			blockers.append(r)
+	for nd in entities.get_tree().get_nodes_in_group("structures"):
+		if not area.has_point((nd as Node2D).global_position) or (nd as Node).is_queued_for_deletion():
+			continue
+		var r2: Rect2 = nd.call("get_blocking_rect") if nd.has_method("get_blocking_rect") else Rect2()
+		if r2.size != Vector2.ZERO:
+			blockers.append(r2)
+	if blockers.is_empty():
+		return
+	for i in range(objects.size() - 1, -1, -1):
+		var o: Dictionary = objects[i]
+		if not o.has("species"):
+			continue
+		var fp: Rect2 = (o["species"] as Resource).get("footprint_rect")
+		var foot := Rect2(Vector2(o["pos"]) + fp.position, fp.size)
+		for b in blockers:
+			if (b as Rect2).intersects(foot):
+				objects.remove_at(i)
+				stats["dropped_under_buildings"] = int(stats.get("dropped_under_buildings", 0)) + 1
+				break
 
 
 func _layer(layer_name: String, pos: Vector2) -> TileMapLayer:

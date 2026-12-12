@@ -10,7 +10,6 @@
    "name": "Pedra Calcária",
    "biomes": {
     "dry": 1,
-    "plains": 0.5,
     "rocky_highlands": 0.5
    },
    "variants": [
@@ -234,8 +233,7 @@
    "id": "arenito",
    "name": "Arenito",
    "biomes": {
-    "dry": 2,
-    "tropical_forest": 0.3
+    "dry": 2
    },
    "variants": [
     "grande",
@@ -385,7 +383,6 @@
    "name": "Rocha Marrom",
    "biomes": {
     "dry": 1,
-    "plains": 0.6,
     "rocky_highlands": 0.6
    },
    "variants": [

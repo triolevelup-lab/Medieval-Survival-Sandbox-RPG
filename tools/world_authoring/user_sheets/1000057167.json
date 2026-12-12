@@ -159,8 +159,9 @@
    "id": "rocha_em_blocos",
    "name": "Rocha em Blocos",
    "biomes": {
-    "rocky_highlands": 1,
-    "mountains": 1
+    "dense_forest": 1,
+    "temperate_forest": 0.6,
+    "pine_forest": 0.6
    },
    "variants": [
     "grande",
@@ -609,7 +610,7 @@
    "name": "Rocha Achatada",
    "biomes": {
     "plains": 1,
-    "temperate_forest": 1
+    "rocky_highlands": 0.6
    },
    "variants": [
     "grande",
@@ -1058,7 +1059,7 @@
    "name": "Rocha de Placas com Musgo",
    "biomes": {
     "temperate_forest": 1,
-    "rocky_highlands": 1
+    "colorful_grove": 0.6
    },
    "variants": [
     "grande",
@@ -1133,7 +1134,7 @@
    "name": "Rocha Achatada Rachada",
    "biomes": {
     "plains": 1,
-    "dry": 1
+    "rocky_highlands": 1
    },
    "variants": [
     "grande",
