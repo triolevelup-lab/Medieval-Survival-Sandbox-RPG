@@ -38,6 +38,26 @@ def half_medoid(a):
     return out.clip(0, 255).astype(np.uint8)
 
 
+def reduce_medoid(a, k):
+    """Redução a 1/k: cada pixel novo é UM dos pixels opacos do bloco k x k original (o mais perto da média dos
+    opacos), opaco se metade ou mais do bloco for opaca. Nenhuma cor nova, nenhuma mistura (half_medoid com k = 2)."""
+    h, w = a.shape[0] // k * k, a.shape[1] // k * k
+    a = a[:h, :w].astype(np.int64)
+    n = k * k
+    b = a.reshape(h // k, k, w // k, k, 4).transpose(0, 2, 1, 3, 4).reshape(h // k, w // k, n, 4)
+    op = b[..., 3] >= 128
+    cnt = np.maximum(op.sum(-1, keepdims=True), 1)
+    mean = (b[..., :3] * op[..., None]).sum(2) / cnt
+    d = ((b[..., :3] - mean[:, :, None, :]) ** 2).sum(-1)
+    d = np.where(op, d, 1e18)
+    idx = d.argmin(-1)
+    out = np.take_along_axis(b, idx[..., None, None].repeat(4, -1), 2)[:, :, 0, :].copy()
+    keep = op.sum(-1) * 2 >= n
+    out[..., 3] = np.where(keep, 255, 0)
+    out[~keep] = 0
+    return out.clip(0, 255).astype(np.uint8), idx
+
+
 def components8(mask):
     """[(n_pixels, (x, y, w, h), label)] e a imagem de rótulos (-1 = vazio)."""
     h, w = mask.shape

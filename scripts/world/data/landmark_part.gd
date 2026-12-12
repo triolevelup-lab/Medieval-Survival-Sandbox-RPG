@@ -18,3 +18,6 @@ extends Resource
 @export var solid_rects: Array[Rect2] = []
 ## Fica semitransparente quando o jogador está atrás dela (como as copas).
 @export var fade_when_behind: bool = false
+## 0.10.0: ordem de desenho das partes deitadas (camada do chão): menor desenha antes (fica embaixo). Partes de pé
+## não usam: ordenam por Y pelo `position` (o ponto de apoio), junto com o jogador, as árvores e as construções.
+@export var draw_order: int = 0

@@ -173,7 +173,8 @@ func enemy_at(world_pos: Vector2) -> Node:
 
 ## 0.8.0: passagem (entrada/saída de caverna) tocada, ou null.
 func link_at(world_pos: Vector2) -> Node:
-	for n in chunks.nodes_near(Rect2(world_pos - Vector2(96, 32), Vector2(192, 128))):
+	# 0.10.0: as bocas novas das cavernas são mais altas (área de toque até ~110 px acima do ponto da passagem)
+	for n in chunks.nodes_near(Rect2(world_pos - Vector2(128, 32), Vector2(256, 160))):
 		if n is WorldLink and n.call("contains_point", world_pos):
 			return n
 	return null
@@ -542,7 +543,9 @@ func _update_canopy_fade() -> void:
 	for n in chunks.nodes_near(Rect2(p - Vector2(64, 16), Vector2(128, 112))):
 		if not n.has_method("uses_canopy_fade") or not bool(n.call("uses_canopy_fade")):
 			continue
-		if n.global_position.y <= p.y:
+		# 0.10.0: a saída de caverna ordena por um ponto acima da passagem (get_sort_y)
+		var sort_y: float = float(n.call("get_sort_y")) if n.has_method("get_sort_y") else n.global_position.y
+		if sort_y <= p.y:
 			continue
 		var r: Rect2 = n.call("get_visual_rect")
 		if r.intersects(body):

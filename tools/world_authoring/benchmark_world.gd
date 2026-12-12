@@ -5,7 +5,9 @@ extends SceneTree
 ##
 ##   godot --headless --path . --script res://tools/world_authoring/benchmark_world.gd -- --test-saves [--sizes=8,16,32] [--seconds=40]
 ##        [--only-walk] [--margins=3,10;6,20] [--slowdown=4]   (slowdown: montagem N vezes mais lenta, imita aparelho lento)
-##        [--only-startup]
+##        [--only-startup] [--route=oeste]
+## 0.10.0: --route=oeste anda pela expansão a oeste (Bosque das Cerejeiras, rio dourado, vaus e o istmo) em vez do
+##         trajeto da 0.9.0 (que continua o padrão, para comparar com docs/090_MEDICOES.md).
 ##
 ## Parte A: custo de cada pedaço da montagem de um chunk (terreno, colisão, plano de objetos, criar objetos),
 ##          para cada tamanho de chunk, em 24 chunks espalhados pelos biomas.
@@ -27,6 +29,11 @@ const TILE := 32
 ## planícies e de volta. Calculado na hora a partir do mapa (veja _route()).
 const ROUTE_TILES := [Vector2i(0, 0), Vector2i(-50, 12), Vector2i(-60, 70), Vector2i(10, 90), Vector2i(90, 40), Vector2i(70, -50), Vector2i(-10, -40)]
 var ROUTE: Array = []
+## 0.10.0: trajeto pela expansão a oeste, em tiles GLOBAIS: Bosque das Cerejeiras, vau do meio, nascente dourada,
+## istmo do oeste, de volta pelo bosque até os vaus do sul.
+const ROUTE_WEST := [Vector2i(-127, 650), Vector2i(-143, 597), Vector2i(-161, 490), Vector2i(-150, 462), Vector2i(-60, 420),
+		Vector2i(-20, 384), Vector2i(-90, 560), Vector2i(-152, 746), Vector2i(-166, 844), Vector2i(-127, 650)]
+var route_name: String = ""
 
 var sizes: Array = [8, 12, 16, 24, 32]
 var walk_seconds: float = 40.0
@@ -57,6 +64,8 @@ func _initialize() -> void:
 			skip_a = true
 		elif a == "--only-startup":
 			only_startup = true
+		elif a.begins_with("--route="):
+			route_name = a.substr(8)
 		elif a.begins_with("--slowdown="):
 			slowdown = float(a.substr(11))
 	_run.call_deferred()
@@ -105,6 +114,13 @@ func _route(cfg: Resource) -> void:
 	var src: MapSource = _overworld_source(cfg)
 	var st: Vector2i = src.spawn_tile_world()
 	ROUTE.clear()
+	if route_name == "oeste":
+		for t in ROUTE_WEST:
+			ROUTE.append(Vector2(t * TILE) + Vector2(16, 24))
+		var b: Resource = src.biome_def(src.biome_at(ROUTE_WEST[0]))
+		print("[Bench] mapa %s: %d x %d tiles (limites %s) | trajeto OESTE a partir do tile %s (bioma %s)" % [src.map_id,
+				src.bounds_tiles.size.x, src.bounds_tiles.size.y, src.bounds_tiles, ROUTE_WEST[0], b.biome_id])
+		return
 	for t in ROUTE_TILES:
 		ROUTE.append(Vector2((st + t) * TILE) + Vector2(16, 24))
 	print("[Bench] mapa %s: %d x %d tiles | trajeto a partir do tile %s" % [src.map_id, src.bounds_tiles.size.x, src.bounds_tiles.size.y, st])

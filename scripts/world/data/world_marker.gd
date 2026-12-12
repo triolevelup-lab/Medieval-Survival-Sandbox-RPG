@@ -19,6 +19,9 @@ enum Kind { POINT_OF_INTEREST, CAVE_ENTRANCE, CAVE_EXIT, SPAWN, ENEMY_SPAWN, LAN
 @export var poi_type: String = ""
 ## 0.9.0: para LANDMARK, os dados do lugar (LandmarkDefinition). O tile do marcador é a origem do lugar.
 @export var landmark: Resource
+## 0.10.0: para entradas e saídas, a aparência da passagem (LinkVisual: imagem, colisão, área de toque). Vazio = imagem
+## provisória da 0.8.0.
+@export var link_visual: Resource
 ## Raio (tiles) sem árvores nem pedras em volta do marcador.
 @export_range(0, 8, 1) var clear_radius_tiles: int = 2
 

@@ -42,6 +42,10 @@ run010 --phase=habitat
 run010 --phase=durability
 run010 --phase=durability_b
 run --phase=clean
+run010 --phase=plane010
+run010 --phase=caves010
+run010 --phase=caves010_b
+run --phase=clean
 run010 --phase=records
 run010 --phase=records_b
 echo "==================================================="

@@ -3,6 +3,7 @@ extends SceneTree
 ##
 ##   xvfb-run -a godot --rendering-driver opengl3 --path . --script res://tools/world_authoring/capture_world.gd \
 ##       -- --test-saves --out=/pasta --at=-120,470 --at=-40,256 [--zoom=1.0] [--hide-ui]
+##   --at=cave_small:820,27  foto em outro mapa (tile global dele: tile do mapa + world_offset).
 ##
 ## Precisa de janela (com xvfb-run serve uma tela virtual); sem janela (--headless) não há imagem. Abre o jogo de
 ## verdade com a pasta de saves de TESTE (o save do jogador nunca é tocado), leva o jogador até cada tile pedido
@@ -38,8 +39,13 @@ func _run() -> void:
 	var shots: Array = []
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--at="):
-			var p: PackedStringArray = a.substr(5).split(",")
-			shots.append(Vector2i(int(p[0]), int(p[1])))
+			var spec: String = a.substr(5)
+			var map_id: String = "overworld"
+			if spec.contains(":"):
+				map_id = spec.get_slice(":", 0)
+				spec = spec.get_slice(":", 1)
+			var p: PackedStringArray = spec.split(",")
+			shots.append([map_id, Vector2i(int(p[0]), int(p[1]))])
 	var main: Node = load("res://scenes/main.tscn").instantiate()
 	root.add_child(main)
 	for i in 10:
@@ -51,9 +57,13 @@ func _run() -> void:
 	if OS.get_cmdline_user_args().has("--hide-ui"):
 		for n in main.find_children("*", "CanvasLayer", true, false):
 			(n as CanvasLayer).visible = false
-	for t in shots:
-		var tile: Vector2i = t
+	for s in shots:
+		var tile: Vector2i = s[1]
 		var pos: Vector2 = world.call("_cell_to_feet", tile)
+		if str(world.call("current_map_id")) != str(s[0]):
+			world.call("_enter_map", str(s[0]), pos)
+			for i in 5:
+				await process_frame
 		player.global_position = pos
 		player.set("velocity", Vector2.ZERO)
 		var cam: Camera2D = root.get_viewport().get_camera_2d()
@@ -65,7 +75,7 @@ func _run() -> void:
 		for i in 30:
 			await process_frame
 		var img: Image = root.get_viewport().get_texture().get_image()
-		var path: String = "%s/tile_%d_%d.png" % [out_dir, tile.x, tile.y]
+		var path: String = "%s/%s_%d_%d.png" % [out_dir, "tile" if s[0] == "overworld" else str(s[0]), tile.x, tile.y]
 		img.save_png(path)
 		print("[Captura] ", path, " ", img.get_size())
 	_done = true

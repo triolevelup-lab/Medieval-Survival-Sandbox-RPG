@@ -15,9 +15,15 @@ var fade_parts: Array = []     # partes que ficam transparentes com o jogador at
 func build(def: Resource, origin_px: Vector2, entities: Node2D, floor_layer: Node2D) -> void:
 	definition = def
 	origin = origin_px
-	for p in def.get("parts"):
-		if p == null:
-			continue
+	# 0.10.0: as deitadas entram na camada do chão pela ordem de desenho (draw_order; empate = ordem da lista)
+	var list: Array = []
+	for i in (def.get("parts") as Array).size():
+		var p0: Resource = def.get("parts")[i]
+		if p0 != null:
+			list.append([int(p0.get("draw_order")) if bool(p0.get("flat")) else 0, i, p0])
+	list.sort_custom(func(a, b): return a[0] < b[0] or (a[0] == b[0] and a[1] < b[1]))
+	for e in list:
+		var p: Resource = e[2]
 		var node := LandmarkPartNode.new()
 		node.setup(p, origin_px + Vector2(p.get("position")))
 		node.name = "Landmark_%s_%s" % [str(def.get("landmark_id")), str(p.get("part_id"))]

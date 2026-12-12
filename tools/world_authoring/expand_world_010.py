@@ -438,7 +438,8 @@ def write_tres(fords):
     Nada do que já existia é tocado (os sub-recursos antigos ficam como estão, na mesma ordem)."""
     text = open(MAP_TRES, encoding="utf-8").read()
     # tira o que uma execução anterior desta ferramenta acrescentou (pode rodar de novo)
-    text = re.sub(r'\[sub_resource type="Resource" id="[mr]10_[^"]*"\]\n(?:[^\[\n].*\n)*\n', "", text)
+    # (o último bloco vem colado no [resource], sem linha em branco depois: a linha em branco é opcional)
+    text = re.sub(r'\[sub_resource type="Resource" id="[mr]10_[^"]*"\]\n(?:[^\[\n].*\n)*\n?', "", text)
     text = re.sub(r', SubResource\("[mr]10_[^"]*"\)', "", text)
     text = text.replace("origin_pixel = Vector2i(0, 0)", "origin_pixel = Vector2i(%d, 0)" % ADD)
     new_sub, m_ids, r_ids = [], [], []
@@ -462,7 +463,7 @@ def write_tres(fords):
         new_sub += ['[sub_resource type="Resource" id="%s"]' % sid, 'script = ExtResource("3_region")',
                     "region_id = %s" % gd_str(rid), "display_name = %s" % gd_str(name),
                     "rect = Rect2i(%d, %d, %d, %d)" % (x0, y0, x1 - x0, y1 - y0), "debug_color = %s" % col, ""]
-    text = text.replace("[resource]\n", "\n".join(new_sub) + "[resource]\n", 1)
+    text = text.replace("[resource]\n", "\n".join(new_sub) + "\n[resource]\n", 1)
     text = re.sub(r"^(markers = Array\[Resource\]\(\[.*)\]\)$",
                   lambda mm: mm.group(1) + "".join(', SubResource("%s")' % s for s in m_ids) + "])", text, flags=re.M)
     text = re.sub(r"^(regions = Array\[Resource\]\(\[.*)\]\)$",

@@ -1,88 +1,825 @@
-[gd_resource type="Resource" load_steps=17 format=3]
+[gd_resource type="Resource" load_steps=137 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/data/landmark_definition.gd" id="1_def"]
 [ext_resource type="Script" path="res://scripts/world/data/landmark_part.gd" id="2_part"]
-[ext_resource type="Texture2D" path="res://assets/world/placeholder/landmarks/crashed_plane/wing_far.png" id="tex_0"]
-[ext_resource type="Texture2D" path="res://assets/world/placeholder/landmarks/crashed_plane/wing_near.png" id="tex_1"]
-[ext_resource type="Texture2D" path="res://assets/world/placeholder/landmarks/crashed_plane/debris.png" id="tex_2"]
-[ext_resource type="Texture2D" path="res://assets/world/placeholder/landmarks/crashed_plane/fuselage_front.png" id="tex_3"]
-[ext_resource type="Texture2D" path="res://assets/world/placeholder/landmarks/crashed_plane/fuselage_rear.png" id="tex_4"]
-[ext_resource type="Texture2D" path="res://assets/world/placeholder/landmarks/crashed_plane/engine.png" id="tex_5"]
-[ext_resource type="Texture2D" path="res://assets/world/placeholder/landmarks/crashed_plane/suitcase.png" id="tex_6"]
+[ext_resource type="Texture2D" path="res://assets/world/user_aircraft/parts/solo_impacto_pequeno.png" id="tex_0"]
+[ext_resource type="Texture2D" path="res://assets/world/user_aircraft/parts/solo_impacto_b.png" id="tex_1"]
+[ext_resource type="Texture2D" path="res://assets/world/user_aircraft/parts/solo_impacto_a.png" id="tex_2"]
+[ext_resource type="Texture2D" path="res://assets/world/user_aircraft/parts/solo_impacto_medio.png" id="tex_3"]
+[ext_resource type="Texture2D" path="res://assets/world/user_aircraft/parts/solo_impacto_grande.png" id="tex_4"]
+[ext_resource type="Texture2D" path="res://assets/world/user_aircraft/parts/asa_esquerda.png" id="tex_5"]
+[ext_resource type="Texture2D" path="res://assets/world/user_aircraft/parts/asa_direita.png" id="tex_6"]
+[ext_resource type="Texture2D" path="res://assets/world/user_aircraft/parts/aleta_a.png" id="tex_7"]
+[ext_resource type="Texture2D" path="res://assets/world/user_aircraft/parts/placa_c.png" id="tex_8"]
+[ext_resource type="Texture2D" path="res://assets/world/user_aircraft/parts/lascas_cruzadas.png" id="tex_9"]
+[ext_resource type="Texture2D" path="res://assets/world/user_aircraft/parts/entulho_b.png" id="tex_10"]
+[ext_resource type="Texture2D" path="res://assets/world/user_aircraft/parts/pedra_dupla.png" id="tex_11"]
+[ext_resource type="Texture2D" path="res://assets/world/user_aircraft/parts/pedrinha_f.png" id="tex_12"]
+[ext_resource type="Texture2D" path="res://assets/world/user_aircraft/parts/pedrinha_h.png" id="tex_13"]
+[ext_resource type="Texture2D" path="res://assets/world/user_aircraft/parts/painel_dobrado_b.png" id="tex_14"]
+[ext_resource type="Texture2D" path="res://assets/world/user_aircraft/parts/placa_e.png" id="tex_15"]
+[ext_resource type="Texture2D" path="res://assets/world/user_aircraft/parts/pedra_b.png" id="tex_16"]
+[ext_resource type="Texture2D" path="res://assets/world/user_aircraft/parts/pedrinhas_b.png" id="tex_17"]
+[ext_resource type="Texture2D" path="res://assets/world/user_aircraft/parts/vigas_madeira.png" id="tex_18"]
+[ext_resource type="Texture2D" path="res://assets/world/user_aircraft/parts/viga_torta.png" id="tex_19"]
+[ext_resource type="Texture2D" path="res://assets/world/user_aircraft/parts/placa_b.png" id="tex_20"]
+[ext_resource type="Texture2D" path="res://assets/world/user_aircraft/parts/pedrinha_g.png" id="tex_21"]
+[ext_resource type="Texture2D" path="res://assets/world/user_aircraft/parts/pedrinha_e.png" id="tex_22"]
+[ext_resource type="Texture2D" path="res://assets/world/user_aircraft/parts/lasca_b.png" id="tex_23"]
+[ext_resource type="Texture2D" path="res://assets/world/user_aircraft/parts/tufo_capim.png" id="tex_24"]
+[ext_resource type="Texture2D" path="res://assets/world/user_aircraft/parts/painel_b.png" id="tex_25"]
+[ext_resource type="Texture2D" path="res://assets/world/user_aircraft/parts/painel_asa.png" id="tex_26"]
+[ext_resource type="Texture2D" path="res://assets/world/user_aircraft/parts/cabo_escuro.png" id="tex_27"]
+[ext_resource type="Texture2D" path="res://assets/world/user_aircraft/parts/cabo_vermelho.png" id="tex_28"]
+[ext_resource type="Texture2D" path="res://assets/world/user_aircraft/parts/pedrinhas_c.png" id="tex_29"]
+[ext_resource type="Texture2D" path="res://assets/world/user_aircraft/parts/placa_triangulo.png" id="tex_30"]
+[ext_resource type="Texture2D" path="res://assets/world/user_aircraft/parts/moldura_janela.png" id="tex_31"]
+[ext_resource type="Texture2D" path="res://assets/world/user_aircraft/parts/aleta_b.png" id="tex_32"]
+[ext_resource type="Texture2D" path="res://assets/world/user_aircraft/parts/entulho_a.png" id="tex_33"]
+[ext_resource type="Texture2D" path="res://assets/world/user_aircraft/parts/pedra_a.png" id="tex_34"]
+[ext_resource type="Texture2D" path="res://assets/world/user_aircraft/parts/painel_dobrado_a.png" id="tex_35"]
+[ext_resource type="Texture2D" path="res://assets/world/user_aircraft/parts/pedrinhas_a.png" id="tex_36"]
+[ext_resource type="Texture2D" path="res://assets/world/user_aircraft/parts/placa_a.png" id="tex_37"]
+[ext_resource type="Texture2D" path="res://assets/world/user_aircraft/parts/motor_lasca.png" id="tex_38"]
+[ext_resource type="Texture2D" path="res://assets/world/user_aircraft/parts/painel_quebrado.png" id="tex_39"]
+[ext_resource type="Texture2D" path="res://assets/world/user_aircraft/parts/pedra_c.png" id="tex_40"]
+[ext_resource type="Texture2D" path="res://assets/world/user_aircraft/parts/lasca_a.png" id="tex_41"]
+[ext_resource type="Texture2D" path="res://assets/world/user_aircraft/parts/pedrinha_d.png" id="tex_42"]
+[ext_resource type="Texture2D" path="res://assets/world/user_aircraft/parts/painel_a.png" id="tex_43"]
+[ext_resource type="Texture2D" path="res://assets/world/user_aircraft/parts/entulho_c.png" id="tex_44"]
+[ext_resource type="Texture2D" path="res://assets/world/user_aircraft/parts/placa_d.png" id="tex_45"]
+[ext_resource type="Texture2D" path="res://assets/world/user_aircraft/parts/pedra_d.png" id="tex_46"]
+[ext_resource type="Texture2D" path="res://assets/world/user_aircraft/parts/motor_inteiro.png" id="tex_47"]
+[ext_resource type="Texture2D" path="res://assets/world/user_aircraft/parts/fuselagem_nariz.png" id="tex_48"]
+[ext_resource type="Texture2D" path="res://assets/world/user_aircraft/parts/fuselagem_cabine_aberta.png" id="tex_49"]
+[ext_resource type="Texture2D" path="res://assets/world/user_aircraft/parts/cauda.png" id="tex_50"]
+[ext_resource type="Texture2D" path="res://assets/world/user_aircraft/parts/fuselagem_traseira_musgo.png" id="tex_51"]
+[ext_resource type="Texture2D" path="res://assets/world/user_aircraft/parts/motor_danificado.png" id="tex_52"]
+[ext_resource type="Texture2D" path="res://assets/world/user_aircraft/parts/motor_aberto.png" id="tex_53"]
+[ext_resource type="Texture2D" path="res://assets/world/user_aircraft/parts/motor_destrocado.png" id="tex_54"]
+[ext_resource type="Texture2D" path="res://assets/world/user_aircraft/parts/assento_triplo.png" id="tex_55"]
+[ext_resource type="Texture2D" path="res://assets/world/user_aircraft/parts/assento_duplo.png" id="tex_56"]
+[ext_resource type="Texture2D" path="res://assets/world/user_aircraft/parts/assento_simples.png" id="tex_57"]
+[ext_resource type="Texture2D" path="res://assets/world/user_aircraft/parts/assento_tombado.png" id="tex_58"]
+[ext_resource type="Texture2D" path="res://assets/world/user_aircraft/parts/piso_madeira.png" id="tex_59"]
+[ext_resource type="Texture2D" path="res://assets/world/user_aircraft/parts/caixote.png" id="tex_60"]
+[ext_resource type="Texture2D" path="res://assets/world/user_aircraft/parts/piso_com_assento.png" id="tex_61"]
+[ext_resource type="Texture2D" path="res://assets/world/user_aircraft/parts/asa_pedaco.png" id="tex_62"]
+[ext_resource type="Texture2D" path="res://assets/world/user_aircraft/parts/casco_janela.png" id="tex_63"]
+[ext_resource type="Texture2D" path="res://assets/world/user_aircraft/parts/casco_curvo.png" id="tex_64"]
+[ext_resource type="Texture2D" path="res://assets/world/user_aircraft/parts/pedra_grande.png" id="tex_65"]
 
 [sub_resource type="Resource" id="part_0"]
 script = ExtResource("2_part")
-part_id = "wing_far"
+part_id = "solo_impacto_pequeno"
 texture = ExtResource("tex_0")
-position = Vector2(0, 0)
-sprite_offset = Vector2(210, 0)
-flat = true
-solid_rects = Array[Rect2]([Rect2(240, 110, 120, 60), Rect2(330, 36, 80, 74)])
-fade_when_behind = false
-
-[sub_resource type="Resource" id="part_1"]
-script = ExtResource("2_part")
-part_id = "wing_near"
-texture = ExtResource("tex_1")
-position = Vector2(0, 0)
-sprite_offset = Vector2(96, 268)
-flat = true
-solid_rects = Array[Rect2]([Rect2(104, 318, 110, 34), Rect2(190, 286, 116, 44)])
-fade_when_behind = false
-
-[sub_resource type="Resource" id="part_2"]
-script = ExtResource("2_part")
-part_id = "debris"
-texture = ExtResource("tex_2")
-position = Vector2(0, 0)
+position = Vector2(980, -30)
 sprite_offset = Vector2(0, 0)
 flat = true
 solid_rects = Array[Rect2]([])
 fade_when_behind = false
+draw_order = 0
+
+[sub_resource type="Resource" id="part_1"]
+script = ExtResource("2_part")
+part_id = "solo_impacto_b"
+texture = ExtResource("tex_1")
+position = Vector2(812, 20)
+sprite_offset = Vector2(0, 0)
+flat = true
+solid_rects = Array[Rect2]([])
+fade_when_behind = false
+draw_order = 1
+
+[sub_resource type="Resource" id="part_2"]
+script = ExtResource("2_part")
+part_id = "solo_impacto_a"
+texture = ExtResource("tex_2")
+position = Vector2(610, 96)
+sprite_offset = Vector2(0, 0)
+flat = true
+solid_rects = Array[Rect2]([])
+fade_when_behind = false
+draw_order = 2
 
 [sub_resource type="Resource" id="part_3"]
 script = ExtResource("2_part")
-part_id = "fuselage_front"
+part_id = "solo_impacto_medio"
 texture = ExtResource("tex_3")
-position = Vector2(180, 250)
-sprite_offset = Vector2(-156, -86)
-flat = false
-solid_rects = Array[Rect2]([Rect2(-150, -36, 292, 36)])
-fade_when_behind = true
+position = Vector2(296, 172)
+sprite_offset = Vector2(0, 0)
+flat = true
+solid_rects = Array[Rect2]([])
+fade_when_behind = false
+draw_order = 3
 
 [sub_resource type="Resource" id="part_4"]
 script = ExtResource("2_part")
-part_id = "fuselage_rear"
+part_id = "solo_impacto_grande"
 texture = ExtResource("tex_4")
-position = Vector2(500, 262)
-sprite_offset = Vector2(-150, -186)
-flat = false
-solid_rects = Array[Rect2]([Rect2(-146, -40, 290, 40)])
-fade_when_behind = true
+position = Vector2(-200, 236)
+sprite_offset = Vector2(0, 0)
+flat = true
+solid_rects = Array[Rect2]([])
+fade_when_behind = false
+draw_order = 4
 
 [sub_resource type="Resource" id="part_5"]
 script = ExtResource("2_part")
-part_id = "engine"
+part_id = "asa_esquerda"
 texture = ExtResource("tex_5")
-position = Vector2(412, 352)
-sprite_offset = Vector2(-48, -50)
-flat = false
-solid_rects = Array[Rect2]([Rect2(-44, -24, 88, 24)])
+position = Vector2(-86, 10)
+sprite_offset = Vector2(0, 0)
+flat = true
+solid_rects = Array[Rect2]([Rect2(119, 19, 131, 42), Rect2(33, 61, 232, 43), Rect2(7, 104, 259, 42)])
 fade_when_behind = false
+draw_order = 5
 
 [sub_resource type="Resource" id="part_6"]
 script = ExtResource("2_part")
-part_id = "suitcase"
+part_id = "asa_direita"
 texture = ExtResource("tex_6")
-position = Vector2(566, 304)
-sprite_offset = Vector2(-15, -23)
-flat = false
-solid_rects = Array[Rect2]([Rect2(-13, -8, 26, 8)])
+position = Vector2(410, 290)
+sprite_offset = Vector2(0, 0)
+flat = true
+solid_rects = Array[Rect2]([Rect2(27, 19, 156, 44), Rect2(19, 63, 240, 43), Rect2(9, 106, 115, 43)])
 fade_when_behind = false
+draw_order = 6
+
+[sub_resource type="Resource" id="part_7"]
+script = ExtResource("2_part")
+part_id = "aleta_a"
+texture = ExtResource("tex_7")
+position = Vector2(880, 96)
+sprite_offset = Vector2(0, 0)
+flat = true
+solid_rects = Array[Rect2]([])
+fade_when_behind = false
+draw_order = 7
+
+[sub_resource type="Resource" id="part_8"]
+script = ExtResource("2_part")
+part_id = "placa_c"
+texture = ExtResource("tex_8")
+position = Vector2(1046, 40)
+sprite_offset = Vector2(0, 0)
+flat = true
+solid_rects = Array[Rect2]([])
+fade_when_behind = false
+draw_order = 8
+
+[sub_resource type="Resource" id="part_9"]
+script = ExtResource("2_part")
+part_id = "lascas_cruzadas_rastro"
+texture = ExtResource("tex_9")
+position = Vector2(1090, -6)
+sprite_offset = Vector2(0, 0)
+flat = true
+solid_rects = Array[Rect2]([])
+fade_when_behind = false
+draw_order = 9
+
+[sub_resource type="Resource" id="part_10"]
+script = ExtResource("2_part")
+part_id = "entulho_b"
+texture = ExtResource("tex_10")
+position = Vector2(920, 40)
+sprite_offset = Vector2(0, 0)
+flat = true
+solid_rects = Array[Rect2]([])
+fade_when_behind = false
+draw_order = 10
+
+[sub_resource type="Resource" id="part_11"]
+script = ExtResource("2_part")
+part_id = "pedra_dupla"
+texture = ExtResource("tex_11")
+position = Vector2(1010, -24)
+sprite_offset = Vector2(0, 0)
+flat = true
+solid_rects = Array[Rect2]([])
+fade_when_behind = false
+draw_order = 11
+
+[sub_resource type="Resource" id="part_12"]
+script = ExtResource("2_part")
+part_id = "pedrinha_f"
+texture = ExtResource("tex_12")
+position = Vector2(872, 8)
+sprite_offset = Vector2(0, 0)
+flat = true
+solid_rects = Array[Rect2]([])
+fade_when_behind = false
+draw_order = 12
+
+[sub_resource type="Resource" id="part_13"]
+script = ExtResource("2_part")
+part_id = "pedrinha_h"
+texture = ExtResource("tex_13")
+position = Vector2(1130, 26)
+sprite_offset = Vector2(0, 0)
+flat = true
+solid_rects = Array[Rect2]([])
+fade_when_behind = false
+draw_order = 13
+
+[sub_resource type="Resource" id="part_14"]
+script = ExtResource("2_part")
+part_id = "painel_dobrado_b"
+texture = ExtResource("tex_14")
+position = Vector2(960, 128)
+sprite_offset = Vector2(0, 0)
+flat = true
+solid_rects = Array[Rect2]([])
+fade_when_behind = false
+draw_order = 14
+
+[sub_resource type="Resource" id="part_15"]
+script = ExtResource("2_part")
+part_id = "placa_e"
+texture = ExtResource("tex_15")
+position = Vector2(760, 70)
+sprite_offset = Vector2(0, 0)
+flat = true
+solid_rects = Array[Rect2]([])
+fade_when_behind = false
+draw_order = 15
+
+[sub_resource type="Resource" id="part_16"]
+script = ExtResource("2_part")
+part_id = "pedra_b"
+texture = ExtResource("tex_16")
+position = Vector2(700, 64)
+sprite_offset = Vector2(0, 0)
+flat = true
+solid_rects = Array[Rect2]([])
+fade_when_behind = false
+draw_order = 16
+
+[sub_resource type="Resource" id="part_17"]
+script = ExtResource("2_part")
+part_id = "pedrinhas_b"
+texture = ExtResource("tex_17")
+position = Vector2(600, 70)
+sprite_offset = Vector2(0, 0)
+flat = true
+solid_rects = Array[Rect2]([])
+fade_when_behind = false
+draw_order = 17
+
+[sub_resource type="Resource" id="part_18"]
+script = ExtResource("2_part")
+part_id = "vigas_madeira"
+texture = ExtResource("tex_18")
+position = Vector2(470, 160)
+sprite_offset = Vector2(0, 0)
+flat = true
+solid_rects = Array[Rect2]([])
+fade_when_behind = false
+draw_order = 18
+
+[sub_resource type="Resource" id="part_19"]
+script = ExtResource("2_part")
+part_id = "viga_torta"
+texture = ExtResource("tex_19")
+position = Vector2(316, 120)
+sprite_offset = Vector2(0, 0)
+flat = true
+solid_rects = Array[Rect2]([])
+fade_when_behind = false
+draw_order = 19
+
+[sub_resource type="Resource" id="part_20"]
+script = ExtResource("2_part")
+part_id = "placa_b"
+texture = ExtResource("tex_20")
+position = Vector2(520, 214)
+sprite_offset = Vector2(0, 0)
+flat = true
+solid_rects = Array[Rect2]([])
+fade_when_behind = false
+draw_order = 20
+
+[sub_resource type="Resource" id="part_21"]
+script = ExtResource("2_part")
+part_id = "lascas_cruzadas"
+texture = ExtResource("tex_9")
+position = Vector2(300, 300)
+sprite_offset = Vector2(0, 0)
+flat = true
+solid_rects = Array[Rect2]([])
+fade_when_behind = false
+draw_order = 21
+
+[sub_resource type="Resource" id="part_22"]
+script = ExtResource("2_part")
+part_id = "pedrinha_g"
+texture = ExtResource("tex_21")
+position = Vector2(356, 168)
+sprite_offset = Vector2(0, 0)
+flat = true
+solid_rects = Array[Rect2]([])
+fade_when_behind = false
+draw_order = 22
+
+[sub_resource type="Resource" id="part_23"]
+script = ExtResource("2_part")
+part_id = "pedrinha_e"
+texture = ExtResource("tex_22")
+position = Vector2(450, 110)
+sprite_offset = Vector2(0, 0)
+flat = true
+solid_rects = Array[Rect2]([])
+fade_when_behind = false
+draw_order = 23
+
+[sub_resource type="Resource" id="part_24"]
+script = ExtResource("2_part")
+part_id = "lasca_b"
+texture = ExtResource("tex_23")
+position = Vector2(300, 250)
+sprite_offset = Vector2(0, 0)
+flat = true
+solid_rects = Array[Rect2]([])
+fade_when_behind = false
+draw_order = 24
+
+[sub_resource type="Resource" id="part_25"]
+script = ExtResource("2_part")
+part_id = "tufo_capim_b"
+texture = ExtResource("tex_24")
+position = Vector2(560, 150)
+sprite_offset = Vector2(0, 0)
+flat = true
+solid_rects = Array[Rect2]([])
+fade_when_behind = false
+draw_order = 25
+
+[sub_resource type="Resource" id="part_26"]
+script = ExtResource("2_part")
+part_id = "painel_b"
+texture = ExtResource("tex_25")
+position = Vector2(700, 280)
+sprite_offset = Vector2(0, 0)
+flat = true
+solid_rects = Array[Rect2]([])
+fade_when_behind = false
+draw_order = 26
+
+[sub_resource type="Resource" id="part_27"]
+script = ExtResource("2_part")
+part_id = "painel_asa"
+texture = ExtResource("tex_26")
+position = Vector2(650, 446)
+sprite_offset = Vector2(0, 0)
+flat = true
+solid_rects = Array[Rect2]([])
+fade_when_behind = false
+draw_order = 27
+
+[sub_resource type="Resource" id="part_28"]
+script = ExtResource("2_part")
+part_id = "cabo_escuro"
+texture = ExtResource("tex_27")
+position = Vector2(560, 386)
+sprite_offset = Vector2(0, 0)
+flat = true
+solid_rects = Array[Rect2]([])
+fade_when_behind = false
+draw_order = 28
+
+[sub_resource type="Resource" id="part_29"]
+script = ExtResource("2_part")
+part_id = "cabo_vermelho"
+texture = ExtResource("tex_28")
+position = Vector2(590, 412)
+sprite_offset = Vector2(0, 0)
+flat = true
+solid_rects = Array[Rect2]([])
+fade_when_behind = false
+draw_order = 29
+
+[sub_resource type="Resource" id="part_30"]
+script = ExtResource("2_part")
+part_id = "pedrinhas_c"
+texture = ExtResource("tex_29")
+position = Vector2(740, 400)
+sprite_offset = Vector2(0, 0)
+flat = true
+solid_rects = Array[Rect2]([])
+fade_when_behind = false
+draw_order = 30
+
+[sub_resource type="Resource" id="part_31"]
+script = ExtResource("2_part")
+part_id = "placa_triangulo"
+texture = ExtResource("tex_30")
+position = Vector2(400, 452)
+sprite_offset = Vector2(0, 0)
+flat = true
+solid_rects = Array[Rect2]([])
+fade_when_behind = false
+draw_order = 31
+
+[sub_resource type="Resource" id="part_32"]
+script = ExtResource("2_part")
+part_id = "moldura_janela"
+texture = ExtResource("tex_31")
+position = Vector2(360, 380)
+sprite_offset = Vector2(0, 0)
+flat = true
+solid_rects = Array[Rect2]([])
+fade_when_behind = false
+draw_order = 32
+
+[sub_resource type="Resource" id="part_33"]
+script = ExtResource("2_part")
+part_id = "aleta_b"
+texture = ExtResource("tex_32")
+position = Vector2(-262, 130)
+sprite_offset = Vector2(0, 0)
+flat = true
+solid_rects = Array[Rect2]([])
+fade_when_behind = false
+draw_order = 33
+
+[sub_resource type="Resource" id="part_34"]
+script = ExtResource("2_part")
+part_id = "entulho_a"
+texture = ExtResource("tex_33")
+position = Vector2(-230, 214)
+sprite_offset = Vector2(0, 0)
+flat = true
+solid_rects = Array[Rect2]([])
+fade_when_behind = false
+draw_order = 34
+
+[sub_resource type="Resource" id="part_35"]
+script = ExtResource("2_part")
+part_id = "pedra_a"
+texture = ExtResource("tex_34")
+position = Vector2(-246, 280)
+sprite_offset = Vector2(0, 0)
+flat = true
+solid_rects = Array[Rect2]([])
+fade_when_behind = false
+draw_order = 35
+
+[sub_resource type="Resource" id="part_36"]
+script = ExtResource("2_part")
+part_id = "painel_dobrado_a"
+texture = ExtResource("tex_35")
+position = Vector2(-270, 340)
+sprite_offset = Vector2(0, 0)
+flat = true
+solid_rects = Array[Rect2]([])
+fade_when_behind = false
+draw_order = 36
+
+[sub_resource type="Resource" id="part_37"]
+script = ExtResource("2_part")
+part_id = "tufo_capim"
+texture = ExtResource("tex_24")
+position = Vector2(-70, 206)
+sprite_offset = Vector2(0, 0)
+flat = true
+solid_rects = Array[Rect2]([])
+fade_when_behind = false
+draw_order = 37
+
+[sub_resource type="Resource" id="part_38"]
+script = ExtResource("2_part")
+part_id = "pedrinhas_a"
+texture = ExtResource("tex_36")
+position = Vector2(-150, 380)
+sprite_offset = Vector2(0, 0)
+flat = true
+solid_rects = Array[Rect2]([])
+fade_when_behind = false
+draw_order = 38
+
+[sub_resource type="Resource" id="part_39"]
+script = ExtResource("2_part")
+part_id = "placa_a"
+texture = ExtResource("tex_37")
+position = Vector2(-150, 420)
+sprite_offset = Vector2(0, 0)
+flat = true
+solid_rects = Array[Rect2]([])
+fade_when_behind = false
+draw_order = 39
+
+[sub_resource type="Resource" id="part_40"]
+script = ExtResource("2_part")
+part_id = "motor_lasca"
+texture = ExtResource("tex_38")
+position = Vector2(-60, 446)
+sprite_offset = Vector2(0, 0)
+flat = true
+solid_rects = Array[Rect2]([])
+fade_when_behind = false
+draw_order = 40
+
+[sub_resource type="Resource" id="part_41"]
+script = ExtResource("2_part")
+part_id = "painel_quebrado"
+texture = ExtResource("tex_39")
+position = Vector2(20, 440)
+sprite_offset = Vector2(0, 0)
+flat = true
+solid_rects = Array[Rect2]([])
+fade_when_behind = false
+draw_order = 41
+
+[sub_resource type="Resource" id="part_42"]
+script = ExtResource("2_part")
+part_id = "pedra_c"
+texture = ExtResource("tex_40")
+position = Vector2(120, 400)
+sprite_offset = Vector2(0, 0)
+flat = true
+solid_rects = Array[Rect2]([])
+fade_when_behind = false
+draw_order = 42
+
+[sub_resource type="Resource" id="part_43"]
+script = ExtResource("2_part")
+part_id = "lasca_a"
+texture = ExtResource("tex_41")
+position = Vector2(90, 448)
+sprite_offset = Vector2(0, 0)
+flat = true
+solid_rects = Array[Rect2]([])
+fade_when_behind = false
+draw_order = 43
+
+[sub_resource type="Resource" id="part_44"]
+script = ExtResource("2_part")
+part_id = "pedrinha_d"
+texture = ExtResource("tex_42")
+position = Vector2(40, 500)
+sprite_offset = Vector2(0, 0)
+flat = true
+solid_rects = Array[Rect2]([])
+fade_when_behind = false
+draw_order = 44
+
+[sub_resource type="Resource" id="part_45"]
+script = ExtResource("2_part")
+part_id = "painel_a"
+texture = ExtResource("tex_43")
+position = Vector2(190, 474)
+sprite_offset = Vector2(0, 0)
+flat = true
+solid_rects = Array[Rect2]([])
+fade_when_behind = false
+draw_order = 45
+
+[sub_resource type="Resource" id="part_46"]
+script = ExtResource("2_part")
+part_id = "entulho_c"
+texture = ExtResource("tex_44")
+position = Vector2(180, 530)
+sprite_offset = Vector2(0, 0)
+flat = true
+solid_rects = Array[Rect2]([])
+fade_when_behind = false
+draw_order = 46
+
+[sub_resource type="Resource" id="part_47"]
+script = ExtResource("2_part")
+part_id = "placa_d"
+texture = ExtResource("tex_45")
+position = Vector2(150, 90)
+sprite_offset = Vector2(0, 0)
+flat = true
+solid_rects = Array[Rect2]([])
+fade_when_behind = false
+draw_order = 47
+
+[sub_resource type="Resource" id="part_48"]
+script = ExtResource("2_part")
+part_id = "pedra_d"
+texture = ExtResource("tex_46")
+position = Vector2(560, 470)
+sprite_offset = Vector2(0, 0)
+flat = true
+solid_rects = Array[Rect2]([])
+fade_when_behind = false
+draw_order = 48
+
+[sub_resource type="Resource" id="part_49"]
+script = ExtResource("2_part")
+part_id = "motor_inteiro"
+texture = ExtResource("tex_47")
+position = Vector2(28, 207)
+sprite_offset = Vector2(-52, -127)
+flat = false
+solid_rects = Array[Rect2]([Rect2(-42, -51, 107, 51)])
+fade_when_behind = true
+draw_order = 0
+
+[sub_resource type="Resource" id="part_50"]
+script = ExtResource("2_part")
+part_id = "fuselagem_nariz"
+texture = ExtResource("tex_48")
+position = Vector2(-83, 343)
+sprite_offset = Vector2(-67, -171)
+flat = false
+solid_rects = Array[Rect2]([Rect2(-60, -60, 212, 60)])
+fade_when_behind = true
+draw_order = 0
+
+[sub_resource type="Resource" id="part_51"]
+script = ExtResource("2_part")
+part_id = "fuselagem_cabine_aberta"
+texture = ExtResource("tex_49")
+position = Vector2(100, 347)
+sprite_offset = Vector2(-36, -205)
+flat = false
+solid_rects = Array[Rect2]([Rect2(-29, -60, 183, 60)])
+fade_when_behind = true
+draw_order = 0
+
+[sub_resource type="Resource" id="part_52"]
+script = ExtResource("2_part")
+part_id = "cauda"
+texture = ExtResource("tex_50")
+position = Vector2(699, 223)
+sprite_offset = Vector2(-173, -189)
+flat = false
+solid_rects = Array[Rect2]([Rect2(-160, -43, 214, 43)])
+fade_when_behind = true
+draw_order = 0
+
+[sub_resource type="Resource" id="part_53"]
+script = ExtResource("2_part")
+part_id = "fuselagem_traseira_musgo"
+texture = ExtResource("tex_51")
+position = Vector2(408, 243)
+sprite_offset = Vector2(-30, -173)
+flat = false
+solid_rects = Array[Rect2]([Rect2(-14, -60, 135, 60)])
+fade_when_behind = true
+draw_order = 0
+
+[sub_resource type="Resource" id="part_54"]
+script = ExtResource("2_part")
+part_id = "motor_danificado"
+texture = ExtResource("tex_52")
+position = Vector2(530, 500)
+sprite_offset = Vector2(-54, -122)
+flat = false
+solid_rects = Array[Rect2]([Rect2(-47, -49, 122, 49)])
+fade_when_behind = true
+draw_order = 0
+
+[sub_resource type="Resource" id="part_55"]
+script = ExtResource("2_part")
+part_id = "motor_aberto"
+texture = ExtResource("tex_53")
+position = Vector2(854, 261)
+sprite_offset = Vector2(-44, -111)
+flat = false
+solid_rects = Array[Rect2]([Rect2(-38, -45, 115, 45)])
+fade_when_behind = true
+draw_order = 0
+
+[sub_resource type="Resource" id="part_56"]
+script = ExtResource("2_part")
+part_id = "motor_destrocado"
+texture = ExtResource("tex_54")
+position = Vector2(-222, 336)
+sprite_offset = Vector2(-58, -106)
+flat = false
+solid_rects = Array[Rect2]([Rect2(-17, -35, 64, 35)])
+fade_when_behind = false
+draw_order = 0
+
+[sub_resource type="Resource" id="part_57"]
+script = ExtResource("2_part")
+part_id = "assento_triplo"
+texture = ExtResource("tex_55")
+position = Vector2(235, 123)
+sprite_offset = Vector2(-65, -93)
+flat = false
+solid_rects = Array[Rect2]([Rect2(-54, -26, 113, 26)])
+fade_when_behind = false
+draw_order = 0
+
+[sub_resource type="Resource" id="part_58"]
+script = ExtResource("2_part")
+part_id = "assento_duplo"
+texture = ExtResource("tex_56")
+position = Vector2(5, 458)
+sprite_offset = Vector2(-45, -88)
+flat = false
+solid_rects = Array[Rect2]([Rect2(-36, -26, 76, 26)])
+fade_when_behind = false
+draw_order = 0
+
+[sub_resource type="Resource" id="part_59"]
+script = ExtResource("2_part")
+part_id = "assento_simples"
+texture = ExtResource("tex_57")
+position = Vector2(168, 512)
+sprite_offset = Vector2(-28, -92)
+flat = false
+solid_rects = Array[Rect2]([Rect2(-19, -26, 44, 26)])
+fade_when_behind = false
+draw_order = 0
+
+[sub_resource type="Resource" id="part_60"]
+script = ExtResource("2_part")
+part_id = "assento_tombado"
+texture = ExtResource("tex_58")
+position = Vector2(356, 477)
+sprite_offset = Vector2(-40, -51)
+flat = false
+solid_rects = Array[Rect2]([Rect2(-33, -21, 47, 21)])
+fade_when_behind = false
+draw_order = 0
+
+[sub_resource type="Resource" id="part_61"]
+script = ExtResource("2_part")
+part_id = "piso_madeira"
+texture = ExtResource("tex_59")
+position = Vector2(765, 366)
+sprite_offset = Vector2(-35, -76)
+flat = false
+solid_rects = Array[Rect2]([Rect2(-29, -40, 73, 40)])
+fade_when_behind = false
+draw_order = 0
+
+[sub_resource type="Resource" id="part_62"]
+script = ExtResource("2_part")
+part_id = "caixote"
+texture = ExtResource("tex_60")
+position = Vector2(874, 349)
+sprite_offset = Vector2(-24, -49)
+flat = false
+solid_rects = Array[Rect2]([Rect2(-20, -25, 47, 25)])
+fade_when_behind = false
+draw_order = 0
+
+[sub_resource type="Resource" id="part_63"]
+script = ExtResource("2_part")
+part_id = "piso_com_assento"
+texture = ExtResource("tex_61")
+position = Vector2(808, 459)
+sprite_offset = Vector2(-28, -79)
+flat = false
+solid_rects = Array[Rect2]([Rect2(-21, -41, 54, 41)])
+fade_when_behind = false
+draw_order = 0
+
+[sub_resource type="Resource" id="part_64"]
+script = ExtResource("2_part")
+part_id = "asa_pedaco"
+texture = ExtResource("tex_62")
+position = Vector2(1055, 257)
+sprite_offset = Vector2(-45, -147)
+flat = false
+solid_rects = Array[Rect2]([Rect2(-23, -30, 23, 30)])
+fade_when_behind = false
+draw_order = 0
+
+[sub_resource type="Resource" id="part_65"]
+script = ExtResource("2_part")
+part_id = "casco_janela"
+texture = ExtResource("tex_63")
+position = Vector2(496, 61)
+sprite_offset = Vector2(-26, -71)
+flat = false
+solid_rects = Array[Rect2]([Rect2(-20, -23, 51, 23)])
+fade_when_behind = false
+draw_order = 0
+
+[sub_resource type="Resource" id="part_66"]
+script = ExtResource("2_part")
+part_id = "casco_curvo"
+texture = ExtResource("tex_64")
+position = Vector2(334, 111)
+sprite_offset = Vector2(-34, -71)
+flat = false
+solid_rects = Array[Rect2]([Rect2(-26, -23, 34, 23), Rect2(17, -23, 19, 23)])
+fade_when_behind = false
+draw_order = 0
+
+[sub_resource type="Resource" id="part_67"]
+script = ExtResource("2_part")
+part_id = "pedra_grande"
+texture = ExtResource("tex_65")
+position = Vector2(-200, 476)
+sprite_offset = Vector2(-30, -56)
+flat = false
+solid_rects = Array[Rect2]([Rect2(-24, -23, 61, 23)])
+fade_when_behind = false
+draw_order = 0
 
 [resource]
 script = ExtResource("1_def")
 landmark_id = "crashed_plane"
 display_name = "Avião caído"
-placeholder = true
-parts = Array[Resource]([SubResource("part_0"), SubResource("part_1"), SubResource("part_2"), SubResource("part_3"), SubResource("part_4"), SubResource("part_5"), SubResource("part_6")])
+placeholder = false
+parts = Array[Resource]([SubResource("part_0"), SubResource("part_1"), SubResource("part_2"), SubResource("part_3"), SubResource("part_4"), SubResource("part_5"), SubResource("part_6"), SubResource("part_7"), SubResource("part_8"), SubResource("part_9"), SubResource("part_10"), SubResource("part_11"), SubResource("part_12"), SubResource("part_13"), SubResource("part_14"), SubResource("part_15"), SubResource("part_16"), SubResource("part_17"), SubResource("part_18"), SubResource("part_19"), SubResource("part_20"), SubResource("part_21"), SubResource("part_22"), SubResource("part_23"), SubResource("part_24"), SubResource("part_25"), SubResource("part_26"), SubResource("part_27"), SubResource("part_28"), SubResource("part_29"), SubResource("part_30"), SubResource("part_31"), SubResource("part_32"), SubResource("part_33"), SubResource("part_34"), SubResource("part_35"), SubResource("part_36"), SubResource("part_37"), SubResource("part_38"), SubResource("part_39"), SubResource("part_40"), SubResource("part_41"), SubResource("part_42"), SubResource("part_43"), SubResource("part_44"), SubResource("part_45"), SubResource("part_46"), SubResource("part_47"), SubResource("part_48"), SubResource("part_49"), SubResource("part_50"), SubResource("part_51"), SubResource("part_52"), SubResource("part_53"), SubResource("part_54"), SubResource("part_55"), SubResource("part_56"), SubResource("part_57"), SubResource("part_58"), SubResource("part_59"), SubResource("part_60"), SubResource("part_61"), SubResource("part_62"), SubResource("part_63"), SubResource("part_64"), SubResource("part_65"), SubResource("part_66"), SubResource("part_67")])

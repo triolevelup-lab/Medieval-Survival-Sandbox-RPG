@@ -82,13 +82,20 @@ func setup(map_def: MapDefinition, terrain_list: Array, biome_list: Array) -> vo
 
 
 ## 0.9.0: marca os tiles cobertos (ao menos 8 px em cada direção) pelos retângulos sólidos de cada LANDMARK.
+## 0.10.0: e pelos da aparência das passagens (link_visual: as rochas/raízes em volta da boca das cavernas).
 func _collect_landmark_tiles() -> void:
 	for m in _marker_list:
 		var mk: WorldMarker = m
-		if mk.kind != WorldMarker.Kind.LANDMARK or mk.landmark == null:
-			continue
-		var origin := Vector2((mk.tile + def.world_offset) * TILE)
-		for r in mk.landmark.call("solid_rects"):
+		var origin: Vector2
+		var rects: Array = []
+		if mk.kind == WorldMarker.Kind.LANDMARK and mk.landmark != null:
+			origin = Vector2((mk.tile + def.world_offset) * TILE)
+			rects = mk.landmark.call("solid_rects")
+		elif mk.is_link() and mk.link_visual != null:
+			# o ponto da passagem: meio do tile do marcador, 4 px acima da borda de baixo (chunk_manager)
+			origin = Vector2((mk.tile + def.world_offset) * TILE) + Vector2(16, 28)
+			rects = mk.link_visual.get("solid_rects")
+		for r in rects:
 			var rr: Rect2 = r
 			var a := Rect2(origin + rr.position, rr.size)
 			var t0 := Vector2i(floori(a.position.x / TILE), floori(a.position.y / TILE))

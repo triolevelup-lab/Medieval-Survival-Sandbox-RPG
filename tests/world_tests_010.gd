@@ -19,7 +19,13 @@ extends "res://tests/world_tests.gd"
 ##                 antiga), a expansão a oeste (tamanho, cores, emenda, caminho a pé), o Bosque das Cerejeiras (terreno,
 ##                 estradas, espécies, decoração) e o rio dourado (regras das margens, foz, vaus); no jogo: chunks com
 ##                 x negativo carregam, o chão é pintado e a água dourada funda tem colisão
-##   digest        só imprime o resumo do plano de objetos da área antiga (gera PLAN_090; ver docs/010_MEDICOES.md)
+##   plane010      G: o avião montado com as peças da sua folha (pixels iguais aos da folha, manifesto, colisão por
+##                 parte, nada de árvore embaixo, passagem pela quebra, transparência atrás das partes)
+##   caves010      H: entradas e saídas das cavernas com a sua folha (raízes na floresta, rocha nas montanhas; escura
+##                 fora, iluminada dentro; pixels vindos da folha), colisão, tiles livres, área de toque, transparência,
+##                 ida e volta das três cavernas (chegada e volta no lugar certo) e nada das cavernas mudou
+##   caves010_b    H: reabre o jogo dentro da caverna grande: mesmo lugar, saída com a arte, volta para a entrada certa
+##   digest        só imprime o resumo do plano de objetos da área antiga e das cavernas (gera PLAN_090 e CAVES_090)
 
 const ObjectScatter = preload("res://scripts/world/object_scatter.gd")
 const EXPECT_010 := "user://test_sandbox/expect_010.json"
@@ -55,10 +61,16 @@ func _run() -> void:
 			await _phase_records()
 		"records_b":
 			await _phase_records_b()
+		"caves010":
+			await _phase_caves010()
+		"caves010_b":
+			await _phase_caves010_b()
 		"map010":
 			await _phase_map010()
 		"digest":
 			await _phase_digest()
+		"plane010":
+			await _phase_plane010()
 		_:
 			await super._run()
 
@@ -641,7 +653,19 @@ func _phase_digest() -> void:
 	var dg: Dictionary = _plan_digest(src(), OLD_AREA)
 	print("[DIGEST] mapa %s, plano da área antiga: %s objetos %d decoração %d chunks %d" % [str(src().get("bounds_tiles")),
 			dg["sha"], dg["objects"], dg["decor"], (OLD_AREA.size.x / 16) * (OLD_AREA.size.y / 16)])
+	for cave in CAVES_090.keys():
+		var cs: RefCounted = world.call("get_map_source", cave)
+		var cd: Dictionary = _plan_digest(cs, _chunk_area(cs.get("bounds_tiles")))
+		print("[DIGEST] %s: %s objetos %d decoração %d" % [cave, cd["sha"], cd["objects"], cd["decor"]])
 	await finish()
+
+
+## Retângulo de tiles arredondado para fora até chunks inteiros.
+func _chunk_area(r: Rect2i) -> Rect2i:
+	var n: int = int(world.config.chunk_tiles)
+	var p0 := Vector2i(floori(float(r.position.x) / n), floori(float(r.position.y) / n)) * n
+	var p1 := Vector2i(ceili(float(r.end.x) / n), ceili(float(r.end.y) / n)) * n
+	return Rect2i(p0, p1 - p0)
 
 
 ## Terreno de todo o mapa num só bloco (índices), começando em bounds.position.
@@ -752,6 +776,17 @@ func _phase_map010() -> void:
 	var d: Resource = s.get("def")
 	var t_start: int = Time.get_ticks_msec()
 	# ------------------------------------------------ A: o mapa da 0.9.0 continua igual
+	# arquivos dos mapas sem sub-recurso repetido (a ferramenta da expansão já repetiu um bloco ao rodar de novo)
+	var dup_ids: Array = []
+	for mp in ["overworld", "cave_small", "cave_medium", "cave_large"]:
+		var seen: Dictionary = {}
+		for line in FileAccess.get_file_as_string("res://data/world/maps/%s.tres" % mp).split("\n"):
+			if line.begins_with("[sub_resource ") or line.begins_with("[ext_resource "):
+				var sid: String = line.get_slice(" id=\"", 1).get_slice("\"", 0)
+				if seen.has(sid):
+					dup_ids.append("%s:%s" % [mp, sid])
+				seen[sid] = true
+	check("A mapa: arquivos dos mapas sem bloco repetido", dup_ids.is_empty(), str(dup_ids))
 	check("A mapa: mesmo map_id, semente e deslocamento", str(d.get("map_id")) == "overworld" and int(d.get("map_seed")) == 9090
 			and d.get("world_offset") == Vector2i(0, 128), "%s %d %s" % [d.get("map_id"), d.get("map_seed"), d.get("world_offset")])
 	check("A mapa: as coordenadas antigas não mudaram (a faixa nova fica à esquerda: origin_pixel (256, 0))",
@@ -1239,3 +1274,462 @@ func _west_coast(s: RefCounted, ter: PackedByteArray, gy: int) -> Vector2i:
 		if int(s.call("terrain_water_depth", t)) == 0 and not bool(s.call("terrain_blocks", t)):
 			return Vector2i(x, gy)
 	return Vector2i(-200, gy)
+
+
+# ---------------------------------------------------------------- G: avião com as peças do dono do projeto
+
+## As três cavernas da 0.9.0 (nada delas muda na 0.10.0): limites, semente, saída, início, imagem do terreno (sha256
+## do arquivo) e o plano de objetos (resumo de _plan_digest, medido com os mapas da 0.9.0 e com os de agora: iguais).
+const CAVES_JSON := "res://assets/world/user_caves/caves.json"
+const CAVES_SRC := "res://assets/world/user_caves/source/1000057174.png"
+const EXPECT_CAVES := "user://test_sandbox/expect_caves010.json"
+const CAVES_090 := {
+	"cave_small": {"bounds": Rect2i(800, 0, 40, 32), "seed": 101, "exit": Vector2i(20, 28), "spawn": Vector2i(20, 27),
+			"entrance": "cave_small_entrance", "objects": 11,
+			"plan": "b2e6523f4e5713cd087415809085475742e4ea295f2b8c43d1f36832c789e896",
+			"terrain": "7ff19c06224e00ef4f040f5f20b8cd0b58b506f58942a72b5519010e6ab6fc26"},
+	"cave_medium": {"bounds": Rect2i(896, 0, 64, 48), "seed": 202, "exit": Vector2i(32, 43), "spawn": Vector2i(32, 42),
+			"entrance": "cave_medium_entrance", "objects": 28,
+			"plan": "92149d4d502c51e947d66440dec90631d9eabd742eb1c057077214d037a946e5",
+			"terrain": "d0bfe417888e698a6bda2dd7f3f0e65f442f38534a95335582956575ac324232"},
+	"cave_large": {"bounds": Rect2i(992, 0, 96, 72), "seed": 303, "exit": Vector2i(48, 66), "spawn": Vector2i(48, 65),
+			"entrance": "cave_large_entrance", "objects": 76,
+			"plan": "adc066b4098a23b1bd3232680243274396616fb0db90a36243c82b59c4fe35a7",
+			"terrain": "d58de941530cebccac0f16de1207067c6e9f1eb850be5fc81dcdd2fca8d2f990"},
+}
+const AIRCRAFT_JSON := "res://assets/world/user_aircraft/aircraft.json"
+const AIRCRAFT_SRC := "res://assets/world/user_aircraft/source/1000057173.png"
+
+
+func _phase_plane010() -> void:
+	await start_game()
+	var s: RefCounted = src()
+	var mk: Resource = s.call("find_marker", "crashed_plane")
+	var lm: Resource = mk.get("landmark") if mk != null else null
+	check("G avião: marcador no mesmo tile da 0.9.0 (239, 461) e início no mesmo tile (247, 473)", mk != null
+			and mk.get("tile") == Vector2i(239, 461) and s.get("def").get("spawn_tile") == Vector2i(247, 473))
+	if lm == null:
+		await finish()
+		return
+	check("G avião: arte definitiva (placeholder = false)", not bool(lm.get("placeholder")))
+	var parts: Array = lm.get("parts")
+	var old_art: Array = []
+	var pieces_used: Dictionary = {}
+	for p in parts:
+		var path: String = str(p.get("texture").resource_path)
+		if not path.begins_with("res://assets/world/user_aircraft/parts/"):
+			old_art.append(path)
+		pieces_used[path.get_file().get_basename()] = true
+	check("G avião: todas as partes usam as suas peças (nada do avião provisório)", old_art.is_empty(), str(old_art.slice(0, 3)))
+	check("G avião: %d partes montadas com %d peças diferentes da folha" % [parts.size(), pieces_used.size()],
+			parts.size() >= 40 and pieces_used.size() >= 60)
+	var m: Dictionary = read_json(AIRCRAFT_JSON)
+	var mp: Dictionary = m.get("pieces", {})
+	var no_reason: Array = []
+	for name in mp.keys():
+		var e: Dictionary = mp[name]
+		if (e.get("used_by", []) as Array).is_empty() and str(e.get("unused_reason", "")) == "":
+			no_reason.append(name)
+		if pieces_used.has(name) != not (e.get("used_by", []) as Array).is_empty():
+			no_reason.append(name + " (manifesto diferente da montagem)")
+	check("G avião: %d peças no manifesto, cada uma usada ou com o motivo de não ser" % mp.size(), mp.size() >= 70 and no_reason.is_empty(),
+			str(no_reason))
+	check("G avião: a ilustração completa é só referência (não vira parte)", (m.get("reference", {}) as Dictionary).has("rect")
+			and not pieces_used.has("referencia"))
+	# pixels: cada peça é a folha original recortada, mesmo tamanho, mesmas cores (transparência binária)
+	var sheet := Image.load_from_file(ProjectSettings.globalize_path(AIRCRAFT_SRC))
+	var sheet_ok: bool = sheet != null and not sheet.is_empty()
+	check("G avião: folha original guardada em source/ e legível", sheet_ok)
+	var px_bad: Array = []
+	if sheet_ok:
+		sheet.convert(Image.FORMAT_RGBA8)
+		var sd: PackedByteArray = sheet.get_data()
+		var sw: int = sheet.get_width()
+		for name in mp.keys():
+			var e: Dictionary = mp[name]
+			var r: Array = e["source_rect"]
+			var tex: Texture2D = load("res://assets/world/user_aircraft/" + str(e["file"]))
+			var img: Image = tex.get_image()
+			img.convert(Image.FORMAT_RGBA8)
+			if img.get_width() != int(r[2]) or img.get_height() != int(r[3]):
+				px_bad.append("%s: tamanho %s, recorte %s" % [name, img.get_size(), r])
+				continue
+			var d: PackedByteArray = img.get_data()
+			var opaque: int = 0
+			var wrong: int = 0
+			for y in img.get_height():
+				for x in img.get_width():
+					var i: int = (y * img.get_width() + x) * 4
+					var a: int = d[i + 3]
+					if a == 0:
+						continue
+					if a != 255:
+						wrong += 1
+						continue
+					opaque += 1
+					var j: int = ((int(r[1]) + y) * sw + int(r[0]) + x) * 4
+					if sd[j + 3] < 128 or sd[j] != d[i] or sd[j + 1] != d[i + 1] or sd[j + 2] != d[i + 2]:
+						wrong += 1
+			if wrong > 0 or opaque != int(e["pixels"]):
+				px_bad.append("%s: %d pixels diferentes, %d opacos (manifesto %d)" % [name, wrong, opaque, int(e["pixels"])])
+	check("G avião: as %d peças têm os pixels da folha (sem redimensionar, sem filtro, alfa 0 ou 255)" % mp.size(),
+			sheet_ok and px_bad.is_empty(), str(px_bad.slice(0, 3)))
+	# colisão: por parte, do formato dela, nada de um retângulo gigante
+	var solids: Array = lm.call("solid_rects")
+	var vr: Rect2 = lm.call("visual_rect")
+	var big: Array = []
+	var area: float = 0.0
+	for r in solids:
+		var rr: Rect2 = r
+		area += rr.get_area()
+		if rr.size.x > 300 or rr.size.y > 80:
+			big.append(str(rr))
+	check("G avião: %d retângulos de colisão, nenhum gigante (até 300 x 80 px)" % solids.size(), solids.size() >= 15 and big.is_empty(),
+			str(big))
+	check("G avião: colisão cobre só %.0f%% da área do desenho (dá para andar perto e entre os destroços)" % (area * 100.0 / vr.get_area()),
+			area < vr.get_area() * 0.2)
+	var origin := Vector2(s.call("marker_world_tile", mk) * TILE)
+	# nenhuma árvore ou pedra do mundo embaixo do avião
+	var objs: Array = plan_all(s)
+	var under: Array = []
+	var lb: Dictionary = s.get("landmark_blocked")
+	for o in objs:
+		var pos: Vector2 = o["pos"]
+		if pos.distance_to(origin + vr.get_center()) > vr.size.length():
+			continue
+		var fp: Rect2 = o["species"].get("footprint_rect")
+		var wr := Rect2(pos + fp.position, fp.size)
+		for r in solids:
+			if Rect2(origin + (r as Rect2).position, (r as Rect2).size).intersects(wr):
+				under.append("%s %s" % [o["species"].get("resource_id"), o["tile"]])
+				break
+		if lb.has(o["tile"]):
+			under.append("%s no tile bloqueado %s" % [o["species"].get("resource_id"), o["tile"]])
+	check("G avião: nenhuma árvore ou pedra do mundo embaixo das partes", under.is_empty(), str(under.slice(0, 4)))
+	# no jogo
+	var lp: Array = world.call("get_landmark_parts")
+	check("G jogo: todas as partes montadas", lp.size() == parts.size(), "%d de %d" % [lp.size(), parts.size()])
+	var flat_order: Array = []
+	var floor_parent: Node = null
+	for n in lp:
+		if bool(n.get("part").get("flat")):
+			floor_parent = n.get_parent()
+	var sorted_ok: bool = true
+	if floor_parent != null:
+		var last: int = -999999
+		for c in floor_parent.get_children():
+			if c in lp and bool(c.get("part").get("flat")):
+				var o2: int = int(c.get("part").get("draw_order"))
+				if o2 < last:
+					sorted_ok = false
+				last = o2
+				flat_order.append(o2)
+	check("G jogo: partes deitadas na camada do chão na ordem de desenho (%d)" % flat_order.size(), sorted_ok and flat_order.size() > 20)
+	await go_to(spawn_feet())
+	await frames(5)
+	var space: PhysicsDirectSpaceState2D = player.get_world_2d().direct_space_state
+	var hit: int = 0
+	for r in solids:
+		var q := PhysicsPointQueryParameters2D.new()
+		q.position = origin + (r as Rect2).get_center()
+		q.collision_mask = 1
+		for h in space.intersect_point(q):
+			if lp.has((h["collider"] as Node).get_parent()):
+				hit += 1
+				break
+	check("G jogo: cada retângulo de colisão tem corpo no jogo", hit == solids.size(), "%d/%d" % [hit, solids.size()])
+	var spawn_tile: Vector2i = s.call("spawn_tile_world")
+	var free_around: bool = true
+	for dy in range(-1, 2):
+		for dx in range(-1, 2):
+			if lb.has(spawn_tile + Vector2i(dx, dy)):
+				free_around = false
+	check("G jogo: início livre (o tile e os 8 vizinhos fora da colisão do avião)", free_around and not bool(s.call("is_tile_blocked", spawn_tile)))
+	# a quebra da fuselagem é uma passagem: do início até o outro lado do avião por dentro dela
+	var north: Vector2i = _free_near(s, Vector2i(floori((origin.x + 340) / TILE), floori((origin.y + 8) / TILE)), 3)
+	var path: PackedVector2Array = world.call("find_path", spawn_feet(), _feet_of(north))
+	var plen: float = 0.0
+	for i in range(1, path.size()):
+		plen += path[i].distance_to(path[i - 1])
+	check("G jogo: passagem pela quebra da fuselagem (do início ao outro lado em %.0f px; dar a volta passaria de 900)" % plen,
+			path.size() > 1 and plen < 700.0)
+	# transparência: atrás da cabine aberta ela fica transparente
+	var cabin: Node = null
+	for n in lp:
+		if str(n.get("part").get("part_id")) == "fuselagem_cabine_aberta":
+			cabin = n
+	player.global_position = origin + Vector2(180, 270)
+	player.velocity = Vector2.ZERO
+	await seconds(0.5)   # a transparência é conferida de tempos em tempos (canopy_check_interval)
+	var a_behind: float = cabin.get("sprite").modulate.a if cabin != null else 1.0
+	player.global_position = spawn_feet()
+	await seconds(0.5)
+	var a_front: float = cabin.get("sprite").modulate.a if cabin != null else 0.0
+	check("G jogo: a cabine fica transparente com o jogador atrás e volta com ele na frente", a_behind < 0.9 and a_front > 0.99,
+			"%.2f / %.2f" % [a_behind, a_front])
+	check("G jogo: nada do avião antigo montado", get_nodes_in_group("landmark_parts").all(
+			func(n): return str(n.get("part").get("texture").resource_path).begins_with("res://assets/world/user_aircraft/")))
+	await finish()
+
+
+# ---------------------------------------------------------------- H: entradas e saídas das cavernas (0.10.0)
+
+func _arrival_tile(mk: Resource, t: Vector2i) -> Vector2i:
+	return t + (Vector2i(0, 1) if int(mk.get("kind")) == 1 else Vector2i(0, -1))
+
+
+## Objetos planejados nos chunks em volta de um tile (raio em tiles).
+func _plan_near(s: RefCounted, t: Vector2i, r: int) -> Array:
+	var tables: Dictionary = ObjectScatter.make_tables(s)
+	var n: int = int(world.config.chunk_tiles)
+	var area: Rect2i = _chunk_area(Rect2i(t - Vector2i(r, r), Vector2i(r * 2 + 1, r * 2 + 1)))
+	var out: Array = []
+	for cy in range(area.position.y / n, area.end.y / n):
+		for cx in range(area.position.x / n, area.end.x / n):
+			var origin := Vector2i(cx, cy) * n
+			var block: PackedByteArray = s.call("terrain_block", origin - Vector2i.ONE, Vector2i(n + 2, n + 2))
+			out.append_array(ObjectScatter.plan(s, origin, n, block, tables)["objects"])
+	return out
+
+
+func _link_body_hits(link: Node, p: Vector2) -> bool:
+	var q := PhysicsPointQueryParameters2D.new()
+	q.position = p
+	q.collision_mask = 1
+	for h in player.get_world_2d().direct_space_state.intersect_point(q):
+		if (h["collider"] as Node).get_parent() == link:
+			return true
+	return false
+
+
+## Espera a viagem terminar no mapa `id`.
+func _wait_map(id: String) -> bool:
+	return await wait_until(func(): return _on_map(id), 10.0)
+
+
+func _on_map(id: String) -> bool:
+	return str(world.call("current_map_id")) == id and not bool(world.call("is_traveling"))
+
+
+func _link_alpha(link: Node) -> float:
+	var spr: Sprite2D = link.get("_sprite")
+	return spr.modulate.a if spr != null else -1.0
+
+
+func _phase_caves010() -> void:
+	await start_game()
+	var ov: RefCounted = src()
+	# 1. nada das cavernas mudou
+	for cave in CAVES_090.keys():
+		var e: Dictionary = CAVES_090[cave]
+		var cs: RefCounted = world.call("get_map_source", cave)
+		var def: Resource = cs.get("def")
+		var ex: Resource = cs.call("find_marker", "exit")
+		check("H %s: tamanho, posição global, semente, saída e início iguais aos da 0.9.0" % cave,
+				cs.get("bounds_tiles") == e["bounds"] and int(def.get("map_seed")) == int(e["seed"])
+				and def.get("spawn_tile") == e["spawn"] and ex != null and ex.get("tile") == e["exit"]
+				and int(ex.get("kind")) == 2 and str(ex.get("target_map_id")) == "overworld"
+				and str(ex.get("target_marker_id")) == str(e["entrance"]) and (def.get("markers") as Array).size() == 1,
+				"%s %s" % [str(cs.get("bounds_tiles")), str(ex.get("tile") if ex else null)])
+		check("H %s: imagem do terreno igual à da 0.9.0 (layout interno)" % cave,
+				FileAccess.get_sha256("res://data/world/maps/%s/terrain.png" % cave) == str(e["terrain"]))
+		var cd: Dictionary = _plan_digest(cs, _chunk_area(e["bounds"]))
+		check("H %s: mesmos recursos mineráveis e decoração da 0.9.0 (%d objetos, plano igual)" % [cave, int(cd["objects"])],
+				str(cd["sha"]) == str(e["plan"]) and int(cd["objects"]) == int(e["objects"]), str(cd["sha"]))
+	# 2. a arte certa em cada passagem
+	var links: Array = []   # [mapa, marcador, imagem esperada]
+	for cave in CAVES_090.keys():
+		var ent: Resource = ov.call("find_marker", CAVES_090[cave]["entrance"])
+		var bio: Resource = ov.call("biome_def", int(ov.call("biome_at", ov.call("marker_world_tile", ent))))
+		var family: String = "rocha" if str(bio.get("biome_id")) == "mountains" else "raizes"
+		links.append(["overworld", ent, family + "_escura", str(bio.get("biome_id"))])
+		links.append([cave, (world.call("get_map_source", cave) as RefCounted).call("find_marker", "exit"),
+				family + "_iluminada", str(bio.get("biome_id"))])
+	for l in links:
+		var mk: Resource = l[1]
+		var v: Resource = mk.get("link_visual")
+		var path: String = str(v.get("texture").resource_path) if v != null and v.get("texture") != null else ""
+		check("H %s/%s (bioma %s): arte '%s' da sua folha, definitiva" % [l[0], mk.get("marker_id"), l[3], l[2]],
+				path == "res://assets/world/user_caves/parts/%s.png" % l[2] and not bool(v.get("placeholder")), path)
+	# 3. pixels: cada pixel da imagem reduzida é um dos pixels do bloco 3 x 3 da folha; opaco se o bloco for metade
+	#    ou mais opaco; nada de alfa intermediário (sem filtro, sem cor nova)
+	var m: Dictionary = read_json(CAVES_JSON)
+	var k: int = int(m.get("reduction", 0))
+	var sheet := Image.load_from_file(ProjectSettings.globalize_path(CAVES_SRC))
+	var sheet_ok: bool = sheet != null and not sheet.is_empty() and k == 3
+	check("H folha original guardada em source/ e legível; redução 1/%d" % k, sheet_ok)
+	var images: Dictionary = m.get("images", {})
+	var bad: Array = []
+	if sheet_ok:
+		sheet.convert(Image.FORMAT_RGBA8)
+		var sd: PackedByteArray = sheet.get_data()
+		var sw: int = sheet.get_width()
+		for name in images.keys():
+			var e: Dictionary = images[name]
+			var r: Array = e["source_rect"]
+			var img: Image = (load("res://assets/world/user_caves/" + str(e["file"])) as Texture2D).get_image()
+			img.convert(Image.FORMAT_RGBA8)
+			var want := Vector2i(ceili(float(r[2]) / k), ceili(float(r[3]) / k))
+			if img.get_size() != want:
+				bad.append("%s: tamanho %s, esperado %s" % [name, img.get_size(), want])
+				continue
+			var d: PackedByteArray = img.get_data()
+			var w: int = img.get_width()
+			var wrong: int = 0
+			for y in img.get_height():
+				for x in w:
+					var i: int = (y * w + x) * 4
+					var a: int = d[i + 3]
+					var cnt: int = 0
+					var same: bool = false
+					for by in k:
+						var sy: int = int(r[1]) + y * k + by
+						if sy >= int(r[1]) + int(r[3]):
+							continue
+						for bx in k:
+							var sx: int = int(r[0]) + x * k + bx
+							if sx >= int(r[0]) + int(r[2]):
+								continue
+							var j: int = (sy * sw + sx) * 4
+							if sd[j + 3] >= 128:
+								cnt += 1
+								if sd[j] == d[i] and sd[j + 1] == d[i + 1] and sd[j + 2] == d[i + 2]:
+									same = true
+					var opaque: bool = cnt * 2 >= k * k
+					if (a != 0 and a != 255) or (a == 255) != opaque or (a == 255 and not same):
+						wrong += 1
+			if wrong > 0:
+				bad.append("%s: %d pixels diferentes" % [name, wrong])
+	check("H as %d imagens das cavernas vêm só dos pixels da folha (redução 1/3 sem filtro, sem cor nova)" % images.size(),
+			sheet_ok and images.size() == 4 and bad.is_empty(), str(bad))
+	var unused: Array = []
+	for name in images.keys():
+		if (images[name].get("used_by", []) as Array).is_empty():
+			unused.append(name)
+	for vid in (m.get("visuals", {}) as Dictionary).keys():
+		if (m["visuals"][vid].get("used_by", []) as Array).is_empty():
+			unused.append(vid)
+	check("H manifesto: as 4 imagens e as 4 aparências estão em uso", unused.is_empty() and (m.get("visuals", {}) as Dictionary).size() == 4,
+			str(unused))
+	# 4. colisão e tiles livres (dados): o marcador e a chegada livres, os lados da boca bloqueados, nada embaixo
+	for l in links:
+		var s: RefCounted = world.call("get_map_source", l[0])
+		var mk: Resource = l[1]
+		var t: Vector2i = s.call("marker_world_tile", mk)
+		var arr: Vector2i = _arrival_tile(mk, t)
+		var lb: Dictionary = s.get("landmark_blocked")
+		check("H %s/%s: tile do marcador e de chegada livres, lados da boca bloqueados" % [l[0], mk.get("marker_id")],
+				not bool(s.call("is_tile_blocked", t)) and not bool(s.call("is_tile_blocked", arr))
+				and lb.has(t + Vector2i(-1, 0)) and lb.has(t + Vector2i(1, 0)) and not lb.has(t) and not lb.has(arr))
+		var v: Resource = mk.get("link_visual")
+		var point := Vector2(t * TILE) + Vector2(16, 28)
+		var under: Array = []
+		for o in _plan_near(s, t, 8):
+			var fp: Rect2 = o["species"].get("footprint_rect")
+			var wr := Rect2(Vector2(o["pos"]) + fp.position, fp.size)
+			for r in v.get("solid_rects"):
+				if Rect2(point + (r as Rect2).position, (r as Rect2).size).intersects(wr) or lb.has(o["tile"]):
+					under.append("%s %s" % [o["species"].get("resource_id"), o["tile"]])
+					break
+		check("H %s/%s: nenhuma árvore, pedra ou minério embaixo da colisão" % [l[0], mk.get("marker_id")], under.is_empty(),
+				str(under.slice(0, 3)))
+	# 5. no jogo: entradas (arte, colisão, toque, transparência) e ida e volta de cada caverna
+	for cave in CAVES_090.keys():
+		var ent_id: String = CAVES_090[cave]["entrance"]
+		var ent_mk: Resource = ov.call("find_marker", ent_id)
+		var et: Vector2i = ov.call("marker_world_tile", ent_mk)
+		var stand: Vector2 = _feet_of(_arrival_tile(ent_mk, et))
+		await go_to(stand)
+		await frames(3)
+		var link: Node = link_by_marker(ent_id)
+		check("H jogo %s: entrada montada com a arte e %d formas de colisão" % [ent_id, (ent_mk.get("link_visual").get("solid_rects") as Array).size()],
+				link != null and link.get("_sprite").texture == ent_mk.get("link_visual").get("texture")
+				and link.get_node_or_null("Collision") != null
+				and link.get_node("Collision").get_child_count() == (ent_mk.get("link_visual").get("solid_rects") as Array).size())
+		if link == null:
+			continue
+		var hits: int = 0
+		var rects: Array = ent_mk.get("link_visual").get("solid_rects")
+		for r in rects:
+			if _link_body_hits(link, link.global_position + (r as Rect2).get_center()):
+				hits += 1
+		check("H jogo %s: colisão no jogo (%d/%d) e nada no lugar de chegada" % [ent_id, hits, rects.size()],
+				hits == rects.size() and not _link_body_hits(link, stand) and not _link_body_hits(link, link.global_position))
+		var sel: Rect2 = ent_mk.get("link_visual").get("select_rect")
+		check("H jogo %s: tocar na boca escolhe a passagem; ao alcance de quem chega" % ent_id,
+				bool(link.call("contains_point", link.global_position + sel.get_center()))
+				and world.call("link_at", link.global_position + sel.get_center()) == link and bool(link.call("is_in_reach", stand)))
+		player.global_position = link.global_position + Vector2(0, -70)
+		await seconds(0.5)
+		var a_behind: float = _link_alpha(link)
+		player.global_position = stand
+		await seconds(0.5)
+		var a_front: float = _link_alpha(link)
+		check("H jogo %s: transparente com o jogador atrás, opaca com ele na frente" % ent_id, a_behind < 0.9 and a_front > 0.99,
+				"%.2f / %.2f" % [a_behind, a_front])
+		# ida: chega no chão livre acima da saída
+		var reason: String = str(world.call("travel_through", link))
+		var arrived: bool = reason == "" and await _wait_map(cave)
+		var cs: RefCounted = world.call("get_map_source", cave)
+		var ex_mk: Resource = cs.call("find_marker", "exit")
+		var xt: Vector2i = cs.call("marker_world_tile", ex_mk)
+		var in_pos: Vector2 = _feet_of(_arrival_tile(ex_mk, xt))
+		check("H jogo %s: entrou e chegou no tile acima da saída" % cave, arrived and player.global_position.distance_to(in_pos) < 1.0,
+				"%s / %s %s" % [str(player.global_position), str(in_pos), reason])
+		await go_to(in_pos)
+		var exit_link: Node = link_by_marker("exit")
+		check("H jogo %s: saída com a arte iluminada, colisão e o jogador na frente do arco" % cave, exit_link != null
+				and exit_link.get("_sprite").texture == ex_mk.get("link_visual").get("texture")
+				and exit_link.get_node_or_null("Collision") != null and float(exit_link.call("get_sort_y")) < in_pos.y
+				and not _link_body_hits(exit_link, in_pos) and bool(exit_link.call("is_in_reach", in_pos)))
+		if exit_link == null:
+			continue
+		player.global_position = in_pos + Vector2(0, -80)
+		await seconds(0.5)
+		var x_behind: float = _link_alpha(exit_link)
+		player.global_position = in_pos
+		await seconds(0.5)
+		var x_front: float = _link_alpha(exit_link)
+		check("H jogo %s: saída transparente com o jogador atrás do arco, opaca na boca" % cave, x_behind < 0.9 and x_front > 0.99,
+				"%.2f / %.2f" % [x_behind, x_front])
+		# volta: no mesmo lugar de onde entrou
+		reason = str(world.call("travel_through", exit_link))
+		var back: bool = reason == "" and await _wait_map("overworld")
+		check("H jogo %s: saiu e voltou para o mesmo lugar na frente da entrada" % cave,
+				back and player.global_position.distance_to(stand) < 1.0, "%s / %s" % [str(player.global_position), str(stand)])
+		check("H jogo %s: avião montado de novo depois da volta" % cave,
+				(world.call("get_landmark_parts") as Array).size() == (ov.call("find_marker", "crashed_plane").get("landmark").get("parts") as Array).size())
+	# 6. fica dentro da caverna grande e salva (caves010_b reabre)
+	var lg: Resource = ov.call("find_marker", "cave_large_entrance")
+	var lstand: Vector2 = _feet_of(_arrival_tile(lg, ov.call("marker_world_tile", lg)))
+	await go_to(lstand)
+	await frames(3)
+	var llink: Node = link_by_marker("cave_large_entrance")
+	var ok: bool = llink != null and str(world.call("travel_through", llink)) == "" and await _wait_map("cave_large")
+	var inside: Vector2 = player.global_position + Vector2(0, -64)
+	await go_to(inside)
+	save_all()
+	check("H salvar dentro da caverna grande", ok)
+	write_json(EXPECT_CAVES, {"x": inside.x, "y": inside.y, "back_x": lstand.x, "back_y": lstand.y})
+	await finish()
+
+
+func _phase_caves010_b() -> void:
+	await start_game()
+	var e: Dictionary = read_json(EXPECT_CAVES)
+	var inside := Vector2(float(e.get("x", 0.0)), float(e.get("y", 0.0)))
+	var back := Vector2(float(e.get("back_x", 0.0)), float(e.get("back_y", 0.0)))
+	check("H reabrir: o jogo abre dentro da caverna grande, no mesmo lugar", world.call("current_map_id") == "cave_large"
+			and player.global_position.distance_to(inside) < 1.0, "%s %s" % [world.call("current_map_id"), str(player.global_position)])
+	var cs: RefCounted = world.call("get_map_source", "cave_large")
+	var ex_mk: Resource = cs.call("find_marker", "exit")
+	var stand: Vector2 = _feet_of(_arrival_tile(ex_mk, cs.call("marker_world_tile", ex_mk)))
+	await go_to(stand)
+	var link: Node = link_by_marker("exit")
+	check("H reabrir: saída com a arte iluminada de rocha", link != null and str(link.get("_sprite").texture.resource_path).ends_with("/rocha_iluminada.png"))
+	var ok: bool = link != null and str(world.call("travel_through", link)) == "" and await _wait_map("overworld")
+	check("H reabrir: sair volta para a frente da entrada das Cavernas Profundas", ok and player.global_position.distance_to(back) < 1.0,
+			"%s / %s" % [str(player.global_position), str(back)])
+	var ent: Node = link_by_marker("cave_large_entrance")
+	check("H reabrir: entrada com a arte escura de rocha", ent != null and str(ent.get("_sprite").texture.resource_path).ends_with("/rocha_escura.png"))
+	await finish()

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" load_steps=66 format=3]
+[gd_resource type="Resource" load_steps=63 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/data/map_definition.gd" id="1_map"]
 [ext_resource type="Script" path="res://scripts/world/data/world_marker.gd" id="2_marker"]
@@ -7,6 +7,8 @@
 [ext_resource type="Image" path="res://data/world/maps/overworld/biome.png" id="img_biome_image"]
 [ext_resource type="Image" path="res://data/world/maps/overworld/density.png" id="img_density_image"]
 [ext_resource type="Resource" path="res://data/world/landmarks/crashed_plane.tres" id="lm_plane"]
+[ext_resource type="Resource" path="res://data/world/caves/caverna_raizes_entrada.tres" id="vis_caverna_raizes_entrada"]
+[ext_resource type="Resource" path="res://data/world/caves/caverna_rocha_entrada.tres" id="vis_caverna_rocha_entrada"]
 
 [sub_resource type="Resource" id="m_0"]
 script = ExtResource("2_marker")
@@ -40,6 +42,7 @@ tile = Vector2i(322, 409)
 target_map_id = "cave_small"
 target_marker_id = "exit"
 poi_type = "cave"
+link_visual = ExtResource("vis_caverna_raizes_entrada")
 clear_radius_tiles = 3
 
 [sub_resource type="Resource" id="m_3"]
@@ -51,6 +54,7 @@ tile = Vector2i(842, 402)
 target_map_id = "cave_medium"
 target_marker_id = "exit"
 poi_type = "cave"
+link_visual = ExtResource("vis_caverna_rocha_entrada")
 clear_radius_tiles = 3
 
 [sub_resource type="Resource" id="m_4"]
@@ -62,6 +66,7 @@ tile = Vector2i(412, 168)
 target_map_id = "cave_large"
 target_marker_id = "exit"
 poi_type = "cave"
+link_visual = ExtResource("vis_caverna_rocha_entrada")
 clear_radius_tiles = 3
 
 [sub_resource type="Resource" id="m_5"]
@@ -445,36 +450,6 @@ display_name = "Vale do Rio"
 rect = Rect2i(380, 680, 180, 344)
 debug_color = Color(0.69, 0.60, 0.83, 0.25)
 
-[sub_resource type="Resource" id="r10_1"]
-script = ExtResource("3_region")
-region_id = "terras_do_oeste"
-display_name = "Terras do Oeste"
-rect = Rect2i(-256, 0, 256, 1024)
-debug_color = Color(0.41, 0.53, 0.80, 0.25)
-[sub_resource type="Resource" id="r10_1"]
-script = ExtResource("3_region")
-region_id = "terras_do_oeste"
-display_name = "Terras do Oeste"
-rect = Rect2i(-256, 0, 256, 1024)
-debug_color = Color(0.41, 0.53, 0.80, 0.25)
-[sub_resource type="Resource" id="r10_1"]
-script = ExtResource("3_region")
-region_id = "terras_do_oeste"
-display_name = "Terras do Oeste"
-rect = Rect2i(-256, 0, 256, 1024)
-debug_color = Color(0.41, 0.53, 0.80, 0.25)
-[sub_resource type="Resource" id="r10_1"]
-script = ExtResource("3_region")
-region_id = "terras_do_oeste"
-display_name = "Terras do Oeste"
-rect = Rect2i(-256, 0, 256, 1024)
-debug_color = Color(0.41, 0.53, 0.80, 0.25)
-[sub_resource type="Resource" id="r10_1"]
-script = ExtResource("3_region")
-region_id = "terras_do_oeste"
-display_name = "Terras do Oeste"
-rect = Rect2i(-256, 0, 256, 1024)
-debug_color = Color(0.41, 0.53, 0.80, 0.25)
 [sub_resource type="Resource" id="m10_0"]
 script = ExtResource("2_marker")
 marker_id = "nascente_dourada"
@@ -565,6 +540,7 @@ region_id = "terras_do_oeste"
 display_name = "Terras do Oeste"
 rect = Rect2i(-256, 0, 256, 1024)
 debug_color = Color(0.41, 0.53, 0.80, 0.25)
+
 [resource]
 script = ExtResource("1_map")
 map_id = "overworld"
