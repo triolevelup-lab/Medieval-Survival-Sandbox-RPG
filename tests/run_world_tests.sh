@@ -78,6 +78,21 @@ run0101 --phase=swim0101_b
 run --phase=clean --fixture=0100
 run0101 --phase=compat0100
 run0101 --phase=persist010_b
+# natação própria (animações exportadas da Oficina de personagens; tests/world_tests_swim.gd)
+runswim() {
+	echo "=================== fase natação própria: $* ==================="
+	"$GODOT" --headless --path . --script res://tests/world_tests_swim.gd -- --test-saves "$@" 2>&1 \
+		| grep -E "^\[TESTE\]|^    |SCRIPT ERROR|ERROR:|^   at:|Parse Error|WARNING: .*([Mm]undo|world)"
+	local code=${PIPESTATUS[0]}
+	echo "fase $1 terminou com código $code"
+	total=$((total + code))
+}
+run --phase=clean
+runswim --phase=swimanim
+# save REAL da 0.10.1 (tests/fixtures/save_0101, gravado nadando) aberto com as animações novas
+run --phase=clean --fixture=0101
+runswim --phase=compat0101
+run0101 --phase=swim0101_b
 echo "==================================================="
 echo "TOTAL DE FALHAS: $total"
 exit $total

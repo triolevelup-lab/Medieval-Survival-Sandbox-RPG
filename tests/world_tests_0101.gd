@@ -830,7 +830,8 @@ const SWIM_SIDES := {"N": Vector2i(0, 1), "S": Vector2i(0, -1), "O": Vector2i(1,
 const SWIM_NAMES := ["NORMAL", "ENTERING_WATER", "SWIMMING", "EXITING_WATER"]
 const EXPECT_SWIM := "user://test_sandbox/expect_swim0101.json"
 ## Alturas medidas nas folhas do protagonista (pixels LOCAIS do nó Sprite, offset já somado): topo da cabeça e
-## pés mais baixos de idle/walk (linhas 32..142 da moldura de 152 -> -64..46).
+## pés mais baixos de idle/walk (linhas 32..142 da moldura de 152 -> -64..46). Na entrada e na saída (swim_wade) a
+## linha horizontal ainda vale; nadando e boiando ela fica desligada (1000) e a água vem da marca da oficina na folha.
 const SWIM_HEAD_TOP_LOCAL := -64.0
 const SWIM_FEET_LOCAL := 46.0
 const SWIM_SAMPLE_KEYS := ["state", "sub", "tile", "deep", "visible", "alpha", "line", "sink", "anim", "scale", "pos", "shadow"]
@@ -1077,11 +1078,13 @@ func _phase_swim() -> void:
 				int(ti["ms"]) >= 300 and int(ti["distinct"]) >= 8 and bool(ti["monotonic"]), str(ti))
 		check("F %s: corpo sempre visível e cabeça sempre acima da água" % side, _always_visible(smps))
 		var last: Dictionary = smps[smps.size() - 1]
-		check("F %s: nadando, a parte de baixo do corpo fica embaixo d'água (linha no peito) e a sombra do chão some" % side,
-				int(last["state"]) == 2 and SWIM_FEET_LOCAL + float(last["sink"]) - float(last["line"]) >= 40.0 and float(last["shadow"]) == 0.0,
+		# natação própria (oficina): nadando, a parte de baixo do corpo fica embaixo d'água pela marca da folha (a linha
+		# horizontal desliga), o corpo afunda até o plano da água (40 locais na braçada) e a sombra do chão some
+		check("F %s: nadando, a parte de baixo do corpo fica embaixo d'água (marca da oficina, linha horizontal desligada) e a sombra do chão some" % side,
+				int(last["state"]) == 2 and float(last["line"]) >= 999.0 and float(last["sink"]) == 40.0 and float(last["shadow"]) == 0.0,
 				"linha %.0f, afundou %.0f" % [float(last["line"]), float(last["sink"])])
-		check("F %s: nadando usa a braçada (walk_%s mais devagar)" % [side, _dir_name(d)],
-				str(last["anim"]) == "walk_" + _dir_name(d) and is_equal_approx(float(last["scale"]), 0.6), "%s x%.2f" % [last["anim"], float(last["scale"])])
+		check("F %s: nadando usa a braçada própria (swim_%s, crawl da oficina, no FPS exportado)" % [side, _dir_name(d)],
+				str(last["anim"]) == "swim_" + _dir_name(d) and is_equal_approx(float(last["scale"]), 1.0), "%s x%.2f" % [last["anim"], float(last["scale"])])
 		var v_swim: float = _speed_in(smps, 2)
 		check("F %s: velocidade nadando = %.0f%% da caminhada" % [side, factor * 100.0], absf(v_swim - walk_speed * factor) <= walk_speed * factor * 0.05,
 				"%.1f px/s (esperado %.1f)" % [v_swim, walk_speed * factor])
@@ -1143,9 +1146,9 @@ func _phase_swim() -> void:
 			var frames_seen: Dictionary = {}
 			var smps: Array = run["samples"]
 			for i in range(3, smps.size()):
-				same_anim = same_anim and str(smps[i]["anim"]) == "walk_" + dn and int(smps[i]["state"]) == 2
+				same_anim = same_anim and str(smps[i]["anim"]) == "swim_" + dn and int(smps[i]["state"]) == 2
 				frames_seen[int(smps[i]["frame"])] = true
-			check("G nadar %s: move na direção certa, continua SWIMMING, animação walk_%s sem reiniciar e quadros andando" % [dn, dn],
+			check("G nadar %s: move na direção certa, continua SWIMMING, animação swim_%s sem reiniciar e quadros andando" % [dn, dn],
 					(run["changes"] as Array).is_empty() and moved.normalized().dot(dv) > 0.99 and moved.length() > 40.0
 					and same_anim and frames_seen.size() >= 3,
 					"andou %s, quadros %d" % [moved.round(), frames_seen.size()])
@@ -1156,14 +1159,14 @@ func _phase_swim() -> void:
 		for smp in rest["samples"]:
 			drift = maxf(drift, (smp["pos"] as Vector2).distance_to(p1))
 		var m: ShaderMaterial = _swim_mat()
-		check("G soltar: para na hora, repouso idle_right (x1), parcialmente submerso, boiando, sem ser deslocado",
-				drift < 0.01 and spr.animation == &"idle_right" and is_equal_approx(spr.speed_scale, 1.0) and int(player.get("swim_state")) == 2
+		check("G soltar: para na hora, repouso swim_idle_right (x1), parcialmente submerso, boiando, sem ser deslocado",
+				drift < 0.01 and spr.animation == &"swim_idle_right" and is_equal_approx(spr.speed_scale, 1.0) and int(player.get("swim_state")) == 2
 				and float(m.get_shader_parameter("bob")) == 1.0 and float(m.get_shader_parameter("submerge")) == 1.0 and (rest["changes"] as Array).is_empty(),
 				"deslocamento %.3f px" % drift)
 		var resume: Dictionary = await _swim_drive(Vector2.LEFT, 0.5, func(_smp): return false)
 		var rl: Dictionary = (resume["samples"] as Array).back()
-		check("G retomar: volta a nadar (walk_left x0,6) sem nova entrada",
-				str(rl["anim"]) == "walk_left" and is_equal_approx(float(rl["scale"]), 0.6) and (resume["changes"] as Array).is_empty()
+		check("G retomar: volta a nadar (swim_left x1) sem nova entrada",
+				str(rl["anim"]) == "swim_left" and is_equal_approx(float(rl["scale"]), 1.0) and (resume["changes"] as Array).is_empty()
 				and player.global_position.x < p1.x - 15.0)
 		# troca rápida de direção
 		var quick_changes: Array = []
@@ -1177,7 +1180,7 @@ func _phase_swim() -> void:
 				await physics_frame
 				await physics_frame
 				await physics_frame
-				var want: String = "walk_" + {Vector2.RIGHT: "right", Vector2.LEFT: "left", Vector2.UP: "up", Vector2.DOWN: "down"}[dv]
+				var want: String = "swim_" + {Vector2.RIGHT: "right", Vector2.LEFT: "left", Vector2.UP: "up", Vector2.DOWN: "down"}[dv]
 				anims_ok = anims_ok and String(spr.animation) == want and int(player.get("swim_state")) == 2
 		player.call("set_touch_vector", Vector2.ZERO)
 		await physics_frame

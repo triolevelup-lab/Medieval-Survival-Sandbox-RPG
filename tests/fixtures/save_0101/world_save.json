@@ -1,0 +1,24 @@
+{
+	"maps": {
+
+	},
+	"nodes": {
+
+	},
+	"player": {
+		"map_id": "overworld",
+		"spawn_x": 7920,
+		"spawn_y": 19256,
+		"x": 1077,
+		"y": 18453
+	},
+	"saved_at": 1797519974,
+	"storage": {
+		"region_tiles": 32
+	},
+	"structures": {
+
+	},
+	"version": 4,
+	"world_id": "demo_world"
+}

@@ -1,0 +1,10 @@
+Save de teste da 0.10.1, gerado pelo código REAL da 0.10.1 (commit fb652a3), não escrito à mão:
+numa cópia do projeto naquele commit, tests/world_tests.gd fase "clean" e depois tests/world_tests_0101.gd fase
+"swim0101" (80 ok, 0 falhas), que termina gravando o jogo com o jogador NADANDO em água funda aberta do lago azul.
+Tem: mundo versão 4 e personagem versão 2 como a 0.10.1 grava; nível 1, vida 100, itens iniciais; o jogador parado
+em (1077, 18453) no mapa "overworld"; nenhum dado de natação (o estado de natação não é gravado: ao abrir, o jogo
+olha o tile dos pés e decide).
+expect_swim0101.json é o arquivo que a própria fase "swim0101" da 0.10.1 gravou com o que deve voltar ao reabrir.
+Usado depois de "clean --fixture=0101" pelas fases "compat0101" (tests/world_tests_swim.gd: abre com as animações
+próprias de natação, sem migração; volta nadando com o boiar novo; grava de novo e confere que continua versão 4,
+sem nenhum dado de animação) e "swim0101_b" (a conferência da própria 0.10.1, rodada pelo código novo).

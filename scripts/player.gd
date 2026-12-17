@@ -33,14 +33,25 @@ const SWIM_NO_TILE := Vector2i(1 << 30, 1 << 30)
 ## Duração da entrada e da saída (segundos).
 const SWIM_ENTER_SECONDS := 0.4
 const SWIM_EXIT_SECONDS := 0.4
-## Linha da água em pixels LOCAIS da folha (já com o corpo afundado): em terra fica abaixo dos pés (nada coberto);
-## nadando fica no peito (cabeça, ombros e peito continuam visíveis). Ver assets/shaders/player_swim.gdshader.
+## Natação própria (animações da Oficina de personagens, ver assets/characters/player01/animations/swim/):
+## SWIMMING andando = swim_<direção> (crawl); SWIMMING parado = swim_idle_<direção> (pernada de sustentação);
+## ENTERING_WATER e EXITING_WATER = swim_wade_<direção> (andando com a água subindo/descendo até o peito).
+## Os estados, a profundidade pelos pés e as velocidades são os mesmos da 0.10.1; muda só o que é desenhado.
+const SWIM_ANIM_STROKE := "swim_"
+const SWIM_ANIM_FLOAT := "swim_idle_"
+const SWIM_ANIM_WADE := "swim_wade_"
+## Linha da água em pixels LOCAIS da folha (já com o corpo afundado). Só na entrada e na saída: começa abaixo dos pés
+## (nada coberto) e termina no ponto de apoio (32 = altura dos pés em terra), com o peito na linha. Nadando e boiando a
+## linha fica desligada: o que está embaixo d'água vem da marca da oficina no alfa da folha (shader).
 const SWIM_LINE_DRY := 60.0
-const SWIM_LINE_FULL := -2.0
-## Quanto o corpo desce nadando (pixels LOCAIS: 20 = 10 pixels do mundo).
-const SWIM_SINK_LOCAL := 20.0
-## Braçada: a caminhada (walk_<direção>) toca mais devagar dentro da água. Repouso = idle_<direção> + boiar.
-const SWIM_STROKE_SPEED_SCALE := 0.6
+const SWIM_LINE_FULL := 32.0
+const SWIM_LINE_OFF := 1000.0
+## Quanto cada folha desce (pixels LOCAIS; 2 = 1 pixel do mundo) para o plano da água da oficina cair no ponto de
+## apoio. Valores de "afundar_local" no manifesto swim_metadata.json (os testes conferem). Na braçada e no boiar o corpo
+## foi desenhado 12 px mais alto no quadro (as pernas embaixo d'água cabem sem corte), por isso afundam 12 a mais.
+const SWIM_SINK_STROKE := 40.0
+const SWIM_SINK_FLOAT := 54.0
+const SWIM_SINK_WADE := 58.0
 
 @export var move_speed: float = 88.0
 ## 0.10.1: velocidade nadando = move_speed × este fator (0,70 a 0,80). A velocidade em terra não muda.
@@ -101,6 +112,8 @@ var _water_probe: Object = null
 var _feet_tile: Vector2i = SWIM_NO_TILE
 var _feet_deep: bool = false
 var _bobbing: bool = false
+## Nadando parado (folha de boiar) ou com movimento (braçada): muda quanto o corpo afunda.
+var _swim_floating: bool = false
 
 
 func _ready() -> void:
@@ -213,14 +226,27 @@ func _apply_submerge() -> void:
 	var e: float = smoothstep(0.0, 1.0, _submerge)
 	_bobbing = swim_state == SwimState.SWIMMING
 	if _mat != null:
-		var line: float = lerpf(SWIM_LINE_DRY, SWIM_LINE_FULL, e)
 		_mat.set_shader_parameter("submerge", e)
-		_mat.set_shader_parameter("sink_local", SWIM_SINK_LOCAL)
-		_mat.set_shader_parameter("water_line", roundf(line * 0.5) * 2.0 if e > 0.0 else 1000.0)
 		_mat.set_shader_parameter("bob", 1.0 if _bobbing else 0.0)
+		_apply_swim_shape()
 	if ground_shadow != null:
 		ground_shadow.modulate.a = 1.0 - e
 		ground_shadow.visible = e < 1.0
+
+
+## Afundamento e linha da água conforme o estado e a folha (braçada, boiar ou entrada/saída). Só nas trocas.
+func _apply_swim_shape() -> void:
+	if _mat == null:
+		return
+	var e: float = smoothstep(0.0, 1.0, _submerge)
+	var sink: float = SWIM_SINK_WADE
+	var line: float = SWIM_LINE_OFF
+	if swim_state == SwimState.SWIMMING:
+		sink = SWIM_SINK_FLOAT if _swim_floating else SWIM_SINK_STROKE
+	elif e > 0.0:
+		line = roundf(lerpf(SWIM_LINE_DRY, SWIM_LINE_FULL, e) * 0.5) * 2.0
+	_mat.set_shader_parameter("sink_local", sink)
+	_mat.set_shader_parameter("water_line", line)
 
 
 ## Ajusta o estado ao lugar atual sem transição (teleporte, viagem, renascimento, início do jogo).
@@ -314,13 +340,35 @@ func _snap_direction(v: Vector2) -> Vector2:
 func _update_animation(dir: Vector2) -> void:
 	if dir != Vector2.ZERO:
 		_set_facing_from(dir)
-		_play("walk_" + facing)
+	if swim_state == SwimState.NORMAL:
+		_play(("walk_" if dir != Vector2.ZERO else "idle_") + facing)
 	else:
-		_play("idle_" + facing)
-	# 0.10.1: na água a caminhada vira braçada lenta (mesmos quadros, mais devagar); parado = idle + boiar
-	var want: float = SWIM_STROKE_SPEED_SCALE if swim_state != SwimState.NORMAL and dir != Vector2.ZERO else 1.0
-	if sprite.speed_scale != want:
-		sprite.speed_scale = want
+		# natação própria: braçada, boiar parado ou andar com água no peito (entrada e saída), no FPS exportado
+		var floating: bool = swim_state == SwimState.SWIMMING and dir == Vector2.ZERO
+		var group: String = SWIM_ANIM_WADE
+		if swim_state == SwimState.SWIMMING:
+			group = SWIM_ANIM_FLOAT if floating else SWIM_ANIM_STROKE
+		_play_swim(group)
+		if floating != _swim_floating:
+			_swim_floating = floating
+			_apply_swim_shape()
+	if sprite.speed_scale != 1.0:
+		sprite.speed_scale = 1.0
+
+
+## Toca <group><facing>. Trocar só a direção dentro do mesmo grupo mantém o quadro e o progresso (a braçada não
+## recomeça); trocar de grupo (braçada <-> boiar <-> entrada/saída) começa do quadro 0.
+func _play_swim(group: String) -> void:
+	var anim_name := StringName(group + facing)
+	if sprite.animation == anim_name:
+		return
+	var cur: String = String(sprite.animation)
+	var same_group: bool = cur.substr(0, cur.rfind("_") + 1) == group
+	var f: int = sprite.frame
+	var progress: float = sprite.frame_progress
+	sprite.play(anim_name)
+	if same_group:
+		sprite.set_frame_and_progress(f, progress)
 
 
 func _set_facing_from(v: Vector2) -> void:
