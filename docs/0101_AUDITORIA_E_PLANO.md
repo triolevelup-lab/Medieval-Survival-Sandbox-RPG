@@ -56,11 +56,15 @@ d'água e um balanço vertical (seção 7). Os quadros próprios de natação fi
   fechados** entre galhos e folhas, sem ligação com a borda (6653 px; o maior com 2833 px em (718,216)). Conferidos em
   zoom: são branco puro do fundo. São retirados como "fundo quase puro (tolerância 12) com área mínima", o que não
   pega os brilhos rosados da copa. A folha das bordas só tem 193 px desses, em grupos minúsculos.
+  **Na entrega:** com a regra final (fundo quase puro com tolerância 12, pelo menos 24 px, crescido até a
+  tolerância 40) saíram **19** buracos da árvore (6915 px; grupos de fundo menores que 24 px ficam, para a regra não
+  pegar brilhos da copa) e **nenhum** da folha das bordas. Números exatos nos manifestos e em `docs/0101_ASSETS.md`.
 - **Alfa binário** (≥ 128 opaco), como na 0.9.0 e na 0.10.0, sem halo.
 - **Redução por medoide** (`pixel_tools.reduce_medoid`): a cor final de cada bloco é a de um pixel real do bloco.
   - Árvore: **1/3** → estado intacto com ~152 × 184 px, próximo da `arvore_rosa_grande` (178 × 193, gigante).
   - Pedra: **1/6** → ~70 × 54 px, igual à `rocha_rosa_florida` (73 × 58, média).
-  - Água e flores das bordas: **1/3** → cada quadro de água com ~155 px; a flor das bordas na escala da grama rosa.
+  - Água e flores das bordas: ~~1/3~~ → **na entrega: 1/5** (cada recorte de quadro com ~87 × 83 px; flores com
+    ~10–12 px). O 1/5 foi escolhido medindo a rede de linhas da arte (seção 5.3).
 - **Âncora comum:** os 5 estados de cada objeto são alinhados pelo mesmo ponto (base do tronco / base da pedra), para
   a troca de estado não "pular".
 - Ferramentas repetíveis em `tools/world_authoring/`: `user_states_0101.py` (árvore e pedra) e
@@ -148,18 +152,22 @@ O que muda é a **arte**: as texturas provisórias saem e entram os quadros envi
 
 ### 5.3 Superfície contínua, sem "imagem gigante repetida"
 
-Cada quadro é recortado num **bloco de 128 × 128 px sem emenda** (corte de custo mínimo nas duas direções,
-`pixel_tools.wrap_both`), com **o mesmo corte nos 4 quadros** (os quadros são registrados antes, para as linhas não
-tremerem). O bloco vira 4 × 4 tiles de 32 px e cada tile do mapa usa a peça da sua posição (`gx mod 4`, `gy mod 4`):
-a superfície fica contínua entre tiles e chunks e a repetição só acontece a cada 4 tiles, sem a cara de um único
-quadro gigante. Campos novos em `TerrainDefinition`: `pattern_size` (4) e `edge_variants`.
+Plano original: bloco de 128 × 128 px (4 × 4 tiles) a 1/3. **Na entrega** (medido na etapa 4): a rede de linhas da
+arte se repete a cada ~318 px na horizontal da imagem recebida; a 1/3 isso dá ~106 px, longe de qualquer múltiplo
+de 32, e as emendas apareciam. A **1/5**, dá ~64 px = 2 tiles. Por isso cada quadro virou um **bloco de 64 × 64 px
+(2 × 2 tiles)** que se repete, com um corte de custo mínimo em cada sentido (`pixel_tools.wrap_both`); os 4 quadros
+são registrados antes (as linhas não tremem) e usam a mesma sobra e o mesmo lugar do bloco. Cada tile do mapa usa a
+peça da sua posição (`gx mod 2`, `gy mod 2`): a superfície fica contínua entre tiles e chunks. Campos novos em
+`TerrainDefinition`: `pattern_size` (2) e `pattern_edges`. Limite conhecido e alternativas descartadas:
+`docs/0101_ASSETS.md`.
 
 As bordas entre raso e fundo (que já existem no pintor de duas grades) passam a usar a mesma posição: a borda do raso
 sobre o fundo é a textura do raso recortada pela mesma forma de borda da 0.10.0 (`corner_field`), **sem o contorno
 escuro** das provisórias, para não criar cores novas.
 
-Estimativa de memória de vídeo: ~9 MB para as quatro águas (o raso com bordas por posição é o maior). Será **medida**
-na etapa 8.
+Estimativa do plano: ~9 MB. **Na entrega:** ~2,1 MB para as quatro águas (raso e raso dourado com bordas: 512 × 512
+= 1 MB cada; fundo e fundo dourado: 64 × 256 = 64 KB cada) + 512 KB das margens floridas (512 × 256), em RGBA8.
+Medições em `docs/0101_MEDICOES.md`.
 
 ## 6. Bordas floridas do rio dourado
 
@@ -170,10 +178,12 @@ cantos da célula é água dourada:
 - tile da margem = borda da grama rosa que já existe + os pixels das **flores** recortados das peças enviadas;
 - os pixels de **água** das peças são descartados (separados por matiz: o rosa tem azul alto, o dourado azul baixo),
   então a água animada continua aparecendo embaixo; as flores ficam paradas, porque estão em outra camada;
-- máscara → peça: borda reta N → peça 1 (ou 9), S → 2, O → 3, L → 4 (ou 10); cantos externos → peças 5–8; cantos
-  internos e diagonais → combinação das metades das bordas retas;
-- ao longo de uma margem reta, variação por posição (`gx mod 3` ou `gy mod 3`) a partir de uma faixa sem emenda, para
-  a margem não repetir a mesma peça.
+- máscara → peça: borda reta N → peça 1 (ou 9), S → 2, O → 3, L → 4; cantos → peças 5–8 (10 = variação dos cantos
+  da direita); diagonais → combinação das metades das bordas retas;
+- ~~variação por posição `gx mod 3`~~ **na entrega:** cada faixa reta tem 64 px (2 células, a mesma escala 1/5 da
+  água) e a célula usa o pedaço da sua posição (`gx mod 2` / `gy mod 2`); a variação (peça 1 ou 9, 8 ou 10) é
+  sorteada de forma fixa por bloco de 2 células. Cantos: o desenho do canto da peça emendado com as faixas por um
+  corte de custo mínimo. Detalhes em `docs/0101_ASSETS.md`.
 
 O mapeamento exato das 10 peças é conferido em recortes na etapa 5 e registrado no manifesto. Teste E cruza pelo
 menos **3 chunks** ao longo da margem.
@@ -206,8 +216,10 @@ Nada de segundo controlador: `scripts/player.gd` ganha uma pequena máquina de e
 | `SWIMMING` | fim da entrada | velocidade = `move_speed × swim_speed_factor` (**0,75**, configurável entre 0,70 e 0,80); quadros de andar com balanço; parado = quadros de parado com balanço lento |
 | `EXITING_WATER` | o pé sai da água funda | sobe aos poucos e volta a `NORMAL` |
 
-- O corpo abaixo da linha d'água é **cortado** por um shader próprio do jogador (cópia do `hit_flash` + corte em
-  coordenada de mundo). O shader compartilhado com slimes e recursos não muda.
+- O corpo abaixo da linha d'água é **escondido** por um shader próprio do jogador (cópia do `hit_flash` + linha
+  d'água). O shader compartilhado com slimes e recursos não muda. **Na entrega:** a linha é medida em coordenadas
+  locais do sprite (iguais em todas as camadas da roupa, que usam o material do pai) e a parte de baixo não some
+  de todo: fica tingida com a cor da água e alfa 0,25, com uma linha de espuma de 2 px — lê-se como "dentro da água".
 - A cabeça **nunca** é coberta e o jogador **nunca** fica invisível (regra 19); a sombra no chão some dentro da água.
 - As 4 direções vêm das animações `walk_*`/`idle_*` que já existem.
 - Dentro da água: sem ataque, coleta ou construção (documentado).

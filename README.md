@@ -1,3 +1,42 @@
+# Medieval MMORPG 2D — Protótipo 0.10.1
+**Animação da água, natação e estados das árvores e pedras do bioma rosa.** É uma atualização pequena sobre a 0.10.0.
+O mapa, o bosque, os rios, o avião, as cavernas e o personagem continuam iguais.
+
+Novidades, todas com as suas sete imagens:
+
+- **Árvore Rosa Frondosa:** intacta → primeiro corte → muito danificada → caída → toco. A queda **não gira a imagem**
+  e o toco fica salvo.
+- **Rocha Rosa Maciça:** intacta → rachada → quebrada → muito quebrada → restos. A colisão diminui a cada golpe.
+- **Águas azul e dourada animadas:** rasa e funda, 4 quadros, todos os tiles juntos.
+- **Margens floridas do Rio Dourado:** a água anima por baixo das flores.
+- **Natação na água funda:**
+  - o personagem entra, afunda aos poucos até o peito e nada nas 4 direções;
+  - boia parado e sai pela margem;
+  - a cabeça fica sempre visível;
+  - não há oxigênio nem afogamento;
+  - o slime não nada.
+
+Detalhes:
+
+- `CHANGELOG_0101.md`;
+- relatório com os 19 itens: `docs/0101_RELATORIO.md`;
+- imagens e pendências de arte: `docs/0101_ASSETS.md`;
+- medições 0.10.0 × 0.10.1: `docs/0101_MEDICOES.md`;
+- capturas dentro do jogo: `docs/0101_capturas/`.
+
+**Executado na Godot 4.3** num computador Linux: 30 fases, 759 verificações, 0 falhas, além de medições e capturas.
+**Não exportado nem testado no Android, e não aberto no editor.** O roteiro para o celular está no relatório, item 19.
+
+**O seu save da 0.10.0 continua valendo:**
+
+- a versão do save continua 4 e nada é migrado;
+- nada da natação é gravado;
+- isso foi testado com um save real gravado pela própria 0.10.0;
+- o nome interno é o mesmo, então a pasta de save é a mesma;
+- **voltar para a 0.10.0 depois de jogar a 0.10.1 não foi testado.**
+
+---
+
 # Medieval MMORPG 2D — Protótipo 0.10.0
 **Expansão do mundo, Bosque das Cerejeiras, Rio Dourado e sprites definitivos.** O mundo da 0.9.0 continua igual,
 pixel a pixel, e ganhou 256 colunas a oeste: o mapa agora tem 1280 × 1024 tiles.

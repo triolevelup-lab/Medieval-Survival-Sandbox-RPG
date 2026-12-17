@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.10.1 — Animação da água, natação e estados das árvores e pedras do bioma rosa
+Atualização pequena sobre a 0.10.0. O mapa, os rios, as regiões, o avião, as cavernas, o personagem, a economia e o
+save (versão 4) continuam iguais.
+
+Novidades:
+
+- Árvore Rosa Frondosa com 5 estados: queda por dissolução, sem girar a imagem, e toco salvo.
+- Rocha Rosa Maciça com 5 estágios: a colisão encolhe e os restos ficam sem colisão.
+- As 4 águas (azul e dourada, rasa e funda) animadas com as imagens enviadas: 4 quadros, todos os tiles juntos, sem
+  script por tile.
+- Margens floridas do Rio Dourado, no mesmo sistema de bordas.
+- Natação na água funda: entrar, nadar, boiar e sair, com transições graduais e a cabeça sempre visível. O slime não
+  nada.
+
+Um save real da 0.10.0 foi aberto e gravado pela 0.10.1 sem perda.
+
+Executado na Godot 4.3 (30 fases, 759 verificações, 0 falhas); não testado no Android nem no editor. Ver
+`CHANGELOG_0101.md` e `docs/0101_RELATORIO.md`.
+
 ## 0.10.0 — Expansão do mundo, Bosque das Cerejeiras, Rio Dourado e sprites definitivos
 O mapa da 0.9.0 continua igual, pixel a pixel, com os mesmos IDs e coordenadas. Ele ganhou 256 colunas a oeste e
 passou a 1280 × 1024 tiles: uma terra nova ligada pelo Istmo do Oeste.
