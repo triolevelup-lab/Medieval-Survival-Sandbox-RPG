@@ -17,6 +17,11 @@ extends "res://tests/world_tests_010.gd"
 ##   shore0101     E: margens floridas do rio dourado: as 10 peças e a orientação de cada uma (na imagem enviada),
 ##                 faixas retas continuando de uma célula para a outra, cantos emendados com as faixas, água animada
 ##                 por baixo e flores paradas, uma margem atravessando 3 chunks seguidos, igual depois de descarregar
+##   swim0101      F/G/H: natação pelo joystick (set_touch_vector): entrar e sair pelos 4 lados (pelos pés, gradual,
+##                 sem repetir estado, cabeça sempre visível), nadar nas 4 direções, soltar/retomar, troca rápida,
+##                 meia-volta na entrada, atravessar o rio, água rasa sem natação, slime sem natação, colisão na camada
+##                 8, navegação/construção iguais, limite do mapa; grava nadando
+##   swim0101_b    F: reabre o jogo: mesmo lugar, já nadando, sem transição, save versão 4 sem dados de natação
 
 const TREE_ID := "arvore_rosa_frondosa"
 const ROCK_ID := "rocha_rosa_macica"
@@ -34,6 +39,10 @@ func _run() -> void:
 			await _phase_water()
 		"shore0101":
 			await _phase_shore()
+		"swim0101":
+			await _phase_swim()
+		"swim0101_b":
+			await _phase_swim_b()
 		_:
 			await super._run()
 
@@ -806,3 +815,563 @@ func _shore_snapshot(chunks: Array, by_chunk: Dictionary) -> Dictionary:
 			var lc: Vector2i = cell - (ch as Vector2i) * n
 			out[cell] = [over.get_cell_source_id(lc), over.get_cell_atlas_coords(lc)]
 	return out
+
+
+# ---------------------------------------------------------------- natação (F/G/H)
+
+## Lado da margem de onde o jogador vem -> direção do movimento ao entrar (N = vem do norte, anda para o sul).
+const SWIM_SIDES := {"N": Vector2i(0, 1), "S": Vector2i(0, -1), "O": Vector2i(1, 0), "L": Vector2i(-1, 0)}
+const SWIM_NAMES := ["NORMAL", "ENTERING_WATER", "SWIMMING", "EXITING_WATER"]
+const EXPECT_SWIM := "user://test_sandbox/expect_swim0101.json"
+## Alturas medidas nas folhas do protagonista (pixels LOCAIS do nó Sprite, offset já somado): topo da cabeça e
+## pés mais baixos de idle/walk (linhas 32..142 da moldura de 152 -> -64..46).
+const SWIM_HEAD_TOP_LOCAL := -64.0
+const SWIM_FEET_LOCAL := 46.0
+const SWIM_SAMPLE_KEYS := ["state", "sub", "tile", "deep", "visible", "alpha", "line", "sink", "anim", "scale", "pos", "shadow"]
+
+
+func _depth(s: RefCounted, t: Vector2i) -> int:
+	if not bool(s.call("contains_tile", t)):
+		return -1
+	return int(s.call("terrain_water_depth", int(s.call("terrain_at", t))))
+
+
+## Tile andável (não bloqueado) ou água funda (nada nela). Paredões, partes do avião e fora do mapa: false.
+func _passable(s: RefCounted, t: Vector2i) -> bool:
+	return bool(s.call("contains_tile", t)) and (not bool(s.call("is_tile_blocked", t)) or bool(s.call("is_tile_swimmable", t)))
+
+
+## Faixa reta para entrar na água andando na direção d: 2 tiles de chão seco (profundidade 0), até 3 de água rasa,
+## e então `deep_n` tiles de água funda seguidos. Laterais (±1) passáveis. {} se não serve.
+func _swim_lane(s: RefCounted, start: Vector2i, d: Vector2i, deep_n: int) -> Dictionary:
+	var perp := Vector2i(d.y, d.x)
+	var k: int = 0
+	while k < 2:
+		var t: Vector2i = start + d * k
+		if _depth(s, t) != 0 or bool(s.call("is_tile_blocked", t)):
+			return {}
+		k += 1
+	while k < 5 and _depth(s, start + d * k) == 1:
+		k += 1
+	if _depth(s, start + d * k) != 2:
+		return {}
+	for j in deep_n:
+		if _depth(s, start + d * (k + j)) != 2:
+			return {}
+	for i in k + deep_n:
+		var t: Vector2i = start + d * i
+		if not _passable(s, t) or not _passable(s, t + perp) or not _passable(s, t - perp):
+			return {}
+	return {"start": start, "dir": d, "deep": start + d * k, "k": k}
+
+
+## Faixas candidatas (todas as que servem perto de `center`, da mais perto para a mais longe).
+func _swim_lanes(s: RefCounted, center: Vector2i, radius: int, d: Vector2i, deep_n: int) -> Array:
+	var out: Array = []
+	for y in range(center.y - radius, center.y + radius + 1):
+		for x in range(center.x - radius, center.x + radius + 1):
+			var lane: Dictionary = _swim_lane(s, Vector2i(x, y), d, deep_n)
+			if not lane.is_empty():
+				lane["dist"] = Vector2(Vector2i(x, y) - center).length()
+				out.append(lane)
+	out.sort_custom(func(a, b): return float(a["dist"]) < float(b["dist"]))
+	return out
+
+
+## Nenhum objeto (recurso, construção, entrada de caverna) a menos de 26 px da linha entre a e b.
+func _lane_clear(a: Vector2, b: Vector2) -> bool:
+	for grp in ["resource_nodes", "structures", "world_links"]:
+		for n in get_nodes_in_group(grp):
+			var p: Vector2 = (n as Node2D).global_position
+			if Geometry2D.get_closest_point_to_segment(p, a, b).distance_to(p) < 26.0:
+				return false
+	return true
+
+
+func _swim_mat() -> ShaderMaterial:
+	return (player.get_node("Sprite") as CanvasItem).material as ShaderMaterial
+
+
+func _swim_sample() -> Dictionary:
+	var spr: AnimatedSprite2D = player.get_node("Sprite")
+	var m: ShaderMaterial = _swim_mat()
+	var t: Vector2i = player.call("feet_tile")
+	var sub: float = float(m.get_shader_parameter("submerge"))
+	return {"state": int(player.get("swim_state")), "sub": float(player.call("get_submerge")), "tile": t,
+			"deep": _depth(src(), t) == 2, "visible": spr.is_visible_in_tree(), "alpha": spr.modulate.a * player.modulate.a,
+			"line": float(m.get_shader_parameter("water_line")),
+			"sink": floorf(float(m.get_shader_parameter("sink_local")) * sub * 0.5 + 0.5) * 2.0,
+			"anim": String(spr.animation), "scale": spr.speed_scale, "pos": player.global_position, "frame": spr.frame,
+			"shadow": (player.get_node("GroundShadow") as CanvasItem).modulate.a if (player.get_node("GroundShadow") as CanvasItem).visible else 0.0}
+
+
+## Segura o joystick na direção `dir` (o mesmo caminho do toque: set_touch_vector) e grava uma amostra por quadro de
+## física até `stop` ficar verdadeiro (ou `max_s`). Devolve as amostras e as trocas de estado vistas.
+func _swim_drive(dir: Vector2, max_s: float, stop: Callable) -> Dictionary:
+	var changes: Array = []
+	var cb := func(st: int): changes.append(st)
+	player.connect("swim_state_changed", cb)
+	var samples: Array = []
+	player.call("set_touch_vector", dir)
+	var t0: int = Time.get_ticks_msec()
+	while Time.get_ticks_msec() - t0 < int(max_s * 1000.0):
+		await physics_frame
+		var smp: Dictionary = _swim_sample()
+		smp["ms"] = Time.get_ticks_msec() - t0
+		samples.append(smp)
+		if bool(stop.call(smp)):
+			break
+	player.call("set_touch_vector", Vector2.ZERO)
+	await physics_frame
+	player.disconnect("swim_state_changed", cb)
+	return {"samples": samples, "changes": changes}
+
+
+func _names(states: Array) -> String:
+	var out: PackedStringArray = []
+	for s in states:
+		out.append(SWIM_NAMES[int(s)])
+	return ",".join(out)
+
+
+## Transição (entrada ou saída) gradual: duração, valores distintos e sem voltar atrás.
+func _transition_info(samples: Array, state: int, rising: bool) -> Dictionary:
+	var vals: Array = []
+	var first_ms: int = -1
+	var last_ms: int = -1
+	var monotonic: bool = true
+	var prev: float = -1.0
+	for smp in samples:
+		if int(smp["state"]) != state:
+			continue
+		var v: float = float(smp["sub"])
+		if prev >= 0.0 and ((rising and v < prev - 0.0001) or (not rising and v > prev + 0.0001)):
+			monotonic = false
+		prev = v
+		if not vals.has(snappedf(v, 0.001)):
+			vals.append(snappedf(v, 0.001))
+		if first_ms < 0:
+			first_ms = int(smp["ms"])
+		last_ms = int(smp["ms"])
+	return {"distinct": vals.size(), "ms": last_ms - first_ms if first_ms >= 0 else 0, "monotonic": monotonic}
+
+
+## Corpo sempre visível e cabeça sempre acima da linha da água (pelo menos 30 px locais: cabeça e pescoço).
+func _always_visible(samples: Array) -> bool:
+	for smp in samples:
+		if not bool(smp["visible"]) or float(smp["alpha"]) < 0.99:
+			return false
+		if float(smp["line"]) - (SWIM_HEAD_TOP_LOCAL + float(smp["sink"])) < 30.0:
+			return false
+	return true
+
+
+## Velocidade média (px/s) nas amostras do estado `state` (exceto as 2 primeiras e a última).
+func _speed_in(samples: Array, state: int) -> float:
+	var sel: Array = []
+	for smp in samples:
+		if int(smp["state"]) == state:
+			sel.append(smp)
+	if sel.size() < 8:
+		return 0.0
+	var a: Dictionary = sel[2]
+	var b: Dictionary = sel[sel.size() - 2]
+	var dt: float = float(int(b["ms"]) - int(a["ms"])) / 1000.0
+	return (b["pos"] as Vector2).distance_to(a["pos"]) / dt if dt > 0.0 else 0.0
+
+
+## Centro do trecho de água funda (2·half+1)² mais perto de `center` (anéis até max_r), ou (999999, 0).
+func _open_deep(s: RefCounted, center: Vector2i, half: int, max_r: int) -> Vector2i:
+	for r in range(0, max_r + 1):
+		for y in range(center.y - r, center.y + r + 1):
+			var step: int = 1 if absi(y - center.y) == r else 2 * r
+			var x: int = center.x - r
+			while x <= center.x + r:
+				if _deep_block(s, Vector2i(x, y), half):
+					return Vector2i(x, y)
+				x += maxi(step, 1)
+	return Vector2i(999999, 0)
+
+
+func _deep_block(s: RefCounted, c: Vector2i, half: int) -> bool:
+	if _depth(s, c) != 2:
+		return false
+	for dy in range(-half, half + 1):
+		for dx in range(-half, half + 1):
+			if _depth(s, Vector2i(c.x + dx, c.y + dy)) != 2:
+				return false
+	return true
+
+
+func _phase_swim() -> void:
+	var t_start: int = Time.get_ticks_msec()
+	await start_game()
+	var s: RefCounted = src()
+	var lake := Vector2i(120, 576)
+	var river := Vector2i(-161, 466)
+	var walk_speed: float = float(player.get("move_speed"))
+	var factor: float = float(player.get("swim_speed_factor"))
+	check("F config: fator de natação entre 0,70 e 0,80 e velocidade em terra sem mudança (88)",
+			factor >= 0.70 and factor <= 0.80 and is_equal_approx(walk_speed, 88.0), "fator %.2f, terra %.1f" % [factor, walk_speed])
+	# ---- regras do terreno continuam: funda = 2 (bloqueada), rasa = 1 (andável)
+	var tid: Dictionary = s.get("terrain_index")
+	var rules_ok: bool = true
+	for id in ["deep_water", "golden_deep_water"]:
+		var i: int = int(tid.get(id, -1))
+		rules_ok = rules_ok and int(s.call("terrain_water_depth", i)) == 2 and bool(s.call("terrain_blocks", i)) and not bool(s.call("terrain_buildable", i))
+	for id in ["shallow_water", "golden_shallow_water"]:
+		var i: int = int(tid.get(id, -1))
+		rules_ok = rules_ok and int(s.call("terrain_water_depth", i)) == 1 and not bool(s.call("terrain_blocks", i))
+	check("F terreno: água funda continua profundidade 2, bloqueada e sem construção; rasa continua 1 e andável", rules_ok)
+
+	# ---- F/H: entrar e sair pelos 4 lados
+	var lanes_used: Dictionary = {}
+	for side in ["N", "S", "O", "L"]:
+		var d: Vector2i = SWIM_SIDES[side]
+		var lane: Dictionary = {}
+		var cands: Array = _swim_lanes(s, lake, 48, d, 4)
+		cands.append_array(_swim_lanes(s, river, 30, d, 3))
+		var tries: int = 0
+		for c in cands:
+			if tries >= 12:
+				break
+			tries += 1
+			var a: Vector2 = _feet_of(c["start"])
+			await go_to(a)
+			if _lane_clear(a, _feet_of((c["deep"] as Vector2i) + d * 2)):
+				lane = c
+				break
+		if not check("F %s: faixa de margem para entrar (chão seco, água funda à frente)" % side, not lane.is_empty(), str(lane)):
+			continue
+		lanes_used[side] = lane
+		var start_feet: Vector2 = _feet_of(lane["start"])
+		player.call("teleport_to", start_feet)
+		await frames(3)
+		check("F %s: em terra o estado é NORMAL e a velocidade é a de caminhada" % side,
+				int(player.get("swim_state")) == 0 and is_equal_approx(float(player.call("current_move_speed")), walk_speed))
+		var deep_t: Vector2i = lane["deep"]
+		var enter: Dictionary = await _swim_drive(Vector2(d), 8.0,
+				func(smp): return int(smp["state"]) == 2 and _along(smp["tile"], deep_t + d * 2, d) >= 0)
+		var smps: Array = enter["samples"]
+		var first_enter: int = -1
+		for i in smps.size():
+			if int(smps[i]["state"]) != 0:
+				first_enter = i
+				break
+		var by_feet: bool = first_enter >= 0 and bool(smps[first_enter]["deep"])
+		for i in maxi(first_enter, 0):
+			if bool(smps[i]["deep"]):
+				by_feet = false   # os pés já estavam na funda e ainda não entrou
+		check("F %s: a entrada começa quando o PONTO DE APOIO (pés) chega à água funda (não antes, não pela cabeça)" % side,
+				by_feet, "amostra %d, tile %s" % [first_enter, str(smps[first_enter]["tile"]) if first_enter >= 0 else "-"])
+		check("F %s: sequência NORMAL -> ENTERING_WATER -> SWIMMING, sem repetir" % side,
+				_names(enter["changes"]) == "ENTERING_WATER,SWIMMING", _names(enter["changes"]))
+		var ti: Dictionary = _transition_info(smps, 1, true)
+		check("F %s: entrada gradual (>= 0,3 s, >= 8 valores, sem voltar atrás)" % side,
+				int(ti["ms"]) >= 300 and int(ti["distinct"]) >= 8 and bool(ti["monotonic"]), str(ti))
+		check("F %s: corpo sempre visível e cabeça sempre acima da água" % side, _always_visible(smps))
+		var last: Dictionary = smps[smps.size() - 1]
+		check("F %s: nadando, a parte de baixo do corpo fica embaixo d'água (linha no peito) e a sombra do chão some" % side,
+				int(last["state"]) == 2 and SWIM_FEET_LOCAL + float(last["sink"]) - float(last["line"]) >= 40.0 and float(last["shadow"]) == 0.0,
+				"linha %.0f, afundou %.0f" % [float(last["line"]), float(last["sink"])])
+		check("F %s: nadando usa a braçada (walk_%s mais devagar)" % [side, _dir_name(d)],
+				str(last["anim"]) == "walk_" + _dir_name(d) and is_equal_approx(float(last["scale"]), 0.6), "%s x%.2f" % [last["anim"], float(last["scale"])])
+		var v_swim: float = _speed_in(smps, 2)
+		check("F %s: velocidade nadando = %.0f%% da caminhada" % [side, factor * 100.0], absf(v_swim - walk_speed * factor) <= walk_speed * factor * 0.05,
+				"%.1f px/s (esperado %.1f)" % [v_swim, walk_speed * factor])
+		# ---- H: sair pela mesma margem (andando na direção contrária)
+		var land_t: Vector2i = lane["start"]
+		var leave: Dictionary = await _swim_drive(Vector2(-d), 8.0,
+				func(smp): return int(smp["state"]) == 0 and _along(smp["tile"], land_t, d) <= 0)
+		var ls: Array = leave["samples"]
+		check("H %s: sequência SWIMMING -> EXITING_WATER -> NORMAL, sem repetir" % side,
+				_names(leave["changes"]) == "EXITING_WATER,NORMAL", _names(leave["changes"]))
+		var exit_in_deep: bool = false
+		for smp in ls:
+			if int(smp["state"]) == 3 and bool(smp["deep"]):
+				exit_in_deep = true
+		check("H %s: a saída nunca começa com os pés ainda na água funda" % side, not exit_in_deep)
+		var te: Dictionary = _transition_info(ls, 3, false)
+		check("H %s: saída gradual (>= 0,3 s, >= 8 valores, o corpo sobe sem voltar)" % side,
+				int(te["ms"]) >= 300 and int(te["distinct"]) >= 8 and bool(te["monotonic"]), str(te))
+		check("H %s: corpo sempre visível na saída" % side, _always_visible(ls))
+		var end: Dictionary = ls[ls.size() - 1] if ls.size() > 0 else {}
+		check("H %s: em terra de novo: caminhada normal (walk_ x1), sombra de volta, sem linha d'água" % side,
+				not end.is_empty() and int(end["state"]) == 0 and str(end["anim"]) == "walk_" + _dir_name(-d) and is_equal_approx(float(end["scale"]), 1.0)
+				and float(end["shadow"]) >= 0.99 and float(end["line"]) >= 999.0 and is_equal_approx(float(player.call("current_move_speed")), walk_speed),
+				str(end.get("anim", "")))
+	if lanes_used.has("N"):
+		var lane: Dictionary = lanes_used["N"]
+		var d: Vector2i = lane["dir"]
+		player.call("teleport_to", _feet_of(lane["start"]))
+		await frames(2)
+		var walk_run: Dictionary = await _swim_drive(Vector2(d), 0.6, func(_smp): return false)
+		var v_walk: float = _speed_in(walk_run["samples"], 0)
+		check("F: na terra a velocidade continua a de caminhada", absf(v_walk - walk_speed) <= walk_speed * 0.05, "%.1f px/s" % v_walk)
+		# ---- F: meia-volta no meio da entrada (não fica preso na animação de entrada)
+		player.call("teleport_to", _feet_of(lane["start"]))
+		await frames(2)
+		var deep_t: Vector2i = lane["deep"]
+		var half: Dictionary = await _swim_drive(Vector2(d), 6.0, func(smp): return int(smp["state"]) == 1 and float(smp["sub"]) >= 0.4)
+		var back: Dictionary = await _swim_drive(Vector2(-d), 6.0, func(smp): return int(smp["state"]) == 0 and float(smp["sub"]) == 0.0)
+		check("F: voltar no meio da entrada sai da água sem travar (ENTERING -> EXITING -> NORMAL)",
+				_names(half["changes"]) == "ENTERING_WATER" and _names(back["changes"]) == "EXITING_WATER,NORMAL",
+				"%s | %s" % [_names(half["changes"]), _names(back["changes"])])
+
+	# ---- G: nadar num trecho largo de água funda
+	var open_t: Vector2i = _open_deep(s, lake, 4, 260)
+	if check("G: trecho largo de água funda (9 x 9 tiles) perto do lago", open_t.x != 999999, str(open_t)):
+		await go_to(_feet_of(open_t))
+		player.call("teleport_to", _feet_of(open_t))
+		await frames(3)
+		check("G: teleporte para a água funda já começa nadando (sem transição)",
+				int(player.get("swim_state")) == 2 and float(player.call("get_submerge")) == 1.0)
+		var spr: AnimatedSprite2D = player.get_node("Sprite")
+		for dn in ["up", "down", "left", "right"]:
+			var dv: Vector2 = {"up": Vector2.UP, "down": Vector2.DOWN, "left": Vector2.LEFT, "right": Vector2.RIGHT}[dn]
+			var p0: Vector2 = player.global_position
+			var run: Dictionary = await _swim_drive(dv, 1.05, func(_smp): return false)
+			var moved: Vector2 = player.global_position - p0
+			# depois dos 3 primeiros quadros: sempre a mesma animação (não reinicia) e os quadros avançam
+			var same_anim: bool = true
+			var frames_seen: Dictionary = {}
+			var smps: Array = run["samples"]
+			for i in range(3, smps.size()):
+				same_anim = same_anim and str(smps[i]["anim"]) == "walk_" + dn and int(smps[i]["state"]) == 2
+				frames_seen[int(smps[i]["frame"])] = true
+			check("G nadar %s: move na direção certa, continua SWIMMING, animação walk_%s sem reiniciar e quadros andando" % [dn, dn],
+					(run["changes"] as Array).is_empty() and moved.normalized().dot(dv) > 0.99 and moved.length() > 40.0
+					and same_anim and frames_seen.size() >= 3,
+					"andou %s, quadros %d" % [moved.round(), frames_seen.size()])
+		# soltar o controle: repouso
+		var p1: Vector2 = player.global_position
+		var rest: Dictionary = await _swim_drive(Vector2.ZERO, 1.2, func(_smp): return false)
+		var drift: float = 0.0
+		for smp in rest["samples"]:
+			drift = maxf(drift, (smp["pos"] as Vector2).distance_to(p1))
+		var m: ShaderMaterial = _swim_mat()
+		check("G soltar: para na hora, repouso idle_right (x1), parcialmente submerso, boiando, sem ser deslocado",
+				drift < 0.01 and spr.animation == &"idle_right" and is_equal_approx(spr.speed_scale, 1.0) and int(player.get("swim_state")) == 2
+				and float(m.get_shader_parameter("bob")) == 1.0 and float(m.get_shader_parameter("submerge")) == 1.0 and (rest["changes"] as Array).is_empty(),
+				"deslocamento %.3f px" % drift)
+		var resume: Dictionary = await _swim_drive(Vector2.LEFT, 0.5, func(_smp): return false)
+		var rl: Dictionary = (resume["samples"] as Array).back()
+		check("G retomar: volta a nadar (walk_left x0,6) sem nova entrada",
+				str(rl["anim"]) == "walk_left" and is_equal_approx(float(rl["scale"]), 0.6) and (resume["changes"] as Array).is_empty()
+				and player.global_position.x < p1.x - 15.0)
+		# troca rápida de direção
+		var quick_changes: Array = []
+		var qcb := func(st: int): quick_changes.append(st)
+		player.connect("swim_state_changed", qcb)
+		var seq: Array = [Vector2.RIGHT, Vector2.UP, Vector2.LEFT, Vector2.DOWN, Vector2.RIGHT, Vector2.DOWN, Vector2.UP, Vector2.LEFT]
+		var anims_ok: bool = true
+		for rep in 3:
+			for dv in seq:
+				player.call("set_touch_vector", dv)
+				await physics_frame
+				await physics_frame
+				await physics_frame
+				var want: String = "walk_" + {Vector2.RIGHT: "right", Vector2.LEFT: "left", Vector2.UP: "up", Vector2.DOWN: "down"}[dv]
+				anims_ok = anims_ok and String(spr.animation) == want and int(player.get("swim_state")) == 2
+		player.call("set_touch_vector", Vector2.ZERO)
+		await physics_frame
+		player.disconnect("swim_state_changed", qcb)
+		check("G troca rápida de direção (24 trocas a cada 3 quadros): direção certa sempre, sem trocar de estado",
+				anims_ok and quick_changes.is_empty(), _names(quick_changes))
+		check("G nadando: velocidade de natação só na água (%.1f)" % (walk_speed * factor),
+				is_equal_approx(float(player.call("current_move_speed")), walk_speed * factor))
+		# sem ações de terra na água
+		var h: Node = player.get("harvester")
+		player.set("_cooldown", 0.0)
+		player.call("try_attack", true)
+		check("G nadando: sem atacar, coletar ou construir (avisos, nada acontece)",
+				not bool(player.get("_attacking")) and int(h.call("try_harvest")) == -1 and not bool(player.call("play_build", player.global_position + Vector2(20, 0)))
+				and not bool(player.get("harvesting")) and not bool(player.get("working")))
+		# colisão: a água funda está na camada 8 (não na 1)
+		var space: PhysicsDirectSpaceState2D = player.get_world_2d().direct_space_state
+		var q := PhysicsPointQueryParameters2D.new()
+		q.position = _feet_of(open_t) + Vector2(0, -8)
+		q.collision_mask = 8
+		var water_hit: bool = false
+		for hh in space.intersect_point(q):
+			water_hit = water_hit or (hh["collider"] as Node).is_in_group("water_collision")
+		q.collision_mask = 1
+		var land_hit: bool = not space.intersect_point(q).is_empty()
+		check("F colisão: a água funda continua com colisão (camada 8, corpo WaterCollision) e não fica na camada 1",
+				water_hit and not land_hit)
+		check("F colisão: navegação e construção continuam tratando a água funda como bloqueada",
+				bool(world.call("is_tile_blocked", open_t)) and bool(world.call("_is_cell_solid", open_t))
+				and not bool((world.call("check_placement", "workbench", _feet_of(open_t)) as Dictionary).get("ok", false)))
+
+	# ---- F: slime não entra na água funda (não ganhou natação)
+	if lanes_used.has("O"):
+		var lane: Dictionary = lanes_used["O"]
+		var d: Vector2i = lane["dir"]
+		var shore_t: Vector2i = (lane["deep"] as Vector2i) - d
+		while _depth(s, shore_t) != 0:
+			shore_t -= d
+		await go_to(_feet_of(shore_t))
+		var from := Transform2D(0.0, _feet_of((lane["deep"] as Vector2i) - d))
+		var player_free: bool = not (player as CharacterBody2D).test_move(from, Vector2(d) * 48.0)
+		player.call("teleport_to", _feet_of(lane["start"]) - Vector2(d) * 96.0)
+		var slime: CharacterBody2D = load("res://scenes/slime.tscn").instantiate()
+		slime.set("world", world)
+		world.get_node("Entities").add_child(slime)
+		slime.call("set_home", _feet_of((lane["deep"] as Vector2i) - d))
+		slime.global_position = _feet_of((lane["deep"] as Vector2i) - d)
+		await physics_frame
+		var slime_blocked: bool = slime.test_move(from, Vector2(d) * 48.0)
+		check("F colisão: o slime (máscara %d) bate na água funda; o jogador (máscara %d) entra" % [slime.collision_mask, (player as CharacterBody2D).collision_mask],
+				slime_blocked and player_free and (slime.collision_mask & 8) != 0 and ((player as CharacterBody2D).collision_mask & 8) == 0)
+		slime.queue_free()
+		await frames(2)
+
+	# ---- G: atravessar o rio dourado
+	var crossed: bool = false
+	var cross_tries: int = 0
+	for d in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+		if crossed:
+			break
+		for c in _swim_lanes(s, river, 40, d, 2):
+			if cross_tries >= 16:
+				break
+			var k: int = int(c["k"])
+			var j: int = k
+			while j < k + 14 and _depth(s, (c["start"] as Vector2i) + d * j) == 2:
+				j += 1
+			var far: int = j
+			while far < j + 4 and _depth(s, (c["start"] as Vector2i) + d * far) == 1:
+				far += 1
+			var land: Vector2i = (c["start"] as Vector2i) + d * far
+			if _depth(s, land) != 0 or bool(s.call("is_tile_blocked", land)) or j - k > 10:
+				continue
+			var path_ok: bool = true
+			for i in range(0, far + 2):
+				path_ok = path_ok and _passable(s, (c["start"] as Vector2i) + d * i)
+			if not path_ok:
+				continue
+			var a: Vector2 = _feet_of(c["start"])
+			cross_tries += 1
+			await go_to(a)
+			if not _lane_clear(a, _feet_of(land + d)):
+				continue
+			player.call("teleport_to", a)
+			await frames(2)
+			var cross: Dictionary = await _swim_drive(Vector2(d), 12.0,
+					func(smp): return int(smp["state"]) == 0 and (smp["tile"] as Vector2i) == land + d)
+			crossed = true
+			check("G atravessar o rio (%d tiles de água funda, direção %s): entra, nada, sai e chega na outra margem" % [j - k, str(d)],
+					_names(cross["changes"]) == "ENTERING_WATER,SWIMMING,EXITING_WATER,NORMAL"
+					and player.call("feet_tile") == land + d and _always_visible(cross["samples"]),
+					_names(cross["changes"]))
+			break
+	check("G: achou um trecho do rio para atravessar", crossed)
+
+	# ---- F: água rasa não ativa natação
+	var shallow_ok: bool = false
+	var shallow_tries: int = 0
+	for d in [Vector2i(1, 0), Vector2i(0, 1)]:
+		if shallow_ok:
+			break
+		for y in range(river.y - 60, river.y + 60):
+			if shallow_ok:
+				break
+			for x in range(river.x - 40, river.x + 40):
+				var t0 := Vector2i(x, y)
+				var good: bool = _depth(s, t0) == 0 and not bool(s.call("is_tile_blocked", t0))
+				for i in range(1, 5):
+					good = good and _depth(s, t0 + d * i) == 1
+				good = good and _depth(s, t0 + d * 5) == 0 and not bool(s.call("is_tile_blocked", t0 + d * 5))
+				if not good:
+					continue
+				for i in range(0, 6):
+					for e in [-1, 0, 1]:
+						var nb: Vector2i = t0 + d * i + Vector2i(d.y, d.x) * e
+						good = good and _depth(s, nb) != 2 and not bool(s.call("is_tile_blocked", nb))
+				if not good or shallow_tries >= 16:
+					continue
+				shallow_tries += 1
+				await go_to(_feet_of(t0))
+				if not _lane_clear(_feet_of(t0), _feet_of(t0 + d * 5)):
+					continue
+				player.call("teleport_to", _feet_of(t0))
+				await frames(2)
+				var sh: Dictionary = await _swim_drive(Vector2(d), 6.0, func(smp): return (smp["tile"] as Vector2i) == t0 + d * 5)
+				var stayed: bool = (sh["changes"] as Array).is_empty()
+				var on_shallow: int = 0
+				for smp in sh["samples"]:
+					stayed = stayed and int(smp["state"]) == 0 and float(smp["sub"]) == 0.0 and float(smp["line"]) >= 999.0
+					if _depth(s, smp["tile"]) == 1:
+						on_shallow += 1
+				var v_sh: float = _speed_in(sh["samples"], 0)
+				check("F água rasa: atravessa 4 tiles rasos andando (NORMAL, sem submersão, velocidade de caminhada)",
+						stayed and on_shallow > 20 and absf(v_sh - walk_speed) <= walk_speed * 0.05,
+						"%d quadros na rasa, %.1f px/s, tile inicial %s" % [on_shallow, v_sh, t0])
+				shallow_ok = true
+				break
+	check("F água rasa: trecho de teste encontrado", shallow_ok)
+
+	# ---- limite do mapa: nadando não se sai do mapa
+	var bounds: Rect2i = s.get("bounds_tiles")
+	var edge_t := Vector2i(999999, 0)
+	for y in range(bounds.position.y + 4, bounds.end.y - 4, 7):
+		if _depth(s, Vector2i(bounds.position.x, y)) == 2 and _depth(s, Vector2i(bounds.position.x + 1, y)) == 2:
+			edge_t = Vector2i(bounds.position.x, y)
+			break
+	if edge_t.x != 999999:
+		await go_to(_feet_of(edge_t))
+		player.call("teleport_to", _feet_of(edge_t))
+		await frames(3)
+		var out: Dictionary = await _swim_drive(Vector2.LEFT, 1.5, func(_smp): return false)
+		check("F limite: nadando para fora do mapa o jogador para na parede do limite",
+				player.global_position.x >= float(bounds.position.x * TILE) - 1.0 and int(player.get("swim_state")) == 2,
+				"x = %.1f (limite %d)" % [player.global_position.x, bounds.position.x * TILE])
+	else:
+		print("    (sem água funda na borda oeste do mapa: teste do limite pulado)")
+
+	# ---- deixa o jogador nadando no lago e grava (a fase swim0101_b reabre)
+	if open_t.x != 999999:
+		var p_save: Vector2 = _feet_of(open_t) + Vector2(5, -3)
+		await go_to(p_save)
+		player.call("teleport_to", p_save)
+		await frames(3)
+		save_all()
+		await frames(2)
+		write_json(EXPECT_SWIM, {"x": p_save.x, "y": p_save.y, "map": world.call("current_map_id")})
+		var raw: String = FileAccess.get_file_as_string("user://test_sandbox/world_save.json")
+		var data: Variant = JSON.parse_string(raw)
+		check("F save: continua versão 4 e não grava nada da natação (estado, submersão, quadros)",
+				typeof(data) == TYPE_DICTIONARY and int((data as Dictionary).get("version", 0)) == 4 and raw.findn("swim") < 0 and raw.findn("submer") < 0,
+				"versão %s" % str((data as Dictionary).get("version", "?")) if typeof(data) == TYPE_DICTIONARY else "")
+	print("    fase swim0101 em %d ms" % (Time.get_ticks_msec() - t_start))
+	await finish()
+
+
+func _phase_swim_b() -> void:
+	var e: Dictionary = read_json(EXPECT_SWIM)
+	var changes: Array = []
+	await start_game()
+	player.connect("swim_state_changed", func(st: int): changes.append(st))
+	var p := Vector2(float(e.get("x", 0.0)), float(e.get("y", 0.0)))
+	check("F save: reabre no mesmo lugar dentro da água (o registro manda)",
+			not e.is_empty() and player.global_position.distance_to(p) < 1.0 and str(world.call("current_map_id")) == str(e.get("map", "")),
+			"%s x %s" % [player.global_position, p])
+	await frames(10)
+	check("F save: volta já nadando (SWIMMING, submerso, sem animação de entrada)",
+			int(player.get("swim_state")) == 2 and float(player.call("get_submerge")) == 1.0 and changes.is_empty(), _names(changes))
+	var run: Dictionary = await _swim_drive(Vector2.UP, 0.6, func(_smp): return false)
+	check("F save: nada normalmente depois de reabrir", (run["changes"] as Array).is_empty() and player.global_position.y < p.y - 20.0)
+	await finish()
+
+
+func _dir_name(d: Vector2i) -> String:
+	if d.x > 0:
+		return "right"
+	if d.x < 0:
+		return "left"
+	return "down" if d.y > 0 else "up"
+
+
+## Quanto o tile `t` passou de `ref` na direção `d` (em tiles; negativo = ainda antes).
+func _along(t: Vector2i, ref: Vector2i, d: Vector2i) -> int:
+	return (t.x - ref.x) * d.x + (t.y - ref.y) * d.y

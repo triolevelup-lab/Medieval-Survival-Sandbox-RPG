@@ -22,6 +22,9 @@ const RESOURCE_SCENE: PackedScene = preload("res://scenes/resource_nodes/world_r
 
 const TILE := 32
 const PAD := 1
+## 0.10.1: camada física da água funda (valor 8 = camada 4). O jogador não a tem na máscara (nada nela); o slime tem
+## (máscara 15) e os raios de visão de slime e coletor também (máscara 9). Paredões e limites continuam na camada 1.
+const WATER_LAYER := 8
 ## Montagem de um chunk em passos pequenos (um passo nunca é dividido; o orçamento por quadro decide quantos cabem):
 ## QUEUED -> (pinta o chão) -> PAINTED -> (colisão, plano de objetos, decoração) -> OBJECTS -> (cria objetos aos
 ## poucos) -> LOADED. O chão aparece antes dos objetos; um chunk só conta como carregado quando está completo.
@@ -325,6 +328,26 @@ func _build_paint(chunk: Vector2i, rec: Dictionary) -> void:
 	terrain_root.add_child(node)
 
 
+## 0.10.1: corpo estático com os retângulos juntados de `cells` (n × n, 1 = sólido), na camada `layer`.
+func _collision_body(body_name: String, layer: int, group: String, cells: PackedByteArray, base_px: Vector2) -> StaticBody2D:
+	var n: int = chunk_tiles
+	var body := StaticBody2D.new()
+	body.name = body_name
+	body.collision_layer = layer
+	body.collision_mask = 0
+	body.add_to_group(group)
+	for r in MapSource.greedy_rects(cells, n, n, Vector2i.ZERO):
+		var rr: Rect2i = r
+		var shape := CollisionShape2D.new()
+		var rect := RectangleShape2D.new()
+		rect.size = Vector2(rr.size * TILE)
+		shape.shape = rect
+		shape.position = Vector2(rr.position * TILE) + rect.size * 0.5
+		body.add_child(shape)
+	body.position = base_px
+	return body
+
+
 ## Passo 2: colisão do terreno, plano de objetos (o que nasce onde), decoração e passagens.
 func _build_plan(chunk: Vector2i, rec: Dictionary) -> void:
 	var n: int = chunk_tiles
@@ -333,32 +356,29 @@ func _build_plan(chunk: Vector2i, rec: Dictionary) -> void:
 	var node: Node2D = rec["node"]
 	var decor: TileMapLayer = rec["decor_layer"]
 	var base_px := Vector2(origin * TILE)
-	# colisão do terreno bloqueado (água funda, paredões): retângulos juntados
+	# colisão do terreno bloqueado: retângulos juntados. 0.10.1: a água funda fica num corpo separado
+	# ("WaterCollision", camada WATER_LAYER), que bloqueia inimigos e raios de visão, mas não o jogador (ele nada).
 	var mask := PackedByteArray()
 	mask.resize(n * n)
+	var water := PackedByteArray()
+	water.resize(n * n)
 	var bw: int = n + PAD * 2
 	var any: bool = false
+	var any_water: bool = false
 	for j in n:
 		for i in n:
-			if src.terrain_blocks(block[(j + PAD) * bw + i + PAD]):
-				mask[j * n + i] = 1
-				any = true
+			var t: int = block[(j + PAD) * bw + i + PAD]
+			if src.terrain_blocks(t):
+				if src.terrain_water_depth(t) >= 2:
+					water[j * n + i] = 1
+					any_water = true
+				else:
+					mask[j * n + i] = 1
+					any = true
 	if any:
-		var body := StaticBody2D.new()
-		body.name = "Collision"
-		body.collision_layer = 1
-		body.collision_mask = 0
-		body.add_to_group("terrain_collision")
-		for r in MapSource.greedy_rects(mask, n, n, Vector2i.ZERO):
-			var rr: Rect2i = r
-			var shape := CollisionShape2D.new()
-			var rect := RectangleShape2D.new()
-			rect.size = Vector2(rr.size * TILE)
-			shape.shape = rect
-			shape.position = Vector2(rr.position * TILE) + rect.size * 0.5
-			body.add_child(shape)
-		body.position = base_px
-		node.add_child(body)
+		node.add_child(_collision_body("Collision", 1, "terrain_collision", mask, base_px))
+	if any_water:
+		node.add_child(_collision_body("WaterCollision", WATER_LAYER, "water_collision", water, base_px))
 	# objetos e decoração planejados
 	var plan: Dictionary = ObjectScatter.plan(src, origin, n, block, _scatter_tables)
 	for d in plan["decor"]:

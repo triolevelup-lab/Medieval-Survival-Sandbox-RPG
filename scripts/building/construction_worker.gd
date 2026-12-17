@@ -41,6 +41,9 @@ func try_work(sid: String) -> Dictionary:
 		return {"ok": false, "reason": ""}
 	if bool(player.get("harvesting")) or bool(player.get("working")):
 		return {"ok": false, "reason": ""}
+	if bool(player.call("is_in_water")):
+		player.call("say", "Saia da água para construir")   # 0.10.1: nadando não se martela
+		return {"ok": false, "reason": "Saia da água para construir"}
 	var check: Dictionary = building.call("can_work_on_piece", sid, player.global_position, int(building.call("equipped_tool_type")))
 	if not bool(check["ok"]):
 		var reason: String = str(check["reason"])

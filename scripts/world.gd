@@ -101,6 +101,7 @@ func _ready() -> void:
 	_setup_world_state()
 	# 3) onde o jogador começa (posição salva ou ponto inicial: o local da queda do avião)
 	var start: Dictionary = _start_location()
+	player.call("set_water_probe", self)   # 0.10.1: a natação consulta a profundidade da água pelo mundo
 	_enter_map(str(start["map_id"]), start["pos"])
 	_spawn_map_enemies()
 	chunks.refresh_globals()
@@ -303,7 +304,7 @@ func _start_location() -> Dictionary:
 		var pos := Vector2(float(loc.get("x", 0.0)), float(loc.get("y", 0.0)))
 		var src: MapSource = _sources[map_id]
 		var tile: Vector2i = _world_to_cell(pos)
-		if src.contains_tile(tile) and src.is_tile_blocked(tile):
+		if src.contains_tile(tile) and src.is_tile_blocked(tile) and not src.is_tile_swimmable(tile):
 			# 0.10.0: o lugar salvo ficou bloqueado (ex.: a arte nova de um lugar grande ocupa o tile): o jogador fica
 			# no tile livre mais perto, em vez de voltar ao início do mapa
 			var free: Vector2i = _nearest_unblocked_tile(src, tile, 8)
@@ -311,7 +312,8 @@ func _start_location() -> Dictionary:
 				push_warning("Mundo: posição salva bloqueada (%s em %s). O jogador vai para o tile livre mais perto %s." % [pos, map_id, free])
 				pos = _cell_to_feet(free)
 				tile = free
-		if src.contains_tile(tile) and not src.is_tile_blocked(tile):
+		# 0.10.1: salvo nadando (água funda) também vale: o jogador volta já nadando (o estado de natação não é salvo)
+		if src.contains_tile(tile) and (not src.is_tile_blocked(tile) or src.is_tile_swimmable(tile)):
 			for k in ["return_map", "return_x", "return_y"]:
 				if loc.has(k):
 					_player_extra[k] = loc[k]
@@ -583,6 +585,22 @@ func is_tile_blocked(cell: Vector2i) -> bool:
 	if _is_cell_solid(cell):
 		return true
 	return current_map != null and not current_map.terrain_buildable(current_map.terrain_at(cell))
+
+
+## 0.10.1: profundidade da água no tile GLOBAL do mapa atual, para a natação do jogador (0 = seco ou raso fora,
+## 1 = rasa, 2 = funda). Fora do mapa e nas partes sólidas dos lugares grandes: 0 (não se nada ali).
+func water_depth_at(cell: Vector2i) -> int:
+	if current_map == null or not current_map.bounds_tiles.has_point(cell) or current_map.landmark_blocked.has(cell):
+		return 0
+	return current_map.terrain_water_depth(current_map.terrain_at(cell))
+
+
+## 0.10.1: cor da água no tile (map_color do terreno), usada para tingir a parte do corpo que está embaixo d'água.
+func water_tint_at(cell: Vector2i) -> Color:
+	if current_map == null:
+		return Color(0.11, 0.31, 0.57)
+	var d: Resource = current_map.terrain_def(current_map.terrain_at(cell))
+	return d.get("map_color") if d != null else Color(0.11, 0.31, 0.57)
 
 
 ## 0.8.0: o tile pode receber construção (mapa permite, dentro da área do mapa, terreno permite)?

@@ -148,7 +148,8 @@ func _is_blocked(node: Node) -> bool:
 	if from.distance_to(to) < 1.0:
 		return false
 	var space: PhysicsDirectSpaceState2D = _player.get_world_2d().direct_space_state
-	var query := PhysicsRayQueryParameters2D.create(from, to, 1, _ray_exclusions(node))
+	# 0.10.1: máscara 9 = mundo (1) + água funda (8): a água continua impedindo coletar do outro lado do rio
+	var query := PhysicsRayQueryParameters2D.create(from, to, 9, _ray_exclusions(node))
 	return not space.intersect_ray(query).is_empty()
 
 
@@ -173,6 +174,9 @@ func try_harvest() -> int:
 		return -1   # 0.6: janela da bancada aberta
 	if not _player.dead and (_pending or _cooldown > 0.0 or _player.harvesting or bool(_player.get("working"))):
 		return -1   # um golpe de cada vez: toques durante o intervalo são ignorados em silêncio
+	if not _player.dead and bool(_player.call("is_in_water")):
+		_player.call("say", "Saia da água para coletar")   # 0.10.1: nadando não se coleta
+		return -1
 	var check: int = HarvestRules.evaluate(_context(true))
 	if check != HarvestRules.Check.OK:
 		_warn(check)

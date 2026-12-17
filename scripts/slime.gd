@@ -16,7 +16,10 @@ const FxOneShot = preload("res://scripts/fx_oneshot.gd")
 const SPRITE_REST_POSITION := Vector2(0, -14)
 const BODY_CENTER := Vector2(0, -7)
 const PLAYER_CENTER := Vector2(0, -4)
-const WORLD_MASK := 1
+## 0.10.1: raios de visão batem no mundo (camada 1) e na água funda (camada 8), como antes da natação.
+const WORLD_MASK := 9
+## 0.10.1: o slime colide com o mundo, o jogador, outros slimes e a água funda (não nada).
+const BODY_MASK := 15
 const BAR_WIDTH := 24.0
 const ENGAGE_FRACTION := 0.9       # começa o aviso a 90% do alcance, para sempre conseguir encostar
 const SCAN_INTERVAL := 0.15
@@ -555,7 +558,7 @@ func _respawn() -> void:
 	sprite.modulate = Color(1, 1, 1, 0)
 	show()
 	collision_layer = 4
-	collision_mask = 7
+	collision_mask = BODY_MASK
 	aggro_area.monitoring = true
 	_enter_state(State.IDLE)
 	create_tween().tween_property(sprite, "modulate:a", 1.0, 0.35)

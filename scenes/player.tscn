@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://scripts/player.gd" id="1_script"]
 [ext_resource type="SpriteFrames" path="res://assets/characters/player01/player01_base_frames.tres" id="2_frames"]
 [ext_resource type="Texture2D" path="res://assets/characters/slash_fx.png" id="3_slash"]
-[ext_resource type="Shader" path="res://assets/shaders/hit_flash.gdshader" id="4_shader"]
+[ext_resource type="Shader" path="res://assets/shaders/player_swim.gdshader" id="4_shader"]
 [ext_resource type="Script" path="res://scripts/player_visuals.gd" id="5_visuals"]
 [ext_resource type="Script" path="res://scripts/harvesting/harvester.gd" id="6_harvester"]
 [ext_resource type="Texture2D" path="res://assets/characters/player01/shadow/character_shadow_1frame_176x152.png" id="7_shadow"]
@@ -16,6 +16,17 @@ resource_local_to_scene = true
 shader = ExtResource("4_shader")
 shader_parameter/flash = 0.0
 shader_parameter/flash_color = Color(1, 0.25, 0.25, 1)
+shader_parameter/submerge = 0.0
+shader_parameter/sink_local = 20.0
+shader_parameter/water_line = 1000.0
+shader_parameter/bob = 0.0
+shader_parameter/bob_speed = 2.6
+shader_parameter/water_tint = Color(0.11, 0.31, 0.57, 1)
+shader_parameter/under_tint = 0.55
+shader_parameter/under_alpha = 0.25
+shader_parameter/foam_color = Color(0.9, 0.97, 1, 1)
+shader_parameter/foam_local = 2.0
+shader_parameter/foam_mix = 0.55
 
 [node name="Player" type="CharacterBody2D" groups=["player"]]
 collision_layer = 2

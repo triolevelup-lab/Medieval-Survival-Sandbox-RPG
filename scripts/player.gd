@@ -10,6 +10,8 @@ signal respawned
 ## build_ended = a animação terminou ou foi interrompida (morte, outra animação).
 signal build_impact
 signal build_ended
+## 0.10.1: o estado da natação mudou (SwimState). Um estado de cada vez; emitido só na troca.
+signal swim_state_changed(state: int)
 
 const FloatingText = preload("res://scripts/floating_text.gd")
 const FxOneShot = preload("res://scripts/fx_oneshot.gd")
@@ -20,7 +22,29 @@ const ALLOW_DIAGONAL := false
 const DEADZONE := 0.25
 const SPRITE_REST_POSITION := Vector2(0, -14)
 
+## 0.10.1: natação na água funda (profundidade 2). Integrada a este controlador (não existe outro):
+## NORMAL (terra/água rasa) -> ENTERING_WATER (o corpo desce e a água sobe das pernas ao peito) -> SWIMMING
+## -> EXITING_WATER (o corpo sobe) -> NORMAL. A troca olha só o tile do ponto de apoio (os pés = global_position),
+## e só quando esse tile muda. Sem oxigênio, afogamento, energia ou dano: só movimento e visual.
+enum SwimState { NORMAL, ENTERING_WATER, SWIMMING, EXITING_WATER }
+const SWIM_STATE_NAMES := ["NORMAL", "ENTERING_WATER", "SWIMMING", "EXITING_WATER"]
+const SWIM_TILE := 32.0
+const SWIM_NO_TILE := Vector2i(1 << 30, 1 << 30)
+## Duração da entrada e da saída (segundos).
+const SWIM_ENTER_SECONDS := 0.4
+const SWIM_EXIT_SECONDS := 0.4
+## Linha da água em pixels LOCAIS da folha (já com o corpo afundado): em terra fica abaixo dos pés (nada coberto);
+## nadando fica no peito (cabeça, ombros e peito continuam visíveis). Ver assets/shaders/player_swim.gdshader.
+const SWIM_LINE_DRY := 60.0
+const SWIM_LINE_FULL := -2.0
+## Quanto o corpo desce nadando (pixels LOCAIS: 20 = 10 pixels do mundo).
+const SWIM_SINK_LOCAL := 20.0
+## Braçada: a caminhada (walk_<direção>) toca mais devagar dentro da água. Repouso = idle_<direção> + boiar.
+const SWIM_STROKE_SPEED_SCALE := 0.6
+
 @export var move_speed: float = 88.0
+## 0.10.1: velocidade nadando = move_speed × este fator (0,70 a 0,80). A velocidade em terra não muda.
+@export_range(0.7, 0.8, 0.01) var swim_speed_factor: float = 0.75
 ## HP base (sem bônus). O HP máximo real é max_health: base + bônus de nível + equipamentos.
 @export var base_max_health: int = 100
 @export var damage_min: int = 6
@@ -35,6 +59,7 @@ const SPRITE_REST_POSITION := Vector2(0, -14)
 @onready var camera: Camera2D = $Camera2D
 ## Coletor (alvo de interação e golpes de coleta). Ver scripts/harvesting/harvester.gd.
 @onready var harvester: Node = $Harvester
+@onready var ground_shadow: Sprite2D = $GroundShadow
 
 var health: int = 100
 var max_health: int = 100
@@ -69,6 +94,13 @@ var _flash_tween: Tween
 var _mat: ShaderMaterial
 var _shake_strength: int = 0
 var _shake_time: float = 0.0
+## 0.10.1: natação. swim_state = um SwimState; _submerge = 0 (seco) .. 1 (nadando).
+var swim_state: int = SwimState.NORMAL
+var _submerge: float = 0.0
+var _water_probe: Object = null
+var _feet_tile: Vector2i = SWIM_NO_TILE
+var _feet_deep: bool = false
+var _bobbing: bool = false
 
 
 func _ready() -> void:
@@ -82,12 +114,123 @@ func _ready() -> void:
 	sprite.animation_finished.connect(_on_sprite_animation_finished)
 	sprite.frame_changed.connect(_on_sprite_frame_changed)
 	sprite.play("idle_down")
+	_apply_submerge()
 
 
 ## Posiciona o jogador e define o ponto de renascimento.
+## 0.10.1: o estado da natação acompanha o lugar novo na hora (sem transição): na água funda já começa nadando.
 func teleport_to(world_pos: Vector2) -> void:
 	global_position = world_pos
 	_spawn_position = world_pos
+	_reset_swim()
+
+
+# ---------------------------------------------------------------- natação (0.10.1)
+
+## O mundo (water_depth_at / water_tint_at). Chamado uma vez pelo world.gd.
+func set_water_probe(probe: Object) -> void:
+	_water_probe = probe
+	_reset_swim()
+
+
+## true fora do estado NORMAL (entrando, nadando ou saindo): sem atacar, coletar ou construir.
+func is_in_water() -> bool:
+	return swim_state != SwimState.NORMAL
+
+
+## Nome do estado atual (para testes e depuração).
+func get_swim_state_name() -> String:
+	return SWIM_STATE_NAMES[swim_state]
+
+
+## 0 = seco, 1 = nadando (progresso da entrada/saída).
+func get_submerge() -> float:
+	return _submerge
+
+
+## Velocidade usada agora: a de natação só fora do estado NORMAL.
+func current_move_speed() -> float:
+	return move_speed * swim_speed_factor if swim_state != SwimState.NORMAL else move_speed
+
+
+## Tile do ponto de apoio (os pés).
+func feet_tile() -> Vector2i:
+	return Vector2i(floori(global_position.x / SWIM_TILE), floori(global_position.y / SWIM_TILE))
+
+
+## Consulta a profundidade só quando o tile dos pés muda (nada de varrer o mapa a cada quadro).
+func _probe_feet(force: bool) -> void:
+	var t: Vector2i = feet_tile()
+	if t == _feet_tile and not force:
+		return
+	_feet_tile = t
+	var deep: bool = _water_probe != null and int(_water_probe.call("water_depth_at", t)) >= 2
+	if deep and _mat != null:
+		_mat.set_shader_parameter("water_tint", _water_probe.call("water_tint_at", t))   # azul ou dourada
+	_feet_deep = deep
+
+
+func _set_swim_state(state: int) -> void:
+	if state == swim_state:
+		return
+	swim_state = state
+	swim_state_changed.emit(state)
+
+
+## Passo da máquina de estados (depois do movimento do quadro). Um estado por vez; a entrada não se repete enquanto
+## os pés continuam na água funda; a saída só começa com os pés fora dela.
+func _update_swim(delta: float) -> void:
+	_probe_feet(false)
+	var before: float = _submerge
+	match swim_state:
+		SwimState.NORMAL:
+			if _feet_deep:
+				_set_swim_state(SwimState.ENTERING_WATER)
+		SwimState.ENTERING_WATER:
+			if not _feet_deep:
+				_set_swim_state(SwimState.EXITING_WATER)   # voltou para a margem no meio da entrada
+			else:
+				_submerge = minf(1.0, _submerge + delta / SWIM_ENTER_SECONDS)
+				if _submerge >= 1.0:
+					_set_swim_state(SwimState.SWIMMING)
+		SwimState.SWIMMING:
+			if not _feet_deep:
+				_set_swim_state(SwimState.EXITING_WATER)
+		SwimState.EXITING_WATER:
+			if _feet_deep:
+				_set_swim_state(SwimState.ENTERING_WATER)   # voltou para a água no meio da saída
+			else:
+				_submerge = maxf(0.0, _submerge - delta / SWIM_EXIT_SECONDS)
+				if _submerge <= 0.0:
+					_set_swim_state(SwimState.NORMAL)
+	if _submerge != before or (swim_state == SwimState.SWIMMING) != _bobbing:
+		_apply_submerge()
+
+
+## Aplica o progresso da entrada/saída no material (afundar, linha da água, boiar) e na sombra do chão.
+## Só roda quando algo muda (transições); nadando ou em terra parado não mexe em nada.
+func _apply_submerge() -> void:
+	var e: float = smoothstep(0.0, 1.0, _submerge)
+	_bobbing = swim_state == SwimState.SWIMMING
+	if _mat != null:
+		var line: float = lerpf(SWIM_LINE_DRY, SWIM_LINE_FULL, e)
+		_mat.set_shader_parameter("submerge", e)
+		_mat.set_shader_parameter("sink_local", SWIM_SINK_LOCAL)
+		_mat.set_shader_parameter("water_line", roundf(line * 0.5) * 2.0 if e > 0.0 else 1000.0)
+		_mat.set_shader_parameter("bob", 1.0 if _bobbing else 0.0)
+	if ground_shadow != null:
+		ground_shadow.modulate.a = 1.0 - e
+		ground_shadow.visible = e < 1.0
+
+
+## Ajusta o estado ao lugar atual sem transição (teleporte, viagem, renascimento, início do jogo).
+func _reset_swim() -> void:
+	_probe_feet(true)
+	_submerge = 1.0 if _feet_deep else 0.0
+	_set_swim_state(SwimState.SWIMMING if _feet_deep else SwimState.NORMAL)
+	if sprite != null:
+		sprite.speed_scale = 1.0
+	_apply_submerge()
 
 
 ## 0.8.0: define só o ponto de renascimento (sem mover o jogador).
@@ -115,8 +258,9 @@ func _physics_process(delta: float) -> void:
 	var dir := _snap_direction(_read_input())
 	if harvesting or working:
 		dir = Vector2.ZERO   # durante o golpe de coleta ou a martelada o personagem fica parado
-	velocity = dir * move_speed
+	velocity = dir * current_move_speed()
 	move_and_slide()
+	_update_swim(delta)
 	# segurança: se outra animação substituiu o ataque (coleta, morte...), o estado visual de ataque termina
 	if _attacking and sprite.animation != _attack_anim:
 		_attacking = false
@@ -173,6 +317,10 @@ func _update_animation(dir: Vector2) -> void:
 		_play("walk_" + facing)
 	else:
 		_play("idle_" + facing)
+	# 0.10.1: na água a caminhada vira braçada lenta (mesmos quadros, mais devagar); parado = idle + boiar
+	var want: float = SWIM_STROKE_SPEED_SCALE if swim_state != SwimState.NORMAL and dir != Vector2.ZERO else 1.0
+	if sprite.speed_scale != want:
+		sprite.speed_scale = want
 
 
 func _set_facing_from(v: Vector2) -> void:
@@ -221,6 +369,11 @@ func _find_nearest_enemy(radius: float) -> Node:
 ## `silent` = true quando o botão está sendo segurado (não mostra avisos repetidos).
 func try_attack(silent: bool = false) -> void:
 	if dead or harvesting or working or input_locked or _cooldown > 0.0:
+		return
+	if is_in_water():
+		if not silent:
+			_say("Saia da água para atacar")   # 0.10.1: nadando não se ataca
+		_cooldown = 0.25
 		return
 	if target == null or not is_instance_valid(target) or target.is_dead:
 		var nearest := _find_nearest_enemy(auto_target_radius)
@@ -286,7 +439,7 @@ func play_harvest(tool_type: int) -> void:
 ## construção, depois de conferir martelo, alcance e peça. O martelo aparece pela camada de ferramenta
 ## (PlayerVisuals). Retorna false se não deu para começar (morto, ocupado ou animação ausente).
 func play_build(world_pos: Vector2) -> bool:
-	if dead or harvesting or working or input_locked:
+	if dead or harvesting or working or input_locked or is_in_water():
 		return false
 	face_towards(world_pos)
 	var anim := StringName("build_" + facing)
@@ -490,6 +643,7 @@ func _die() -> void:
 	await get_tree().create_timer(respawn_time).timeout
 	health = max_health
 	global_position = _spawn_position
+	_reset_swim()   # 0.10.1: renasce em terra, sem transição de saída da água
 	sprite.modulate = Color.WHITE
 	dead = false
 	_emit_health()

@@ -785,18 +785,22 @@ func _chunk_uses_source(rec: Dictionary, source_id: int) -> bool:
 	return false
 
 
-## A colisão do chunk cobre o centro do tile?
+## A colisão do chunk cobre o centro do tile? 0.10.1: a água funda fica no corpo "WaterCollision" (camada 8), os
+## paredões no "Collision" (camada 1); os dois contam como colisão do terreno.
 func _collision_covers(rec: Dictionary, tile: Vector2i) -> bool:
 	var node: Node = rec.get("node")
-	if node == null or not node.has_node("Collision"):
+	if node == null:
 		return false
-	var body: Node2D = node.get_node("Collision")
-	var p: Vector2 = Vector2(tile * TILE) + Vector2(TILE, TILE) * 0.5 - body.position
-	for sh in body.get_children():
-		var cs: CollisionShape2D = sh
-		var r := Rect2(cs.position - (cs.shape as RectangleShape2D).size * 0.5, (cs.shape as RectangleShape2D).size)
-		if r.has_point(p):
-			return true
+	for body_name in ["Collision", "WaterCollision"]:
+		if not node.has_node(body_name):
+			continue
+		var body: Node2D = node.get_node(body_name)
+		var p: Vector2 = Vector2(tile * TILE) + Vector2(TILE, TILE) * 0.5 - body.position
+		for sh in body.get_children():
+			var cs: CollisionShape2D = sh
+			var r := Rect2(cs.position - (cs.shape as RectangleShape2D).size * 0.5, (cs.shape as RectangleShape2D).size)
+			if r.has_point(p):
+				return true
 	return false
 
 

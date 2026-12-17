@@ -285,6 +285,14 @@ func is_tile_blocked(world_tile: Vector2i) -> bool:
 	return terrain_blocks(terrain_at(world_tile))
 
 
+## 0.10.1: tile GLOBAL de água funda (profundidade 2) onde o jogador pode nadar: dentro do mapa e fora das partes
+## sólidas dos lugares grandes. Continua bloqueado para inimigos, navegação e construção (is_tile_blocked não muda).
+func is_tile_swimmable(world_tile: Vector2i) -> bool:
+	if not bounds_tiles.has_point(world_tile) or landmark_blocked.has(world_tile):
+		return false
+	return terrain_water_depth(terrain_at(world_tile)) >= 2
+
+
 ## Retângulos (tiles GLOBAIS) de terreno bloqueado dentro de `rect`, juntando tiles vizinhos (menos formas de colisão).
 func blocked_rects(rect: Rect2i) -> Array:
 	var block: PackedByteArray = terrain_block(rect.position, rect.size)
