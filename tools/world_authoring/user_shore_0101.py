@@ -25,11 +25,13 @@ Método (nenhuma cor nova, nenhum filtro, nenhum desenho inventado):
      4 = à direita (L). Cada faixa tem 64 px de comprimento e a célula usa o pedaço da sua posição (gx mod 2 nas
      faixas deitadas, gy mod 2 nas de pé): duas células vizinhas mostram pixels vizinhos da mesma faixa, então
      as flores continuam de uma célula para a outra (e de um chunk para o outro) sem corte e sem repetir;
-  5. cantos: as duas meias-faixas dos lados do canto, mais por cima um cacho de flores INTEIRAS tirado do canto
-     da peça certa (5 = em cima + esquerda, 6 = em cima + direita, 7 = esquerda + embaixo, 8 = direita +
-     embaixo; 10 = variação dos cantos da direita). As flores são separadas pelos contornos escuros; o cacho só
-     leva flores inteiras, e ele cobre o encontro das duas meias-faixas. Os cantos "para dentro" (água em 3 dos
-     4 cantos) não têm peça própria: usam a combinação das faixas e o cacho do canto com o mesmo formato;
+  5. cantos: o desenho do canto da peça certa (5 = em cima + esquerda, 6 = em cima + direita, 7 = esquerda +
+     embaixo, 8 = direita + embaixo; 10 = variação dos cantos da direita), posto com o encontro das duas
+     faixas no meio do tile, e emendado em cada braço com o pedaço da faixa reta da posição (o mesmo da célula
+     vizinha) por um corte de custo mínimo entre 4 e 15 px do encontro (o corte evita atravessar uma flor pela
+     metade). O quadrante oposto aos dois braços fica com o desenho do canto; o resto, com o braço mais perto. Os
+     cantos "para dentro" (água em 3 dos 4 cantos) não têm peça própria: usam o desenho do canto com o mesmo
+     formato. Os custos das emendas ficam no manifesto (corner_seam_costs);
   6. a variação (peça 1 ou 9 na faixa de cima, peça 8 ou 10 nos cantos da direita) é sorteada de forma fixa
      por bloco de 2 células (gx >> 1, gy): dentro do bloco a faixa é a mesma, então nada se corta.
 

@@ -6,7 +6,7 @@ Entrada (nunca alterada), assets/world/user_water/source/:
   1000057187.png  água azul (2ª) -> deep_water            (cor média (3,58,106), a mais perto da funda provisória)
   1000057184.png  água dourada   -> golden_shallow_water  (cor média (238,160,7))
   1000057185.png  água dourada 2 -> golden_deep_water     (cor média (152,77,3))
-  (1000057186.png, bordas floridas: etapa 5, tools/world_authoring/user_water_0101.py --borders)
+  (1000057186.png, bordas floridas: etapa 5, tools/world_authoring/user_shore_0101.py)
 
 Saída: assets/world/user_water/<terreno>.png (+ manifesto user_water.json e previews/), e os 4 .tres de terreno com
 os MESMOS ids, cores no mapa, prioridades, profundidade e bloqueio (só as imagens e o formato mudam).
