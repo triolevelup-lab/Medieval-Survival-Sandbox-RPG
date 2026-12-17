@@ -14,6 +14,9 @@ extends "res://tests/world_tests_010.gd"
 ##                 4 quadros a 3 por segundo, todos os tiles no mesmo relógio (sem início sorteado); peças por posição
 ##                 (gx mod 2, gy mod 2) dentro e entre chunks; emenda do bloco 2 x 2 sem salto; bordas = a mesma peça
 ##                 recortada; nenhuma borda faltando no mapa; animação só nos chunks carregados
+##   shore0101     E: margens floridas do rio dourado: as 10 peças e a orientação de cada uma (na imagem enviada),
+##                 faixas retas continuando de uma célula para a outra, cantos emendados com as faixas, água animada
+##                 por baixo e flores paradas, uma margem atravessando 3 chunks seguidos, igual depois de descarregar
 
 const TREE_ID := "arvore_rosa_frondosa"
 const ROCK_ID := "rocha_rosa_macica"
@@ -29,6 +32,8 @@ func _run() -> void:
 			await _phase_states_b()
 		"water0101":
 			await _phase_water()
+		"shore0101":
+			await _phase_shore()
 		_:
 			await super._run()
 
@@ -524,3 +529,280 @@ func _phase_water() -> void:
 	check("C/D camadas de chão na cena = chunks carregados x 6", layers_in_tree == n_loaded * 6, "%d camadas, %d chunks" % [layers_in_tree, n_loaded])
 	print("    fase water0101 em %d ms" % (Time.get_ticks_msec() - t_start))
 	await finish()
+
+
+# ---------------------------------------------------------------- E: margens floridas do rio dourado
+
+const SHORE_SIDES := {"N": ["top"], "S": ["bottom"], "O": ["left"], "L": ["right"], "NO": ["top", "left"],
+		"NE": ["top", "right"], "SO": ["left", "bottom"], "SE": ["bottom", "right"], "N2": ["top"], "LE2": ["right"]}
+const SHORE_OPPOSITE := {"top": "bottom", "bottom": "top", "left": "right", "right": "left"}
+const SHORE_STRAIGHT := {"N": 3, "S": 12, "O": 5, "L": 10}
+
+
+## Fração de pixels de flor (rosado: azul >= verde - 8, fora do fundo branco) na faixa de 25 % de cada lado da peça,
+## medida no terço do meio do outro sentido (para um canto não contar no lado vizinho).
+func _flower_sides(img: Image, box: Rect2i) -> Dictionary:
+	var out := {}
+	for side in ["top", "bottom", "left", "right"]:
+		var r: Rect2i
+		var q: Vector2i = box.size / 4
+		match side:
+			"top":
+				r = Rect2i(box.position + Vector2i(q.x, 0), Vector2i(box.size.x / 2, q.y))
+			"bottom":
+				r = Rect2i(box.position + Vector2i(q.x, box.size.y - q.y), Vector2i(box.size.x / 2, q.y))
+			"left":
+				r = Rect2i(box.position + Vector2i(0, q.y), Vector2i(q.x, box.size.y / 2))
+			"right":
+				r = Rect2i(box.position + Vector2i(box.size.x - q.x, q.y), Vector2i(q.x, box.size.y / 2))
+		var n: int = 0
+		var f: int = 0
+		for y in range(r.position.y, r.end.y, 2):
+			for x in range(r.position.x, r.end.x, 2):
+				var c: Color = img.get_pixel(x, y)
+				n += 1
+				if mini(c.r8, mini(c.g8, c.b8)) <= 235 and c.b8 >= c.g8 - 8:
+					f += 1
+		out[side] = float(f) / maxf(1.0, float(n))
+	return out
+
+
+## Pixel de flor do tile margem (o que mudou em relação ao tile de borda comum da grama rosa), ou alfa 0.
+func _shore_flower(shore: Image, grass: Image, mask: int, row: int, x: int, y: int) -> Color:
+	var c: Color = shore.get_pixel(mask * 32 + x, row * 32 + y)
+	# transparente não é flor (a importação muda o RGB dos pixels transparentes perto das bordas)
+	if c.a8 == 0 or c == grass.get_pixel(mask * 32 + x, y):
+		return Color(0, 0, 0, 0)
+	return c
+
+
+func _shore_line(shore: Image, grass: Image, mask: int, row: int, side: String) -> Array:
+	var out: Array = []
+	for i in 32:
+		var x: int = 31 if side == "right" else (0 if side == "left" else i)
+		var y: int = 31 if side == "down" else (0 if side == "up" else i)
+		out.append(_shore_flower(shore, grass, mask, row, x, y))
+	return out
+
+
+func _phase_shore() -> void:
+	var t_start: int = Time.get_ticks_msec()
+	await start_game()
+	var s: RefCounted = src()
+	var tiles: RefCounted = cm().get("tiles")
+	var ts: TileSet = tiles.get("tileset")
+	var pg: int = int(s.get("terrain_index").get("pink_grass", -1))
+	var gs: int = int(s.get("terrain_index").get("golden_shallow_water", -1))
+	var gd: int = int(s.get("terrain_index").get("golden_deep_water", -1))
+	var pgd: Resource = s.call("terrain_def", pg)
+	var man: Dictionary = read_json(WATER_DIR + "golden_shore.json")
+	check("E manifesto golden_shore.json lido", not man.is_empty())
+	var src_png: String = WATER_DIR + "source/1000057186.png"
+	check("E feita da imagem enviada 1000057186.png (sha256 confere, original intacta)",
+			FileAccess.get_sha256(src_png) == str(man.get("source_sha256", "")))
+	# as dez peças e a orientação de cada uma, medidas na imagem original
+	var pieces: Array = man.get("pieces", [])
+	check("E os 10 recortes da folha", pieces.size() == 10, "%d" % pieces.size())
+	var sheet := Image.load_from_file(ProjectSettings.globalize_path(src_png))
+	var orient_bad: Array = []
+	for p in pieces:
+		var role: String = str(p["role"])
+		var bx: Array = p["box_px"]
+		var fs: Dictionary = _flower_sides(sheet, Rect2i(int(bx[0]), int(bx[1]), int(bx[2]) - int(bx[0]), int(bx[3]) - int(bx[1])))
+		var ok: bool = SHORE_SIDES.has(role)
+		for side in SHORE_SIDES.get(role, []):
+			ok = ok and float(fs[side]) >= 0.3
+			if not (SHORE_SIDES[role] as Array).has(SHORE_OPPOSITE[side]):
+				ok = ok and float(fs[SHORE_OPPOSITE[side]]) <= 0.1
+		if not ok:
+			orient_bad.append("%d %s %s" % [int(p["piece"]), role, fs])
+	check("E orientação de cada peça confere na imagem (borda de cima, de baixo, laterais, cantos e as 2 variações)",
+			orient_bad.is_empty(), str(orient_bad))
+	# o terreno e o tileset
+	var tex: Texture2D = pgd.get("shore_texture")
+	check("E grama rosa: margem ligada à água dourada (rasa e funda), 2 variações, no mesmo sistema de bordas",
+			tex != null and tex.resource_path == WATER_DIR + "pink_grass_golden_shore.png"
+			and Array(pgd.get("shore_next_to")) == ["golden_shallow_water", "golden_deep_water"] and int(pgd.get("shore_variants")) == 2
+			and int(tiles.get("shore_source")[pg]) >= 0 and int(tiles.get("edge_source")[pg]) >= 0)
+	var ss: int = int(tiles.get("shore_source")[pg])
+	var satlas: TileSetAtlasSource = ts.get_source(ss) if ss >= 0 else null
+	var tile_bad: int = 0
+	for row in 8:
+		for m in range(1, 15):
+			if satlas == null or not satlas.has_tile(Vector2i(m, row)) or satlas.get_tile_animation_frames_count(Vector2i(m, row)) != 1:
+				tile_bad += 1
+	check("E 112 tiles de margem (14 máscaras x 4 posições x 2 variações), parados (as flores não animam)", tile_bad == 0, "%d ruins" % tile_bad)
+	var shore: Image = tex.get_image().duplicate() as Image
+	if shore.is_compressed():
+		shore.decompress()
+	shore.convert(Image.FORMAT_RGBA8)
+	var grass: Image = (pgd.get("edge_texture") as Texture2D).get_image().duplicate() as Image
+	if grass.is_compressed():
+		grass.decompress()
+	grass.convert(Image.FORMAT_RGBA8)
+	# retas: a faixa continua da posição 0 para a 1 (coluna 31 -> coluna 0, ou linha 31 -> linha 0)
+	var straight_bad: Array = []
+	for v in 2:
+		for key in SHORE_STRAIGHT.keys():
+			var m: int = SHORE_STRAIGHT[key]
+			var horiz: bool = key == "N" or key == "S"
+			for k in 2:
+				var r0: int = v * 4 + (k * 2 if horiz else k)
+				var r1: int = r0 + (1 if horiz else 2)
+				var a: Array = _shore_line(shore, grass, m, r0, "right" if horiz else "down")
+				var b: Array = _shore_line(shore, grass, m, r1, "left" if horiz else "up")
+				var flowers: int = 0
+				var differ: int = 0
+				for i in 32:
+					var fa: bool = (a[i] as Color).a > 0
+					var fb: bool = (b[i] as Color).a > 0
+					flowers += 1 if fa or fb else 0
+					differ += 1 if fa != fb else 0
+				if flowers < 6 or differ > 4:
+					straight_bad.append("%s v%d k%d: %d flor, %d diferentes" % [key, v, k, flowers, differ])
+	check("E retas: as flores passam de uma célula para a vizinha (mesma faixa, pixels vizinhos)", straight_bad.is_empty(), str(straight_bad))
+	# cantos: a ponta de cada braço é igual à faixa reta da mesma posição (a célula vizinha continua sem corte)
+	var mask_map: Dictionary = man.get("mask_map", {})
+	var corner_bad: Array = []
+	var corners_checked: int = 0
+	for mk in mask_map.keys():
+		var mi: Dictionary = mask_map[mk]
+		if mi.get("corner") == null:
+			continue
+		for row in 8:
+			for arm in mi["arms"]:
+				var side: String = arm[0]
+				var ref: int = SHORE_STRAIGHT[str(arm[1])]
+				var a2: Array = _shore_line(shore, grass, int(mk), row, side)
+				var b2: Array = _shore_line(shore, grass, ref, row, side)
+				var diff: int = 0
+				for i in 32:
+					if a2[i] != b2[i]:
+						diff += 1
+				corners_checked += 1
+				if diff > 2:
+					corner_bad.append("m%s r%d %s: %d" % [mk, row, side, diff])
+	check("E cantos (8 máscaras): a ponta de cada braço é a faixa reta da mesma posição (%d pontas)" % corners_checked,
+			corners_checked == 8 * 8 * 2 and corner_bad.is_empty(), str(corner_bad.slice(0, 6)))
+	# no mapa: células de margem pura (grama rosa + água dourada)
+	var b: Rect2i = s.get("bounds_tiles")
+	var w: int = b.size.x + 2
+	var h: int = b.size.y + 2
+	var ter: PackedByteArray = s.call("terrain_block", b.position - Vector2i.ONE, Vector2i(w, h))
+	var n: int = int(cm().get("chunk_tiles"))
+	var by_chunk := {}   # chunk -> {cell: mask}
+	var n_shore: int = 0
+	for y in h - 1:
+		for x in w - 1:
+			var k: int = y * w + x
+			var cs: Array = [ter[k], ter[k + 1], ter[k + w], ter[k + w + 1]]
+			var mask: int = 0
+			var partner: int = 0
+			for i in 4:
+				if cs[i] == pg:
+					mask |= 1 << i
+				elif cs[i] == gs or cs[i] == gd:
+					partner |= 1 << i
+			if mask == 0 or partner == 0 or (mask | partner) != 15:
+				continue
+			var cell := Vector2i(b.position.x + x, b.position.y + y)   # célula da grade dupla = tile do canto SE
+			var ch := Vector2i(floori(float(cell.x) / n), floori(float(cell.y) / n))
+			if not by_chunk.has(ch):
+				by_chunk[ch] = {}
+			by_chunk[ch][cell] = mask
+			n_shore += 1
+	check("E o mapa tem margem florida (células grama rosa + água dourada)", n_shore > 500, "%d células" % n_shore)
+	# três chunks seguidos com a margem passando pelas duas divisas, o mais perto do rio dourado do meio
+	var best: Array = []
+	var best_d: float = INF
+	for ch in by_chunk.keys():
+		for dir in [Vector2i(1, 0), Vector2i(0, 1)]:
+			var trio: Array = [ch, ch + dir, ch + dir * 2]
+			var ok3: bool = by_chunk.has(trio[1]) and by_chunk.has(trio[2])
+			if ok3:
+				for j in 2:
+					ok3 = ok3 and _shore_crosses(by_chunk[trio[j]], by_chunk[trio[j + 1]], dir)
+			if ok3:
+				var dd: float = Vector2(ch * n).distance_to(Vector2(-161, 466))
+				if dd < best_d:
+					best_d = dd
+					best = trio
+	check("E achou uma margem atravessando 3 chunks seguidos", best.size() == 3, str(best))
+	if best.size() != 3:
+		await finish()
+		return
+	var mid: Vector2i = best[1]
+	await go_to(_feet_of(_free_near(s, mid * n + Vector2i(n / 2, n / 2), 8)))
+	var seed_value: int = int(s.get("def").get("map_seed"))
+	var snap_before: Dictionary = _shore_snapshot(best, by_chunk)
+	var paint_bad: Array = []
+	var under_bad: int = 0
+	var variants := {}
+	for ch in best:
+		var rec: Dictionary = cm().get("_chunks").get(ch, {})
+		if not rec.has("node"):
+			paint_bad.append("chunk %s não carregado" % ch)
+			continue
+		var origin: Vector2i = (ch as Vector2i) * n
+		var base: TileMapLayer = (rec["node"] as Node).get_node("Base")
+		var over: TileMapLayer = (rec["node"] as Node).get_node("Over1")
+		for cell in by_chunk[ch].keys():
+			var mask: int = by_chunk[ch][cell]
+			var v: int = TerrainPainter.hash4(seed_value, cell.x >> 1, cell.y, 5) % 2
+			variants[v] = true
+			var want := Vector2i(mask, v * 4 + posmod(cell.y, 2) * 2 + posmod(cell.x, 2))
+			var lc: Vector2i = cell - origin
+			if over.get_cell_source_id(lc) != ss or over.get_cell_atlas_coords(lc) != want:
+				if paint_bad.size() < 4:
+					paint_bad.append("%s m%d: %d %s" % [cell, mask, over.get_cell_source_id(lc), over.get_cell_atlas_coords(lc)])
+			var bsrc: int = base.get_cell_source_id(lc)
+			var batlas: TileSetAtlasSource = ts.get_source(bsrc) if bsrc >= 0 else null
+			if not (bsrc == int(tiles.get("full_source")[gs]) or bsrc == int(tiles.get("full_source")[gd])) or batlas == null \
+					or batlas.get_tile_animation_frames_count(base.get_cell_atlas_coords(lc)) != 4:
+				under_bad += 1
+	var cells3: int = 0
+	for ch in best:
+		cells3 += (by_chunk[ch] as Dictionary).size()
+	check("E jogo: %d células de margem em %s com o tile certo (máscara, posição, variação)" % [cells3, best], paint_bad.is_empty(), str(paint_bad))
+	check("E jogo: por baixo das flores, a água dourada animada (4 quadros) em todas", under_bad == 0, "%d sem água animada" % under_bad)
+	check("E jogo: as 2 variações aparecem", variants.size() == 2, str(variants.keys()))
+	# descarregar e voltar: a margem volta igual
+	await go_to(_feet_of(_free_near(s, Vector2i(120, 576), 6)))
+	await frames(3)
+	var gone: bool = true
+	for ch in best:
+		gone = gone and not (cm().get("_chunks") as Dictionary).has(ch)
+	await go_to(_feet_of(_free_near(s, mid * n + Vector2i(n / 2, n / 2), 8)))
+	var snap_after: Dictionary = _shore_snapshot(best, by_chunk)
+	check("E jogo: depois de descarregar os 3 chunks e voltar, a margem volta igual (sem sumir nem duplicar)",
+			gone and snap_before.size() == cells3 and snap_after == snap_before, "descarregou %s, %d/%d" % [gone, snap_after.size(), snap_before.size()])
+	print("    fase shore0101 em %d ms" % (Time.get_ticks_msec() - t_start))
+	await finish()
+
+
+## A margem passa do chunk a para o chunk b (vizinho na direção dir): uma célula na divisa com o braço daquele lado
+## e a célula do outro lado também é margem.
+func _shore_crosses(a: Dictionary, b: Dictionary, dir: Vector2i) -> bool:
+	for cell in a.keys():
+		var nb: Vector2i = cell + dir
+		if not b.has(nb):
+			continue
+		var m: int = a[cell]
+		var arm: bool = ((m >> 1) & 1) != ((m >> 3) & 1) if dir.x == 1 else ((m >> 2) & 1) != ((m >> 3) & 1)
+		if arm:
+			return true
+	return false
+
+
+func _shore_snapshot(chunks: Array, by_chunk: Dictionary) -> Dictionary:
+	var out := {}
+	var n: int = int(cm().get("chunk_tiles"))
+	for ch in chunks:
+		var rec: Dictionary = cm().get("_chunks").get(ch, {})
+		if not rec.has("node"):
+			continue
+		var over: TileMapLayer = (rec["node"] as Node).get_node("Over1")
+		for cell in by_chunk[ch].keys():
+			var lc: Vector2i = cell - (ch as Vector2i) * n
+			out[cell] = [over.get_cell_source_id(lc), over.get_cell_atlas_coords(lc)]
+	return out

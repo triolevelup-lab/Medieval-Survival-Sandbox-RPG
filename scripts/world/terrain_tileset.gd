@@ -24,12 +24,19 @@ var edge_origin: Array = []   # Array[Vector2i]
 ## 0.10.1: lado do bloco sem emenda (0 = tiles cheios sorteados) e se as bordas também são por posição.
 var pattern := PackedInt32Array()
 var pattern_edges := PackedByteArray()
+## 0.10.1: margem (bordas com acabamento): fonte, número de variações e, por terreno, quais terrenos a ativam.
+var shore_source := PackedInt32Array()
+var shore_variants := PackedInt32Array()
+var shore_partners: Array = []   # Array[PackedByteArray], 1 = terreno parceiro
 var problems: Array = []
 
 
 func build(terrains: Array, decor_texture: Texture2D, decor_tiles: Array, biomes: Array = []) -> TileSet:
 	tileset = TileSet.new()
 	tileset.tile_size = TILE
+	var id_index := {}
+	for i in terrains.size():
+		id_index[(terrains[i] as TerrainDefinition).terrain_id] = i
 	for i in terrains.size():
 		var t: TerrainDefinition = terrains[i]
 		var fs: int = -1
@@ -54,6 +61,24 @@ func build(terrains: Array, decor_texture: Texture2D, decor_tiles: Array, biomes
 					_ensure_tile(es, t.edge_origin + Vector2i(m, r), t)
 		pattern.append(pat)
 		pattern_edges.append(1 if rows > 1 else 0)
+		var ss: int = -1
+		var partners := PackedByteArray()
+		partners.resize(terrains.size())
+		if t.shore_texture != null and t.mode == TerrainDefinition.Mode.CORNER16 and es >= 0:
+			ss = _source_for(t.shore_texture)
+			for v in t.shore_variants:
+				for p in 4:
+					for m in range(1, 15):
+						if not _ensure_tile(ss, Vector2i(m, v * 4 + p), null):
+							ss = -1
+			for pid in t.shore_next_to:
+				if id_index.has(pid):
+					partners[int(id_index[pid])] = 1
+				else:
+					problems.append("terreno '%s': shore_next_to tem um terreno que não existe: '%s'" % [t.terrain_id, pid])
+		shore_source.append(ss)
+		shore_variants.append(maxi(1, t.shore_variants))
+		shore_partners.append(partners)
 		full_source.append(fs)
 		full_coords.append(coords)
 		edge_source.append(es)
@@ -176,3 +201,9 @@ func edge_tile_at(terrain: int, mask: int, gx: int, gy: int) -> Vector2i:
 		return edge_tile(terrain, mask)
 	var p: int = pattern[terrain]
 	return edge_origin[terrain] + Vector2i(mask, posmod(gy, p) * p + posmod(gx, p))
+
+
+## 0.10.1: tile de margem da célula (gx, gy) para a máscara do terreno; h = sorteio fixo do bloco (gx >> 1, gy).
+func shore_tile(terrain: int, mask: int, gx: int, gy: int, h: int) -> Vector2i:
+	var v: int = h % shore_variants[terrain]
+	return Vector2i(mask, v * 4 + posmod(gy, 2) * 2 + posmod(gx, 2))

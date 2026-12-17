@@ -102,7 +102,17 @@ static func paint(origin: Vector2i, n: int, block: PackedByteArray, tables: Dict
 				var p: int = prio[next]
 				var mask: int = (1 if prio[c0] >= p else 0) | (2 if prio[c1] >= p else 0) | (4 if prio[c2] >= p else 0) | (8 if prio[c3] >= p else 0)
 				if tiles.edge_source[next] >= 0:
-					(over[layer_i] as TileMapLayer).set_cell(cell - origin, tiles.edge_source[next], tiles.edge_tile_at(next, mask, gx, gy))
+					var sid: int = tiles.edge_source[next]
+					var ac: Vector2i = tiles.edge_tile_at(next, mask, gx, gy)
+					# 0.10.1: margem (ex.: flores da grama rosa na beira do rio dourado), quando todos os cantos que
+					# não são deste terreno são de um terreno parceiro
+					if tiles.shore_source[next] >= 0:
+						var pm: PackedByteArray = tiles.shore_partners[next]
+						var pmask: int = (1 if pm[c0] != 0 else 0) | (2 if pm[c1] != 0 else 0) | (4 if pm[c2] != 0 else 0) | (8 if pm[c3] != 0 else 0)
+						if pmask != 0 and pmask == (15 ^ mask):
+							sid = tiles.shore_source[next]
+							ac = tiles.shore_tile(next, mask, gx, gy, hash4(seed_value, gx >> 1, gy, 5))
+					(over[layer_i] as TileMapLayer).set_cell(cell - origin, sid, ac)
 				layer_i += 1
 	# ---- caminhos na grade normal
 	for j in n:

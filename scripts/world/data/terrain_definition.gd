@@ -45,6 +45,14 @@ enum Mode { CORNER16, EDGE4 }
 @export_range(0, 8, 1) var pattern_size: int = 0
 ## 0.10.1: com pattern_size, as bordas também são por posição: a linha edge_origin.y + p tem as 14 máscaras da peça p.
 @export var pattern_edges: bool = false
+## 0.10.1: margem com acabamento (ex.: as flores da grama rosa na beira do rio dourado). É o MESMO sistema de bordas:
+## quando os cantos da célula que não são deste terreno são todos de terrenos de shore_next_to, a borda usa o tile
+## de shore_texture da mesma máscara no lugar do tile comum. Formato: linha = variação * 4 + posição
+## ((gy mod 2) * 2 + (gx mod 2)), coluna = máscara (1-14). Sem animação; o terreno de baixo continua animado.
+@export var shore_texture: Texture2D
+@export var shore_next_to: PackedStringArray = PackedStringArray()
+## Variações da margem, sorteadas de forma fixa por bloco de 2 células na horizontal (gx >> 1, gy).
+@export_range(1, 8, 1) var shore_variants: int = 1
 
 @export_group("Jogo")
 ## Bloqueia a passagem (água funda, paredão de pedra, parede de caverna).

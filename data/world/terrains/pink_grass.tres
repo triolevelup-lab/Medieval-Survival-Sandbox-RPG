@@ -1,7 +1,8 @@
-[gd_resource type="Resource" load_steps=3 format=3]
+[gd_resource type="Resource" load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/data/terrain_definition.gd" id="1_def"]
 [ext_resource type="Texture2D" path="res://assets/world/user_biomes/pink_blossom/terrain/pink_grass.png" id="tex_1"]
+[ext_resource type="Texture2D" path="res://assets/world/user_water/pink_grass_golden_shore.png" id="tex_shore"]
 
 [resource]
 script = ExtResource("1_def")
@@ -24,3 +25,6 @@ allows_building = true
 is_road = false
 full_placeholder = false
 edge_placeholder = false
+shore_texture = ExtResource("tex_shore")
+shore_next_to = PackedStringArray("golden_shallow_water", "golden_deep_water")
+shore_variants = 2
