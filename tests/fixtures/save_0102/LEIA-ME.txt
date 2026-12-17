@@ -1,0 +1,13 @@
+Save de teste da 0.10.2, gerado pelo código REAL da 0.10.2 (commit 80f3e4e, antes de qualquer mudança da 0.10.3),
+não escrito à mão: no próprio projeto naquele commit, tests/world_tests.gd fase "clean" e depois tests/world_tests_010.gd
+fases "play010" (22 ok, 0 falhas) e "persist010" (21 ok, 0 falhas), na mesma pasta de teste, sem limpar entre elas.
+Tem: mundo versão 4 e personagem versão 2 como a 0.10.2 grava; nível 1 com 20 de XP (slime morto), vida 90, espada
+equipada (arma) e picareta (ferramenta), túnica, machado, martelo, madeira, tábuas, gravetos, pedra e gel no
+inventário; no Bosque das Cerejeiras (x negativo): árvore rosa cortada até o toco, segunda árvore rosa com dano, pedra
+rosa minerada, bancada, piso de pedra, porta aberta e uma casa pronta (piso, paredes e telhado); outra bancada perto do
+início; pedra com dano na gruta pequena; o jogador parado no bosque em (-4048, 20828).
+expect_persist010.json é o arquivo que a própria fase "persist010" da 0.10.2 gravou com o que deve voltar ao reabrir.
+Usado depois de "clean --fixture=0102" pelas fases "atlas_optimization_g" (tests/world_tests_atlas.gd: abre na 0.10.3
+com as texturas em atlas, sem migração; confere personagem, inventário, equipamentos, posição, construções e regiões;
+o corpo, a arma e a ferramenta equipados desenham pelos atlas; grava de novo e confere versão 4 / 2 sem nenhum dado de
+textura) e "persist010_b" (a conferência da própria 0.10.0/0.10.2, rodada pelo código da 0.10.3).

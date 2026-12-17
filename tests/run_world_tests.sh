@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Roda os testes automáticos do mundo 0.9.0, 0.10.0 e 0.10.1 (sem janela). Cada fase é um processo novo do Godot,
+# Roda os testes automáticos do mundo 0.9.0, 0.10.0, 0.10.1 e 0.10.3 (sem janela; as fases renderizadas usam xvfb-run). Cada fase é um processo novo do Godot,
 # então "fechar e reabrir o jogo" é de verdade. Usa só a pasta de teste user://test_sandbox/.
 # Estes testes rodam no motor (Godot 4.3, Linux, sem janela): NÃO substituem o teste num aparelho Android.
 # Uso: GODOT=/caminho/do/godot tests/run_world_tests.sh
@@ -93,6 +93,39 @@ runswim --phase=swimanim
 run --phase=clean --fixture=0101
 runswim --phase=compat0101
 run0101 --phase=swim0101_b
+# 0.10.3: folhas do personagem compactadas em atlas (tests/world_tests_atlas.gd)
+runatlas() {
+	echo "=================== fase atlas 0.10.3: $* ==================="
+	"$GODOT" --headless --path . --script res://tests/world_tests_atlas.gd -- --test-saves "$@" 2>&1 \
+		| grep -E "^\[TESTE\]|^    |SCRIPT ERROR|ERROR:|^   at:|Parse Error|WARNING: .*([Mm]undo|world)"
+	local code=${PIPESTATUS[0]}
+	echo "fase $1 terminou com código $code"
+	total=$((total + code))
+}
+run --phase=clean
+runatlas --phase=atlas_optimization
+# save REAL da 0.10.2 (tests/fixtures/save_0102) aberto com os atlas
+run --phase=clean --fixture=0102
+runatlas --phase=atlas_optimization_g
+run010 --phase=persist010_b
+# fases RENDERIZADAS (precisam de janela): comparação da tela atlas x 0.10.2 e o shader da natação com os atlas.
+# Só rodam com xvfb-run instalado; sem ele o resumo avisa que NÃO rodaram (não contam como aprovadas).
+renderizado() {
+	echo "=================== fase renderizada: $* ==================="
+	xvfb-run -a -s "-screen 0 1280x720x24" "$GODOT" --rendering-driver opengl3 --audio-driver Dummy --path . "$@" 2>&1 \
+		| grep -E "^\[TESTE\]|^\[INFO\]|^\[Shader\]|SCRIPT ERROR|ERROR:|^   at:|Parse Error"
+	local code=${PIPESTATUS[0]}
+	echo "fase renderizada terminou com código $code"
+	total=$((total + code))
+}
+if command -v xvfb-run >/dev/null 2>&1; then
+	run --phase=clean
+	renderizado --script res://tests/world_tests_atlas.gd -- --test-saves --phase=atlas_optimization_f
+	run --phase=clean
+	renderizado --script res://tools/world_authoring/check_swim_shader_render.gd
+else
+	echo "AVISO: xvfb-run não encontrado: atlas_optimization_f e check_swim_shader_render NÃO rodaram"
+fi
 echo "==================================================="
 echo "TOTAL DE FALHAS: $total"
 exit $total

@@ -17,9 +17,14 @@ extends "res://tests/world_tests_0101.gd"
 ##               nadando com as animações novas, e gravado de novo continua versão 4 sem nenhum dado de animação
 ##               (a fase swim0101_b da 0.10.1 roda em seguida no mesmo save)
 
-const SWIM_ROOT := "res://assets/characters/player01/"
-const SWIM_DIR := "res://assets/characters/player01/animations/swim/"
-const SWIM_MANIFEST := "res://assets/characters/player01/animations/swim/metadata/swim_metadata.json"
+## 0.10.3: as folhas de natação ORIGINAIS (e o manifesto da oficina) saíram do runtime e estão guardadas, sem nenhuma
+## mudança, em tools/texture_sources/player01_original/ (pasta com .gdignore, mesmo caminho relativo de antes); o jogo
+## desenha pelos atlas recortados. Estes testes continuam conferindo as folhas originais e, pelo manifesto do atlas, que
+## cada quadro do jogo é exatamente o quadro certo da folha original.
+const SWIM_ROOT := "res://tools/texture_sources/player01_original/assets/characters/player01/"
+const SWIM_DIR := "res://tools/texture_sources/player01_original/assets/characters/player01/animations/swim/"
+const SWIM_MANIFEST := "res://tools/texture_sources/player01_original/assets/characters/player01/animations/swim/metadata/swim_metadata.json"
+const ATLAS_MANIFEST := "res://tools/texture_sources/player01_original/geracao/atlas_manifest.json"
 const SWIM_DIRS4 := ["down", "up", "left", "right"]
 ## grupo -> [quadros, fps, repete, afundar (pixels locais), animação da oficina]
 const GROUPS := {
@@ -39,6 +44,7 @@ const HEAD_DRY_MIN := 15
 
 var _imgs: Dictionary = {}
 var _man: Dictionary = {}
+var _atlas_idx: Dictionary = {}
 
 
 func _run() -> void:
@@ -53,15 +59,88 @@ func _run() -> void:
 
 # ---------------------------------------------------------------- utilidades
 
+## Imagem de uma textura do projeto. 0.10.3: uma folha original guardada em tools/texture_sources/ (pasta fora da
+## importação) é lida do PNG e recebe o mesmo fix_alpha_edges do importador (process/fix_alpha_border): o resultado é
+## byte a byte a textura que a 0.10.2 importava (conferido nas 42 texturas do personagem antes da mudança).
 func _image(path: String) -> Image:
 	if not _imgs.has(path):
-		var t: Texture2D = load(path)
-		var img: Image = t.get_image() if t != null else null
+		var img: Image = null
+		if ResourceLoader.exists(path):
+			var t: Texture2D = load(path)
+			img = t.get_image() if t != null else null
+		elif FileAccess.file_exists(path):
+			img = Image.load_from_file(ProjectSettings.globalize_path(path))
+			if img != null:
+				img.convert(Image.FORMAT_RGBA8)
+				img.fix_alpha_edges()
 		if img != null and img.get_format() != Image.FORMAT_RGBA8:
 			img = img.duplicate()
 			img.convert(Image.FORMAT_RGBA8)
 		_imgs[path] = img
 	return _imgs[path]
+
+
+## 0.10.3: de qual folha ORIGINAL e de qual quadro 176 x 152 dela é um AtlasTexture do jogo, pelo manifesto do atlas
+## (chave: SpriteFrames::id do sub-recurso). Confere que a página, a região e a margem do recurso carregado são as do
+## manifesto e que o tamanho lógico continua 176 x 152; senão devolve {}.
+## {"path": folha original, "region": quadro na folha, "atlas_path": página do atlas, "atlas_region": região na página,
+##  "margin": margem (deslocamento do recorte)}
+func _src_of(at: AtlasTexture) -> Dictionary:
+	if at == null or at.atlas == null:
+		return {}
+	if _atlas_idx.is_empty():
+		for q in (read_json(ATLAS_MANIFEST).get("quadros", []) as Array):
+			_atlas_idx["res://%s::%s" % [q["spriteframes"], q["sub"]]] = q
+	var q: Dictionary = _atlas_idx.get(at.resource_path, {})
+	if q.is_empty():
+		return {}
+	var fr: Array = q["fonte_regiao"]
+	var ar: Array = q["regiao_atlas"]
+	var rt: Array = q["regiao_tres"]   # regiao_atlas + a compensação (< 0,02 px) do 1e-5 do shader 2D
+	var mg: Array = q["margem"]
+	if at.atlas.resource_path != str(q["pagina"]) or at.region != Rect2(float(rt[0]), float(rt[1]), float(rt[2]), float(rt[3])) \
+			or _page_rect(at) != Rect2i(int(ar[0]), int(ar[1]), int(ar[2]), int(ar[3])) \
+			or Rect2i(at.margin) != Rect2i(int(mg[0]), int(mg[1]), int(mg[2]), int(mg[3])) or Vector2i(at.get_size()) != Vector2i(176, 152):
+		return {}
+	return {"path": "res://" + str(q["fonte"]), "region": Rect2i(int(fr[0]), int(fr[1]), int(fr[2]), int(fr[3])),
+			"atlas_path": at.atlas.resource_path, "atlas_region": _page_rect(at), "margin": Rect2i(at.margin)}
+
+
+## 0.10.3: os pixels da página que o AtlasTexture desenha. A origem da `region` tem uma fração (múltiplo de 1/4096, menor
+## que 0,02) que compensa o 1e-5 que o shader 2D soma à coordenada de textura; os pixels são os da região arredondada.
+func _page_rect(at: AtlasTexture) -> Rect2i:
+	return Rect2i(Vector2i(at.region.position.round()), Vector2i(at.region.size.round()))
+
+
+## 0.10.3: quantos pixels do quadro desenhado pelo AtlasTexture diferem do quadro `cell` da folha original, nas texturas
+## como o Godot as importa: dentro do recorte, R, G, B e A iguais (inclusive o RGB que o importador põe nos pixels de alfa
+## 0); fora do recorte (a margem, onde o AtlasTexture não desenha nada) a folha original tem de ser toda alfa 0.
+## -1 se faltar imagem.
+func _frame_diff(at: AtlasTexture, sheet: String, cell: Rect2i) -> int:
+	var src: Image = _image(sheet)
+	var page: Image = _image(at.atlas.resource_path) if at != null and at.atlas != null else null
+	if src == null or page == null:
+		return -1
+	var r := _page_rect(at)
+	var m := Vector2i(at.margin.position)
+	if Vector2i(at.margin.size) != cell.size - r.size:
+		return -1
+	var a: Image = src.get_region(Rect2i(cell.position + m, r.size))
+	var b: Image = page.get_region(r)
+	var diff: int = 0
+	if a.get_data() != b.get_data():
+		for y in r.size.y:
+			for x in r.size.x:
+				if a.get_pixel(x, y).to_rgba32() != b.get_pixel(x, y).to_rgba32():
+					diff += 1
+	var outside: Image = src.get_region(cell)
+	outside.fill_rect(Rect2i(m, r.size), Color(0, 0, 0, 0))
+	if not outside.is_invisible():
+		for y in cell.size.y:
+			for x in cell.size.x:
+				if outside.get_pixel(x, y).a8 != 0:
+					diff += 1
+	return diff
 
 
 ## Quantos pixels de cada alfa no retângulo (0, 253, 254, 255 e "outro").
@@ -120,14 +199,15 @@ func _head_dry(res_path: String, region: Rect2i) -> int:
 	return n
 
 
-## Quadro atual de um AnimatedSprite2D: folha (caminho) e região.
+## Quadro atual de um AnimatedSprite2D: folha (caminho) e região. 0.10.3: a folha e o quadro ORIGINAIS de onde o quadro
+## do atlas veio (_src_of: conferido com o manifesto do atlas), mais a página e a região do atlas de fato desenhadas.
 func _cur(spr: AnimatedSprite2D) -> Dictionary:
 	if spr.sprite_frames == null or not spr.sprite_frames.has_animation(spr.animation):
 		return {}
 	var at := spr.sprite_frames.get_frame_texture(spr.animation, spr.frame) as AtlasTexture
 	if at == null:
 		return {}
-	return {"path": at.atlas.resource_path, "region": Rect2i(at.region)}
+	return _src_of(at)
 
 
 ## Amostra por quadro de física (estado, animação, quadro, shader, cabeça seca no quadro atual).
@@ -276,15 +356,21 @@ func _test_a_export() -> void:
 				continue
 			for f in sf.get_frame_count(anim):
 				var at := sf.get_frame_texture(anim, f) as AtlasTexture
-				if at == null or seen.has(at.atlas.resource_path):
+				# 0.10.3: a folha original do quadro (o atlas das armaduras junta terra e água numa página só)
+				var src: String = str(_src_of(at).get("path", ""))
+				if at == null or seen.has(src):
 					continue
-				seen[at.atlas.resource_path] = true
-				var limg: Image = _image(at.atlas.resource_path)
+				seen[src] = true
+				var limg: Image = _image(src)
+				if limg == null:
+					land_ok = false
+					detail.append("sem folha original: %s" % at.resource_path)
+					continue
 				var lh: Dictionary = _alpha_hist(limg, Rect2i(Vector2i.ZERO, limg.get_size()))
 				land_n += 1
 				if int(lh[253]) + int(lh[254]) > 0:
 					land_ok = false
-					detail.append(at.atlas.resource_path)
+					detail.append(src)
 	check("A folhas de terra (corpo, armaduras, armas, ferramentas: %d) sem nenhuma marca de água" % land_n, land_ok and land_n >= 20)
 	# SpriteFrames: as 12 animações em cada camada de corpo/armadura, apontando para as folhas certas
 	var sf_ok := true
@@ -307,12 +393,15 @@ func _test_a_export() -> void:
 				var sheet: String = SWIM_DIR + "%s_%s_4dir_176x152.png" % [LAYER_FILE[layer], g]
 				for c in sf.get_frame_count(anim):
 					var at := sf.get_frame_texture(anim, c) as AtlasTexture
-					if at == null or at.atlas.resource_path != sheet or Rect2i(at.region) != Rect2i(c * 176, i * 152, 176, 152) \
+					# 0.10.3: o quadro vem do atlas; tem de ser o quadro (c, linha i) da folha original, pixel a pixel
+					var src: Dictionary = _src_of(at)
+					if at == null or str(src.get("path", "")) != sheet or src.get("region", Rect2i()) != Rect2i(c * 176, i * 152, 176, 152) \
+							or _frame_diff(at, sheet, Rect2i(c * 176, i * 152, 176, 152)) != 0 \
 							or not is_equal_approx(sf.get_frame_duration(anim, c), 1.0):
 						sf_ok = false
 						sf_detail.append("%s %s quadro %d" % [layer, anim, c])
 						break
-	check("A SpriteFrames: corpo, túnica acolchoada e peitoral de madeira com as 28 de terra + 12 de natação (4 direções, quadros, FPS, repetição, regiões)",
+	check("A SpriteFrames: corpo, túnica acolchoada e peitoral de madeira com as 28 de terra + 12 de natação (4 direções, quadros, FPS, repetição; cada quadro do atlas = o quadro certo da folha original, pixel a pixel)",
 			sf_ok, ", ".join(sf_detail))
 	# armas e ferramentas não têm natação: somem na água (nada nas mãos nadando)
 	var no_hands := true

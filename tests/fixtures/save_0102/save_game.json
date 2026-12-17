@@ -1,0 +1,60 @@
+{
+	"equipment": {
+		"armor": "",
+		"tool": "basic_pickaxe",
+		"weapon": "simple_sword"
+	},
+	"hp": 90,
+	"inventory": [
+		{
+			"count": 1,
+			"id": "slime_gel"
+		},
+		{
+			"count": 1,
+			"id": "padded_tunic"
+		},
+		{
+			"count": 2,
+			"id": "stone"
+		},
+		{
+			"count": 1,
+			"id": "basic_axe"
+		},
+		{
+			"count": 10,
+			"id": "wood"
+		},
+		{
+			"count": 6,
+			"id": "wood_plank"
+		},
+		{
+			"count": 4,
+			"id": "stick"
+		},
+		{
+			"count": 1,
+			"id": "construction_hammer"
+		},
+		null,
+		null,
+		null,
+		null,
+		null,
+		null,
+		null,
+		null,
+		null,
+		null,
+		null,
+		null
+	],
+	"level": 1,
+	"pending": [],
+	"starter_items_granted": true,
+	"unknown_items": [],
+	"version": 2,
+	"xp": 20
+}
