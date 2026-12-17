@@ -74,6 +74,10 @@ run0101 --phase=shore0101
 run --phase=clean
 run0101 --phase=swim0101
 run0101 --phase=swim0101_b
+# save REAL da 0.10.0 (tests/fixtures/save_0100) aberto pela 0.10.1
+run --phase=clean --fixture=0100
+run0101 --phase=compat0100
+run0101 --phase=persist010_b
 echo "==================================================="
 echo "TOTAL DE FALHAS: $total"
 exit $total

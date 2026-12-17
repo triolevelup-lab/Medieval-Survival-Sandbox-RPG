@@ -1,0 +1,22 @@
+{
+	"key": "overworld/r_-4_20",
+	"nodes": {
+		"overworld:r_-124_644": {
+			"exhausted": true,
+			"exhausted_at": 1797515619,
+			"hp": 0,
+			"resource_id": "rocha_rosa_florida",
+			"visual": "exhausted"
+		},
+		"overworld:t_-125_656": {
+			"exhausted": false,
+			"exhausted_at": 0,
+			"hp": 1,
+			"resource_id": "arvore_rosa_pequena",
+			"visual": "damaged"
+		}
+	},
+	"saved_at": 1797515619,
+	"version": 1,
+	"world_id": "demo_world"
+}

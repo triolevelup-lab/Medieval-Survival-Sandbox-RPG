@@ -22,6 +22,10 @@ extends "res://tests/world_tests_010.gd"
 ##                 meia-volta na entrada, atravessar o rio, água rasa sem natação, slime sem natação, colisão na camada
 ##                 8, navegação/construção iguais, limite do mapa; grava nadando
 ##   swim0101_b    F: reabre o jogo: mesmo lugar, já nadando, sem transição, save versão 4 sem dados de natação
+##   compat0100    J: depois de "clean --fixture=0100": o save REAL da 0.10.0 abre sem migração; nível, XP,
+##                 equipamentos, inventário, vida, posição, as 34 construções (32 peças + 2 bancadas) e cada registro
+##                 das regiões iguais; gravado de novo continua versão 4 e igual (a fase persist010_b roda em seguida no
+##                 mesmo save)
 
 const TREE_ID := "arvore_rosa_frondosa"
 const ROCK_ID := "rocha_rosa_macica"
@@ -43,6 +47,8 @@ func _run() -> void:
 			await _phase_swim()
 		"swim0101_b":
 			await _phase_swim_b()
+		"compat0100":
+			await _phase_compat0100()
 		_:
 			await super._run()
 
@@ -1375,3 +1381,120 @@ func _dir_name(d: Vector2i) -> String:
 ## Quanto o tile `t` passou de `ref` na direção `d` (em tiles; negativo = ainda antes).
 func _along(t: Vector2i, ref: Vector2i, d: Vector2i) -> int:
 	return (t.x - ref.x) * d.x + (t.y - ref.y) * d.y
+
+
+# ---------------------------------------------------------------- J: save real da 0.10.0 (tests/fixtures/save_0100)
+
+const FX_0100 := "res://tests/fixtures/save_0100/"
+
+
+## Arquivos .json das regiões dentro de `dir` (caminhos relativos a `base`), recursivo.
+func _region_files(base: String, dir: String) -> Array:
+	var out: Array = []
+	var da := DirAccess.open(base + dir)
+	if da == null:
+		return out
+	for f in da.get_files():
+		if f.ends_with(".json"):
+			out.append(dir + f)
+	for d in da.get_directories():
+		out.append_array(_region_files(base, dir + d + "/"))
+	return out
+
+
+func _sorted_json(v: Variant) -> String:
+	return JSON.stringify(v, "", true)
+
+
+## Todos os registros das regiões da 0.10.0 iguais aos atuais (memória do WorldState e arquivo gravado).
+func _records_equal(files: Array, from_disk: bool) -> Array:
+	var diffs: Array = []
+	for f in files:
+		var orig: Dictionary = read_json(FX_0100 + f)
+		var key: String = str(orig.get("key", ""))
+		var disk: Dictionary = read_json(SANDBOX + f) if from_disk else {}
+		for id in (orig.get("nodes", {}) as Dictionary).keys():
+			var want: String = _sorted_json(orig["nodes"][id])
+			var got: Variant = ((disk.get("nodes", {}) as Dictionary).get(id, {})) if from_disk else ws().call("get_region_record", key, id)
+			if _sorted_json(got) != want:
+				diffs.append("%s %s: %s != %s" % [key, id, _sorted_json(got), want])
+	return diffs
+
+
+func _phase_compat0100() -> void:
+	var w0: Dictionary = read_json(FX_0100 + "world_save.json")
+	var c0: Dictionary = read_json(FX_0100 + "save_game.json")
+	var before: Dictionary = read_json(SANDBOX + "world_save.json")
+	check("J save 0.10.0: o arquivo copiado é o da 0.10.0 (versão 4, sem migrações)", not w0.is_empty() and int(before.get("version", 0)) == 4
+			and not before.has("migrations") and _sorted_json(before) == _sorted_json(w0))
+	await start_game()
+	check("J save 0.10.0: abre sem migração (loaded_version 4) e sem arquivar nada", int(ws().get("loaded_version")) == 4
+			and (ws().get("last_migration") as Dictionary).is_empty() and not DirAccess.dir_exists_absolute(PRE090))
+	# ---- personagem: nível, XP, equipamentos, inventário, vida
+	check("J save 0.10.0: nível e XP intactos (%d / %d)" % [int(c0.get("level", -1)), int(c0.get("xp", -1))],
+			int(game.progression.level) == int(c0.get("level", -1)) and int(game.progression.xp) == int(c0.get("xp", -1)),
+			"nível %d, xp %d" % [int(game.progression.level), int(game.progression.xp)])
+	var eq_ok: bool = true
+	for slot in (c0.get("equipment", {}) as Dictionary).keys():
+		eq_ok = eq_ok and str(game.equipment.get_equipped_id(slot)) == str(c0["equipment"][slot])
+	check("J save 0.10.0: equipamentos intactos %s" % str(c0.get("equipment")), eq_ok)
+	check("J save 0.10.0: inventário intacto (sem duplicar nem perder)", counts_key(owned_counts()) == counts_key(saved_owned_counts(c0)),
+			"%s | %s" % [counts_key(owned_counts()), counts_key(saved_owned_counts(c0))])
+	check("J save 0.10.0: vida do personagem igual (%d)" % int(c0.get("hp", -1)), int(player.get("health")) == int(c0.get("hp", -1)),
+			str(player.get("health")))
+	# ---- posição salva
+	var pl: Dictionary = w0.get("player", {})
+	check("J save 0.10.0: o personagem abre no lugar salvo (%s, %.0f, %.0f), em terra, andando" % [pl.get("map_id"), float(pl.get("x", 0)), float(pl.get("y", 0))],
+			str(world.call("current_map_id")) == str(pl.get("map_id")) and player.global_position.distance_to(Vector2(float(pl.get("x", 0)), float(pl.get("y", 0)))) < 1.0
+			and int(player.get("swim_state")) == 0, str(player.global_position))
+	# ---- construções e bancadas
+	var b: Node = world.call("get_building")
+	var pieces: Dictionary = b.get("pieces")
+	var benches: Dictionary = {}
+	for st in get_nodes_in_group("structures"):
+		benches[str(st.get("structure_id"))] = true
+	var missing: Array = []
+	var n_pieces: int = 0
+	for sid in (w0.get("structures", {}) as Dictionary).keys():
+		var rec: Dictionary = w0["structures"][sid]
+		if rec.has("piece_id"):
+			n_pieces += 1
+			if not pieces.has(sid) or int(pieces[sid].get("state")) != 2:
+				missing.append(sid)
+		elif not benches.has(sid):
+			missing.append(sid)
+	check("J save 0.10.0: as %d construções (%d peças prontas no Bosque e bancadas) continuam lá" % [(w0.get("structures", {}) as Dictionary).size(), n_pieces],
+			missing.is_empty() and n_pieces >= 30, str(missing))
+	# ---- registros das regiões (árvores cortadas, pedras mineradas, dano)
+	var files: Array = _region_files(FX_0100, "world/")
+	var gone: Array = []
+	for f in files:
+		if not FileAccess.file_exists(SANDBOX + f):
+			gone.append(f)
+	check("J save 0.10.0: as %d regiões continuam no mesmo lugar e com o mesmo nome" % files.size(), gone.is_empty() and files.size() >= 3, str(gone))
+	var d1: Array = _records_equal(files, false)
+	check("J save 0.10.0: cada registro (toco, dano, pedra minerada, espécie) igual ao da 0.10.0", d1.is_empty(), str(d1))
+	# ---- grava de novo pela 0.10.1
+	save_all()
+	await frames(2)
+	var w1: Dictionary = read_json(SANDBOX + "world_save.json")
+	var c1: Dictionary = read_json(SANDBOX + "save_game.json")
+	var k0: Array = c0.keys()
+	var k1: Array = c1.keys()
+	k0.sort()
+	k1.sort()
+	check("J save 0.10.0: gravado pela 0.10.1 continua versão 4, mesmo world_id, sem migração",
+			int(w1.get("version", 0)) == 4 and str(w1.get("world_id", "")) == str(w0.get("world_id", "")) and not w1.has("migrations"))
+	check("J save 0.10.0: save_game.json com os mesmos campos e os mesmos valores de nível, XP, equipamentos e inventário",
+			k0 == k1 and int(c1.get("level", -1)) == int(c0.get("level", -2)) and int(c1.get("xp", -1)) == int(c0.get("xp", -2))
+			and _sorted_json(c1.get("equipment")) == _sorted_json(c0.get("equipment"))
+			and counts_key(saved_owned_counts(c1)) == counts_key(saved_owned_counts(c0)), "%s | %s" % [str(k0), str(k1)])
+	check("J save 0.10.0: construções gravadas de novo iguais", _sorted_json(w1.get("structures")) == _sorted_json(w0.get("structures")))
+	var d2: Array = _records_equal(files, true)
+	check("J save 0.10.0: registros das regiões gravados de novo iguais", d2.is_empty(), str(d2))
+	var swim_text: bool = false
+	for f in ["world_save.json", "save_game.json"] + files:
+		var raw: String = FileAccess.get_file_as_string(SANDBOX + f)
+		swim_text = swim_text or raw.findn("swim") >= 0 or raw.findn("submer") >= 0 or raw.findn("water_frame") >= 0
+	check("J save 0.10.0: nada da natação nem quadro de água gravado", not swim_text)
+	await finish()
