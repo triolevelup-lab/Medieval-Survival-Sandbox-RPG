@@ -80,7 +80,7 @@ static func paint(origin: Vector2i, n: int, block: PackedByteArray, tables: Dict
 				low = c2
 			if prio[c3] < prio[low]:
 				low = c3
-			var ft: Vector2i = tiles.full_tile(low, hash4(seed_value, gx, gy, 3))
+			var ft: Vector2i = tiles.full_tile_at(low, hash4(seed_value, gx, gy, 3), gx, gy)
 			if ft.x >= 0:
 				base.set_cell(cell - origin, tiles.full_source[low], ft)
 			painted += 1
@@ -102,7 +102,7 @@ static func paint(origin: Vector2i, n: int, block: PackedByteArray, tables: Dict
 				var p: int = prio[next]
 				var mask: int = (1 if prio[c0] >= p else 0) | (2 if prio[c1] >= p else 0) | (4 if prio[c2] >= p else 0) | (8 if prio[c3] >= p else 0)
 				if tiles.edge_source[next] >= 0:
-					(over[layer_i] as TileMapLayer).set_cell(cell - origin, tiles.edge_source[next], tiles.edge_tile(next, mask))
+					(over[layer_i] as TileMapLayer).set_cell(cell - origin, tiles.edge_source[next], tiles.edge_tile_at(next, mask, gx, gy))
 				layer_i += 1
 	# ---- caminhos na grade normal
 	for j in n:

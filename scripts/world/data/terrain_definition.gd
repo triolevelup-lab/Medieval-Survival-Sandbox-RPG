@@ -14,6 +14,7 @@ extends Resource
 ##   Modo EDGE4 (caminhos): 16 tiles em linha, coluna = lados onde o vizinho NÃO é o mesmo terreno
 ##     (N=1, L=2, S=4, O=8). É o formato da estrada de terra do tileset original.
 ##   Animação (água): cada quadro fica deslocado de frame_offset (em tiles) do quadro anterior, na MESMA imagem.
+##   0.10.1 (água com as imagens enviadas): pattern_size / pattern_edges, peças escolhidas pela posição.
 
 enum Mode { CORNER16, EDGE4 }
 
@@ -38,6 +39,12 @@ enum Mode { CORNER16, EDGE4 }
 ## Deslocamento (em tiles) entre um quadro e o próximo. Os quadros ficam na mesma imagem.
 @export var frame_offset: Vector2i = Vector2i(0, 2)
 @export var animation_fps: float = 3.0
+## 0.10.1: > 0 = superfície contínua (água): full_tiles são as P x P peças de um bloco sem emenda, na ordem
+## p = (gy mod P) * P + (gx mod P), e cada célula usa a peça da sua posição (nada de sorteio). Assim as linhas da
+## água continuam de um tile para o outro e de um chunk para o outro, e o desenho só se repete a cada P tiles.
+@export_range(0, 8, 1) var pattern_size: int = 0
+## 0.10.1: com pattern_size, as bordas também são por posição: a linha edge_origin.y + p tem as 14 máscaras da peça p.
+@export var pattern_edges: bool = false
 
 @export_group("Jogo")
 ## Bloqueia a passagem (água funda, paredão de pedra, parede de caverna).

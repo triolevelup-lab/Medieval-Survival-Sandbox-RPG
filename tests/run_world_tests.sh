@@ -69,6 +69,7 @@ run0101() {
 run --phase=clean
 run0101 --phase=states0101
 run0101 --phase=states0101_b
+run0101 --phase=water0101
 echo "==================================================="
 echo "TOTAL DE FALHAS: $total"
 exit $total

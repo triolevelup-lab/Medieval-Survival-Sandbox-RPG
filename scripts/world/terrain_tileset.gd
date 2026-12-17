@@ -21,6 +21,9 @@ var full_source := PackedInt32Array()
 var full_coords: Array = []   # Array[Array[Vector2i]]
 var edge_source := PackedInt32Array()
 var edge_origin: Array = []   # Array[Vector2i]
+## 0.10.1: lado do bloco sem emenda (0 = tiles cheios sorteados) e se as bordas também são por posição.
+var pattern := PackedInt32Array()
+var pattern_edges := PackedByteArray()
 var problems: Array = []
 
 
@@ -31,18 +34,26 @@ func build(terrains: Array, decor_texture: Texture2D, decor_tiles: Array, biomes
 		var t: TerrainDefinition = terrains[i]
 		var fs: int = -1
 		var coords: Array = []
+		var pat: int = t.pattern_size if t.mode == TerrainDefinition.Mode.CORNER16 else 0
+		if pat > 0 and t.full_tiles.size() != pat * pat:
+			problems.append("terreno '%s': pattern_size %d pede %d tiles cheios (tem %d)" % [t.terrain_id, pat, pat * pat, t.full_tiles.size()])
+			pat = 0
 		if t.full_texture != null and not t.full_tiles.is_empty():
 			fs = _source_for(t.full_texture)
 			for c in t.full_tiles:
-				if _ensure_tile(fs, c, t):
-					coords.append(c)
+				if _ensure_tile(fs, c, t) or pat > 0:
+					coords.append(c)   # por posição: a ordem da lista é a posição (não pode pular nenhum)
 		var es: int = -1
+		var rows: int = pat * pat if pat > 0 and t.pattern_edges else 1
 		if t.edge_texture != null:
 			es = _source_for(t.edge_texture)
 			var first: int = 1 if t.mode == TerrainDefinition.Mode.CORNER16 else 0
 			var last: int = 14 if t.mode == TerrainDefinition.Mode.CORNER16 else 15
-			for m in range(first, last + 1):
-				_ensure_tile(es, t.edge_origin + Vector2i(m, 0), t)
+			for r in rows:
+				for m in range(first, last + 1):
+					_ensure_tile(es, t.edge_origin + Vector2i(m, r), t)
+		pattern.append(pat)
+		pattern_edges.append(1 if rows > 1 else 0)
 		full_source.append(fs)
 		full_coords.append(coords)
 		edge_source.append(es)
@@ -148,3 +159,20 @@ func full_tile(terrain: int, h: int) -> Vector2i:
 
 func edge_tile(terrain: int, mask: int) -> Vector2i:
 	return edge_origin[terrain] + Vector2i(mask, 0)
+
+
+## 0.10.1: tile cheio da célula (gx, gy): por posição nos terrenos com bloco sem emenda, sorteado (h) nos outros.
+func full_tile_at(terrain: int, h: int, gx: int, gy: int) -> Vector2i:
+	var p: int = pattern[terrain]
+	if p <= 0:
+		return full_tile(terrain, h)
+	var list: Array = full_coords[terrain]
+	return list[posmod(gy, p) * p + posmod(gx, p)]
+
+
+## 0.10.1: tile de borda da célula (gx, gy): a mesma peça de posição do tile cheio, recortada pela máscara.
+func edge_tile_at(terrain: int, mask: int, gx: int, gy: int) -> Vector2i:
+	if pattern_edges[terrain] == 0:
+		return edge_tile(terrain, mask)
+	var p: int = pattern[terrain]
+	return edge_origin[terrain] + Vector2i(mask, posmod(gy, p) * p + posmod(gx, p))
