@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.10.2 — Natação com animações próprias (Oficina de personagens)
+Atualização incremental sobre a 0.10.1. O mapa, os sistemas, o save (versão 4) e a máquina de estados da natação
+continuam iguais; muda só o que é desenhado na água.
+
+Novidades:
+
+- Braçada (`swim_crawl`), boiar parado (`swim_tread`) e entrar/sair andando (`swim_wade_deep`) renderizados pela
+  Oficina de personagens com os parâmetros do player01, nas 4 direções.
+- A Túnica Acolchoada e o Peitoral de Madeira acompanham as animações na água; arma e ferramenta somem.
+- A água continua no shader, azul no lago e dourada no rio, com uma linha d'água só.
+
+Testado em computador na Godot 4.3 (33 fases, 854 verificações, 0 falhas); não testado no Android nem no editor.
+Ver `CHANGELOG_0102.md` e `docs/NATACAO_OFICINA_RELATORIO.md`.
+
 ## 0.10.1 — Animação da água, natação e estados das árvores e pedras do bioma rosa
 Atualização pequena sobre a 0.10.0. O mapa, os rios, as regiões, o avião, as cavernas, o personagem, a economia e o
 save (versão 4) continuam iguais.

@@ -1,3 +1,34 @@
+# Medieval MMORPG 2D — Protótipo 0.10.2
+**Natação com animações próprias.** É uma atualização pequena sobre a 0.10.1. O mapa, os sistemas e o save
+continuam iguais; muda só o que é desenhado na água.
+
+- **Nadando:** braçada própria nas 4 direções.
+- **Parado na água funda:** boia batendo as pernas, sem sair do lugar.
+- **Entrando e saindo:** anda com a água subindo até o peito, sem mergulho.
+- **Com armadura:** a Túnica Acolchoada e o Peitoral de Madeira aparecem na água e fazem as mesmas animações.
+  Arma e ferramenta somem na água.
+- **Origem:** as animações foram renderizadas pela **Oficina de personagens** com o visual do player01. A oficina
+  não está dentro do jogo.
+
+Detalhes:
+
+- `CHANGELOG_0102.md`;
+- relatório com os 20 itens: `docs/NATACAO_OFICINA_RELATORIO.md`;
+- capturas dentro do jogo: `docs/natacao_oficina_capturas/`;
+- referência da oficina: `docs/REFERENCIA_OFICINA_DE_PERSONAGENS.md`.
+
+**Executado na Godot 4.3** num computador Linux: 33 fases, 854 verificações, 0 falhas, além de capturas e medições.
+**Não exportado nem testado no Android, e não aberto no editor.** O roteiro para o celular está no relatório, item 19.
+
+**O seu save da 0.10.1 continua valendo:**
+
+- a versão do save continua 4 e nada é migrado;
+- nada da natação nem da animação é gravado;
+- isso foi testado com um save real gravado pela própria 0.10.1, com o personagem nadando;
+- **voltar para a 0.10.1 depois de jogar a 0.10.2 não foi testado.**
+
+---
+
 # Medieval MMORPG 2D — Protótipo 0.10.1
 **Animação da água, natação e estados das árvores e pedras do bioma rosa.** É uma atualização pequena sobre a 0.10.0.
 O mapa, o bosque, os rios, o avião, as cavernas e o personagem continuam iguais.

@@ -2,8 +2,8 @@ shader_type canvas_item;
 // 0.10.1: material do protagonista = o hit flash de sempre (hit_flash.gdshader) + a submersão da natação.
 // Vale para o corpo (nó Sprite) e para as camadas de armadura/arma/ferramenta (use_parent_material), que usam as
 // mesmas coordenadas locais da folha 176 × 152 (offset (0, -20), escala 0,5 no nó Sprite).
-// Nenhum quadro novo é desenhado: o shader só desloca o corpo para baixo, cobre a parte que está abaixo da linha
-// da água (tinta da água + pouca opacidade) e faz o corpo boiar 1 px. Em terra (submerge = 0) nada muda.
+// O shader não desenha quadros: só desloca o corpo para baixo, cobre a parte que está embaixo d'água (tinta da água +
+// pouca opacidade) e faz o corpo boiar 1 px. Em terra (submerge = 0) nada muda.
 // Natação própria (oficina): as folhas de nadar e de boiar trazem no ALFA a marca de submersão calculada pela oficina
 // (254 = abaixo da superfície, 253 = linha de contato; 255 = acima). A cor do pixel é a do corpo limpo; quem pinta a
 // água (cor do lago azul ou do rio dourado) e a espuma continua sendo este shader. Nas folhas de terra e de entrada/saída
@@ -31,8 +31,11 @@ uniform float foam_local = 2.0;
 uniform float foam_mix : hint_range(0.0, 1.0) = 0.55;
 
 varying float local_y;
+// alfa do modulate (cor do vértice): o fragmento divide por ele para recuperar o alfa EXATO da textura (a marca)
+varying float mod_alpha;
 
 void vertex() {
+	mod_alpha = COLOR.a;
 	// afundar e boiar em degraus de 1 pixel do mundo (2 locais)
 	float sink = floor(sink_local * submerge * 0.5 + 0.5) * 2.0;
 	float b = floor(sin(TIME * bob_speed) + 0.5) * 2.0 * bob;
@@ -44,7 +47,8 @@ void fragment() {
 	vec4 c = COLOR;
 	c.rgb = mix(c.rgb, flash_color.rgb, flash);
 	// marca da oficina (só na água: em terra submerge = 0 e nada muda). Textura sem filtro e sem perdas: alfa exato.
-	float mark = submerge > 0.0 ? floor(texture(TEXTURE, UV).a * 255.0 + 0.5) : 255.0;
+	// COLOR já traz a textura (vezes o modulate): sem uma segunda leitura da textura, que custava caro (medido).
+	float mark = submerge > 0.0 ? floor(COLOR.a / max(mod_alpha, 0.004) * 255.0 + 0.5) : 255.0;
 	if (mark == 254.0 || local_y > water_line) {
 		c.rgb = mix(c.rgb, water_tint.rgb, under_tint);
 		c.a *= under_alpha;   // (a marca 253/254 é 99 % opaca: a diferença para 255 não aparece)
