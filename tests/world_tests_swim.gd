@@ -60,12 +60,20 @@ func _run() -> void:
 # ---------------------------------------------------------------- utilidades
 
 ## Imagem de uma textura do projeto. 0.10.3: uma folha original guardada em tools/texture_sources/ (pasta fora da
-## importação) é lida do PNG e recebe o mesmo fix_alpha_edges do importador (process/fix_alpha_border): o resultado é
-## byte a byte a textura que a 0.10.2 importava (conferido nas 42 texturas do personagem antes da mudança).
+## importação) é SEMPRE lida do PNG e recebe o mesmo fix_alpha_edges do importador (process/fix_alpha_border): o
+## resultado é byte a byte a textura que a 0.10.2 importava (conferido nas 41 folhas com a importação da 0.10.2).
+## Nunca pelo load(): o .import foi junto com a folha, mas a pasta tem .gdignore e o Godot não importa nada ali; num
+## clone novo não existe o .ctex e o load() falha (só funcionaria com um cache velho da 0.10.2 em .godot/imported/).
 func _image(path: String) -> Image:
 	if not _imgs.has(path):
 		var img: Image = null
-		if ResourceLoader.exists(path):
+		if path.begins_with("res://tools/texture_sources/"):
+			if FileAccess.file_exists(path):
+				img = Image.load_from_file(ProjectSettings.globalize_path(path))
+				if img != null:
+					img.convert(Image.FORMAT_RGBA8)
+					img.fix_alpha_edges()
+		elif ResourceLoader.exists(path):
 			var t: Texture2D = load(path)
 			img = t.get_image() if t != null else null
 		elif FileAccess.file_exists(path):
