@@ -15,7 +15,9 @@ import sys
 from PIL import Image
 
 raw, root = sys.argv[1], sys.argv[2]
-SWIM = os.path.join(root, 'assets/characters/player01/animations/swim')
+# 0.10.3: as folhas originais ficam fora do runtime (tools/texture_sources/..., pasta com .gdignore, mesmo caminho
+# relativo da 0.10.2); o jogo usa os atlas gerados por tools/texture_optimization/otimizar_atlas.py.
+SWIM = os.path.join(root, 'tools/texture_sources/player01_original/assets/characters/player01/animations/swim')
 FILES = {
     'corpo': ('', 'character_base_{a}_4dir_176x152.png'),
     'acolchoada': ('armor', 'character_armor_{a}_4dir_176x152.png'),

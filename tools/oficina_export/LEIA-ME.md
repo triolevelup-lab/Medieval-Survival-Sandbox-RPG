@@ -3,6 +3,11 @@
 Ferramenta de desenvolvimento, **fora do jogo**: a pasta tem `.gdignore`, então o Godot não importa nada daqui e
 nenhum HTML/JavaScript entra no jogo exportado. O jogo só usa o resultado: PNG + manifesto JSON + SpriteFrames.
 
+**0.10.3:** as folhas que saem daqui são as FONTES e ficam fora do runtime, em
+`tools/texture_sources/player01_original/assets/characters/player01/animations/swim/` (pasta com `.gdignore`, mesmo
+caminho relativo da 0.10.2), junto com cópias dos SpriteFrames de origem. O jogo desenha pelos atlas recortados que
+`tools/texture_optimization/otimizar_atlas.py` gera a partir delas (ver `tools/texture_optimization/LEIA-ME.md`).
+
 ## De onde vêm os pixels
 
 Da própria **Oficina de personagens** (artefato `82f346e6-d262-4791-9706-fc41dcaf1799`, versão com 22 modelos e
@@ -24,10 +29,14 @@ python3 -I fazer_copia_de_trabalho.py <Oficina_de_personagens.html> <pasta_tempo
 node exportar_natacao.js <pasta_temporaria>/oficina_trabalho.html <pasta_temporaria>/crua
 python3 -I montar_folhas.py <pasta_temporaria>/crua <raiz_do_projeto>
 python3 -I adicionar_spriteframes.py <raiz_do_projeto>        # só na primeira vez; roda de novo sem duplicar
+# 0.10.3: na raiz do projeto, refaz os atlas e os SpriteFrames do jogo e confere pixel a pixel
+python3 -I tools/texture_optimization/otimizar_atlas.py gerar     tools/texture_optimization/player01.json
+python3 -I tools/texture_optimization/otimizar_atlas.py verificar tools/texture_optimization/player01.json
 godot --headless --path <raiz_do_projeto> --import
 ```
 
-Depois rode os testes (`tests/run_world_tests.sh`; as fases `swimanim` e `compat0101` são as da natação própria).
+Depois rode os testes (`tests/run_world_tests.sh`; as fases `swimanim` e `compat0101` são as da natação própria e
+`atlas_optimization` a dos atlas).
 A pasta temporária deve ficar **fora** do projeto. A exportação é determinística: rodando de novo, as mesmas folhas
 saem byte a byte iguais (conferido com as folhas de entrada e saída).
 
@@ -38,8 +47,8 @@ saem byte a byte iguais (conferido com as folhas de entrada e saída).
 | `fazer_copia_de_trabalho.py` | cópia de trabalho do HTML com a linha de exportação; o original não muda |
 | `oficina_lib.js` | abre a cópia num Chromium sem janela; parâmetros do player01 (`P01`), paletas das armaduras, quadro 176 × 152, luz e câmera; quadro limpo + marca de submersão |
 | `exportar_natacao.js` | exporta **só** as 3 animações usadas, nas 4 direções, para o corpo e as 2 armaduras |
-| `montar_folhas.py` | bytes crus → PNG sem perdas (conferido idêntico) e manifesto `swim_metadata.json` |
-| `adicionar_spriteframes.py` | acrescenta as 12 animações de natação aos 3 SpriteFrames do player01 (as de terra ficam iguais) |
+| `montar_folhas.py` | bytes crus → PNG sem perdas (conferido idêntico) e manifesto `swim_metadata.json` (0.10.3: nas fontes) |
+| `adicionar_spriteframes.py` | acrescenta as 12 animações de natação aos 3 SpriteFrames de origem do player01 (as de terra ficam iguais; 0.10.3: os de origem, nas fontes) |
 
 ## Escolhas fixas da exportação
 

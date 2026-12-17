@@ -11,11 +11,14 @@ import re
 import sys
 
 root = sys.argv[1]
-man = json.load(open(os.path.join(root, 'assets/characters/player01/animations/swim/metadata/swim_metadata.json'), encoding='utf-8'))
+# 0.10.3: trabalha nos SpriteFrames de ORIGEM (cópias da 0.10.2 junto das folhas originais, caminhos res:// da 0.10.2);
+# os do jogo são gerados a partir deles por tools/texture_optimization/otimizar_atlas.py (atlas recortados).
+FONTES = 'tools/texture_sources/player01_original'
+man = json.load(open(os.path.join(root, FONTES, 'assets/characters/player01/animations/swim/metadata/swim_metadata.json'), encoding='utf-8'))
 TARGETS = {
-    'Corpo base (corpo, cabelo e roupa)': 'assets/characters/player01/player01_base_frames.tres',
-    'Armadura: Túnica Acolchoada': 'assets/equipment/player01/player01_armor_frames.tres',
-    'Armadura: Peitoral de Madeira': 'assets/equipment/player01/player01_wooden_chestplate_frames.tres',
+    'Corpo base (corpo, cabelo e roupa)': FONTES + '/assets/characters/player01/player01_base_frames.tres',
+    'Armadura: Túnica Acolchoada': FONTES + '/assets/equipment/player01/player01_armor_frames.tres',
+    'Armadura: Peitoral de Madeira': FONTES + '/assets/equipment/player01/player01_wooden_chestplate_frames.tres',
 }
 ORDER = ['swim', 'swim_idle', 'swim_wade']
 for camada, tres in TARGETS.items():

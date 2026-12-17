@@ -1,4 +1,5 @@
-"""Prévias das folhas de natação (para olhar fora do jogo): assets/characters/player01/animations/swim/previews/.
+"""Prévias das folhas de natação (para olhar fora do jogo): <fontes>/assets/characters/player01/animations/swim/previews/
+(0.10.3: <fontes> = tools/texture_sources/player01_original, fora do runtime).
 
 Uso: python3 -I fazer_previas.py <raiz_do_projeto>
 
@@ -16,7 +17,7 @@ import sys
 from PIL import Image
 
 root = sys.argv[1]
-SWIM = os.path.join(root, 'assets/characters/player01/animations/swim')
+SWIM = os.path.join(root, 'tools/texture_sources/player01_original/assets/characters/player01/animations/swim')
 OUT = os.path.join(SWIM, 'previews')
 WATERS = {'lago_azul': (0x1d, 0x4f, 0x91), 'rio_dourado': (0xb8, 0x86, 0x0b)}   # map_color dos terrenos fundos
 FOAM = (230, 247, 255)

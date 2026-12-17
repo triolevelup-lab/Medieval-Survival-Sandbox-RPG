@@ -33,7 +33,8 @@ const SWIM_NO_TILE := Vector2i(1 << 30, 1 << 30)
 ## Duração da entrada e da saída (segundos).
 const SWIM_ENTER_SECONDS := 0.4
 const SWIM_EXIT_SECONDS := 0.4
-## Natação própria (animações da Oficina de personagens, ver assets/characters/player01/animations/swim/):
+## Natação própria (animações da Oficina de personagens; desde a 0.10.3 desenhadas pelos atlas de
+## assets/characters/player01/atlas/, folhas originais fora do runtime: ver docs/0103_ATLAS_MANIFEST.md):
 ## SWIMMING andando = swim_<direção> (crawl); SWIMMING parado = swim_idle_<direção> (pernada de sustentação);
 ## ENTERING_WATER e EXITING_WATER = swim_wade_<direção> (andando com a água subindo/descendo até o peito).
 ## Os estados, a profundidade pelos pés e as velocidades são os mesmos da 0.10.1; muda só o que é desenhado.
