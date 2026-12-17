@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.10.3 — Compactação das folhas do personagem em atlas
+Otimização isolada sobre a 0.10.2. A arte, as animações, o jogo e o save (versão 4) continuam iguais; muda só como as
+imagens do personagem ficam na memória.
+
+Novidades:
+
+- As 41 folhas do personagem (corpo, armaduras, armas e ferramentas) viraram 5 páginas de atlas, com cada quadro
+  recortado em volta do desenho. Os SpriteFrames são os mesmos arquivos, com as mesmas animações.
+- Nenhum pixel do desenho mudou (1012 quadros, 0 diferenças em R, G, B e A). A tela é a mesma da 0.10.2 em 30 cenas e
+  93 posições de câmera; a exceção documentada são 2 empates numéricos de câmera.
+- As folhas originais foram movidas sem mudança para `tools/texture_sources/player01_original/`, fora do jogo.
+- Texturas do personagem carregadas: 103,38 MiB → 11,72 MiB, medido no jogo.
+
+Testado em computador na Godot 4.3 (37 fases, 947 verificações, 0 falhas); não testado no Android nem no editor.
+Ver `CHANGELOG_0103.md` e `docs/0103_RELATORIO_OTIMIZACAO.md`.
+
 ## 0.10.2 — Natação com animações próprias (Oficina de personagens)
 Atualização incremental sobre a 0.10.1. O mapa, os sistemas, o save (versão 4) e a máquina de estados da natação
 continuam iguais; muda só o que é desenhado na água.

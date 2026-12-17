@@ -1,3 +1,36 @@
+# Medieval MMORPG 2D — Protótipo 0.10.3
+**Personagem mais leve na memória, com o mesmo desenho.** É uma otimização isolada sobre a 0.10.2. O mapa, os
+sistemas, a natação, as animações e o save continuam iguais.
+
+- **Atlas:** as 41 folhas do personagem (corpo, armaduras, armas e ferramentas) viraram 5 páginas, com cada quadro
+  recortado em volta do desenho.
+- **Mesmo desenho:** 0 pixels diferentes nos 1012 quadros. A tela é a mesma da 0.10.2 em 30 cenas e 93 posições de
+  câmera. A exceção são 2 empates numéricos de câmera, explicados no relatório.
+- **Memória:** as texturas do personagem carregadas caíram de 103,38 MiB para 11,72 MiB, medido no jogo num
+  computador Linux.
+- **Nada apagado:** as folhas originais estão em `tools/texture_sources/player01_original/`, fora do jogo. A
+  ferramenta que gera os atlas está em `tools/texture_optimization/`.
+
+Detalhes:
+
+- `CHANGELOG_0103.md`;
+- relatório com os 20 itens: `docs/0103_RELATORIO_OTIMIZACAO.md`;
+- medições 0.10.2 × 0.10.3: `docs/0103_MEDICOES.md`;
+- páginas e regras do atlas: `docs/0103_ATLAS_MANIFEST.md`.
+
+**Executado na Godot 4.3** num computador Linux: 37 fases, 947 verificações, 0 falhas, além de comparações de tela e
+medições. **Não exportado nem testado no Android, e não aberto no editor.** As pendências do celular estão no
+relatório, item 20.
+
+**O seu save da 0.10.2 continua valendo:**
+
+- a versão do save continua 4 e nada é migrado;
+- nada de textura é gravado;
+- isso foi testado com um save real gravado pela própria 0.10.2;
+- **voltar para a 0.10.2 depois de jogar a 0.10.3 não foi testado.**
+
+---
+
 # Medieval MMORPG 2D — Protótipo 0.10.2
 **Natação com animações próprias.** É uma atualização pequena sobre a 0.10.1. O mapa, os sistemas e o save
 continuam iguais; muda só o que é desenhado na água.
