@@ -342,6 +342,10 @@ outro tamanho.
 | nadando, lago azul | braçada, 1760 de largura | 0,01758 | 0,01760 | 954 |
 | saindo, lago azul | entrar/sair, 1408 de largura | 0,01416 | 0,01408 | 1.329 |
 
+No clone novo do repositório (item 19), as **mesmas 2** posições de empate diferiram: 1.329 pixels saindo da água e
+705 nadando. O número é outro porque a varredura pegou outro quadro da braçada (`swim_down` 5 em vez de 4). As
+outras 16 posições foram iguais nas duas rodadas.
+
 **O que a diferença é.** Nessa posição exata da câmera, todos os pixels daquela camada leem o pixel vizinho da
 textura. Na tela, o desenho dela aparece **1 pixel deslocado** em relação à 0.10.2. O desenho em si é o mesmo; nenhuma
 cor muda.
@@ -436,8 +440,11 @@ disponível** como ponto de recuperação.
 
 - `tests/world_tests_atlas.gd` (novo): fases `atlas_optimization`, `atlas_optimization_f` e `atlas_optimization_g`.
 - `tests/world_tests_swim.gd`: os testes da natação comparam com as folhas originais, que agora estão nas fontes.
-  Cada quadro é encontrado pelo manifesto (página, região arredondada e compensação conferidas). Nenhuma verificação
-  foi removida.
+  - Cada quadro é encontrado pelo manifesto (página, região arredondada e compensação conferidas).
+  - As folhas originais são lidas **sempre do PNG**, com o mesmo `fix_alpha_edges` do importador. Isso é byte a byte
+    a textura que a 0.10.2 importava, conferido nas 41 folhas.
+  - Nunca pelo importador: a pasta das fontes tem `.gdignore` e, num clone novo, não existe textura importada delas.
+  - Nenhuma verificação foi removida.
 - `tests/run_world_tests.sh`: as fases novas, mais as fases com tela (`atlas_optimization_f` e a checagem do shader)
   quando há `xvfb-run`.
 - `tests/fixtures/save_0102/` (novo): um save real gravado pelo código da 0.10.2.
@@ -501,6 +508,19 @@ mostrado com a folha original. Agora fazem isso **pelo atlas**.
 **H, o projeto completo:** **37 fases, 947 verificações, 0 falhas** (854 + 93). Também passaram a checagem do shader
 (27 casos, "TUDO CERTO") e o `verificar` da ferramenta (0 diferenças, 0 problemas).
 
+A bateria completa rodou **duas vezes**, com o mesmo resultado (37 fases, 947 verificações, 0 falhas, shader "TUDO
+CERTO"):
+
+- na cópia de trabalho;
+- num **clone novo do repositório**, só com o que está no git e importado do zero.
+
+A rodada no clone achou um defeito nos testes, já corrigido:
+
+- o teste D lia as folhas originais pelo importador;
+- isso só funcionava na cópia de trabalho, por causa de um cache antigo da 0.10.2;
+- no clone dava 1012 diferenças;
+- agora as folhas são lidas do PNG (item 16).
+
 ## 20. Pendências de Android
 
 | Item (§19) | Situação |
@@ -528,6 +548,10 @@ Roteiro sugerido no celular, comparando com a 0.10.2:
    0.10.2.
 7. Observar o FPS por alguns minutos.
 
+**Observação fora do escopo, que já existia na 0.10.2:** na **primeira** importação de um clone novo, a Godot avisa
+que não achou a fonte `pixel_font.fnt` e o tema `pixel_theme.tres`, e reescreve `assets/ui/pixel_font.png.import`.
+Na segunda importação não há erro. Isso não foi mexido; vale olhar antes da primeira exportação para o Android.
+
 ## Situação dos critérios de aprovação (§21)
 
 | Critério | Situação |
@@ -545,7 +569,7 @@ Roteiro sugerido no celular, comparando com a 0.10.2:
 | Armas e ferramentas | ok: espada, espada de madeira, machado, picareta e martelo |
 | Saves | ok: save real da 0.10.2 sem migração, versão 4 / 2, nada novo gravado |
 | Testes antigos | ok: 854 de 854 |
-| Testes de compactação | ok: 93 de 93 |
+| Testes de compactação | ok: 93 de 93, também num clone novo do repositório |
 | Memória real medida | ok: 3 × cada versão, mesmo computador, 7 cenários pedidos e mais 4; −91,66 MiB de texturas |
 | Documentação completa | ok: este relatório, medições, manifesto, changelog e README |
 

@@ -68,6 +68,9 @@ Mesmo computador Linux, renderização por software, 3 medições de cada versã
 A checagem do shader da natação (27 casos) também passou e agora roda no `tests/run_world_tests.sh` quando há
 `xvfb-run`.
 
+A bateria rodou na cópia de trabalho e de novo num clone novo do repositório, importado do zero, com o mesmo
+resultado.
+
 ## Documentos
 
 - **`docs/0103_RELATORIO_OTIMIZACAO.md`**: relatório com os 20 itens e os critérios de aprovação.
