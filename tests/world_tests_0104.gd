@@ -16,13 +16,13 @@ extends "res://tests/world_tests_010.gd"
 ##   recover0104       reabre: mundo, região e personagem voltam da cópia da gravação anterior (.bak), com aviso, e os
 ##                     arquivos estragados ficam guardados (nada é apagado)
 ##   recover0104_tmp_break / recover0104_tmp   gravação interrompida entre "o atual vira .bak" e "o novo assume":
-##                     o arquivo principal sumiu e o temporário completo (mais novo) é usado
+##                     o arquivo principal sumiu e só uma imagem com o hash confirmado pode ser usada
 ##   goback0104        botão "voltar" do Android: o que estava no intervalo de gravação é gravado antes de fechar
 ##   savefail0104      gravação que falha não troca o arquivo nem o .bak, e a peça não é colocada (nada é gasto)
 ##   format0104        o arquivo principal montado pela 0.10.4 tem exatamente o mesmo conteúdo de antes; mapas sem
 ##                     sobreposição (as estruturas guardam x, y globais sem o mapa); rotação do .bak
 ##   worlds0104        10 mundos diferentes: registros por mundo em pastas separadas; o arquivo de outro mundo nunca é
-##                     misturado; o mundo original volta da cópia
+##                     misturado; o mundo original continua na raiz dele
 
 const EXPECT_0104 := "user://test_sandbox/expect_0104.json"
 const WorldStateScript = preload("res://scripts/world/world_state.gd")
@@ -627,13 +627,13 @@ func _phase_recover_tmp_break() -> void:
 		if not (data is Dictionary):
 			continue
 		var d: Dictionary = data
-		if bool(pair[1]):
-			d["teste_0104_marca"] = "tmp"     # chave desconhecida: o jogo guarda e regrava como está
+		d["teste_0104_marca"] = "tmp"
+		if not bool(pair[1]):
+			d["xp"] = int(d["xp"]) + 123
 		var f := FileAccess.open(SANDBOX + str(pair[0]) + ".tmp", FileAccess.WRITE)
 		f.store_string(JSON.stringify(d, "\t"))
 		f.close()
-		if bool(pair[1]):
-			d["teste_0104_marca"] = "bak"
+		d["teste_0104_marca"] = "bak"
 		f = FileAccess.open(SANDBOX + str(pair[0]) + ".bak", FileAccess.WRITE)
 		f.store_string(JSON.stringify(d, "\t"))
 		f.close()
@@ -645,9 +645,13 @@ func _phase_recover_tmp_break() -> void:
 func _phase_recover0104_tmp() -> void:
 	await start_game()
 	var e: Dictionary = read_json(EXPECT_0104)
-	check("troca interrompida: o mundo abriu pelo temporário completo (o mais novo)", str(ws().get("recovered_from")).ends_with("world_save.tmp")
-			and str((ws().get("_extra") as Dictionary).get("teste_0104_marca", "")) == "tmp")
-	check("troca interrompida: o personagem abriu pelo temporário completo", str(game.get("recovered_from")).ends_with("save_game.tmp"))
+	for key in ["world_save","save_game"]:
+		var restored := _bytes(SANDBOX + key + ".json")
+		var prior := _bytes(SANDBOX + key + "_antes_tmp0104.json")
+		check("troca interrompida: %s ignora tmp e bak divergentes" % key,
+				not restored.is_empty() and restored == prior and restored != _bytes(SANDBOX + key + ".tmp")
+				and restored != _bytes(SANDBOX + key + ".bak"))
+	check("troca interrompida: XP confirmado", game.to_dict().xp == _dict_file(SANDBOX + "save_game_antes_tmp0104.json").xp)
 	await _check_reopened(e, "troca interrompida")
 	save_all()
 	check("troca interrompida: arquivos principais refeitos", _parse_file(SANDBOX + "world_save.json") is Dictionary
@@ -783,7 +787,8 @@ func _phase_format0104() -> void:
 	rec["construction_state"] = "COMPLETED"
 	w.call("add_structure", "bp_formato_010", rec)
 	w.call("remove_structure", "bp_formato_020")
-	w.call("add_structure", "bp_formato_999", {"type": "building_piece", "x": 1.0, "y": 2.0, "piece_id": "wood_floor_planks"})
+	check("recusar peça sem célula bp_formato_999", not w.call("add_structure", "bp_formato_999", {"type": "building_piece", "x": 1.0, "y": 2.0, "piece_id": "wood_floor_planks"}))
+	check("aceitar peça com célula bp_formato_999", w.call("add_structure", "bp_formato_999", {"type": "building_piece", "x": 48, "y": 80, "cell_x": 1, "cell_y": 2, "piece_id": "wood_floor_planks"}))
 	new_data = JSON.parse_string(w.call("master_text"))
 	var s2: Dictionary = (new_data as Dictionary).get("structures", {})
 	check("formato: depois de trocar, remover e acrescentar, o texto acompanha (sem nada velho)",
@@ -799,7 +804,8 @@ func _phase_format0104() -> void:
 	other.queue_free()
 	# rotação do .bak: o .bak é sempre o arquivo anterior
 	var before: PackedByteArray = _bytes(SANDBOX + "world_save.json")
-	w.call("add_structure", "bp_formato_998", {"type": "building_piece", "x": 3.0, "y": 4.0, "piece_id": "wood_floor_planks"})
+	check("recusar peça sem célula bp_formato_998", not w.call("add_structure", "bp_formato_998", {"type": "building_piece", "x": 3.0, "y": 4.0, "piece_id": "wood_floor_planks"}))
+	check("aceitar peça com célula bp_formato_998", w.call("add_structure", "bp_formato_998", {"type": "building_piece", "x": 112, "y": 144, "cell_x": 3, "cell_y": 4, "piece_id": "wood_floor_planks"}))
 	w.call("save_now")
 	check("formato: a cada gravação o arquivo anterior vira o .bak", _bytes(SANDBOX + "world_save.bak") == before
 			and _bytes(SANDBOX + "world_save.json") != before)
@@ -834,25 +840,24 @@ func _phase_format0104() -> void:
 			"nodes": {"overworld:t_1_1": {"resource_id": "oak_tree", "hp": 1, "exhausted": false, "visual": "damaged", "exhausted_at": 0},
 					"overworld:t_2_2": "lixo"}}))
 	f.close()
+	var damaged_master := _bytes(SANDBOX + "world_save.json")
+	var damaged_region := _bytes(rdir + "r_90_90.json")
 	var c: Node = WorldStateScript.new()
 	root.add_child(c)
 	c.call("setup", "demo_world")
 	check("inválidos: as estruturas boas abrem e as 2 inválidas ficam fora do jogo", int(c.call("structure_count")) == good
 			and not bool(c.call("has_structure", "bp_incompleta")))
 	var reg: Dictionary = c.call("region_records", "overworld/r_90_90")
-	check("inválidos: o registro bom da região abre e o inválido fica fora", reg.has("overworld:t_1_1") and not reg.has("overworld:t_2_2"))
+	check("região sem publicação não injeta nenhum nó", reg.is_empty() and c.session.blocked == "")
 	c.set("_master_dirty", true)
-	(c.get("_region_dirty") as Dictionary)["overworld/r_90_90"] = true
-	c.call("save_now")
+	check("mestre restaurado volta a gravar", c.call("save_now"))
 	c.queue_free()
-	var md2: Dictionary = _dict_file(SANDBOX + "world_save.json")
-	var ign: Dictionary = md2.get("ignored_structures", {})
-	check("inválidos: depois de gravar, as 2 estruturas inválidas continuam no arquivo, guardadas em ignored_structures",
-			ign.has("bp_incompleta") and str(ign.get("bp_texto", "")) == "lixo" and (md2.get("structures", {}) as Dictionary).size() == good)
-	var rd2: Dictionary = _dict_file(rdir + "r_90_90.json")
-	check("inválidos: o registro inválido da região continua no arquivo, guardado em ignored_nodes",
-			str((rd2.get("ignored_nodes", {}) as Dictionary).get("overworld:t_2_2", "")) == "lixo"
-			and (rd2.get("nodes", {}) as Dictionary).has("overworld:t_1_1"))
+	var mw := _invalid_copies(_abs(SANDBOX), "world_save_invalido_")
+	var rr := _invalid_copies(_abs(rdir), "r_90_90_invalido_")
+	check("mestre divergente preservado integralmente", mw.size() == 1 and _bytes(SANDBOX + mw[0]) == damaged_master
+			and _dict_file(SANDBOX+"world_save.json").structures.size() == good)
+	check("região avulsa preservada integralmente fora da partida", rr.size() == 1 and _bytes(rdir+rr[0]) == damaged_region
+			and not FileAccess.file_exists(rdir+"r_90_90.json"))
 	await finish()
 
 
@@ -868,7 +873,8 @@ func _phase_worlds0104() -> void:
 	await harvest_hit(t)
 	var key: String = str(a.call("storage_key_for", "overworld", t.position))
 	var id: String = str(t.get("node_id"))
-	a.call("add_structure", "bp_mundo_a", {"type": "building_piece", "x": 5.0, "y": 6.0, "piece_id": "wood_floor_planks"})
+	check("recusar peça sem célula bp_mundo_a", not a.call("add_structure", "bp_mundo_a", {"type": "building_piece", "x": 5.0, "y": 6.0, "piece_id": "wood_floor_planks"}))
+	check("aceitar peça com célula bp_mundo_a", a.call("add_structure", "bp_mundo_a", {"type": "building_piece", "x": 176, "y": 208, "cell_x": 5, "cell_y": 6, "piece_id": "wood_floor_planks"}))
 	save_all()
 	save_all()
 	var a_region: String = SANDBOX + "world/demo_world/%s.json" % key
@@ -878,24 +884,29 @@ func _phase_worlds0104() -> void:
 	var b: Node = WorldStateScript.new()
 	root.add_child(b)
 	b.call("setup", "mundo_teste_b")
-	check("10 mundos: o mundo B não recebe nada do A (0 estruturas; o arquivo do A é recusado com aviso)",
-			int(b.call("structure_count")) == 0 and str(b.get("load_notice")) != "", str(b.get("load_notice")))
+	check("B abre vazio sem ler o mestre de A", b.structure_count() == 0 and b.session.root != a.session.root and b.session.blocked == "")
+	var original := _bytes(SANDBOX+"world_save.json")
 	var b_nodes: Dictionary = b.call("region_records", key)
 	check("10 mundos: o mundo B não vê o dano da árvore do A", not b_nodes.has(id))
 	b_nodes[id] = {"resource_id": "teste", "hp": 1, "exhausted": false, "visual": "damaged", "exhausted_at": 0}
 	(b.get("_region_dirty") as Dictionary)[key] = true
-	b.call("add_structure", "bp_mundo_b", {"type": "building_piece", "x": 7.0, "y": 8.0, "piece_id": "wood_floor_planks"})
-	b.call("save_now")
-	check("10 mundos: os registros do B ficam na pasta do B", FileAccess.file_exists(SANDBOX + "world/mundo_teste_b/%s.json" % key))
+	check("recusar peça sem célula bp_mundo_b", not b.call("add_structure", "bp_mundo_b", {"type": "building_piece", "x": 7.0, "y": 8.0, "piece_id": "wood_floor_planks"}))
+	check("aceitar peça com célula bp_mundo_b", b.call("add_structure", "bp_mundo_b", {"type": "building_piece", "x": 240, "y": 272, "cell_x": 7, "cell_y": 8, "piece_id": "wood_floor_planks"}))
+	check("publicar B", b.call("save_now"))
+	b.set_map_value("overworld","second",true)
+	check("regravar B", b.call("save_now"))
+	check("região de B na raiz isolada", _dict_file(b.session.path(key)).world_id == "mundo_teste_b"
+			and _dict_file(b.session.path(key)).nodes[id].hp == 1)
+	check("mestre de A inalterado", original == _bytes(SANDBOX+"world_save.json"))
 	check("10 mundos: o arquivo de região do A não foi tocado", _bytes(a_region) == a_bytes)
 	b.queue_free()
-	# o A reabre (um estado novo, como abrir o jogo): o arquivo principal agora é do B; o A volta da cópia
+	# o A reabre (um estado novo, como abrir o jogo): o mestre de A não precisou de recuperação
 	var a2: Node = WorldStateScript.new()
 	root.add_child(a2)
 	a2.call("setup", "demo_world")
-	check("10 mundos: o A reabre com as estruturas dele (da cópia da gravação anterior), sem as do B",
+	check("10 mundos: o A reabre com as estruturas dele (sem rollback), sem as do B",
 			int(a2.call("structure_count")) == a_structures and bool(a2.call("has_structure", "bp_mundo_a"))
-			and not bool(a2.call("has_structure", "bp_mundo_b")) and str(a2.get("recovered_from")).ends_with("world_save.bak"))
+			and not bool(a2.call("has_structure", "bp_mundo_b")) and str(a2.get("recovered_from")) == "")
 	var rec: Dictionary = a2.call("get_region_record", key, id)
 	check("10 mundos: o A continua com o dano dele na árvore", int(rec.get("hp", -1)) == int(t.get("hp")))
 	a2.queue_free()
