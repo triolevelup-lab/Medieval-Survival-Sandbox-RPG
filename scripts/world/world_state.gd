@@ -101,7 +101,8 @@ var _structure_json: Dictionary = {}
 var recovered_from: String = ""
 var _timer: Timer
 ## Para os testes e o painel de depuração.
-var stats: Dictionary = {"region_loads": 0, "region_writes": 0, "master_writes": 0, "migrated": 0}
+var stats: Dictionary = {"region_loads": 0, "region_writes": 0, "master_writes": 0, "migrated": 0,
+	"hits": 0, "read_us": 0, "peak": 0, "commits": 0, "failed": 0, "commit_us": 0}
 ## 0.9.0: resultado da migração feita nesta abertura ({} = nenhuma). Para os testes e o painel de depuração.
 var last_migration: Dictionary = {}
 
@@ -279,10 +280,13 @@ func storage_key_for(map_id: String, local_px: Vector2) -> String:
 
 func _region(key: String) -> Dictionary:
 	if _regions.has(key):
+		stats.hits += 1
 		return _regions[key]
+	var start := Time.get_ticks_usec()
 	var region: Dictionary = {"nodes": {}}
 	stats["region_loads"] = int(stats["region_loads"]) + 1
 	var data := session.checked(key)
+	stats.read_us += Time.get_ticks_usec() - start
 	if not data.is_empty() and not _accept_region(key, data, region):
 		session.blocked = "A região está incompatível. Partida preservada."
 	if session.blocked != "":
@@ -294,6 +298,7 @@ func _region(key: String) -> Dictionary:
 		load_notice = "Região recuperada de uma cópia verificada."
 		get_node("/root/Game").notice.emit(load_notice, "warning")
 	_regions[key] = region
+	stats.peak = maxi(stats.peak, _regions.size())
 	return region
 
 
@@ -732,9 +737,13 @@ func _commit(operation: String, changes: Dictionary) -> bool:
 		changes[key] = JSON.stringify(_region_dict(key)).to_utf8_buffer()
 	if _master_dirty:
 		changes[Generation.WORLD] = master_bytes()
-	if not session.commit_serialized(changes, operation, _retired):
+	var success := session.commit_serialized(changes, operation, _retired)
+	stats.commit_us += session.commit_usec if not changes.is_empty() or not _retired.is_empty() else 0
+	if not success:
+		stats.failed += 1
 		get_node("/root/Game").save_warning("Não foi possível salvar o mundo. Confira o armazenamento.")
 		return false
+	stats.commits += 1
 	stats["region_writes"] = int(stats["region_writes"]) + _region_dirty.size()
 	if _master_dirty:
 		stats["master_writes"] = int(stats["master_writes"]) + 1

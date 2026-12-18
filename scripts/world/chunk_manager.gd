@@ -61,7 +61,7 @@ var _step_cost_us: Dictionary = {STATE_QUEUED: 800.0, STATE_PAINTED: 800.0, STAT
 
 ## Estatísticas (sobreposição de depuração e relatório de desempenho).
 var stats: Dictionary = {
-	"loaded": 0, "queued": 0, "built_total": 0, "unloaded_total": 0, "objects": 0,
+	"loaded": 0, "queued": 0, "built_total": 0, "build_us": 0, "unload_us": 0, "cancelled": 0, "partial": 0, "unloaded_total": 0, "objects": 0,
 	"last_build_ms": 0.0, "max_build_ms": 0.0, "last_step_ms": 0.0, "max_step_ms": 0.0, "max_frame_ms": 0.0,
 }
 
@@ -225,6 +225,7 @@ func _build_with_budget(focus: Vector2, budget_us: float) -> void:
 		if config.debug_cpu_slowdown > 1.0:   # só em teste de desempenho (imita aparelho lento)
 			OS.delay_usec(int(float(Time.get_ticks_usec() - s0) * (config.debug_cpu_slowdown - 1.0)))
 		var step_us: int = Time.get_ticks_usec() - s0
+		stats.build_us += step_us
 		_learn_step_cost(kind, step_us)
 		steps += 1
 		var step_ms: float = float(step_us) / 1000.0
@@ -538,6 +539,7 @@ func _unload(chunk: Vector2i) -> void:
 	if not _chunks.has(chunk):
 		return
 	var rec: Dictionary = _chunks[chunk]
+	var start := Time.get_ticks_usec()
 	var was_loaded: bool = int(rec["state"]) == STATE_LOADED
 	for o in rec["objects"]:
 		var obj: Node = o
@@ -554,8 +556,11 @@ func _unload(chunk: Vector2i) -> void:
 	stats["unloaded_total"] = int(stats["unloaded_total"]) + 1
 	if config != null and config.log_chunk_events:
 		print("[Mundo 0.8] chunk %s descarregado" % chunk)
+	stats.unload_us += Time.get_ticks_usec() - start
 	if was_loaded:
 		chunk_unloaded.emit(chunk)
+	else:
+		stats.cancelled += 1
 
 
 func unload_all() -> void:
@@ -566,11 +571,14 @@ func unload_all() -> void:
 
 
 func _update_stats() -> void:
+	stats.partial = 0
 	var loaded: int = 0
 	var objects: int = 0
 	for c in _chunks.keys():
 		if int(_chunks[c]["state"]) == STATE_LOADED:
 			loaded += 1
+		elif _chunks[c].state != STATE_QUEUED:
+			stats.partial += 1
 		objects += (_chunks[c]["objects"] as Array).size()
 	stats["loaded"] = loaded
 	stats["queued"] = _chunks.size() - loaded
