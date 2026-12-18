@@ -2,15 +2,17 @@
 
 *Esta página é **reescrita** a cada tarefa. O histórico fica no `DIARIO.md`.*
 
-**Atualizado em:** 2026-12-18, pelo Claude, depois da versão de teste para navegador.
+**Atualizado em:** 2026-12-18, pelo Claude, depois do esclarecimento da pessoa responsável: o jogo não é em HTML.
 
 ## Versão
-- **0.10.6**: `config/version` em `project.godot`. A última tarefa (versão para navegador) não mudou nada no jogo.
+- **0.10.6**: `config/version` em `project.godot`. As duas últimas tarefas (a cópia de teste para navegador e este
+  esclarecimento) não mudaram nada no jogo.
 - Nome do projeto (não muda nunca): `Medieval MMORPG - Prototipo 0.3`.
 
 ## Onde está a versão completa
 - **Branch:** `claude/exciting-gates-7vdupq`, na ponta (o último commit dela).
-  - O jogo é o do commit `33c1c65`. Em cima dele vem só o registro da versão para navegador, na pasta `equipe/`.
+  - O jogo é o do commit `33c1c65`. Em cima dele vêm só documentos da pasta `equipe/`: o registro da cópia de teste
+    para navegador (`2f615c1`) e o esclarecimento de que o jogo não é em HTML.
 - **Contém:**
   - todo o histórico até a 0.10.4;
   - a 0.10.5 e a 0.10.6 do Codex, inteiras: as branches `codex/save-integrity-0.10.5` e
@@ -23,6 +25,9 @@
   começa dela.
 
 ## Versão de teste para navegador (HTML)
+**Não é uma versão do jogo: é só uma cópia temporária para a pessoa responsável ver como o jogo está. O jogo continua
+sendo o projeto da Godot de sempre. Esta cópia não é plataforma do jogo e não conta como teste do jogo nem do Android
+(decisão da pessoa responsável, 2026-12-18).**
 - **Link:** <https://claude.ai/artifact/SU6GPtL3N4NJnvwqAKhDmb>. É uma página privada da pessoa responsável no
   claude.ai: só ela abre.
 - **Origem:** a 0.10.6, commit `33c1c65`. É uma foto desse commit: o que mudar no jogo depois só chega ao link se alguém
@@ -55,7 +60,8 @@ O código do jogo não mudou depois desta rodada.
 
 ### Versão para navegador (2026-12-18, Claude)
 **Máquina:** container da nuvem (Linux), Chromium sem janela e **sem placa de vídeo**, com desenho por software
-(SwiftShader). **Não** é celular de verdade nem computador com placa de vídeo.
+(SwiftShader). **Não** é celular de verdade nem computador com placa de vídeo. **São testes da cópia de teste, não do
+jogo:** não contam como teste do jogo nem do Android.
 - **Computador 1280x720** (com os `.zip`, servido localmente): iniciou em 4,0 s na primeira abertura e em 2,7 s ao
   recarregar. "Peças carregadas: 51 (0 com problema)", nenhum `SCRIPT ERROR`, nenhum erro de página. Andar (tecla D),
   inventário (espada, túnica, machado e picareta) e pixel art nítida: ok.
@@ -74,8 +80,10 @@ O código do jogo não mudou depois desta rodada.
 
 ## Em andamento
 - Nada pela metade.
-- **Pergunta sem resposta**, feita à pessoa responsável antes da versão para navegador: juntar o PR #1 na `main` e
-  fazer os ajustes das pendências 1 a 4. **Não fazer sem um "sim".**
-- Esperando a pessoa responsável abrir o link num aparelho de verdade e contar o resultado (pendência 14).
-- Próximos passos combinados: pendências 1 a 4, depois 5 e 6. A pendência 13 (save no navegador) também mexe no código
-  do jogo. Tudo espera o "pode fazer" da pessoa responsável.
+- **Pergunta sem resposta**, feita à pessoa responsável antes da cópia de teste para navegador: juntar o PR #1 na
+  `main` e fazer os ajustes das pendências 1 a 4. **Não fazer sem um "sim".**
+- Próximos passos combinados: pendências 1 a 4, depois 5 e 6. Tudo espera o "pode fazer" da pessoa responsável.
+- **Pendência 13: não é próximo passo do jogo.** É só da cópia de teste no navegador (decisão da pessoa responsável,
+  2026-12-18). Não mexer no código do jogo por causa dela.
+- **Pendência 14: opcional**, só se a pessoa responsável quiser abrir a cópia num aparelho de verdade. Não é teste do
+  jogo nem do Android (esses são as pendências 5 e 6).

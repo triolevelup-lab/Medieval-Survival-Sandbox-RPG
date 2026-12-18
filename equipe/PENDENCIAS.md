@@ -103,7 +103,14 @@ Bugs conhecidos, ajustes combinados e decisões em aberto. **Qualquer um da equi
   não tem resposta. Não fazer sem um "sim".
 
 ### 13. Navegador: o jogo não grava ao fechar ou recarregar a aba nem ao perder o foco
-- **Estado:** aberta
+- **Estado:** não é do jogo (só da cópia de teste no navegador), desde 2026-12-18, decisão da pessoa responsável
+- **Esclarecimento (2026-12-18, decisão da pessoa responsável):** o jogo não é em HTML; a página no navegador é só uma
+  cópia de teste para ela ver como o jogo está. O jogo de verdade grava ao sair pelas notificações de sempre
+  (`NOTIFICATION_WM_CLOSE_REQUEST`, `NOTIFICATION_WM_GO_BACK_REQUEST`, `NOTIFICATION_APPLICATION_PAUSED` e
+  `NOTIFICATION_APPLICATION_FOCUS_OUT`, em `scripts/systems/game.gd` e `scripts/world/world_state.gd`), e isso não
+  muda. **Não** mexer no código do jogo por causa da cópia de navegador. A "Ideia" abaixo fica escrita só para o caso
+  de a pessoa responsável um dia pedir o jogo no navegador. Para quem usar a cópia de teste: esperar uns 5 segundos
+  depois da última ação antes de fechar a aba.
 - **Onde:** `scripts/systems/game.gd` e `scripts/world/world_state.gd`, função `_notification` de cada um.
 - **O problema:** na versão para navegador (Godot 4.3, modelo web), o jogo grava só nas ações.
   - Para gravar ao sair, os dois arquivos esperam `NOTIFICATION_WM_CLOSE_REQUEST`, `NOTIFICATION_APPLICATION_PAUSED`,
@@ -121,7 +128,11 @@ Bugs conhecidos, ajustes combinados e decisões em aberto. **Qualquer um da equi
 - **Registro:** diário, entrada de 2026-12-18 "Versão de teste para navegador (HTML) da 0.10.6".
 
 ### 14. Navegador: testar o link num celular de verdade e num computador com placa de vídeo
-- **Estado:** aberta (só a pessoa responsável consegue fazer)
+- **Estado:** opcional, só se a pessoa responsável quiser; não é teste do jogo
+- **Esclarecimento (2026-12-18, decisão da pessoa responsável):** abrir a cópia de navegador num celular **não** é teste
+  do jogo no celular nem do Android. Esses continuam sendo a pendência 5 (medir a gravação num celular de verdade) e a
+  6 (Android em aparelho real). Se ela contar um resultado da cópia, registrar no diário como resultado da cópia de
+  teste, não do jogo.
 - **O que fazer:** a pessoa responsável abre o link da versão de teste (está em `ESTADO_ATUAL.md`, seção "Versão de
   teste para navegador") num celular de verdade e num computador com placa de vídeo. Quando ela contar o resultado,
   registrar no diário: aparelho, sistema, navegador, se carregou, quadros por segundo, se os controles responderam e se

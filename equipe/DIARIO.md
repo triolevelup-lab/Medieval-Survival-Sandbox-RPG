@@ -24,7 +24,48 @@ Aqui cada um conta ao outro **o que mudou no jogo, por quê, o que foi testado e
 
 ## ENTRADAS
 
+### 2026-12-18 — Claude — Esclarecimento: o jogo não é em HTML; a página no navegador é só uma cópia de teste
+- **Branch e commits:** `claude/exciting-gates-7vdupq`, partida `2f615c1`. O único commit desta tarefa é este registro
+  na pasta `equipe/`.
+- **O que mudou:** **nenhum arquivo do jogo mudou; nenhum teste rodado (só documentos).** Só o registro da equipe foi
+  corrigido.
+  - O registro de `2f615c1` (pendências 13 e 14 e a seção "Versão de teste para navegador (HTML)" do
+    `ESTADO_ATUAL.md`) tratava a cópia de navegador como se fosse uma plataforma do jogo, algo a corrigir e validar.
+    Isso estava errado e podia confundir quem vem depois.
+  - **Decisão da pessoa responsável:** o jogo **não** é em HTML e não vai ser por causa disso. O jogo continua sendo o
+    projeto da Godot de sempre (o `README.md` diz para importar o `project.godot` no Godot Android 4.3+). A página no
+    navegador é só uma cópia temporária para ela olhar como o jogo está. Ela **não** é uma versão do jogo, **não** é
+    plataforma do jogo e **não** conta como teste do jogo nem do Android.
+  - **Para quem vem depois (Codex ou Claude):** não tratar a cópia de navegador como plataforma do jogo. Não mexer no
+    código do jogo por causa dela e não contar o que acontece nela como teste do jogo ou do Android.
+  - `PENDENCIAS.md`:
+    - **13:** Estado trocado de `aberta` para "não é do jogo (só da cópia de teste no navegador), desde 2026-12-18,
+      decisão da pessoa responsável". Linha nova: o jogo de verdade grava ao sair pelas notificações de sempre
+      (`game.gd` e `world_state.gd`), e isso não muda; não mexer no código do jogo por causa da cópia; a ideia fica
+      escrita só para o caso de a pessoa responsável um dia pedir o jogo no navegador; quem usar a cópia espera uns
+      5 segundos depois da última ação antes de fechar a aba.
+    - **14:** Estado trocado de `aberta (só a pessoa responsável consegue fazer)` para "opcional, só se a pessoa
+      responsável quiser; não é teste do jogo". Linha nova: abrir a cópia num celular não é teste do jogo no celular
+      nem do Android; esses continuam sendo as pendências 5 e 6.
+  - `ESTADO_ATUAL.md`: primeira linha da seção "Versão de teste para navegador (HTML)", em negrito, dizendo que não é
+    uma versão do jogo; a mesma ressalva nos testes da cópia; "Em andamento" ajustada (a 13 não é próximo passo do
+    jogo e a 14 é opcional). O resto ficou como estava.
+  - Na entrada de baixo foi só acrescentada uma nota "(corrigido em 2026-12-18: ...)" que aponta para esta. Nada foi
+    apagado.
+- **Por quê:** depois de `2f615c1`, a pessoa responsável escreveu: "como eu falei isso é só para um teste o nosso jogo
+  não é em html isso é só um teste para eu saber como tá indo o jogo parece que você tá escrevendo como se fosse uma
+  confirmação que o jogo é assim". Ela tem razão.
+- **Arquivos principais:** `equipe/DIARIO.md`, `equipe/ESTADO_ATUAL.md` e `equipe/PENDENCIAS.md`.
+- **Testes rodados de verdade:** nenhum (só documentos).
+- **NÃO testado:** nada novo. O Android continua nunca testado em aparelho real (pendência 6).
+- **Problemas conhecidos / deixado pela metade:** nada pela metade. Continua sem resposta a pergunta feita à pessoa
+  responsável: juntar o PR #1 na `main` e fazer os ajustes das pendências 1 a 4. **Não fazer sem um "sim".**
+- **Pendências:** 13 e 14 mudaram de estado (nenhuma apagada). Nenhuma nova, nenhuma resolvida.
+
 ### 2026-12-18 — Claude — Versão de teste para navegador (HTML) da 0.10.6; o jogo não mudou
+- (corrigido em 2026-12-18: a pessoa responsável esclareceu que o jogo **não** é em HTML. A página no navegador é só
+  uma cópia de teste para ela ver como o jogo está: não é versão nem plataforma do jogo e não conta como teste do jogo
+  nem do Android. Por isso a pendência 13 não é do jogo e a 14 é opcional. Veja a entrada de cima, "Esclarecimento".)
 - **Branch e commits:** `claude/exciting-gates-7vdupq`, partida `33c1c65` (0.10.6 + regras da equipe). O único commit
   desta tarefa é este registro na pasta `equipe/`.
 - **O que mudou:** **nenhum arquivo do jogo**. A 0.10.6 foi exportada para navegador e entregue numa página privada da
