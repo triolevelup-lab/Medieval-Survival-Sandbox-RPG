@@ -291,15 +291,39 @@ func _open() -> bool:
 	return true
 
 
+## 0.10.7: cópias de um arquivo antigo, da mais nova para a mais antiga, na ordem em que a 0.10.4 as lia. O .tmp só
+## sobra de uma gravação interrompida e, completo, é a mais recente; o .bak é a gravação anterior.
+func _legacy_copies(key: String) -> Array:
+	var base := path(key).get_basename()
+	return [base + ".tmp", base + ".bak"]
+
+
+func _has_legacy_copy(key: String) -> bool:
+	for copy in _legacy_copies(key):
+		if FileAccess.file_exists(copy):
+			return true
+	return false
+
+
+## Primeira abertura de uma pasta sem índices (save da 0.10.4 ou anterior).
+## 0.10.7: arquivo principal inválido ou ausente não trava mais de cara. Antes de travar, a adoção tenta as cópias
+## do próprio arquivo (.tmp e depois .bak), com a mesma validação do save_schema.gd. Nada é tocado antes de o
+## conjunto inteiro passar na conferência. Depois, o principal com problema e as cópias desse arquivo que não passaram
+## são guardados de lado (_invalido_), para a próxima gravação não escrever por cima deles. A cópia usada e as outras
+## cópias boas ficam onde estavam. A trava continua sendo o último recurso.
+## Limite conhecido: uma cópia .bak é a gravação anterior daquele arquivo, e a 0.10.4 gravava personagem e mundo
+## separados. A última ação pode ter ficado de fora. O aviso na tela diz isso.
 func _adopt(keys: Array) -> bool:
 	# Sem índices, só o conjunto principal legado pode ser identificado.
 	if DirAccess.dir_exists_absolute(meta):
 		for file in DirAccess.get_files_at(meta):
 			if file == "initialized":
 				return _fail("Índices ausentes. Partida preservada.")
+	# Principal ausente com cópia ao lado: a 0.10.4 parou entre as duas trocas de nome.
+	var orphans := []
 	for key in [PLAYER, WORLD]:
-		if not keys.has(key) and (FileAccess.file_exists(path(key).get_basename()+".bak") or FileAccess.file_exists(path(key).get_basename()+".tmp")):
-			return _fail("Save antigo incompleto. Preserve a pasta para recuperação.")
+		if not keys.has(key) and _has_legacy_copy(key):
+			orphans.append(key)
 	var base := root + "world/" + world_id
 	if DirAccess.dir_exists_absolute(base):
 		for map in DirAccess.get_directories_at(base):
@@ -307,27 +331,73 @@ func _adopt(keys: Array) -> bool:
 				continue
 			for file in DirAccess.get_files_at(base + "/" + map):
 				var key := map + "/" + file.get_basename()
-				if file.get_extension() in ["bak", "tmp"] and Schema.region_key(key) and not keys.has(key):
-					return _fail("Região antiga incompleta. Nenhuma cópia foi substituída.")
-	if not keys.has(WORLD) and not keys.is_empty() and keys != [PLAYER]:
+				if file.get_extension() in ["bak", "tmp"] and Schema.region_key(key) and not keys.has(key) and not orphans.has(key):
+					orphans.append(key)
+	# Ordem de sempre: personagem, mundo (dá o tamanho das regiões) e regiões.
+	var order := []
+	for key in [PLAYER, WORLD]:
+		if keys.has(key) or orphans.has(key):
+			order.append(key)
+	for key in keys + orphans:
+		if key != PLAYER and key != WORLD:
+			order.append(key)
+	if not order.has(WORLD) and not order.is_empty() and order != [PLAYER]:
 		return _fail("Mundo antigo ausente. Regiões preservadas.")
-	if keys.has(WORLD) and not keys.has(PLAYER):
+	if order.has(WORLD) and not order.has(PLAYER):
 		return _fail("Personagem ausente. O mundo foi preservado.")
-	var files := {}
-	for key in keys:
-		for suffix in [".bak", ".tmp"]:
-			var sidecar: String = path(key).get_basename() + suffix
+	for key in order:
+		for sidecar in _legacy_copies(key):
 			if Schema.future(key, Schema.parse(read(sidecar))):
 				return _fail("Uma cópia do save pertence a uma versão mais nova.")
+		if Schema.future(key, Schema.parse(read(path(key)))):
+			return _fail("Save de uma versão mais nova. Atualize o jogo.")
+	var files := {}
+	var images := {}
+	var copies := {}
+	var broken := {}
+	for key in order:
 		var bytes := read(path(key))
 		var data := Schema.parse(bytes)
-		if Schema.future(key,data):
-			return _fail("Save de uma versão mais nova. Atualize o jogo.")
-		if not Schema.valid(key,data,world_id, _tiles):
-			return _fail("Save antigo inválido ou de outro mundo. Originais preservados.")
+		if not Schema.valid(key, data, world_id, _tiles):
+			var source := ""
+			broken[key] = []
+			for copy in _legacy_copies(key):
+				if not FileAccess.file_exists(copy):
+					continue
+				var alt := read(copy)
+				var alt_data := Schema.parse(alt)
+				if not Schema.valid(key, alt_data, world_id, _tiles):
+					broken[key].append(copy)
+				elif source.is_empty():
+					source = copy
+					bytes = alt
+					data = alt_data
+			if source.is_empty():
+				if keys.has(key):
+					return _fail("Save antigo inválido ou de outro mundo. Originais preservados.")
+				if key == PLAYER or key == WORLD:
+					return _fail("Save antigo incompleto. Preserve a pasta para recuperação.")
+				return _fail("Região antiga incompleta. Nenhuma cópia foi substituída.")
+			copies[key] = source
 		if key == WORLD:
 			_tiles = int(data.get("storage", {}).get("region_tiles", 32))
 		files[key] = digest(bytes)
+		images[key] = bytes
+	# Tudo conferido. Só agora a cópia assume o lugar do principal, que é guardado de lado se existir, junto com as
+	# cópias estragadas do mesmo arquivo.
+	for key in copies:
+		for copy in broken[key]:
+			if not _preserve(copy):
+				return _fail("Falha ao recuperar o save antigo. Arquivos preservados.")
+		if not _preserve(path(key)) or not replace(path(key), images[key]):
+			return _fail("Falha ao recuperar o save antigo. Arquivos preservados.")
+		recovered[key] = copies[key]
+	if not copies.is_empty():
+		var names := PackedStringArray()
+		for key in copies:
+			names.append(String(copies[key]).get_file())
+		recovered["legacy"] = ", ".join(names)
+		push_warning("Save antigo recuperado de cópias: " + ", ".join(names))
 	for key in files:
 		var bytes := read(path(key))
 		if digest(bytes) != files[key] or not _store_image(files[key], bytes):

@@ -365,7 +365,10 @@ func select_world(id: String) -> bool:
 	if session.recovered.has("index"):
 		startup_notices.append({"text":"Uma gravação estava incompleta. A partida abriu pela última cópia íntegra.", "kind":"warning"})
 	recovered_from = session.recovered.get(Generation.PLAYER, "")
-	if recovered_from != "":
+	if session.recovered.has("legacy"):
+		# 0.10.7: save antigo (sem índice) aberto por uma cópia .tmp/.bak conferida (save_generation._adopt).
+		startup_notices.append({"text":"Save antigo com arquivo danificado: foi usada a cópia de segurança dele. A última gravação pode ter ficado de fora. Nada foi apagado.", "kind":"warning"})
+	elif recovered_from != "":
 		startup_notices.append({"text":"Personagem recuperado de uma cópia verificada.", "kind":"warning"})
 	return true
 
