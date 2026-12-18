@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Roda os testes automáticos do mundo 0.9.0, 0.10.0, 0.10.1, 0.10.3 e 0.10.4 (sem janela; as fases renderizadas usam xvfb-run). Cada fase é um processo novo do Godot,
+# Roda os testes automáticos do mundo 0.9.0, 0.10.0, 0.10.1, 0.10.3, 0.10.4 e 0.10.7 (sem janela; as fases renderizadas usam xvfb-run). Cada fase é um processo novo do Godot,
 # então "fechar e reabrir o jogo" é de verdade. Usa só a pasta de teste user://test_sandbox/.
+# Os testes da 0.10.5 e da 0.10.6 têm executores próprios: tests/run_integrity_0105.py e tests/run_streaming_0106.py.
 # Estes testes rodam no motor (Godot 4.3, Linux, sem janela): NÃO substituem o teste num aparelho Android.
 # Uso: GODOT=/caminho/do/godot tests/run_world_tests.sh
 set -u
@@ -132,6 +133,38 @@ run --phase=clean
 run0104 --phase=format0104
 run --phase=clean
 run0104 --phase=worlds0104
+# 0.10.7: save antigo recuperado pela cópia, saída na tela quando o save trava e porta no intervalo de gravação
+# (tests/world_tests_0107.gd). Nas fases em que o save trava, as linhas "ERROR:" com o motivo são esperadas: o jogo
+# registra o bloqueio. O que conta é o código da fase.
+run0107() {
+	echo "=================== fase 0.10.7: $* ==================="
+	"$GODOT" --headless --path . --script res://tests/world_tests_0107.gd -- --test-saves "$@" 2>&1 \
+		| grep -E "^\[TESTE\]|^    |^      |SCRIPT ERROR|ERROR:|^   at:|Parse Error|WARNING: .*([Mm]undo|world|Game|[Ss]ave)"
+	local code=${PIPESTATUS[0]}
+	echo "fase $1 terminou com código $code"
+	total=$((total + code))
+}
+run --phase=clean --fixture=0102
+run0107 --phase=leg_player
+run0107 --phase=leg_reopen
+run --phase=clean --fixture=0102
+run0107 --phase=leg_world
+run0107 --phase=leg_reopen
+run --phase=clean --fixture=0102
+run0107 --phase=leg_regions
+run0107 --phase=leg_reopen
+run --phase=clean --fixture=0102
+run0107 --phase=leg_bad_copy
+run --phase=clean --fixture=0102
+run0107 --phase=leg_future_copy
+run --phase=clean --fixture=0102
+run0107 --phase=leg_bad_orphan
+run0107 --phase=leg_after_quit
+run --phase=clean
+run0107 --phase=block_midgame
+run --phase=clean --fixture=0102
+run0107 --phase=door_interval
+run0107 --phase=door_reopen
 # fases RENDERIZADAS (precisam de janela): comparação da tela atlas x 0.10.2 e o shader da natação com os atlas.
 # Só rodam com xvfb-run instalado; sem ele o resumo avisa que NÃO rodaram (não contam como aprovadas).
 renderizado() {

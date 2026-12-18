@@ -14,6 +14,9 @@ extends "res://tests/world_tests.gd"
 ##            novo, como a 1ª depois de abrir), a gravação do save do personagem, tempo de ligar/desligar os nós
 ##            globais, custo de "nada nasce embaixo de construção" por chunk e de tocar numa peça. Os números são
 ##            DESTA máquina (não de um celular). Memória em MB decimal (1 MB = 1.000.000 bytes).
+## bp_door    0.10.7 (pendência 3): abre o jogo, coloca e termina uma porta perto do início (pelo sistema de verdade) e
+##            mede o toque de abrir/fechar com todas as casas gravadas. Ver _door.
+##   godot --headless --path . --script res://tools/world_authoring/benchmark_persistencia.gd -- --test-saves --phase=bp_door [--out=arquivo.json]
 
 const ObjectScatter = preload("res://scripts/world/object_scatter.gd")
 const SavePaths = preload("res://scripts/systems/save_paths.gd")
@@ -34,6 +37,8 @@ func _run() -> void:
 			await _setup()
 		"bp_measure":
 			await _measure()
+		"bp_door":
+			await _door()
 		_:
 			await super._run()
 
@@ -174,6 +179,96 @@ func _measure() -> void:
 		ts.append(float(Time.get_ticks_usec() - q0) / 1000.0)
 	res["piece_at_ms"] = _avg(ts)
 	print("[BenchBP] " + JSON.stringify(res))
+	if out_path != "":
+		var f := FileAccess.open(out_path, FileAccess.WRITE)
+		if f != null:
+			f.store_string(JSON.stringify(res, "\t"))
+	await finish()
+
+
+## 0.10.7 (pendência 3): custo de abrir e fechar uma porta com todas as peças gravadas.
+## - door_tap_ms: tempo da chamada toggle_open, o que o jogador sente no toque. São 10 toques, com 0,8 s entre eles,
+##   mais que o intervalo de gravação (0,6 s): cada toque é medido sozinho.
+## - door_commits e door_commit_ms: gravações do mundo durante esses 10 toques e o tempo somado delas, incluindo as
+##   que o intervalo de gravação faz depois do toque. door_master_writes: quantas vezes o arquivo principal do mundo
+##   foi gravado nesse tempo.
+## - door_burst_commits e door_burst_master_writes: o mesmo para 4 toques seguidos (2 quadros entre eles).
+## - door_save_ms: a gravação que o intervalo faz depois do toque (o registro da porta muda e o mundo é gravado).
+##   nav_refresh_ms: a atualização da navegação, que o toque faz nas duas versões.
+## Na 0.10.6 o toque gravava o mundo inteiro na hora; na 0.10.7 a gravação vai para o intervalo.
+func _door() -> void:
+	await start_game()
+	await go_to(spawn_feet())
+	await frames(30)
+	var b: Node = world.call("get_building")
+	var door_data: Resource = game.building_pieces.get_piece("wood_door_plank")
+	for k in door_data.material_costs.keys():
+		game.inventory.add_item(str(k), int(door_data.material_costs[k]))
+	if inv_index("construction_hammer") < 0 and str(game.equipment.get_equipped_id("tool")) != "construction_hammer":
+		game.inventory.add_item("construction_hammer", 1)
+	equip_tool("construction_hammer")
+	var pc := Vector2i(floori(player.global_position.x / TILE), floori(player.global_position.y / TILE))
+	var sid := ""
+	for d in [Vector2i(0, 4), Vector2i(3, 3), Vector2i(-3, 3), Vector2i(4, -2), Vector2i(-4, -2), Vector2i(0, -5)]:
+		var r: Dictionary = b.call("place_piece", "wood_door_plank", pc + d, 0, false)
+		if bool(r["ok"]):
+			sid = str(r["sid"])
+			break
+	var done: bool = sid != "" and await _hammer_until_done(b, sid)
+	check("bench porta: porta colocada e pronta perto do início", done, sid)
+	if not done:
+		await finish()
+		return
+	var door: Node2D = (b.get("pieces") as Dictionary)[sid]
+	player.global_position = door.global_position + Vector2(0, 96)   # fora da passagem: fechar é permitido
+	await frames(2)
+	save_all()
+	await seconds(1.0)
+	var stats: Dictionary = ws().get("stats")
+	var res: Dictionary = {"pieces": (b.get("pieces") as Dictionary).size()}
+	var c0: int = int(stats.get("commits", 0))
+	var u0: int = int(stats.get("commit_us", 0))
+	var m0: int = int(stats.get("master_writes", 0))
+	var ts: Array = []
+	var ok := true
+	for i in 10:
+		var t0: int = Time.get_ticks_usec()
+		var r: Dictionary = b.call("toggle_open", sid)
+		ts.append(float(Time.get_ticks_usec() - t0) / 1000.0)
+		ok = ok and bool(r.get("ok", false))
+		await seconds(0.8)
+	res["door_tap_ms"] = _avg(ts)
+	res["door_tap_max_ms"] = _max(ts)
+	res["door_commits"] = int(stats.get("commits", 0)) - c0
+	res["door_commit_ms"] = float(int(stats.get("commit_us", 0)) - u0) / 1000.0
+	res["door_master_writes"] = int(stats.get("master_writes", 0)) - m0
+	var c1: int = int(stats.get("commits", 0))
+	var m1: int = int(stats.get("master_writes", 0))
+	for i in 4:
+		ok = ok and bool((b.call("toggle_open", sid) as Dictionary).get("ok", false))
+		await frames(2)
+	await seconds(1.0)
+	res["door_burst_commits"] = int(stats.get("commits", 0)) - c1
+	res["door_burst_master_writes"] = int(stats.get("master_writes", 0)) - m1
+	# o que sobra fora do toque: a gravação que o intervalo faz (o registro da porta muda e o mundo é gravado, igual
+	# ao _save_world_now) e a atualização da navegação, que o toque já fazia antes
+	var saves: Array = []
+	var navs: Array = []
+	var recs: Dictionary = ws().call("get_structures")
+	for i in 5:
+		ws().call("add_structure", sid, recs[sid])
+		var s0: int = Time.get_ticks_usec()
+		ok = ok and bool(ws().call("save_now"))
+		saves.append(float(Time.get_ticks_usec() - s0) / 1000.0)
+		var n0: int = Time.get_ticks_usec()
+		world.call("refresh_navigation")
+		navs.append(float(Time.get_ticks_usec() - n0) / 1000.0)
+		await frames(2)
+	res["door_save_ms"] = _avg(saves)
+	res["door_save_max_ms"] = _max(saves)
+	res["nav_refresh_ms"] = _avg(navs)
+	check("bench porta: os 14 toques e as 5 gravações responderam", ok)
+	print("[BenchDoor] " + JSON.stringify(res))
 	if out_path != "":
 		var f := FileAccess.open(out_path, FileAccess.WRITE)
 		if f != null:
