@@ -6,6 +6,12 @@ extends RefCounted
 ## mundo grande ficam em arquivos pequenos, um por REGIÃO DE ARMAZENAMENTO:
 ##   user://world/<world_id>/<mapa>/r_<x>_<y>.json
 ## Só a região que mudou é regravada. Todos os arquivos usam a mesma gravação segura (temporário + troca).
+##
+## 0.10.4: cada arquivo ganha uma CÓPIA DA GRAVAÇÃO ANTERIOR ao lado dele (mesmo nome, extensão .bak; ex.:
+## user://world_save.bak, .../overworld/r_0_0.bak). A cada gravação o temporário é conferido (tamanho completo), o
+## arquivo que estava valendo vira o .bak e o novo assume o lugar. Se o arquivo principal sumir ou não puder ser
+## lido, a abertura usa a alternativa mais nova que pode ser lida (o temporário completo de uma gravação
+## interrompida ou o .bak) em vez de começar do zero. Caminhos e formato dos arquivos não mudam.
 
 const SavePaths = preload("res://scripts/systems/save_paths.gd")
 
@@ -30,10 +36,37 @@ func save_data(data: Dictionary) -> bool:
 	return _save_json(SavePaths.resolve(PATH), SavePaths.resolve(TMP_PATH), data, "Mundo")
 
 
+## 0.10.4: grava o arquivo principal a partir do texto JSON já montado (WorldState.master_text()).
+func save_master_text(text: String) -> bool:
+	return save_text(SavePaths.resolve(PATH), SavePaths.resolve(TMP_PATH), text, "Mundo")
+
+
 ## Guarda uma cópia do arquivo que não serviu (para não perder dados por engano).
 ## O nome tem a hora e um contador, então nenhuma cópia antiga é sobrescrita.
 func keep_invalid_copy() -> void:
 	_keep_copy(SavePaths.resolve(PATH), SavePaths.resolve(INVALID_COPY_PREFIX))
+
+
+## 0.10.4: alternativas ao arquivo principal (temporário completo e .bak) que podem ser lidas, da mais nova para a
+## mais antiga. Cada item: {"path": caminho, "data": Dictionary, "saved_at": int, "order": 1 ou 2}.
+func load_fallbacks() -> Array:
+	var path: String = SavePaths.resolve(PATH)
+	return _fallbacks(path, SavePaths.resolve(TMP_PATH), "Mundo")
+
+
+## 0.10.4: o arquivo principal que não pôde ser usado sai do caminho (vira user://world_save_invalido_<hora>.json):
+## nada é apagado, e a próxima gravação não transforma o arquivo ruim em .bak por cima da cópia boa.
+func set_aside_invalid() -> String:
+	return _set_aside(SavePaths.resolve(PATH), SavePaths.resolve(INVALID_COPY_PREFIX))
+
+
+## 0.10.4: caminho da cópia da gravação anterior de um arquivo (mesmo nome, extensão .bak).
+static func bak_path(path: String) -> String:
+	return path.get_basename() + ".bak"
+
+
+func master_bak_path() -> String:
+	return bak_path(SavePaths.resolve(PATH))
 
 
 ## 0.6: antes de o arquivo da versão 1 (0.5.1/0.5.2) ser regravado na versão 2, guarda uma cópia dele
@@ -162,6 +195,18 @@ func keep_invalid_region_copy(world_id: String, key: String) -> void:
 	_keep_copy(path, path.get_basename() + "_invalido_")
 
 
+## 0.10.4: alternativas ao arquivo de uma região (temporário completo e .bak), da mais nova para a mais antiga.
+func load_region_fallbacks(world_id: String, key: String) -> Array:
+	var path: String = region_path(world_id, key)
+	return _fallbacks(path, path.get_basename() + ".tmp", "Região " + key)
+
+
+## 0.10.4: o arquivo de região ilegível sai do caminho (vira r_<x>_<y>_invalido_<hora>.json; nada é apagado).
+func set_aside_invalid_region(world_id: String, key: String) -> String:
+	var path: String = region_path(world_id, key)
+	return _set_aside(path, path.get_basename() + "_invalido_")
+
+
 ## Lista as chaves de região gravadas de um mapa (ex.: ["overworld/r_0_0", ...]). Usado pelas ferramentas e testes.
 func list_regions(world_id: String, map_id: String) -> PackedStringArray:
 	var out := PackedStringArray()
@@ -195,20 +240,42 @@ func _load_json(path: String, label: String) -> Dictionary:
 
 
 func _save_json(path: String, tmp_path: String, data: Dictionary, label: String) -> bool:
-	var text: String = JSON.stringify(data, "\t")
+	return save_text(path, tmp_path, JSON.stringify(data, "\t"), label)
+
+
+## Grava um texto JSON já pronto com a gravação segura: temporário, conferência do tamanho, o arquivo atual vira
+## .bak (0.10.4) e o temporário assume o lugar. Se o temporário não ficou completo (ex.: disco cheio), NADA muda:
+## o arquivo atual e o .bak continuam como estavam e a função retorna false (a mudança continua pendente).
+func save_text(path: String, tmp_path: String, text: String, label: String) -> bool:
+	var bytes: PackedByteArray = text.to_utf8_buffer()
 	var tmp := FileAccess.open(tmp_path, FileAccess.WRITE)
 	if tmp == null:
 		push_error("%s: não foi possível gravar o arquivo temporário (erro %d)." % [label, FileAccess.get_open_error()])
 		return false
-	tmp.store_string(text)
+	tmp.store_buffer(bytes)
 	tmp.close()
+	var check := FileAccess.open(tmp_path, FileAccess.READ)
+	var written: int = check.get_length() if check != null else -1
+	if check != null:
+		check.close()
+	if written != bytes.size():
+		push_error("%s: o arquivo temporário ficou incompleto (%d de %d bytes); o arquivo atual não foi trocado." % [label, written, bytes.size()])
+		return false
+	# 0.10.4: o arquivo que estava valendo passa a ser a cópia da gravação anterior (se não der, o .bak antigo fica)
+	var rotated: bool = false
+	if FileAccess.file_exists(path):
+		rotated = DirAccess.rename_absolute(path, bak_path(path)) == OK
 	if DirAccess.rename_absolute(tmp_path, path) == OK:
 		return true
 	var direct := FileAccess.open(path, FileAccess.WRITE)
 	if direct == null:
 		push_error("%s: não foi possível gravar o arquivo." % label)
+		# desfaz a troca: o arquivo anterior volta a valer (quem chamou desfaz a mudança, e o temporário, mais novo,
+		# só seria lido se o principal sumisse)
+		if rotated and not FileAccess.file_exists(path):
+			DirAccess.rename_absolute(bak_path(path), path)
 		return false
-	direct.store_string(text)
+	direct.store_buffer(bytes)
 	direct.close()
 	return true
 
@@ -222,6 +289,41 @@ func _keep_copy(path: String, prefix: String) -> void:
 		_copy_counter += 1
 		target = "%s%d_%d.json" % [prefix, stamp, _copy_counter]
 	DirAccess.copy_absolute(path, target)
+
+
+## 0.10.4: move o arquivo para um nome de cópia (com a hora e um contador; nada é sobrescrito). Se o sistema não
+## deixar renomear, faz uma cópia (o arquivo original fica). Retorna o caminho da cópia ("" = não havia arquivo).
+func _set_aside(path: String, prefix: String) -> String:
+	if not FileAccess.file_exists(path):
+		return ""
+	var stamp: int = int(Time.get_unix_time_from_system())
+	var target: String = "%s%d.json" % [prefix, stamp]
+	while FileAccess.file_exists(target):
+		_copy_counter += 1
+		target = "%s%d_%d.json" % [prefix, stamp, _copy_counter]
+	if DirAccess.rename_absolute(path, target) == OK:
+		return target
+	return target if DirAccess.copy_absolute(path, target) == OK else ""
+
+
+## 0.10.4: lê o temporário e o .bak de um arquivo (os que existem e são um JSON válido), nesta ordem. O temporário
+## só sobra quando a última gravação foi interrompida: se ele é um JSON completo, é a gravação mais recente (um
+## temporário cortado no meio nunca é um JSON válido e fica de fora). Não usa o relógio (que o jogador pode mudar).
+func _fallbacks(path: String, tmp_path: String, label: String) -> Array:
+	var out: Array = []
+	var order: int = 0
+	for p in [tmp_path, bak_path(path)]:
+		order += 1
+		if not FileAccess.file_exists(p):
+			continue
+		var r: Dictionary = _load_json(p, label + " (alternativa " + p.get_file() + ")")
+		if int(r["status"]) != Status.OK:
+			continue
+		var d: Dictionary = r["data"]
+		var at: Variant = d.get("saved_at", 0)
+		var saved_at: int = int(at) if typeof(at) == TYPE_INT or typeof(at) == TYPE_FLOAT else 0
+		out.append({"path": p, "data": d, "saved_at": saved_at, "order": order})
+	return out
 
 
 func _backup_once(backup_user_path: String) -> bool:

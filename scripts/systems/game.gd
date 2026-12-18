@@ -39,6 +39,8 @@ var starter_items_granted: bool = false
 ## Avisos para mostrar na tela ao iniciar: lista de {"text": String, "kind": "info" ou "warning"}
 ## (por exemplo, save que não pôde ser lido ou ferramentas entregues na migração). O HUD esvazia a lista.
 var startup_notices: Array = []
+## 0.10.4: de onde o personagem foi recuperado nesta abertura ("" = do save principal, normal). Testes/depuração.
+var recovered_from: String = ""
 
 var _store: LocalSaveStore
 var _rng := RandomNumberGenerator.new()
@@ -84,8 +86,10 @@ func _load_config() -> GameConfig:
 	return cfg
 
 
+## 0.10.4: também no botão "voltar" do Android (NOTIFICATION_WM_GO_BACK_REQUEST): com quit_on_go_back ligado (o
+## padrão) o jogo fecha logo depois dele sem passar por WM_CLOSE_REQUEST.
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_WM_GO_BACK_REQUEST or what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_APPLICATION_FOCUS_OUT:
 		if _store != null and progression != null:
 			save_now()
 
@@ -295,19 +299,32 @@ func to_dict() -> Dictionary:
 
 ## Carrega o save. Sem arquivo (ou com arquivo inválido) cria um personagem novo.
 func load_game() -> void:
+	recovered_from = ""
 	if config.ignore_save_on_start:
 		push_warning("Game: ignore_save_on_start está ligado; começando um personagem novo (o save antigo será sobrescrito).")
 		_start_new_game()
 		return
 	var result: Dictionary = _store.load_data()
 	var status: int = int(result["status"])
-	if status == LocalSaveStore.Status.MISSING:
-		_start_new_game()
-		return
 	if status == LocalSaveStore.Status.OK:
 		var data: Dictionary = result["data"]
 		if _apply_save(data):
 			return
+	# 0.10.4: save ausente ou que não serve: antes de criar um personagem novo, tenta a alternativa mais nova que pode
+	# ser lida (o temporário completo de uma gravação interrompida ou a cópia da gravação anterior, .bak).
+	for alt in _store.load_fallbacks():
+		if _apply_save(alt["data"]):
+			recovered_from = str(alt["path"])
+			var aside: String = ""
+			if status != LocalSaveStore.Status.MISSING:
+				aside = _store.set_aside_invalid()
+			push_warning("Game: save %s; recuperado de %s (arquivo com problema guardado em: %s)." % ["ausente" if status == LocalSaveStore.Status.MISSING else "inválido", recovered_from, aside if aside != "" else "-"])
+			startup_notices.append({"text": "O save do personagem não pôde ser lido; foi usada a cópia da gravação anterior.", "kind": "warning"})
+			save_now()   # refaz o save principal já com o que foi recuperado
+			return
+	if status == LocalSaveStore.Status.MISSING:
+		_start_new_game()
+		return
 	push_warning("Game: save inválido; começando um personagem novo (uma cópia do arquivo foi guardada).")
 	_store.keep_invalid_copy()
 	startup_notices.append({"text": "Save antigo não pôde ser lido. Uma cópia foi guardada e um personagem novo foi criado.", "kind": "warning"})

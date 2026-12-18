@@ -87,6 +87,13 @@ var _node_keys: Dictionary = {}
 var _regions: Dictionary = {}
 var _region_dirty: Dictionary = {}
 var _master_dirty: bool = false
+## 0.10.4: texto JSON já pronto de cada estrutura gravada: {id: [registro, texto]}. A gravação do arquivo principal
+## (a cada peça colocada, martelada, porta...) reaproveita o texto das estruturas que não mudaram em vez de
+## converter tudo de novo. Só vale enquanto o registro guardado é o MESMO objeto (add_structure guarda sempre um
+## objeto novo), então um registro trocado nunca usa texto velho.
+var _structure_json: Dictionary = {}
+## 0.10.4: de onde o mundo foi recuperado nesta abertura ("" = do arquivo principal, normal). Testes/depuração.
+var recovered_from: String = ""
 var _timer: Timer
 ## Para os testes e o painel de depuração.
 var stats: Dictionary = {"region_loads": 0, "region_writes": 0, "master_writes": 0, "migrated": 0}
@@ -125,11 +132,17 @@ func setup(id: String, migration: Dictionary = {}) -> void:
 	loaded_version = 0
 	_master_dirty = false
 	load_notice = ""
+	recovered_from = ""
+	_structure_json.clear()
 	_load()
 
 
+## Grava o que estiver pendente quando o jogo vai fechar ou sair da frente.
+## 0.10.4: também no botão "voltar" do Android (NOTIFICATION_WM_GO_BACK_REQUEST): com quit_on_go_back ligado (o
+## padrão do Godot) o jogo fecha logo depois dele SEM passar por WM_CLOSE_REQUEST, e o que ainda estava no intervalo
+## de gravação (até save_delay) e a posição do jogador seriam perdidos.
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_WM_GO_BACK_REQUEST or what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_APPLICATION_FOCUS_OUT:
 		if _store != null:
 			before_save.emit()
 		if is_dirty():
@@ -143,24 +156,27 @@ func is_dirty() -> bool:
 func _load() -> void:
 	var result: Dictionary = _store.load_data()
 	var status: int = int(result["status"])
-	if status == WorldStateStore.Status.MISSING:
-		_master_dirty = true   # mundo novo: o arquivo principal (v3) é criado na primeira gravação
-		return
 	if status == WorldStateStore.Status.OK:
 		var data: Dictionary = result["data"]
 		if _accept(data):
-			if loaded_version < 2 and not _store.backup_v1():
-				push_warning("Mundo: não foi possível guardar uma cópia do arquivo da versão anterior.")
-			if loaded_version == 2:
-				if not _store.backup_v2_once():
-					push_warning("Mundo: não foi possível guardar a cópia de segurança da versão 2.")
-				if not _store.backup_v2_pre080_once():
-					push_warning("Mundo: não foi possível guardar a cópia do arquivo da 0.7 antes da 0.8.")
-			if loaded_version < WORLD_SAVE_VERSION:
-				_master_dirty = true   # regrava já na versão atual (as cópias acima vieram antes)
-			if loaded_version < 4:
-				_migrate_pre090()
+			_after_accept()
 			return
+	# 0.10.4: o arquivo principal sumiu ou não serve. Antes de começar do zero, tenta a alternativa mais nova que
+	# pode ser lida: o temporário completo de uma gravação interrompida ou a cópia da gravação anterior (.bak).
+	for alt in _store.load_fallbacks():
+		if _accept(alt["data"]):
+			recovered_from = str(alt["path"])
+			var aside: String = ""
+			if status != WorldStateStore.Status.MISSING:
+				aside = _store.set_aside_invalid()
+			_master_dirty = true   # o arquivo principal é refeito na próxima gravação
+			load_notice = "O save do mundo não pôde ser lido; foi usada a cópia da gravação anterior. O arquivo com problema foi guardado."
+			push_warning("Mundo: arquivo principal %s; recuperado de %s (arquivo com problema guardado em: %s)." % ["ausente" if status == WorldStateStore.Status.MISSING else "inválido", recovered_from, aside if aside != "" else "-"])
+			_after_accept()
+			return
+	if status == WorldStateStore.Status.MISSING:
+		_master_dirty = true   # mundo novo: o arquivo principal (v3) é criado na primeira gravação
+		return
 	_store.keep_invalid_copy()
 	load_notice = "Save do mundo não pôde ser usado. Uma cópia foi guardada e o mundo começou do zero."
 	push_warning("Mundo: save do mundo inválido ou de outro mundo; começando do zero (uma cópia foi guardada).")
@@ -169,7 +185,23 @@ func _load() -> void:
 	_player.clear()
 	_maps.clear()
 	_extra.clear()
+	_structure_json.clear()
 	_master_dirty = true
+
+
+## O que vem depois de aceitar o arquivo do mundo: cópias das versões antigas e migração (iguais às de antes).
+func _after_accept() -> void:
+	if loaded_version < 2 and not _store.backup_v1():
+		push_warning("Mundo: não foi possível guardar uma cópia do arquivo da versão anterior.")
+	if loaded_version == 2:
+		if not _store.backup_v2_once():
+			push_warning("Mundo: não foi possível guardar a cópia de segurança da versão 2.")
+		if not _store.backup_v2_pre080_once():
+			push_warning("Mundo: não foi possível guardar a cópia do arquivo da 0.7 antes da 0.8.")
+	if loaded_version < WORLD_SAVE_VERSION:
+		_master_dirty = true   # regrava já na versão atual (as cópias acima vieram antes)
+	if loaded_version < 4:
+		_migrate_pre090()
 
 
 ## Valida o conteúdo carregado. Retorna false se o arquivo inteiro não deve ser usado.
@@ -186,23 +218,30 @@ func _accept(data: Dictionary) -> bool:
 	if version >= 2 and typeof(raw_structures) != TYPE_DICTIONARY:
 		return false
 	var nodes: Dictionary = raw
+	# 0.10.4: o que não serve é ignorado no jogo, mas GUARDADO à parte no próprio arquivo (nunca apagado sozinho)
+	var ignored_nodes: Dictionary = {}
+	var ignored_structures: Dictionary = {}
 	for key in nodes.keys():
 		var rec: Variant = nodes[key]
 		if typeof(rec) != TYPE_DICTIONARY:
-			push_warning("Mundo: registro inválido ignorado: " + str(key))
+			push_warning("Mundo: registro inválido ignorado (guardado em ignored_nodes): " + str(key))
+			ignored_nodes[str(key)] = rec
 			continue
 		_records[str(key)] = rec
 	# Versão 1 (0.5.1/0.5.2) não tem estruturas: a lista começa vazia e o arquivo passa à versão atual no próximo salvamento.
+	_structure_json.clear()
 	if typeof(raw_structures) == TYPE_DICTIONARY:
 		var structures: Dictionary = raw_structures
 		for key in structures.keys():
 			var srec: Variant = structures[key]
 			if typeof(srec) != TYPE_DICTIONARY:
-				push_warning("Mundo: estrutura inválida ignorada: " + str(key))
+				push_warning("Mundo: estrutura inválida ignorada (guardada em ignored_structures): " + str(key))
+				ignored_structures[str(key)] = srec
 				continue
 			var sd: Dictionary = srec
 			if str(key) == "" or str(sd.get("type", "")) == "" or not _is_number(sd.get("x")) or not _is_number(sd.get("y")):
-				push_warning("Mundo: estrutura incompleta ignorada: " + str(key))
+				push_warning("Mundo: estrutura incompleta ignorada (guardada em ignored_structures): " + str(key))
+				ignored_structures[str(key)] = srec
 				continue
 			_structures[str(key)] = sd
 	# 0.8.0
@@ -222,8 +261,21 @@ func _accept(data: Dictionary) -> bool:
 	for key in data.keys():
 		if not KNOWN_KEYS.has(str(key)):
 			_extra[str(key)] = data[key]
+	_keep_ignored(_extra, "ignored_nodes", ignored_nodes)
+	_keep_ignored(_extra, "ignored_structures", ignored_structures)
 	loaded_version = version
 	return true
+
+
+## 0.10.4: junta os registros ignorados nesta abertura aos que já estavam guardados no arquivo (chave `key`).
+## Ficam no arquivo como estavam, para conserto manual; o jogo não usa nem apaga.
+static func _keep_ignored(target: Dictionary, key: String, found: Dictionary) -> void:
+	if found.is_empty():
+		return
+	var prev: Variant = target.get(key, {})
+	var keep: Dictionary = (prev as Dictionary).duplicate() if typeof(prev) == TYPE_DICTIONARY else {"_anterior": prev}
+	keep.merge(found, true)
+	target[key] = keep
 
 
 # ---------------------------------------------------------------- regiões de armazenamento (0.8.0)
@@ -241,22 +293,25 @@ func _region(key: String) -> Dictionary:
 	var result: Dictionary = _store.load_region(world_id, key)
 	var status: int = int(result["status"])
 	stats["region_loads"] = int(stats["region_loads"]) + 1
-	if status == WorldStateStore.Status.OK:
-		var data: Dictionary = result["data"]
-		var raw_nodes: Variant = data.get("nodes", {})
-		var file_version: int = _as_int(data.get("version", 0), 0)
-		if typeof(raw_nodes) == TYPE_DICTIONARY and file_version >= 1 and file_version <= REGION_FILE_VERSION:
-			var nodes: Dictionary = raw_nodes
-			for id in nodes.keys():
-				if typeof(nodes[id]) == TYPE_DICTIONARY:
-					region["nodes"][str(id)] = nodes[id]
-				else:
-					push_warning("Mundo: registro inválido ignorado na região %s: %s" % [key, str(id)])
-			for extra_key in data.keys():
-				if not ["version", "world_id", "key", "nodes", "saved_at"].has(str(extra_key)):
-					region[str(extra_key)] = data[extra_key]
-		else:
-			status = WorldStateStore.Status.INVALID
+	if status == WorldStateStore.Status.OK and not _accept_region(key, result["data"], region):
+		status = WorldStateStore.Status.INVALID
+	if status != WorldStateStore.Status.OK:
+		# 0.10.4: arquivo da região ausente ou ilegível: usa o temporário completo ou a cópia da gravação anterior
+		# (.bak), se houver, em vez de deixar as árvores e pedras dessa região voltarem ao estado original.
+		for alt in _store.load_region_fallbacks(world_id, key):
+			var candidate: Dictionary = {"nodes": {}}
+			if _accept_region(key, alt["data"], candidate):
+				var aside: String = ""
+				if status == WorldStateStore.Status.INVALID:
+					aside = _store.set_aside_invalid_region(world_id, key)
+				region = candidate
+				_region_dirty[key] = true   # o arquivo da região é refeito na próxima gravação
+				status = WorldStateStore.Status.OK
+				stats["regions_recovered"] = int(stats.get("regions_recovered", 0)) + 1
+				push_warning("Mundo: a região %s foi recuperada de %s (arquivo com problema guardado em: %s)." % [key, str(alt["path"]), aside if aside != "" else "-"])
+				if load_notice == "":
+					load_notice = "Uma parte do mundo não pôde ser lida; foi usada a cópia da gravação anterior."
+				break
 	if status == WorldStateStore.Status.INVALID:
 		_store.keep_invalid_region_copy(world_id, key)
 		push_warning("Mundo: o arquivo da região %s não pôde ser lido; uma cópia foi guardada e a região começou do estado original." % key)
@@ -264,6 +319,27 @@ func _region(key: String) -> Dictionary:
 			load_notice = "Uma parte do mundo não pôde ser lida. Uma cópia foi guardada."
 	_regions[key] = region
 	return region
+
+
+## Lê o conteúdo de um arquivo de região para `region`. Retorna false se o arquivo não deve ser usado.
+func _accept_region(key: String, data: Dictionary, region: Dictionary) -> bool:
+	var raw_nodes: Variant = data.get("nodes", {})
+	var file_version: int = _as_int(data.get("version", 0), 0)
+	if typeof(raw_nodes) != TYPE_DICTIONARY or file_version < 1 or file_version > REGION_FILE_VERSION:
+		return false
+	var nodes: Dictionary = raw_nodes
+	var ignored: Dictionary = {}
+	for id in nodes.keys():
+		if typeof(nodes[id]) == TYPE_DICTIONARY:
+			region["nodes"][str(id)] = nodes[id]
+		else:
+			push_warning("Mundo: registro inválido ignorado na região %s (guardado em ignored_nodes): %s" % [key, str(id)])
+			ignored[str(id)] = nodes[id]
+	for extra_key in data.keys():
+		if not ["version", "world_id", "key", "nodes", "saved_at"].has(str(extra_key)):
+			region[str(extra_key)] = data[extra_key]
+	_keep_ignored(region, "ignored_nodes", ignored)
+	return true
 
 
 ## Libera da memória as regiões já gravadas que não estão em `keep` (as com mudanças pendentes ficam).
@@ -436,11 +512,13 @@ func add_structure(structure_id: String, record: Dictionary) -> bool:
 	if structure_id == "" or str(record.get("type", "")) == "":
 		return false
 	_structures[structure_id] = record.duplicate(true)
+	_structure_json.erase(structure_id)
 	_master_dirty = true
 	return true
 
 
 func remove_structure(structure_id: String) -> void:
+	_structure_json.erase(structure_id)
 	if _structures.erase(structure_id):
 		_master_dirty = true
 
@@ -552,6 +630,7 @@ func _migrate_pre090() -> void:
 	_records.clear()
 	for sid in archived_structures.keys():
 		_structures.erase(sid)
+		_structure_json.erase(sid)
 	for map_id in archived_maps.keys():
 		_maps.erase(map_id)
 	_player.clear()
@@ -579,6 +658,38 @@ func to_dict() -> Dictionary:
 	if not _migrations.is_empty():
 		out["migrations"] = _migrations.duplicate(true)
 	return out
+
+
+## 0.10.4: o conteúdo de to_dict() já como texto JSON (o que vai para o arquivo principal). Sem tabulação e sem
+## copiar os dicionários (só leitura). As estruturas saem na mesma ordem de antes (ids em ordem alfabética, como o
+## JSON.stringify fazia) e cada uma reaproveita o texto guardado se o registro não mudou. O arquivo continua um
+## JSON com as mesmas chaves e valores: qualquer versão anterior lê do mesmo jeito.
+func master_text() -> String:
+	var head: Dictionary = _extra.duplicate(false)
+	head["version"] = WORLD_SAVE_VERSION
+	head["world_id"] = world_id
+	head["saved_at"] = int(Time.get_unix_time_from_system())
+	head["nodes"] = _records
+	head["player"] = _player
+	head["maps"] = _maps
+	head["storage"] = {"region_tiles": storage_region_tiles}
+	if not _migrations.is_empty():
+		head["migrations"] = _migrations
+	var ids: Array = _structures.keys()
+	ids.sort()
+	var parts := PackedStringArray()
+	parts.resize(ids.size())
+	var i: int = 0
+	for sid in ids:
+		var rec: Dictionary = _structures[sid]
+		var cached: Array = _structure_json.get(sid, [])
+		if cached.size() != 2 or not is_same(cached[0], rec):
+			cached = [rec, JSON.stringify(str(sid)) + ":" + JSON.stringify(rec)]
+			_structure_json[sid] = cached
+		parts[i] = str(cached[1])
+		i += 1
+	var text: String = JSON.stringify(head)
+	return text.left(text.length() - 1) + ",\"structures\":{" + ",".join(parts) + "}}"
 
 
 func _region_dict(key: String) -> Dictionary:
@@ -610,7 +721,7 @@ func save_now() -> bool:
 		else:
 			ok = false
 	if _master_dirty:
-		if _store.save_data(to_dict()):
+		if _store.save_master_text(master_text()):
 			_master_dirty = false
 			stats["master_writes"] = int(stats["master_writes"]) + 1
 		else:
