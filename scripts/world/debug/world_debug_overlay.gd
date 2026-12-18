@@ -116,8 +116,9 @@ func _refresh() -> void:
 	var nav: RefCounted = world.get("navigation")
 	var lines: PackedStringArray = []
 	lines.append("MUNDO %s  [F3 / 3 dedos]" % str(ProjectSettings.get_setting("application/config/version", "?")))
-	lines.append("FPS %d | memória %.1f MB | nós %d | draw calls %d" % [
-		Engine.get_frames_per_second(), Performance.get_monitor(Performance.MEMORY_STATIC) / 1048576.0,
+	var bytes := Performance.get_monitor(Performance.MEMORY_STATIC)
+	lines.append("FPS %d | Godot estática %s | nós %d | draw calls %d" % [
+		Engine.get_frames_per_second(), "%.1f MB" % (bytes / 1e6) if bytes > 0 else "N/D",
 		int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT)),
 		int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME))])
 	lines.append("Mapa: %s (%s)" % [src.map_id, src.def.display_name])
@@ -132,6 +133,9 @@ func _refresh() -> void:
 		lines.append("Navegação: %d células | refeita em %.2f ms" % [int(nav.call("cell_count")), float(nav.get("last_rebuild_ms"))])
 	if ws != null:
 		var ss: Dictionary = ws.get("stats")
+		var info: Dictionary = ws.call("cache_info")
+		lines.append("Regiões: %d pendentes, %d protegidas, %d livres" % [info.dirty, info.protected, info.eligible])
+		lines.append("Cache: %d acertos, %d consultas fora, %d descartes" % [ss.hits, ss.region_loads, ss.evictions])
 		lines.append("Save: %d recursos registrados | %d regiões em memória | gravações %d reg. / %d princ." % [
 			int(ws.call("registered_count")), int(ws.call("loaded_region_count")), int(ss.get("region_writes", 0)), int(ss.get("master_writes", 0))])
 	var near_link: String = ""

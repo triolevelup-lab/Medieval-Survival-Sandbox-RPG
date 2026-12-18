@@ -35,7 +35,18 @@ func _run() -> void:
 	await finish()
 
 
+func _pressure(offset: int) -> void:
+	if not OS.has_environment("STREAMING_PRESSURE"):
+		return
+	var before: int = ws().stats.evictions
+	for i in 64:
+		ws().region_records("overworld/r_%d_98" % (i + offset))
+	ws().release_regions_except({})
+	check("descarte sob pressão", ws().stats.evictions > before and ws().loaded_region_count() <= 48)
+
+
 func _arm(path: String) -> void:
+	_pressure(0)
 	if fixture.begins_with("kill-"):
 		game.session.stop_at = fixture.trim_prefix("kill-")
 	elif fixture == "bak_dir":
@@ -73,6 +84,7 @@ func _floor_case() -> void:
 		tmp = game.session.path(FAR).get_basename()+".tmp"
 	_arm(tmp)
 	var result: Dictionary = b.call("place_piece", "wood_floor_planks", cell, 0, false)
+	_pressure(100)
 	var ok := fixture == "normal"
 	check("retorno " + fixture, result.ok == ok, str(result))
 	check("memória piso/tábuas", b.pieces.size() == int(ok) and owned_counts().get("wood_plank",0) == (0 if ok else 2), str(owned_counts()))
@@ -91,6 +103,7 @@ func _tree_case() -> void:
 	save_all()
 	_arm(game.session.path(REGION).get_basename()+".tmp")
 	check("golpe aceito", await harvest_hit(tree) == HarvestRules.Check.OK)
+	_pressure(100)
 	var ok := fixture == "normal"
 	check("memória árvore/madeira", tree.hp == (0 if ok else 3) and owned_counts().get("wood",0) == (3 if ok else 0), str(owned_counts()))
 

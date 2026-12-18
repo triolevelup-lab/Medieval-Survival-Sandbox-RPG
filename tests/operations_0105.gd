@@ -31,10 +31,14 @@ func _run() -> void:
 			save_all()
 			var before := owned_counts()
 			game.session.fault = "commit"
+			_pressure(0)
 			await harvest_hit(rock)
+			_pressure(100)
 			check("mineração desfeita", rock.hp == hp and owned_counts() == before)
 			game.session.fault = ""
+			_pressure(0)
 			await harvest_hit(rock)
+			_pressure(100)
 			check("mineração confirmada", rock.is_exhausted() and owned_counts() != before, str(owned_counts()))
 			write_json(EXPECT, {"id": rock.node_id, "x": rock.position.x, "y": rock.position.y, "items": owned_counts(), "ids": ws().get_structures().keys()})
 	elif phase == "again":

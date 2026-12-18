@@ -46,7 +46,7 @@ const REGION_FILE_VERSION := 1
 const DEFAULT_STORAGE_REGION_TILES := 32
 ## Chaves do arquivo principal que esta versão entende (o resto é preservado como está).
 const KNOWN_KEYS: Array = ["version", "world_id", "saved_at", "nodes", "structures", "player", "maps", "storage", "migrations"]
-## Quantas regiões limpas (sem nada a gravar) ficam na memória antes de liberar as que não estão em uso.
+## Alvo de residência. Chunks, nós e gravações pendentes podem exigir mais.
 const REGION_CACHE_LIMIT := 48
 
 ## Emitido logo antes de gravar (o mundo atualiza a posição do jogador nessa hora).
@@ -90,6 +90,11 @@ var _node_keys: Dictionary = {}
 ## Regiões carregadas: chave -> {"nodes": {id: registro}}.
 var _regions: Dictionary = {}
 var _region_dirty: Dictionary = {}
+var _recency := {}
+var _clock := 0
+var _maintenance_pending := false
+var _low_memory := false
+var chunk_regions: Callable
 var _master_dirty: bool = false
 ## 0.10.4: texto JSON já pronto (em UTF-8) de cada estrutura gravada: {id: [registro, bytes]}. A gravação do arquivo
 ## principal (a cada peça colocada, martelada, porta...) reaproveita o texto das estruturas que não mudaram em vez de
@@ -102,7 +107,8 @@ var recovered_from: String = ""
 var _timer: Timer
 ## Para os testes e o painel de depuração.
 var stats: Dictionary = {"region_loads": 0, "region_writes": 0, "master_writes": 0, "migrated": 0,
-	"hits": 0, "read_us": 0, "peak": 0, "commits": 0, "failed": 0, "commit_us": 0}
+	"evictions": 0, "passes": 0, "maintenance_us": 0, "max_maintenance_us": 0,
+	"pressure": 0, "dirty_pressure": 0, "hits": 0, "read_us": 0, "peak": 0, "commits": 0, "failed": 0, "commit_us": 0}
 ## 0.9.0: resultado da migração feita nesta abertura ({} = nenhuma). Para os testes e o painel de depuração.
 var last_migration: Dictionary = {}
 
@@ -138,6 +144,11 @@ func setup(id: String, migration: Dictionary = {}, active: Generation = null) ->
 	_registered.clear()
 	_node_keys.clear()
 	_regions.clear()
+	_recency.clear()
+	_clock = 0
+	_low_memory = false
+	for metric in stats:
+		stats[metric] = 0
 	_region_dirty.clear()
 	storage_region_tiles = DEFAULT_STORAGE_REGION_TILES
 	loaded_version = 0
@@ -153,6 +164,8 @@ func setup(id: String, migration: Dictionary = {}, active: Generation = null) ->
 ## padrão do Godot) o jogo fecha logo depois dele SEM passar por WM_CLOSE_REQUEST, e o que ainda estava no intervalo
 ## de gravação (até save_delay) e a posição do jogador seriam perdidos.
 func _notification(what: int) -> void:
+	if what == NOTIFICATION_OS_MEMORY_WARNING:
+		request_maintenance(true)
 	if what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_WM_GO_BACK_REQUEST or what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_APPLICATION_FOCUS_OUT:
 		if _store != null:
 			before_save.emit()
@@ -272,18 +285,38 @@ static func _keep_ignored(target: Dictionary, key: String, found: Dictionary) ->
 
 # ---------------------------------------------------------------- regiões de armazenamento (0.8.0)
 
-## Chave da região de armazenamento de um ponto, em pixels LOCAIS do mapa (o mundo faz a conversão).
-func storage_key_for(map_id: String, local_px: Vector2) -> String:
-	var size: float = float(storage_region_tiles * 32)
-	return "%s/r_%d_%d" % [map_id, floori(local_px.x / size), floori(local_px.y / size)]
+## O ID persistido usa o tile de mundo, inclusive na faixa deslocada das cavernas.
+func storage_key_for(map_id: String, world_px: Vector2) -> String:
+	var cell := (world_px / (storage_region_tiles * 32.0)).floor()
+	return _key(map_id, Vector2i(cell))
+
+
+func _key(map_id: String, cell: Vector2i) -> String:
+	return "%s/r_%d_%d" % [map_id, cell.x, cell.y]
+
+
+## Retângulo de tiles semiaberto. Inclui regiões interiores mesmo se forem menores que o chunk.
+func storage_keys_for_rect(map_id: String, rect: Rect2i) -> Dictionary:
+	var keys := {}
+	if rect.has_area():
+		var first := Vector2i((Vector2(rect.position) / storage_region_tiles).floor())
+		var last := Vector2i((Vector2(rect.end - Vector2i.ONE) / storage_region_tiles).floor())
+		for y in range(first.y, last.y + 1):
+			for x in range(first.x, last.x + 1):
+				keys[_key(map_id, Vector2i(x,y))] = true
+	return keys
 
 
 func _region(key: String) -> Dictionary:
+	_clock += 1
 	if _regions.has(key):
+		_recency[key] = _clock
 		stats.hits += 1
 		return _regions[key]
 	var start := Time.get_ticks_usec()
 	var region: Dictionary = {"nodes": {}}
+	if session.blocked != "":
+		return region
 	stats["region_loads"] = int(stats["region_loads"]) + 1
 	var data := session.checked(key)
 	stats.read_us += Time.get_ticks_usec() - start
@@ -293,11 +326,13 @@ func _region(key: String) -> Dictionary:
 		load_notice = session.blocked
 		get_node("/root/Game").save_warning(load_notice)
 		return region
-	if session.recovered.has(key):
+	if session.recovered.erase(key):  # consumir o aviso uma vez por restauração
 		stats["regions_recovered"] = int(stats.get("regions_recovered", 0)) + 1
 		load_notice = "Região recuperada de uma cópia verificada."
 		get_node("/root/Game").notice.emit(load_notice, "warning")
 	_regions[key] = region
+	_recency[key] = _clock
+	request_maintenance()
 	stats.peak = maxi(stats.peak, _regions.size())
 	return region
 
@@ -323,16 +358,69 @@ func _accept_region(key: String, data: Dictionary, region: Dictionary) -> bool:
 	return true
 
 
-## Libera da memória as regiões já gravadas que não estão em `keep` (as com mudanças pendentes ficam).
-func release_regions_except(keep: Dictionary) -> void:
-	if _regions.size() <= REGION_CACHE_LIMIT:
+## Uma passagem ao final do trabalho síncrono, nunca dentro de merge/rollback.
+func request_maintenance(low_memory: bool = false) -> void:
+	_low_memory = _low_memory or low_memory
+	if not _maintenance_pending and (_low_memory or _regions.size() > REGION_CACHE_LIMIT):
+		_maintenance_pending = true
+		_maintain.call_deferred()
+
+
+func _maintain() -> void:
+	_maintenance_pending = false
+	release_regions_except({}, 0 if _low_memory else REGION_CACHE_LIMIT)
+	_low_memory = false
+
+
+func _protected_regions() -> Dictionary:
+	var pins: Dictionary = chunk_regions.call() if chunk_regions.is_valid() else {}
+	for key in _node_keys.values():
+		if key != "":
+			pins[key] = true
+	return pins
+
+
+func release_regions_except(keep: Dictionary, target: int = REGION_CACHE_LIMIT) -> void:
+	if _regions.size() <= target or session == null or session.busy or session.blocked != "":
 		return
-	var in_use: Dictionary = keep.duplicate()
-	for id in _node_keys.keys():
-		in_use[_node_keys[id]] = true
-	for key in _regions.keys():
-		if not in_use.has(key) and not _region_dirty.has(key):
-			_regions.erase(key)
+	var start := Time.get_ticks_usec()
+	var pins := _protected_regions()
+	pins.merge(keep)
+	var candidates := []
+	for key in _regions:
+		if not pins.has(key) and not _region_dirty.has(key):
+			candidates.append(key)
+	candidates.sort_custom(func(a,b): return _recency[a] < _recency[b])
+	var count := mini(candidates.size(), _regions.size() - target)
+	for i in count:
+		var key: String = candidates[i]
+		_regions.erase(key)
+		_recency.erase(key)
+	stats.evictions += count
+	stats.passes += 1
+	if _regions.size() > REGION_CACHE_LIMIT:
+		stats.pressure += 1
+		if not _region_dirty.is_empty():
+			stats.dirty_pressure += 1
+	var elapsed := Time.get_ticks_usec() - start
+	stats.maintenance_us += elapsed
+	stats.max_maintenance_us = maxi(stats.max_maintenance_us, elapsed)
+
+
+## Diagnóstico sob demanda. Proteção espacial e alterações podem se sobrepor.
+func cache_info() -> Dictionary:
+	var pins := _protected_regions()
+	var info := {"resident": _regions.size(), "dirty": _region_dirty.size(),
+			"protected": 0, "eligible": 0, "records": 0, "empty": 0,
+			"clean": _regions.size() - _region_dirty.size(), "blocked": session != null and session.blocked != ""}
+	for key in _regions:
+		info.protected += int(pins.has(key))
+		info.eligible += int(not pins.has(key) and not _region_dirty.has(key))
+		info.records += _regions[key].nodes.size()
+		info.empty += int(_regions[key].nodes.is_empty())
+	var queries: int = stats.hits + stats.region_loads
+	info["hit_rate"] = float(stats.hits)/queries if queries else null
+	return info
 
 
 func loaded_region_count() -> int:
@@ -379,6 +467,8 @@ func unregister_node(node: Node) -> void:
 		return
 	_registered.erase(id)
 	_node_keys.erase(id)
+	node.set("persistence_enabled", false)
+	request_maintenance()
 	var cb: Callable = _on_node_changed.bind(node)
 	if node.is_connected("state_changed", cb):
 		node.disconnect("state_changed", cb)
@@ -441,7 +531,7 @@ func get_record(node_id: String) -> Dictionary:
 
 
 ## 0.10.0: todos os registros de recursos de uma região de armazenamento ({id: registro}). Só leitura: quem monta
-## um chunk usa para que o que o jogador mudou valha mais que o plano gerado ("o registro manda").
+## empréstimo síncrono, não guardar após o retorno ao loop. Um chunk usa para que o que o jogador mudou valha mais que o plano gerado ("o registro manda").
 func region_records(storage_key: String) -> Dictionary:
 	return _region(storage_key)["nodes"]
 
@@ -748,6 +838,7 @@ func _commit(operation: String, changes: Dictionary) -> bool:
 	if _master_dirty:
 		stats["master_writes"] = int(stats["master_writes"]) + 1
 	_region_dirty.clear()
+	request_maintenance()
 	_retired.clear()
 	_master_dirty = false
 	return true

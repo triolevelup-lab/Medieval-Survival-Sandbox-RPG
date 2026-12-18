@@ -74,7 +74,22 @@ func setup(cfg: WorldConfig, tileset_builder: TerrainTileset, terrain_container:
 	terrain_root = terrain_container
 	entities = entities_node
 	world_state = state
+	if state != null:
+		state.set("chunk_regions", required_regions)
 	_on_resource_changed = resource_changed
+
+
+## A fila inteira participa, inclusive antes do primeiro register_node.
+func required_regions() -> Dictionary:
+	var pins := {}
+	if src != null and world_state != null:
+		for c in _chunks:
+			pins.merge(world_state.call("storage_keys_for_rect", src.map_id, chunk_rect_tiles(c)))
+	return pins
+
+
+func _blocked() -> bool:
+	return world_state != null and world_state.session != null and world_state.session.blocked != ""
 
 
 ## Troca o mapa atual (descarrega tudo do anterior).
@@ -169,7 +184,7 @@ func pending_count() -> int:
 
 ## `view` = área visível da câmera (pixels). `focus` = posição do jogador (prioridade de montagem).
 func update(view: Rect2, focus: Vector2) -> void:
-	if src == null:
+	if src == null or _blocked():
 		return
 	var t_start: int = Time.get_ticks_usec()
 	var load_rect: Rect2 = view.grow(config.load_margin_tiles * TILE)
@@ -184,7 +199,7 @@ func update(view: Rect2, focus: Vector2) -> void:
 	var u0: int = Time.get_ticks_usec()
 	for c in to_unload:
 		_unload(c)
-	_enforce_limit(focus)
+	_enforce_limit(focus, view)
 	stats["max_unload_ms"] = maxf(float(stats.get("max_unload_ms", 0.0)), float(Time.get_ticks_usec() - u0) / 1000.0)
 	_build_with_budget(focus, config.build_budget_ms * 1000.0)
 	if _globals_dirty:
@@ -198,7 +213,7 @@ func update(view: Rect2, focus: Vector2) -> void:
 
 ## Carrega AGORA (sem orçamento) tudo o que toca a área. Usado ao abrir o jogo e ao trocar de mapa.
 func load_area_now(view: Rect2, focus: Vector2) -> void:
-	if src == null:
+	if src == null or _blocked():
 		return
 	for c in chunks_in_px(view.grow(config.load_margin_tiles * TILE)):
 		if not _chunks.has(c):
@@ -211,7 +226,7 @@ func load_area_now(view: Rect2, focus: Vector2) -> void:
 func _build_with_budget(focus: Vector2, budget_us: float) -> void:
 	var start: int = Time.get_ticks_usec()
 	var steps: int = 0
-	while true:
+	while not _blocked():
 		var c: Variant = _next_to_build(focus)
 		if c == null:
 			return
@@ -256,14 +271,18 @@ func _next_to_build(focus: Vector2) -> Variant:
 	return best
 
 
-func _enforce_limit(focus: Vector2) -> void:
+func _enforce_limit(focus: Vector2, view: Rect2) -> void:
 	if _chunks.size() <= config.max_loaded_chunks:
 		return
 	var list: Array = _chunks.keys()
 	list.sort_custom(func(a, b): return chunk_rect_px(a).get_center().distance_squared_to(focus) > chunk_rect_px(b).get_center().distance_squared_to(focus))
 	var extra: int = _chunks.size() - config.max_loaded_chunks
-	for i in extra:
-		_unload(list[i])
+	for c in list:
+		if not chunk_rect_px(c).intersects(view):
+			_unload(c)
+			extra -= 1
+			if extra == 0:
+				break
 
 
 # ---------------------------------------------------------------- montagem
@@ -276,6 +295,9 @@ func _build_step(chunk: Vector2i) -> void:
 		rec["state"] = STATE_PAINTED
 	elif int(rec["state"]) == STATE_PAINTED:
 		_build_plan(chunk, rec)
+		if _blocked():
+			_unload(chunk)
+			return
 		rec["state"] = STATE_OBJECTS
 	else:
 		var plan: Array = rec["plan"]
@@ -285,6 +307,9 @@ func _build_step(chunk: Vector2i) -> void:
 			var obj: Node = _spawn_object(plan[i])
 			if obj != null:
 				(rec["objects"] as Array).append(obj)
+			if _blocked():
+				_unload(chunk)
+				return
 			i += 1
 		rec["next"] = i
 		if i >= plan.size():
@@ -409,10 +434,7 @@ func merge_saved_records(chunk: Vector2i, objects: Array) -> int:
 	if world_state == null or src == null:
 		return 0
 	var rect: Rect2i = chunk_rect_tiles(chunk)
-	var px: Rect2 = chunk_rect_px(chunk)
-	var keys: Dictionary = {}
-	for corner in [px.position, Vector2(px.end.x - 1, px.position.y), Vector2(px.position.x, px.end.y - 1), px.end - Vector2.ONE]:
-		keys[str(world_state.call("storage_key_for", src.map_id, corner))] = true
+	var keys: Dictionary = world_state.call("storage_keys_for_rect", src.map_id, rect)
 	var by_id: Dictionary = {}
 	for i in objects.size():
 		var o: Dictionary = objects[i]
@@ -423,6 +445,8 @@ func merge_saved_records(chunk: Vector2i, objects: Array) -> int:
 	var added: Array = []
 	for key in keys.keys():
 		var recs: Dictionary = world_state.call("region_records", key)
+		if _blocked():
+			return 0
 		for id in recs.keys():
 			var info: Dictionary = ObjectScatter.parse_object_id(src.map_id, str(id))
 			if info.is_empty() or not rect.has_point(info["tile"]):
@@ -552,6 +576,8 @@ func _unload(chunk: Vector2i) -> void:
 	if rec.has("node") and is_instance_valid(rec["node"]):
 		(rec["node"] as Node).queue_free()
 	_chunks.erase(chunk)
+	if world_state != null:
+		world_state.call("request_maintenance")
 	_globals_dirty = true
 	stats["unloaded_total"] = int(stats["unloaded_total"]) + 1
 	if config != null and config.log_chunk_events:
