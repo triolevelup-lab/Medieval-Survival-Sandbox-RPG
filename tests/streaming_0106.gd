@@ -116,9 +116,42 @@ func _extended(lap: int) -> void:
 	check("125 janelas e metadados, volta %d"%lap,ok and seen.size()>=500)
 
 
+## Imobiliza a janela para separar diferenças de geração de mudanças de enquadramento.
+func _fixed() -> void:
+	world.set_process(false)
+	player.set_physics_process(false)
+	var bounds: Rect2i = src().get("bounds_tiles")
+	var poses := []
+	for i in 15:
+		var tile := bounds.position+Vector2i(80+(i%6)*173,200+floori(i/6.0)*240)
+		poses.append(["overworld", world.call("_cell_to_feet",tile)])
+	var e := read_json(EXPECT_0104)
+	if e.has("house"):
+		poses.append(["overworld",Vector2(e.house[0],e.house[1])*32+Vector2(48,48)])
+	for cave in ["cave_small","cave_medium","cave_large"]:
+		poses.append([cave,marker_pos(cave,"exit")])
+	var hashes := []
+	for lap in 2:
+		var current := []
+		for dest in poses:
+			world.call("_enter_map",dest[0],dest[1])
+			await frames(3)
+			var digest := geometry()
+			current.append(digest)
+			print("FIXED ",lap," ",dest," ",cm().loaded_chunks().size()," ",digest)
+			check("janela presente "+str(dest),cm().is_pos_loaded(dest[1]))
+		if lap:
+			check("segunda visita idêntica",current==hashes)
+		hashes = current
+
+
 func _run() -> void:
 	started = Time.get_ticks_usec()
 	await start_game()
+	if phase=="fixed":
+		await _fixed()
+		await finish()
+		return
 	cm().chunk_loaded.connect(_arrived)
 	process_frame.connect(_tick)
 	_sample("open")
