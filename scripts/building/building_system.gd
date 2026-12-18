@@ -822,10 +822,16 @@ func toggle_open(sid: String) -> Dictionary:
 			if not e.is_dead and Rect2(e.global_position - Vector2(10, 8), Vector2(20, 10)).intersects(r):
 				return {"ok": false, "reason": "Algo está no caminho."}
 	node.call("set_open", opening, true)
-	if not _world_state.call("add_structure", sid, _record(node)) or not _world_state.call("save_now"):
+	# 0.10.7 (pendência 3): porta, portão e janela não gastam nem dão nada, então voltam para o intervalo de
+	# gravação (_request_save), como até a 0.10.4. Desde a 0.10.5 cada toque gravava o mundo inteiro na hora
+	# (save_now), o que custa caro com milhares de peças. O registro entra no estado do mundo agora (marca pendente)
+	# e é confirmado pelo temporizador, por outra ação, pelo autosave, pela pausa, pela perda de foco, pelo Voltar ou
+	# ao fechar. Se a gravação falhar, o aviso de sempre aparece e a marca pendente continua para a próxima tentativa.
+	if not _world_state.call("add_structure", sid, _record(node)):
 		node.call("set_open", not opening, false)
 		_world_state.call("add_structure", sid, _record(node))
 		return {"ok":false, "reason":"Falha ao salvar. A alteração foi desfeita."}
+	_request_save()
 	world.call("refresh_navigation")
 	return {"ok": true, "reason": "", "open": opening}
 
