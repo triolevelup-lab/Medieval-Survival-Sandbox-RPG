@@ -1,3 +1,44 @@
+# Medieval MMORPG 2D — Protótipo 0.10.4
+**O mundo não perde o seu progresso.** É uma auditoria da persistência do mundo e dos chunks sobre a 0.10.3. O mapa,
+a arte, os sistemas e o save continuam iguais; muda como os arquivos são gravados e lidos.
+
+- **Cópia da gravação anterior:** cada arquivo de save (mundo, regiões e personagem) tem um `.bak` ao lado. Se o
+  arquivo estragar ou sumir, o jogo abre pela cópia, guarda o arquivo com problema e avisa. Antes, o mundo começava
+  do zero.
+- **Botão "voltar" do Android:** grava o mundo e o personagem antes de o jogo fechar.
+- **Construir ficou mais leve:** gravar o mundo a cada peça colocada ou martelada caiu de 15,78 ms para 1,39 ms com
+  600 peças, e de 170 ms para 9,5 ms com 6.000. Medido num computador Linux.
+- **Provado por teste:**
+  - uma casa a mais de 90 tiles do início, com porta e janela abertas e uma parede em construção;
+  - árvores danificadas e derrubadas, pedras em estágios, uma bancada e uma pedra de caverna;
+  - tudo sobrevive a 10 idas e voltas e a fechar e reabrir, sem nada duplicado e sem árvore renascendo.
+- **Chunks:** medidos e mantidos. Gastam 0,08 ms por quadro, sem buracos.
+
+Detalhes:
+
+- `CHANGELOG_0104.md`;
+- relatório com os 30 itens: `docs/0104_RELATORIO_PERSISTENCIA_MUNDO.md`;
+- medições 0.10.3 × 0.10.4: `docs/0104_MEDICOES.md`.
+
+**Executado na Godot 4.3** num computador Linux, também num clone novo do repositório: 47 fases e 1.038
+verificações, 1.037 aprovadas.
+
+- **A 1 falha é antiga, da 0.10.3:** a comparação de tela do atlas, numa cena saindo da água. Ela falha igual no
+  código intacto da 0.10.3, porque a posição da cena muda de rodada para rodada. Está no relatório, item 25.
+- **Não exportado nem testado no Android.** As pendências do celular estão no relatório, item 26.
+- Baús e itens no chão não existem no jogo, por isso não foram testados.
+
+**O seu save da 0.10.3 continua valendo:**
+
+- as versões do save continuam (mundo 4, região 1, personagem 2) e nada é migrado;
+- isso foi testado com um save gravado pela própria 0.10.3, com casa, árvores, pedras, caverna e itens;
+- a cópia `.bak` aparece na primeira gravação;
+- **o disco usado pelo save cresce cerca de 58 %** por causa das cópias;
+- voltar para a 0.10.3 depois de jogar a 0.10.4 foi testado: a 0.10.3 abre a casa, as árvores, as pedras e os itens.
+  Ela só não usa nem atualiza o `.bak`.
+
+---
+
 # Medieval MMORPG 2D — Protótipo 0.10.3
 **Personagem mais leve na memória, com o mesmo desenho.** É uma otimização isolada sobre a 0.10.2. O mapa, os
 sistemas, a natação, as animações e o save continuam iguais.

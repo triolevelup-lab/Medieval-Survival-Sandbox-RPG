@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.10.4 — Persistência do mundo à prova de perda de progresso
+Auditoria da persistência e dos chunks sobre a 0.10.3. O mapa, a arte, os sistemas e o save (versão 4) continuam
+iguais; muda como os arquivos são gravados e lidos.
+
+Novidades:
+
+- Cada arquivo de save (mundo, regiões e personagem) tem uma cópia da gravação anterior (`.bak`). Se o arquivo
+  estragar ou sumir, o jogo abre pela cópia, guarda o arquivo com problema e avisa o jogador, em vez de começar do
+  zero.
+- O botão "voltar" do Android grava o mundo e o personagem antes de o jogo fechar.
+- Registros inválidos ficam guardados no próprio arquivo em vez de sumirem.
+- Gravar o mundo a cada peça colocada ou martelada ficou 11 a 23 vezes mais rápido (1,39 ms com 600 peças), com o
+  arquivo 21 % menor. O disco total cresce 58 % por causa das cópias.
+- O sistema de chunks foi medido e não precisou de mudança.
+
+Testado em computador na Godot 4.3: 47 fases, 1.038 verificações, 1.037 aprovadas. A 1 falha é antiga, da 0.10.3, e
+se repete no código intacto dela: a comparação de tela do atlas numa cena saindo da água. Não testado no Android. Ver `CHANGELOG_0104.md` e `docs/0104_RELATORIO_PERSISTENCIA_MUNDO.md`.
+
 ## 0.10.3 — Compactação das folhas do personagem em atlas
 Otimização isolada sobre a 0.10.2. A arte, as animações, o jogo e o save (versão 4) continuam iguais; muda só como as
 imagens do personagem ficam na memória.
