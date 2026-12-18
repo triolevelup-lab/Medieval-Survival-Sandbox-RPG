@@ -207,18 +207,22 @@ func _on_impact(token: int) -> void:
 	var node: Node = interaction_target
 	var tool_info: Dictionary = _equipped_tool()
 	var power: int = HarvestRules.hit_power(int(node.call("get_required_tool")), int(tool_info["type"]), int(tool_info["power"]))
-	var exhausted: bool = bool(node.call("take_hit", power, _player.global_position))
-	if exhausted:
-		_on_exhausted(node)
-
-
-## O golpe final: entrega os materiais UMA vez e grava (personagem primeiro, depois o mundo).
-func _on_exhausted(node: Node) -> void:
-	var summary: Dictionary = Game.grant_resource_rewards(str(node.call("get_resource_id")), node.call("get_reward_table") as Resource)
-	Game.save_now()
-	var world_state: Node = get_tree().get_first_node_in_group("world_state")
-	if world_state != null:
-		world_state.call("save_now")
+	if power < int(node.get("hp")):
+		node.call("take_hit", power, _player.global_position)
+		return
+	var world_state := get_tree().get_first_node_in_group("world_state")
+	if world_state == null or not Game.begin_inventory():
+		Game.notice.emit("Coleta indisponível. Verifique o salvamento.", "warning")
+		return
+	var summary := Game.prepare_resource_rewards(str(node.call("get_resource_id")), node.call("get_reward_table") as Resource)
+	var when := int(Time.get_unix_time_from_system())
+	if not world_state.call("commit_exhaustion", node, when):
+		Game.end_inventory(false)
+		Game.notice.emit("Falha ao salvar. O último golpe foi cancelado.", "warning")
+		return
+	node.call("take_hit", power, _player.global_position)
+	Game.end_inventory(true)
+	Game.reward_granted.emit(summary)
 	var drops: Array = summary.get("drops", [])
 	var line: int = 0
 	for drop in drops:

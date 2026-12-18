@@ -29,6 +29,10 @@ var _last_placed_sid: String = ""
 
 
 func _ready() -> void:
+	if not world.save_ready or Game.session == null or Game.session.blocked != "" or Game.session.world_id != world.world_id:
+		get_tree().paused = true
+		Game.notice.emit(Game.session.blocked if Game.session != null and Game.session.blocked != "" else "Não foi possível abrir a partida.", "warning")
+		return
 	var player = world.get_player()
 	hud.bind_player(player)
 	hud.move_vector_changed.connect(player.set_touch_vector)

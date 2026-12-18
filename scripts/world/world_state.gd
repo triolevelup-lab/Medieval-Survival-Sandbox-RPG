@@ -60,6 +60,10 @@ var load_notice: String = ""
 ## Tamanho da região de armazenamento em uso (vem do arquivo, ou o padrão num mundo novo).
 var storage_region_tiles: int = DEFAULT_STORAGE_REGION_TILES
 
+const Generation = preload("res://scripts/systems/save_generation.gd")
+const Schema = preload("res://scripts/systems/save_schema.gd")
+var session: Generation
+var _retired: Array = []
 var _store: WorldStateStore
 ## Registros antigos (seção "nodes"): node_id -> registro.
 var _records: Dictionary = {}
@@ -108,10 +112,15 @@ func _ready() -> void:
 
 ## Prepara o estado do mundo (chame antes de registrar os recursos).
 ## `migration` (0.9.0): veja _migration_cfg. Vazio = a migração arquiva tudo o que é do mundo antigo.
-func setup(id: String, migration: Dictionary = {}) -> void:
+func setup(id: String, migration: Dictionary = {}, active: Generation = null) -> void:
 	world_id = id
 	_migration_cfg = migration.duplicate()
-	_store = WorldStateStore.new()
+	session = active if active != null else Generation.new(id)
+	if active == null and not session.open():
+		load_notice = session.blocked
+		return
+	_retired.clear()
+	_store = WorldStateStore.new(session)
 	if _timer == null:
 		_timer = Timer.new()
 		_timer.one_shot = true
@@ -155,50 +164,31 @@ func is_dirty() -> bool:
 
 
 func _load() -> void:
-	var result: Dictionary = _store.load_data()
-	var status: int = int(result["status"])
-	if status == WorldStateStore.Status.OK:
-		var data: Dictionary = result["data"]
-		if _accept(data):
-			_after_accept()
-			return
-	# 0.10.4: o arquivo principal sumiu ou não serve. Antes de começar do zero, tenta a alternativa mais nova que
-	# pode ser lida: o temporário completo de uma gravação interrompida ou a cópia da gravação anterior (.bak).
-	for alt in _store.load_fallbacks():
-		if _accept(alt["data"]):
-			recovered_from = str(alt["path"])
-			var aside: String = ""
-			if status != WorldStateStore.Status.MISSING:
-				aside = _store.set_aside_invalid()
-			_master_dirty = true   # o arquivo principal é refeito na próxima gravação
-			load_notice = "O save do mundo não pôde ser lido; foi usada a cópia da gravação anterior. O arquivo com problema foi guardado."
-			push_warning("Mundo: arquivo principal %s; recuperado de %s (arquivo com problema guardado em: %s)." % ["ausente" if status == WorldStateStore.Status.MISSING else "inválido", recovered_from, aside if aside != "" else "-"])
-			_after_accept()
-			return
-	if status == WorldStateStore.Status.MISSING:
-		_master_dirty = true   # mundo novo: o arquivo principal (v3) é criado na primeira gravação
+	var data := session.checked(Generation.WORLD)
+	if session.blocked != "":
+		load_notice = session.blocked
 		return
-	_store.keep_invalid_copy()
-	load_notice = "Save do mundo não pôde ser usado. Uma cópia foi guardada e o mundo começou do zero."
-	push_warning("Mundo: save do mundo inválido ou de outro mundo; começando do zero (uma cópia foi guardada).")
-	_records.clear()
-	_structures.clear()
-	_player.clear()
-	_maps.clear()
-	_extra.clear()
-	_structure_json.clear()
-	_master_dirty = true
+	if data.is_empty():
+		_master_dirty = true
+		return
+	if not _accept(data):
+		session.blocked = "Formato do mundo inválido. Dados preservados."
+		load_notice = session.blocked
+		return
+	recovered_from = session.recovered.get(Generation.WORLD, "")
+	if recovered_from != "":
+		load_notice = "Mundo recuperado de uma cópia verificada."
+	_after_accept()
 
 
 ## O que vem depois de aceitar o arquivo do mundo: cópias das versões antigas e migração (iguais às de antes).
 func _after_accept() -> void:
 	if loaded_version < 2 and not _store.backup_v1():
-		push_warning("Mundo: não foi possível guardar uma cópia do arquivo da versão anterior.")
-	if loaded_version == 2:
-		if not _store.backup_v2_once():
-			push_warning("Mundo: não foi possível guardar a cópia de segurança da versão 2.")
-		if not _store.backup_v2_pre080_once():
-			push_warning("Mundo: não foi possível guardar a cópia do arquivo da 0.7 antes da 0.8.")
+		session.blocked = "Falha ao preservar o mundo v1."
+		return
+	if loaded_version == 2 and (not _store.backup_v2_once() or not _store.backup_v2_pre080_once()):
+		session.blocked = "Falha ao preservar o mundo v2."
+		return
 	if loaded_version < WORLD_SAVE_VERSION:
 		_master_dirty = true   # regrava já na versão atual (as cópias acima vieram antes)
 	if loaded_version < 4:
@@ -291,33 +281,18 @@ func _region(key: String) -> Dictionary:
 	if _regions.has(key):
 		return _regions[key]
 	var region: Dictionary = {"nodes": {}}
-	var result: Dictionary = _store.load_region(world_id, key)
-	var status: int = int(result["status"])
 	stats["region_loads"] = int(stats["region_loads"]) + 1
-	if status == WorldStateStore.Status.OK and not _accept_region(key, result["data"], region):
-		status = WorldStateStore.Status.INVALID
-	if status != WorldStateStore.Status.OK:
-		# 0.10.4: arquivo da região ausente ou ilegível: usa o temporário completo ou a cópia da gravação anterior
-		# (.bak), se houver, em vez de deixar as árvores e pedras dessa região voltarem ao estado original.
-		for alt in _store.load_region_fallbacks(world_id, key):
-			var candidate: Dictionary = {"nodes": {}}
-			if _accept_region(key, alt["data"], candidate):
-				var aside: String = ""
-				if status == WorldStateStore.Status.INVALID:
-					aside = _store.set_aside_invalid_region(world_id, key)
-				region = candidate
-				_region_dirty[key] = true   # o arquivo da região é refeito na próxima gravação
-				status = WorldStateStore.Status.OK
-				stats["regions_recovered"] = int(stats.get("regions_recovered", 0)) + 1
-				push_warning("Mundo: a região %s foi recuperada de %s (arquivo com problema guardado em: %s)." % [key, str(alt["path"]), aside if aside != "" else "-"])
-				if load_notice == "":
-					load_notice = "Uma parte do mundo não pôde ser lida; foi usada a cópia da gravação anterior."
-				break
-	if status == WorldStateStore.Status.INVALID:
-		_store.keep_invalid_region_copy(world_id, key)
-		push_warning("Mundo: o arquivo da região %s não pôde ser lido; uma cópia foi guardada e a região começou do estado original." % key)
-		if load_notice == "":
-			load_notice = "Uma parte do mundo não pôde ser lida. Uma cópia foi guardada."
+	var data := session.checked(key)
+	if not data.is_empty() and not _accept_region(key, data, region):
+		session.blocked = "A região está incompatível. Partida preservada."
+	if session.blocked != "":
+		load_notice = session.blocked
+		get_node("/root/Game").save_warning(load_notice)
+		return region
+	if session.recovered.has(key):
+		stats["regions_recovered"] = int(stats.get("regions_recovered", 0)) + 1
+		load_notice = "Região recuperada de uma cópia verificada."
+		get_node("/root/Game").notice.emit(load_notice, "warning")
 	_regions[key] = region
 	return region
 
@@ -510,7 +485,8 @@ func new_structure_id(structure_type: String) -> String:
 
 ## Registra (ou atualiza) uma estrutura. Não grava sozinho: quem coloca chama save_now() logo depois.
 func add_structure(structure_id: String, record: Dictionary) -> bool:
-	if structure_id == "" or str(record.get("type", "")) == "":
+	if not Schema.structure(structure_id, record):
+		push_error("Registro de estrutura inválido: " + structure_id)
 		return false
 	_structures[structure_id] = record.duplicate(true)
 	_structure_json.erase(structure_id)
@@ -518,10 +494,12 @@ func add_structure(structure_id: String, record: Dictionary) -> bool:
 	return true
 
 
-func remove_structure(structure_id: String) -> void:
+func remove_structure(structure_id: String) -> bool:
 	_structure_json.erase(structure_id)
 	if _structures.erase(structure_id):
 		_master_dirty = true
+		return true
+	return false
 
 
 # ---------------------------------------------------------------- jogador e mapas (0.8.0)
@@ -573,7 +551,8 @@ func _migrate_pre090() -> void:
 	# 1) cópia do arquivo inteiro, antes de qualquer mudança
 	var backup_ok: bool = _store.backup_pre090_once(from)
 	if not backup_ok:
-		push_warning("Mundo: não foi possível guardar a cópia do arquivo antes da 0.9.0 (%s)." % _store.pre090_backup_path(from))
+		session.blocked = "Não foi possível proteger o mundo antes da migração."
+		return
 	# 2) separa o que é do mundo antigo; o que está dentro das cavernas (que não mudaram) fica
 	var keep_rects: Array = _migration_cfg.get("keep_rects", [])
 	var archived_structures: Dictionary = {}
@@ -614,7 +593,11 @@ func _migrate_pre090() -> void:
 		var res: Dictionary = _store.archive_map_regions(world_id, str(map_id))
 		moved[str(map_id)] = res
 		if not bool(res.get("ok", false)):
-			push_warning("Mundo: a pasta das regiões de '%s' não pôde ser arquivada por completo." % str(map_id))
+			session.blocked = "Não foi possível arquivar as regiões antigas."
+			return
+		for key in session.current.files:
+			if key.begins_with(str(map_id) + "/"):
+				_retired.append(key)
 	# 4) o mundo novo começa sem nada disso; o jogador vai para o ponto inicial
 	var info: Dictionary = {
 		"at": now,
@@ -640,7 +623,8 @@ func _migrate_pre090() -> void:
 	migration_notice = "Mundo novo (0.9.0): você está no Local do Acidente. Inventário, nível e equipamentos continuam; o que havia no mapa antigo foi guardado."
 	# 5) grava já na versão 4 (se a gravação falhar agora, tenta de novo na próxima)
 	_master_dirty = true
-	save_now()
+	if not save_now():
+		session.blocked = "Migração interrompida. Reabra para tentar novamente."
 
 
 # ---------------------------------------------------------------- gravação
@@ -676,6 +660,11 @@ func master_bytes() -> PackedByteArray:
 	head["storage"] = {"region_tiles": storage_region_tiles}
 	if not _migrations.is_empty():
 		head["migrations"] = _migrations
+	# O cabeçalho é pequeno. Cada registro é validado ao entrar no cache UTF-8.
+	head["structures"] = {}
+	if not Schema.valid(Generation.WORLD, head, world_id):
+		return PackedByteArray()
+	head.erase("structures")
 	var ids: Array = _structures.keys()
 	ids.sort()
 	var head_bytes: PackedByteArray = JSON.stringify(head).to_utf8_buffer()
@@ -687,6 +676,8 @@ func master_bytes() -> PackedByteArray:
 		var rec: Dictionary = _structures[sid]
 		var cached: Array = _structure_json.get(sid, [])
 		if cached.size() != 2 or not is_same(cached[0], rec):
+			if not Schema.structure(sid, rec):
+				return PackedByteArray()
 			cached = [rec, (JSON.stringify(str(sid)) + ":" + JSON.stringify(rec)).to_utf8_buffer()]
 			_structure_json[sid] = cached
 		if not first:
@@ -716,27 +707,70 @@ func _region_dict(key: String) -> Dictionary:
 	return out
 
 
-## Grava o que mudou: primeiro as regiões, depois o arquivo principal (se mudou).
-## Se uma gravação falhar, ela continua pendente (tenta de novo na próxima). Retorna true se tudo foi gravado.
+## Ações com custo ou recompensa incluem o personagem no mesmo commit.
+func commit_action(operation: String) -> bool:
+	var game := get_node("/root/Game")
+	if game.session != session:
+		return false
+	var bytes := JSON.stringify(game.to_dict(), "\t").to_utf8_buffer()
+	if not _commit(operation, {Generation.PLAYER: bytes}):
+		return false
+	game.player_committed()
+	return true
+
+
 func save_now() -> bool:
-	if _store == null:
+	return _commit("world", {})
+
+
+func _commit(operation: String, changes: Dictionary) -> bool:
+	if session == null or session.busy or session.blocked != "":
 		return false
 	if _timer != null:
 		_timer.stop()
-	var ok: bool = true
-	for key in _region_dirty.keys():
-		if _store.save_region(world_id, str(key), _region_dict(str(key))):
-			_region_dirty.erase(key)
-			stats["region_writes"] = int(stats["region_writes"]) + 1
-		else:
-			ok = false
+	for key in _region_dirty:
+		changes[key] = JSON.stringify(_region_dict(key)).to_utf8_buffer()
 	if _master_dirty:
-		if _store.save_master_bytes(master_bytes()):
-			_master_dirty = false
-			stats["master_writes"] = int(stats["master_writes"]) + 1
-		else:
-			ok = false
-	return ok
+		changes[Generation.WORLD] = master_bytes()
+	if not session.commit_serialized(changes, operation, _retired):
+		get_node("/root/Game").save_warning("Não foi possível salvar o mundo. Confira o armazenamento.")
+		return false
+	stats["region_writes"] = int(stats["region_writes"]) + _region_dirty.size()
+	if _master_dirty:
+		stats["master_writes"] = int(stats["master_writes"]) + 1
+	_region_dirty.clear()
+	_retired.clear()
+	_master_dirty = false
+	return true
+
+
+## Preparar o último golpe sem exibir a queda nem modificar o nó antes do commit.
+func commit_exhaustion(node: Node, when: int) -> bool:
+	var id: String = node.get("node_id")
+	if not _registered.has(id) or not node.get("persistence_enabled"):
+		return false
+	var key: String = _node_keys[id]
+	var records: Dictionary = _records if key == "" else region_records(key)
+	var previous: Variant = records.get(id)
+	var dirty := _region_dirty.has(key)
+	var master := _master_dirty
+	var rec: Dictionary = node.call("to_record")
+	rec.merge({"hp":0, "exhausted":true, "exhausted_at":when, "visual":"exhausted"}, true)
+	records[id] = rec
+	if key == "":
+		_master_dirty = true
+	else:
+		_region_dirty[key] = true
+	if commit_action("harvest"):
+		return true
+	if previous == null:
+		records.erase(id)
+	else:
+		records[id] = previous
+	_master_dirty = master
+	if not dirty:
+		_region_dirty.erase(key)
+	return false
 
 
 func _is_number(value: Variant) -> bool:

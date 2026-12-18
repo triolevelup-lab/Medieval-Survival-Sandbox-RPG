@@ -42,6 +42,9 @@ var startup_notices: Array = []
 ## 0.10.4: de onde o personagem foi recuperado nesta abertura ("" = do save principal, normal). Testes/depuração.
 var recovered_from: String = ""
 
+const Generation = preload("res://scripts/systems/save_generation.gd")
+var session: Generation
+var _inventory_before: Dictionary = {}
 var _store: LocalSaveStore
 var _rng := RandomNumberGenerator.new()
 var _save_timer: Timer
@@ -49,7 +52,7 @@ var _loading: bool = false
 var _unknown_items: Array = []
 
 
-func _ready() -> void:
+func _enter_tree() -> void:
 	_rng.randomize()
 	config = _load_config()
 	items = ItemDatabase.new()
@@ -64,7 +67,6 @@ func _ready() -> void:
 	crafting.setup(items, inventory)
 	building_pieces = BuildingPieceDatabase.new()
 	building_pieces.load_all(items)
-	_store = LocalSaveStore.new()
 	_save_timer = Timer.new()
 	_save_timer.one_shot = true
 	add_child(_save_timer)
@@ -74,7 +76,6 @@ func _ready() -> void:
 	inventory.pending_flushed.connect(_on_pending_flushed)
 	equipment.changed.connect(_on_equipment_changed)
 	progression.xp_changed.connect(_on_xp_changed)
-	load_game()
 
 
 func _load_config() -> GameConfig:
@@ -90,7 +91,7 @@ func _load_config() -> GameConfig:
 ## padrão) o jogo fecha logo depois dele sem passar por WM_CLOSE_REQUEST.
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_WM_GO_BACK_REQUEST or what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_APPLICATION_FOCUS_OUT:
-		if _store != null and progression != null:
+		if session != null and session.blocked == "" and progression != null:
 			save_now()
 
 
@@ -159,11 +160,9 @@ func grant_enemy_rewards(enemy_id: String, loot_table: Resource) -> Dictionary:
 
 ## Entrega os materiais de um recurso coletado (árvore, pedra...) que acabou de se esgotar.
 ## Deve ser chamado UMA vez por esgotamento (o recurso controla isso). Não dá XP na 0.5.
-func grant_resource_rewards(resource_id: String, reward_table: Resource) -> Dictionary:
+func prepare_resource_rewards(resource_id: String, reward_table: Resource) -> Dictionary:
 	var delivered: Array = _deliver_drops(LootSystem.roll(reward_table as LootTable, _rng))
 	var summary: Dictionary = {"xp": 0, "levels_gained": 0, "drops": delivered, "source": resource_id}
-	reward_granted.emit(summary)
-	request_save()
 	return summary
 
 
@@ -224,12 +223,16 @@ func unequip_item(slot_name: String) -> bool:
 
 ## Cria UMA vez o resultado da grade (a interface só pede). Mostra o aviso do resultado.
 func craft_from_grid(grid) -> bool:
+	if not begin_inventory():
+		return false
 	var result: Dictionary = crafting.craft(grid)
 	var status: int = int(result["status"])
 	if status == CraftingSystem.Status.OK:
+		if not end_inventory(commit_player()):
+			return false
 		notice.emit("Criado: %dx %s" % [int(result["amount"]), items.get_display_name(str(result["output_id"]))], "info")
-		request_save()
 		return true
+	end_inventory(false)
 	notice.emit(CraftingSystem.message(status), "warning")
 	return false
 
@@ -238,30 +241,67 @@ func craft_from_grid(grid) -> bool:
 ## `reserved`: unidades presas na grade manual, que não podem ser usadas.
 ## Retorna o resultado do sistema de criação com "ok" (bool) e "message" (texto mostrado ao jogador).
 func craft_recipe(recipe_id: String, station_type: int, reserved: Dictionary = {}) -> Dictionary:
+	if not begin_inventory():
+		return {"ok":false, "message":"Aguarde a gravação."}
 	var result: Dictionary = crafting.craft_recipe(recipe_id, station_type, reserved)
 	var status: int = int(result["status"])
 	if status == CraftingSystem.Status.OK:
+		if not end_inventory(commit_player()):
+			result["ok"] = false
+			result["message"] = "Falha ao salvar. Nada foi fabricado."
+			return result
 		result["ok"] = true
 		result["message"] = "Fabricado: %dx %s." % [int(result["amount"]), items.get_display_name(str(result["output_id"]))]
 		notice.emit(str(result["message"]), "info")
-		request_save()
 		return result
+	end_inventory(false)
 	result["ok"] = false
 	result["message"] = CraftingSystem.message(status)
 	notice.emit(str(result["message"]), "warning")
 	return result
 
 
-## Consome 1 unidade de um item colocável DEPOIS que a estrutura já foi registrada e o mundo salvo.
-## Grava o personagem na hora (não espera o atraso normal), para não sobrar uma cópia do item.
-func consume_placed_item(item_id: String) -> bool:
-	if not inventory.remove_item(item_id, 1):
+## Operações síncronas. Os sinais só saem depois do commit ou da restauração.
+func begin_inventory() -> bool:
+	if session == null or session.blocked != "" or session.busy or not _inventory_before.is_empty():
 		return false
-	save_now()
+	_inventory_before = {"slots": inventory.to_array(), "pending": inventory.pending_to_array()}
+	inventory.set_block_signals(true)
 	return true
 
 
-# ---------------------------------------------------------------- salvamento
+func end_inventory(ok: bool) -> bool:
+	if not ok:
+		inventory.slots = _inventory_before.slots
+		inventory.pending = _inventory_before.pending
+	inventory.set_block_signals(false)
+	_inventory_before.clear()
+	_loading = true
+	inventory.changed.emit()
+	_loading = false
+	return ok
+
+
+func save_warning(message: String) -> void:
+	if session != null and session.blocked != "":
+		message = session.blocked
+		get_tree().paused = true
+	notice.emit(message, "warning")
+
+
+func player_committed() -> void:
+	_save_timer.stop()
+
+
+func commit_player() -> bool:
+	if _loading or _store == null:
+		return false
+	if _store.save_data(to_dict()):
+		player_committed()
+		return true
+	save_warning("Falha ao salvar o personagem. Verifique o espaço disponível.")
+	return false
+
 
 ## Pede um salvamento. Várias mudanças seguidas viram uma única gravação (save_delay).
 func request_save() -> void:
@@ -272,10 +312,7 @@ func request_save() -> void:
 
 
 func save_now() -> bool:
-	if _loading or _store == null:
-		return false
-	_save_timer.stop()
-	return _store.save_data(to_dict())
+	return _inventory_before.is_empty() and commit_player()
 
 
 ## Dados do save: apenas números, textos e IDs de item (nunca referências a objetos).
@@ -297,38 +334,40 @@ func to_dict() -> Dictionary:
 	}
 
 
-## Carrega o save. Sem arquivo (ou com arquivo inválido) cria um personagem novo.
-func load_game() -> void:
+## Chamado por World._enter_tree, antes da criação do personagem e da leitura dos mapas.
+func select_world(id: String) -> bool:
+	if not _inventory_before.is_empty():
+		return false
+	if session != null and session.blocked == "":
+		for state in get_tree().get_nodes_in_group("world_state"):
+			if state.session == session and state.is_dirty() and not state.commit_action("switch"):
+				return false
+		if not _save_timer.is_stopped() and not save_now():
+			return false
+	_save_timer.stop()
+	session = Generation.new(id)
+	_store = LocalSaveStore.new(session)
+	startup_notices.clear()
 	recovered_from = ""
-	if config.ignore_save_on_start:
-		push_warning("Game: ignore_save_on_start está ligado; começando um personagem novo (o save antigo será sobrescrito).")
+	if not session.open():
+		return false
+	var data := _store.load_data()
+	if session.blocked != "":
+		return false
+	if data.is_empty():
 		_start_new_game()
-		return
-	var result: Dictionary = _store.load_data()
-	var status: int = int(result["status"])
-	if status == LocalSaveStore.Status.OK:
-		var data: Dictionary = result["data"]
-		if _apply_save(data):
-			return
-	# 0.10.4: save ausente ou que não serve: antes de criar um personagem novo, tenta a alternativa mais nova que pode
-	# ser lida (o temporário completo de uma gravação interrompida ou a cópia da gravação anterior, .bak).
-	for alt in _store.load_fallbacks():
-		if _apply_save(alt["data"]):
-			recovered_from = str(alt["path"])
-			var aside: String = ""
-			if status != LocalSaveStore.Status.MISSING:
-				aside = _store.set_aside_invalid()
-			push_warning("Game: save %s; recuperado de %s (arquivo com problema guardado em: %s)." % ["ausente" if status == LocalSaveStore.Status.MISSING else "inválido", recovered_from, aside if aside != "" else "-"])
-			startup_notices.append({"text": "O save do personagem não pôde ser lido; foi usada a cópia da gravação anterior.", "kind": "warning"})
-			save_now()   # refaz o save principal já com o que foi recuperado
-			return
-	if status == LocalSaveStore.Status.MISSING:
-		_start_new_game()
-		return
-	push_warning("Game: save inválido; começando um personagem novo (uma cópia do arquivo foi guardada).")
-	_store.keep_invalid_copy()
-	startup_notices.append({"text": "Save antigo não pôde ser lido. Uma cópia foi guardada e um personagem novo foi criado.", "kind": "warning"})
-	_start_new_game()
+		if not commit_player():
+			session.blocked = "Não foi possível criar o personagem. Verifique o armazenamento."
+			return false
+	elif not _apply_save(data):
+		session.blocked = "Não foi possível abrir o personagem. Save preservado."
+		return false
+	if session.recovered.has("index"):
+		startup_notices.append({"text":"Uma gravação estava incompleta. A partida abriu pela última cópia íntegra.", "kind":"warning"})
+	recovered_from = session.recovered.get(Generation.PLAYER, "")
+	if recovered_from != "":
+		startup_notices.append({"text":"Personagem recuperado de uma cópia verificada.", "kind":"warning"})
+	return true
 
 
 func _start_new_game() -> void:
@@ -344,7 +383,6 @@ func _start_new_game() -> void:
 			inventory.add_or_hold(id, 1)
 	starter_items_granted = true
 	_loading = false
-	save_now()
 
 
 func _apply_save(data: Dictionary) -> bool:
@@ -393,11 +431,14 @@ func _apply_save(data: Dictionary) -> bool:
 	inventory.flush_pending()
 	var needs_migration: bool = version < SAVE_VERSION
 	if needs_migration:
+		if not _store.backup_before_migration():
+			_loading = false
+			return false
 		_migrate_v1_to_v2()
 	_loading = false
 	if needs_migration:
 		# Grava já no formato novo; a cópia do save antigo foi guardada antes (user://save_game_v1_backup.json).
-		save_now()
+		return save_now()
 	return true
 
 
@@ -405,8 +446,6 @@ func _apply_save(data: Dictionary) -> bool:
 ## Roda UMA vez: depois do primeiro salvamento o arquivo já está na versão 2 e esta função não é chamada de novo.
 ## Só ACRESCENTA itens: nada é removido e o personagem não é reiniciado.
 func _migrate_v1_to_v2() -> void:
-	if not _store.backup_before_migration():
-		push_warning("Game: não foi possível guardar uma cópia do save antigo antes da migração.")
 	var granted: Array = []
 	var held_any: bool = false
 	for id in config.migration_tools:

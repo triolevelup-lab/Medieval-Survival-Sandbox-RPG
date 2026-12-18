@@ -101,6 +101,7 @@ var _book_source: String = ""
 
 
 func _ready() -> void:
+	Game.notice.connect(_on_notice)
 	touch.move_vector_changed.connect(func(v: Vector2) -> void: move_vector_changed.emit(v))
 	touch.attack_pressed.connect(func() -> void: attack_pressed.emit())
 	touch.attack_held.connect(func() -> void: attack_held.emit())
@@ -127,7 +128,6 @@ func bind_player(player) -> void:
 	Game.progression.leveled_up.connect(_on_leveled_up)
 	_on_xp_changed(Game.progression.level, Game.progression.xp, Game.progression.required_xp())
 	Game.reward_granted.connect(_on_reward_granted)
-	Game.notice.connect(_on_notice)
 	inventory_window.setup(ui_touch)
 	character_window.setup(ui_touch, player)
 	crafting_table_window.setup(ui_touch)

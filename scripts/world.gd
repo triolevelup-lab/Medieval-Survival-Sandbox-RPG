@@ -88,7 +88,19 @@ var _player_extra: Dictionary = {}
 var _nav_dirty: bool = false
 
 
+var save_ready := false
+
+
+func _enter_tree() -> void:
+	save_ready = Game.select_world(world_id)
+	if not save_ready:
+		get_tree().paused = true
+		set_process(false)
+
+
 func _ready() -> void:
+	if not save_ready or Game.session == null or Game.session.blocked != "" or Game.session.world_id != world_id:
+		return
 	var cfg: Resource = world_config if world_config != null else load(DEFAULT_CONFIG_PATH)
 	config = cfg as WorldConfig
 	if config == null:
@@ -99,6 +111,8 @@ func _ready() -> void:
 	_create_building_layers()
 	# 2) estado salvo: estruturas, construções (os recursos do mundo são registrados pelos chunks)
 	_setup_world_state()
+	if Game.session.blocked != "":
+		return
 	# 3) onde o jogador começa (posição salva ou ponto inicial: o local da queda do avião)
 	var start: Dictionary = _start_location()
 	player.call("set_water_probe", self)   # 0.10.1: a natação consulta a profundidade da água pelo mundo
@@ -234,7 +248,9 @@ func _setup_world_state() -> void:
 	_world_state = WorldStateScript.new()
 	_world_state.name = "WorldState"
 	add_child(_world_state)
-	_world_state.call("setup", world_id, _migration_config())
+	_world_state.call("setup", world_id, _migration_config(), Game.session)
+	if Game.session.blocked != "":
+		return
 	_world_state.connect("before_save", _on_before_world_save)
 	chunks.setup(config, terrain_tiles, terrain_root, entities, _world_state, _on_resource_nav_changed)
 	# 0.6: estruturas são restauradas depois dos recursos e antes da navegação.
@@ -452,17 +468,15 @@ func travel_through(link: Node) -> String:
 			pos = _arrival_position(target, arrival)
 	else:
 		pos = _arrival_position(target, arrival)
-	if leaving_to_overworld:
-		_player_extra = {}
-	else:
-		# guarda de onde o jogador veio, para voltar exatamente ao mesmo lugar
-		_player_extra = {"return_map": current_map.map_id, "return_x": snappedf(player.global_position.x, 0.5),
+	var extra := {}
+	if not leaving_to_overworld:
+		extra = {"return_map": current_map.map_id, "return_x": snappedf(player.global_position.x, 0.5),
 				"return_y": snappedf(player.global_position.y, 0.5)}
-	_travel(target.map_id, pos)
+	_travel(target.map_id, pos, extra)
 	return ""
 
 
-func _travel(map_id: String, pos: Vector2) -> void:
+func _travel(map_id: String, pos: Vector2, extra: Dictionary) -> void:
 	_traveling = true
 	player.call("clear_target")
 	var harvester: Node = player.get("harvester")
@@ -473,18 +487,22 @@ func _travel(map_id: String, pos: Vector2) -> void:
 	var tw := create_tween()
 	tw.tween_property(_fade_rect, "color:a", 1.0, 0.25)
 	await tw.finished
-	if _world_state != null:
-		_world_state.call("save_now")
-	_enter_map(map_id, pos)
-	if _world_state != null:
-		_world_state.call("save_now")
+	# A posição de chegada e o ponto de retorno são confirmados antes da troca.
+	var dest: MapSource = _sources[map_id]
+	_world_state.call("set_player_location", map_id, pos, _cell_to_feet(dest.spawn_tile_world()), extra, 0.0)
+	var saved := bool(_world_state.call("commit_action", "travel"))
+	if saved:
+		_player_extra = extra
+		_enter_map(map_id, pos)
+	else:
+		_save_player_location(true)
 	player.process_mode = Node.PROCESS_MODE_INHERIT
 	var tw2 := create_tween()
 	tw2.tween_property(_fade_rect, "color:a", 0.0, 0.3)
 	await tw2.finished
 	_traveling = false
 	var name_text: String = current_map.def.display_name
-	if name_text != "":
+	if saved and name_text != "":
 		Game.notice.emit(name_text, "info")
 
 
@@ -882,11 +900,7 @@ func _mark_rect(r: Variant, into: Dictionary) -> void:
 			into[Vector2i(x, y)] = true
 
 
-## Coloca a estrutura de um item do inventário. Ordem (sem duplicar e sem perder o item):
-## 1) confere o local e o item; 2) cria a estrutura e registra no estado do mundo; 3) grava o mundo;
-## 4) só então consome 1 item do inventário e grava o personagem; 5) atualiza a navegação.
-## Se a gravação do mundo falhar, a estrutura é desfeita e o item continua no inventário.
-## Retorna {"ok": bool, "reason": String}.
+## A bancada e o consumo do item pertencem à mesma geração.
 func place_structure(item_id: String, world_pos: Vector2) -> Dictionary:
 	var check: Dictionary = check_placement(item_id, world_pos)
 	if not bool(check["ok"]):
@@ -898,14 +912,16 @@ func place_structure(item_id: String, world_pos: Vector2) -> Dictionary:
 	var node: Node2D = _spawn_structure(def, id, check["position"], int(Time.get_unix_time_from_system()))
 	if node == null:
 		return {"ok": false, "reason": "Não foi possível criar a estrutura."}
-	_world_state.call("add_structure", id, node.call("to_record"))
-	if not bool(_world_state.call("save_now")):
+	if not Game.begin_inventory():
 		_undo_structure(node, id)
-		return {"ok": false, "reason": "Não foi possível salvar o mundo. A estrutura não foi colocada."}
-	if not Game.consume_placed_item(item_id):
+		return {"ok": false, "reason": "Não foi possível iniciar a gravação."}
+	var registered := bool(_world_state.call("add_structure", id, node.call("to_record")))
+	var ok := registered and Game.inventory.remove_item(item_id, 1) and bool(_world_state.call("commit_action", "bench"))
+	if not ok:
 		_undo_structure(node, id)
-		_world_state.call("save_now")
-		return {"ok": false, "reason": "O item não está mais no inventário."}
+	Game.end_inventory(ok)
+	if not ok:
+		return {"ok": false, "reason": "Não foi possível salvar. O item foi mantido."}
 	chunks.index_add(node)
 	_refresh_resource_navigation()
 	return {"ok": true, "reason": ""}
