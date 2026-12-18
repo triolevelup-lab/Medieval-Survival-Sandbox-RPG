@@ -1129,6 +1129,7 @@ func _phase_atlas_save() -> void:
 	var have := 0
 	var benches: Array = []
 	for id in fx_structs.keys():
+		visit_structure(id)
 		if str((fx_structs[id] as Dictionary).get("type", "")) == "workbench":
 			benches.append(str(id))
 		else:
@@ -1136,9 +1137,11 @@ func _phase_atlas_save() -> void:
 			if pieces.has(id):
 				have += 1
 	var benches_have := 0
-	for st in get_nodes_in_group("structures"):
-		if benches.has(str(st.get("structure_id"))):
+	for sid in benches:
+		visit_structure(sid)
+		if b.stream.benches.has(sid):
 			benches_have += 1
+	visit_structure(str(e["floor"]))
 	check("G construções da 0.10.2 restauradas: %d de %d peças (casa, piso, porta) e %d de %d bancadas" % [have, n_pieces, benches_have, benches.size()],
 			pieces.has(str(e["floor"])) and pieces.has(str(e["door"])) and benches.has(str(e["workbench"]))
 			and have == n_pieces and n_pieces > 0 and benches_have == benches.size() and benches.size() > 0)

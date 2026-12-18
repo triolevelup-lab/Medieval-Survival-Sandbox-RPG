@@ -1453,18 +1453,16 @@ func _phase_compat0100() -> void:
 	# ---- construções e bancadas
 	var b: Node = world.call("get_building")
 	var pieces: Dictionary = b.get("pieces")
-	var benches: Dictionary = {}
-	for st in get_nodes_in_group("structures"):
-		benches[str(st.get("structure_id"))] = true
 	var missing: Array = []
 	var n_pieces: int = 0
 	for sid in (w0.get("structures", {}) as Dictionary).keys():
+		visit_structure(sid)
 		var rec: Dictionary = w0["structures"][sid]
 		if rec.has("piece_id"):
 			n_pieces += 1
 			if not pieces.has(sid) or int(pieces[sid].get("state")) != 2:
 				missing.append(sid)
-		elif not benches.has(sid):
+		elif not b.stream.benches.has(sid):
 			missing.append(sid)
 	check("J save 0.10.0: as %d construções (%d peças prontas no Bosque e bancadas) continuam lá" % [(w0.get("structures", {}) as Dictionary).size(), n_pieces],
 			missing.is_empty() and n_pieces >= 30, str(missing))

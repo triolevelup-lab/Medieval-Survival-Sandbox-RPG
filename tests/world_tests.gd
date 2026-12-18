@@ -126,6 +126,15 @@ func go_to(pos: Vector2) -> bool:
 	return await wait_until(func(): return bool(cm().call("is_pos_loaded", pos)) and int(cm().call("pending_count")) == 0, 15.0)
 
 
+## Acessa a área do registro antes de inspecionar seu nó (não muda o personagem nem o save).
+func visit_structure(sid: String) -> void:
+	var rec: Dictionary = ws().structure_record(sid)
+	if rec.is_empty():
+		return
+	var pos := Vector2(rec.x,rec.y)
+	cm().load_area_now(world._view_rect_at(pos),pos)
+
+
 func node_by_id(id: String) -> Node:
 	for n in get_nodes_in_group("resource_nodes"):
 		if str(n.get("node_id")) == id and not n.is_queued_for_deletion():
@@ -1055,15 +1064,18 @@ func _phase_restart() -> void:
 		n = node_by_id(rk["id"])
 		check("reabrir: pedra sua continua minerada (pedrinhas)", n != null and bool(n.call("is_exhausted")))
 	var wb: String = str(expect.get("workbench", ""))
+	visit_structure(wb)
 	var wb_node: Node = null
 	for st in get_nodes_in_group("structures"):
 		if str(st.get("structure_id")) == wb:
 			wb_node = st
 	check("reabrir: bancada restaurada", wb != "" and wb_node != null)
 	var b: Node = world.call("get_building")
+	visit_structure(expect.get("floor_sid",""))
 	check("reabrir: piso restaurado", str(expect.get("floor_sid", "")) != "" and (b.get("pieces") as Dictionary).has(str(expect["floor_sid"])))
 	var fl: Node = (b.get("pieces") as Dictionary).get(str(expect.get("floor_sid", "")), null)
 	check("reabrir: piso continua pronto (marteladas gravadas)", fl != null and int(fl.get("state")) == 2)
+	visit_structure(expect.get("door_sid",""))
 	var door: Node = (b.get("pieces") as Dictionary).get(str(expect.get("door_sid", "")), null)
 	check("reabrir: porta pronta e aberta como foi deixada", door != null and int(door.get("state")) == 2 and bool(door.get("is_open")))
 	if expect.has("cave_rock"):
@@ -1106,7 +1118,7 @@ func _check_first_migration(label: String, from_version: int, fixture_dir: Strin
 			legacy.append(str(n.get("node_id")))
 	check("%s: nenhum recurso antigo no mundo" % label, legacy.is_empty(), str(legacy))
 	check("%s: nenhuma construção antiga no mundo novo" % label, get_nodes_in_group("structures").is_empty()
-			and ((world.call("get_building") as Node).get("pieces") as Dictionary).is_empty())
+			and ((world.call("get_building") as Node).get("pieces") as Dictionary).is_empty() and world.get_building().stream.entries.is_empty())
 	# personagem intacto
 	check("%s: inventário preservado" % label, counts_key(inventory_counts()) == counts_key(saved_inventory_counts(original_char)),
 			"%s | %s" % [counts_key(inventory_counts()), counts_key(saved_inventory_counts(original_char))])
@@ -1306,7 +1318,7 @@ func _phase_rooms(check_phase: bool) -> void:
 	var house_a := Vector2i(int(spots["a"][0]), int(spots["a"][1]))
 	var house_b := Vector2i(int(spots["b"][0]), int(spots["b"][1]))
 	var house_c := Vector2i(int(spots["c"][0]), int(spots["c"][1]))
-	var pieces: Dictionary = b.get("pieces")
+	var pieces: Dictionary = b.stream.entries
 	var test_pieces := 0
 	for sid in pieces:
 		if str(sid).begins_with("bp_test_"):

@@ -1980,12 +1980,15 @@ func _phase_persist010_b() -> void:
 		check("I reabrir: pedra rosa continua minerada", n != null and bool(n.call("is_exhausted")))
 	var b: Node = world.call("get_building")
 	var pieces: Dictionary = b.get("pieces")
+	visit_structure(e.workbench)
 	var wb_node: Node = null
 	for st in get_nodes_in_group("structures"):
 		if str(st.get("structure_id")) == str(e["workbench"]):
 			wb_node = st
 	check("J reabrir: bancada em x negativo restaurada", wb_node != null and wb_node.global_position.x < 0)
+	visit_structure(e.floor)
 	check("J reabrir: piso pronto restaurado", pieces.has(str(e["floor"])) and int(pieces[str(e["floor"])].get("state")) == 2)
+	visit_structure(e.door)
 	check("J reabrir: porta pronta e aberta como foi deixada", pieces.has(str(e["door"]))
 			and int(pieces[str(e["door"])].get("state")) == 2 and bool(pieces[str(e["door"])].get("is_open")))
 	var house := Vector2i(int(e["house"][0]), int(e["house"][1]))

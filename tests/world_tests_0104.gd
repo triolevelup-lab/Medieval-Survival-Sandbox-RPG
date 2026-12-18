@@ -523,6 +523,8 @@ func _save_twice() -> void:
 
 func _check_reopened(e: Dictionary, label: String) -> void:
 	var b: Node = world.call("get_building")
+	var site_px := Vector2(Vector2i(int(e["house"][0]), int(e["house"][1])) * TILE) + Vector2(48, 48)
+	await go_to(site_px)
 	var pieces: Dictionary = b.get("pieces")
 	var house_ok: int = 0
 	for sid in e.get("house_ids", []):
@@ -530,8 +532,6 @@ func _check_reopened(e: Dictionary, label: String) -> void:
 			house_ok += 1
 	check("%s: casa 3 x 3 longe do início restaurada inteira (%d de %d peças)" % [label, house_ok, (e.get("house_ids", []) as Array).size()],
 			house_ok == (e.get("house_ids", []) as Array).size() and house_ok == 30)
-	var site_px := Vector2(Vector2i(int(e["house"][0]), int(e["house"][1])) * TILE) + Vector2(48, 48)
-	await go_to(site_px)
 	var now: String = _snapshot(e)
 	check("%s: árvores, pedras, borda, peças (porta e janela abertas, parede em construção), bancada e itens iguais" % label,
 			now == str(e["snapshot"]), "" if now == str(e["snapshot"]) else "\n      gravado %s\n      agora   %s" % [e["snapshot"], now])
