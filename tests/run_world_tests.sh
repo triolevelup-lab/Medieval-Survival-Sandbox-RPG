@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Roda os testes automáticos do mundo 0.9.0, 0.10.0, 0.10.1 e 0.10.3 (sem janela; as fases renderizadas usam xvfb-run). Cada fase é um processo novo do Godot,
+# Roda os testes automáticos do mundo 0.9.0, 0.10.0, 0.10.1, 0.10.3 e 0.10.4 (sem janela; as fases renderizadas usam xvfb-run). Cada fase é um processo novo do Godot,
 # então "fechar e reabrir o jogo" é de verdade. Usa só a pasta de teste user://test_sandbox/.
 # Estes testes rodam no motor (Godot 4.3, Linux, sem janela): NÃO substituem o teste num aparelho Android.
 # Uso: GODOT=/caminho/do/godot tests/run_world_tests.sh
@@ -108,6 +108,30 @@ runatlas --phase=atlas_optimization
 run --phase=clean --fixture=0102
 runatlas --phase=atlas_optimization_g
 run010 --phase=persist010_b
+# 0.10.4: persistência do mundo e dos chunks (tests/world_tests_0104.gd)
+run0104() {
+	echo "=================== fase persistência 0.10.4: $* ==================="
+	"$GODOT" --headless --path . --script res://tests/world_tests_0104.gd -- --test-saves "$@" 2>&1 \
+		| grep -E "^\[TESTE\]|^    |^      |SCRIPT ERROR|ERROR:|^   at:|Parse Error|WARNING: .*([Mm]undo|world|Game)"
+	local code=${PIPESTATUS[0]}
+	echo "fase $1 terminou com código $code"
+	total=$((total + code))
+}
+run --phase=clean
+run0104 --phase=persist0104
+run0104 --phase=persist0104_b
+run0104 --phase=recover0104_break
+run0104 --phase=recover0104
+run0104 --phase=recover0104_tmp_break
+run0104 --phase=recover0104_tmp
+run --phase=clean
+run0104 --phase=goback0104
+run --phase=clean
+run0104 --phase=savefail0104
+run --phase=clean
+run0104 --phase=format0104
+run --phase=clean
+run0104 --phase=worlds0104
 # fases RENDERIZADAS (precisam de janela): comparação da tela atlas x 0.10.2 e o shader da natação com os atlas.
 # Só rodam com xvfb-run instalado; sem ele o resumo avisa que NÃO rodaram (não contam como aprovadas).
 renderizado() {
