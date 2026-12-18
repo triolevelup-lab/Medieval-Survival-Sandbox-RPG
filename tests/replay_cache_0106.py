@@ -24,4 +24,3 @@ for log in sys.argv[1:]:
                                 data.popitem(last=False)
                         data[key] = True
                 print(len(route), limit, mode, misses, len(data))
-

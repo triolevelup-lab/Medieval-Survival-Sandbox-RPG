@@ -38,7 +38,7 @@ def run(folder, phase, script, *extra):
 
 if args.suite:
     test = HERE / "region_cache_0106.gd"
-    for phase in ("cache", "chunks", "broken"):
+    for phase in ("cache", "chunks", "broken", "pending"):
         run(out / phase, phase, test)
     run(out / "house", "persist0104", "res://tests/world_tests_0104.gd")
     for phase in ("tour", "return"):
@@ -59,4 +59,3 @@ else:
                 root = next((folder / "data").rglob("test_sandbox"))
                 result["sandbox_bytes"] = sum(p.stat().st_size for p in root.rglob("*") if p.is_file())
                 dest.write_text(json.dumps(result, indent=2))
-

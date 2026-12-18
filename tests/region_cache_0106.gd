@@ -9,6 +9,7 @@ func _run() -> void:
 		"cache": await _cache()
 		"chunks": await _chunks_case()
 		"broken": await _broken()
+		"pending": await _pending()
 		"tour", "return": await _tour()
 		_: check("fase inválida",false)
 	await finish()
@@ -135,6 +136,40 @@ func _chunks_case() -> void:
 	check("sem nós ou referências residuais",m._index.is_empty() and m._chunks.is_empty() and m.required_regions().is_empty() and w._node_keys.is_empty())
 
 
+func _pending() -> void:
+	var w := ws()
+	var tree := node_by_id("overworld:t_239_609")
+	var key: String = w._node_keys[tree.node_id]
+	var id: String = tree.node_id
+	world.set_process(false)
+	tree.hp -= 1
+	w.update_node(tree)
+	check("dano agendado",not w._timer.is_stopped() and w._region_dirty.has(key))
+	cm().unload_all()
+	w.session.fault = "commit"
+	w.notification(Node.NOTIFICATION_OS_MEMORY_WARNING)
+	await _pressure()
+	await wait_until(func(): return w._timer.is_stopped(),2.0)
+	check("dano preservado sem nó após falha do timer",w.stats.failed>0 and w._region_dirty.has(key) and w._regions[key].nodes[id].hp==2)
+	check("troca recusada com pendência",not game.select_world("B") and game.session==w.session)
+	w.session.fault = ""
+	w.notification(Node.NOTIFICATION_APPLICATION_PAUSED)
+	await _pressure()
+	check("pausa confirma antes do descarte",not w.is_dirty() and not w._regions.has(key))
+	check("HP confirmado recarregado",w.get_region_record(key,id).hp==2)
+	var other := WorldStateScript.new()
+	root.add_child(other)
+	other.setup("B")
+	check("outro mundo começa sem esse registro",other.region_records(key).is_empty())
+	other.region_records(key)[id] = {"resource_id":"oak_tree","hp":1,"exhausted":false}
+	other._region_dirty[key] = true
+	check("mesma chave em B",other.save_now())
+	other.notification(Node.NOTIFICATION_OS_MEMORY_WARNING)
+	await _pressure()
+	check("duas sessões independentes após descarte",not other._regions.has(key) and not w._regions.has(key) and other.get_region_record(key,id).hp==1 and w.get_region_record(key,id).hp==2)
+	other.free()
+
+
 func _broken() -> void:
 	var w := ws()
 	var m := cm()
@@ -201,8 +236,15 @@ func _tour() -> void:
 	if phase=="tour":
 		write_json(CAVES,saved)
 	await _check_reopened(e,"retorno")
+	await frames(3)
+	for sid in e.house_ids:
+		var piece: Node = world.get_building().pieces[sid]
+		var rec: Dictionary = ws().get_structures()[sid]
+		check("peça %s"%sid,piece.cell==Vector2i(rec.cell_x,rec.cell_y) and piece.rotation_step==rec.rotation and piece.data.piece_id==rec.piece_id and piece.state==2)
 	for k in ["tree_dmg","tree_stump","rock_mid","rock_done","border"]:
 		var obj := node_by_id(e[k].id)
 		check("espécie e ID "+k,obj!=null and obj.data.resource_id==ws().get_record(e[k].id).resource_id and _count_id(e[k].id)==1)
+		var shape: CollisionShape2D = obj.get_node("TrunkShape")
+		var blocking: Rect2 = obj.get_blocking_rect()
+		check("colisão restaurada "+k,shape.disabled if blocking.size==Vector2.ZERO else not shape.disabled and shape.shape.size==blocking.size)
 	check("commit após retorno",ws().commit_action("tour"))
-

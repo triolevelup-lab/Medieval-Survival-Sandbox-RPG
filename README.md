@@ -1,4 +1,10 @@
-# Medieval MMORPG 2D — Protótipo 0.10.4
+# Medieval MMORPG 2D — Protótipo 0.10.6
+
+A exploração agora libera regiões limpas e inativas por ordem de uso. O alvo de 48 entradas cede espaço às dependências do mapa e às alterações ainda não gravadas. F3 ou três dedos abre o painel de diagnóstico.
+
+Leia o [relatório da versão](docs/0106_RELATORIO.md), os [testes](docs/0106_TESTES.md) e as [medições](docs/0106_MEDICOES.md). Para backup, copie a pasta inteira da partida, incluindo `generations/`. Desde a [0.10.5](docs/0105_ARMAZENAMENTO.md), restaurar JSONs avulsos ou gravar com versões antigas na mesma pasta pode invalidar a partida.
+
+## Histórico da 0.10.4
 **O mundo não perde o seu progresso.** É uma auditoria da persistência do mundo e dos chunks sobre a 0.10.3. O mapa,
 a arte, os sistemas e o save continuam iguais; muda como os arquivos são gravados e lidos.
 

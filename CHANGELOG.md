@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.10.6 — Streaming do mundo e gestão de memória
+[Cache regional, proteção das alterações e testes de exploração](CHANGELOG_0106.md).
+
+## 0.10.5 — Integridade dos salvamentos
+[Gerações confirmadas e recuperação do conjunto da partida](CHANGELOG_0105.md).
+
 ## 0.10.4 — Persistência do mundo à prova de perda de progresso
 Auditoria da persistência e dos chunks sobre a 0.10.3. O mapa, a arte, os sistemas e o save (versão 4) continuam
 iguais; muda como os arquivos são gravados e lidos.
