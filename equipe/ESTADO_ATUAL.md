@@ -2,27 +2,42 @@
 
 *Esta página é **reescrita** a cada tarefa. O histórico fica no `DIARIO.md`.*
 
-**Atualizado em:** 2026-12-18, pelo Claude, depois do esclarecimento da pessoa responsável: o jogo não é em HTML.
+**Atualizado em:** 2026-12-18, pelo Claude, no fechamento da 0.10.7 (pendências 1 a 4).
 
 ## Versão
-- **0.10.6**: `config/version` em `project.godot`. As duas últimas tarefas (a cópia de teste para navegador e este
-  esclarecimento) não mudaram nada no jogo.
+- **0.10.7**: `config/version` em `project.godot` (commit `6cda5d1`).
 - Nome do projeto (não muda nunca): `Medieval MMORPG - Prototipo 0.3`.
+- Formatos dos arquivos de save (não mudaram na 0.10.7): personagem v2, mundo v4, região v1, índice 1.
 
 ## Onde está a versão completa
 - **Branch:** `claude/exciting-gates-7vdupq`, na ponta (o último commit dela).
-  - O jogo é o do commit `33c1c65`. Em cima dele vêm só documentos da pasta `equipe/`: o registro da cópia de teste
-    para navegador (`2f615c1`) e o esclarecimento de que o jogo não é em HTML.
+  - O último commit de código e documentos do jogo é `dcc900c`. Em cima dele vem só o registro desta pasta `equipe/`.
 - **Contém:**
   - todo o histórico até a 0.10.4;
   - a 0.10.5 e a 0.10.6 do Codex, inteiras: as branches `codex/save-integrity-0.10.5` e
     `codex/world-streaming-0.10.6` estão dentro dela;
-  - as regras da equipe (`AGENTS.md`, `CLAUDE.md`, `equipe/`, `.claude/agents/diario-da-equipe.md`).
-- **Conferido em 2026-12-18** (`git fetch`): nenhuma branch remota tem trabalho que falte nela.
-- **`main`:** ainda no commit inicial (`8cf678e`). O **PR #1** (`claude/exciting-gates-7vdupq` → `main`) continua
-  aberto e não juntado, esperando a pessoa responsável aceitar (pendência 12).
-- **Depois que o PR #1 entrar:** a versão completa passa a ser a `main`. Toda sessão nova, de qualquer uma das IAs,
-  começa dela.
+  - as regras da equipe (`AGENTS.md`, `CLAUDE.md`, `equipe/`, `.claude/agents/diario-da-equipe.md`), inclusive a regra
+    da `main` (commit `7379027`);
+  - a 0.10.7, de `16b9dc8` a `dcc900c`.
+- **Conferido em 2026-12-18, no fechamento da 0.10.7** (`git fetch`): nenhuma branch remota tem trabalho que falte
+  nela. `origin/codex/save-integrity-0.10.5` (`1d40eda`), `origin/codex/world-streaming-0.10.6` (`9a9ec34`) e
+  `origin/main` (`8cf678e`) estão todas dentro.
+- **`main`:** parada no commit inicial (`8cf678e`), por decisão da pessoa responsável (2026-12-18): ela só recebe o jogo
+  quando ele estiver 100% concluído (`AGENTS.md`, seção 2; pendência 12). O **PR #1** (`claude/exciting-gates-7vdupq` →
+  `main`) fica aberto e **não** é juntado. Conferido pela API REST do GitHub no fechamento: aberto, não juntado.
+  **Não propor juntar.**
+- Toda tarefa nova, de qualquer uma das IAs, parte desta branch. Se a ferramenta obrigar outro nome (`claude/...` ou
+  `codex/...`), a branch de trabalho tem que nascer daqui (`AGENTS.md`, seção 2).
+
+## O que a 0.10.7 trouxe
+Detalhes no diário (entrada da 0.10.7) e em `docs/0107_RELATORIO.md`.
+- **Save antigo** (0.10.4 ou anterior, pasta sem índice) com arquivo estragado: tenta o `.tmp` e o `.bak` antes de
+  travar. **Limite aceito pela pessoa responsável:** a cópia pode não ter a última ação. Revê de propósito a trava da
+  0.10.5.
+- **Save travado:** painel "PARTIDA PROTEGIDA" com TENTAR DE NOVO e SAIR DO JOGO. Nada é apagado nem gravado.
+- **Porta, portão e janela:** gravação no intervalo de 0,6 s, como até a 0.10.4. **Limite:** se o jogo for morto à
+  força nos 0,6 s depois do toque, a porta volta ao estado anterior ao reabrir.
+- **Teste `cache`:** sem corrida de tempo (só o teste mudou).
 
 ## Versão de teste para navegador (HTML)
 **Não é uma versão do jogo: é só uma cópia temporária para a pessoa responsável ver como o jogo está. O jogo continua
@@ -30,8 +45,8 @@ sendo o projeto da Godot de sempre. Esta cópia não é plataforma do jogo e nã
 (decisão da pessoa responsável, 2026-12-18).**
 - **Link:** <https://claude.ai/artifact/SU6GPtL3N4NJnvwqAKhDmb>. É uma página privada da pessoa responsável no
   claude.ai: só ela abre.
-- **Origem:** a 0.10.6, commit `33c1c65`. É uma foto desse commit: o que mudar no jogo depois só chega ao link se alguém
-  exportar de novo.
+- **Origem:** a **0.10.6**, commit `33c1c65`. É uma foto desse commit: **a 0.10.7 não está nela.** O que mudar no jogo
+  só chega ao link se alguém exportar de novo.
 - **Como foi feita** (resumo; os detalhes e os valores da exportação estão no diário, entrada de 2026-12-18):
   - Godot 4.3 stable, modelo oficial "web nothreads release", renderizador `gl_compatibility` (o do projeto);
   - exportada de uma cópia isolada fora do repositório (`git archive`, importada duas vezes), sem erros;
@@ -51,14 +66,23 @@ sendo o projeto da Godot de sempre. Esta cópia não é plataforma do jogo e nã
 
 ## Últimos testes
 
-### Jogo (2026-12-18, Claude, Linux x86-64, Godot 4.3 stable, cópia isolada da 0.10.6)
-O código do jogo não mudou depois desta rodada.
-- Suíte oficial: **47 fases, 1.055 aprovadas, 0 falhas**, incluindo as fases renderizadas.
-- Integridade da 0.10.5: **PASS** (202 processos, 23 SIGKILL deliberados).
-- Streaming da 0.10.6: 6 de 7 fases ok. O `cache` falha por corrida de tempo no teste (pendência 4).
-- **Android: nunca testado em aparelho real.**
+### Jogo, 0.10.7 (2026-12-18, Claude)
+**Máquina:** contêiner Linux na nuvem, Intel Xeon @ 2,10 GHz, 4 núcleos visíveis, 16 GB, Godot 4.3 stable sem janela;
+fases renderizadas com xvfb e OpenGL (Mesa). Clone novo do commit `6cda5d1` (todo o código da 0.10.7), importado duas
+vezes (1ª: os 7 erros de sempre da fonte; 2ª: 0). Pastas XDG isoladas, uma bateria por vez. **Não é celular.**
+- Suíte oficial: **93 processos com código 0; 60 fases, 1.170 aprovadas, 0 falhas**. São 13 fases novas (115
+  conferências) e 47 antigas (1.055, inclusive `compat0101` e `atlas_optimization_f`). Shader da natação: 0 diferenças.
+- Integridade da 0.10.5: **PASS** (202 processos da Godot, 152 linhas PASS).
+- Streaming da 0.10.6: **7 fases, 206 conferências, 0 falhas** (o `cache` passou com 16).
+- Teste `cache` corrigido, repetido à parte: 10 de 10 rodadas.
+- Save gravado pela própria 0.10.4 (código `5012df5`): abriu intacto e, com o mundo, o personagem ou uma região
+  cortados ao meio, abriu pelo `.bak`. Não mostra a perda da última ação: nesse save, os `.bak` eram quase iguais ao
+  principal.
+- Porta com 6.001 peças: toque médio de 54–67 ms (0.10.6) para 11,5–12,5 ms (0.10.7). A gravação do mundo, agora
+  adiada 0,6 s, continua em 45–60 ms.
+- **Android: nunca testado em aparelho real.** Celular: nada medido.
 
-### Versão para navegador (2026-12-18, Claude)
+### Cópia de teste para navegador (2026-12-18, Claude; feita da 0.10.6)
 **Máquina:** container da nuvem (Linux), Chromium sem janela e **sem placa de vídeo**, com desenho por software
 (SwiftShader). **Não** é celular de verdade nem computador com placa de vídeo. **São testes da cópia de teste, não do
 jogo:** não contam como teste do jogo nem do Android.
@@ -80,9 +104,12 @@ jogo:** não contam como teste do jogo nem do Android.
 
 ## Em andamento
 - Nada pela metade.
-- **Pergunta sem resposta**, feita à pessoa responsável antes da cópia de teste para navegador: juntar o PR #1 na
-  `main` e fazer os ajustes das pendências 1 a 4. **Não fazer sem um "sim".**
-- Próximos passos combinados: pendências 1 a 4, depois 5 e 6. Tudo espera o "pode fazer" da pessoa responsável.
+- **A pergunta que estava aberta foi respondida** pela pessoa responsável (2026-12-18): a `main` não recebe nada até o
+  jogo estar 100% concluído (pendência 12), e as pendências 1 a 4 foram feitas (0.10.7).
+- **Próximos passos já combinados:** pendências 5 e 6. As duas precisam de um aparelho de verdade.
+- **Pendências novas:** 15 (regionalizar as peças construídas; aberta) e 16 (save travado sem nenhuma cópia boa;
+  espera a decisão da pessoa responsável). **Não fazer a 16 sem um "sim" dela.**
+- **Esperando decisão da pessoa responsável:** 9 (`ignore_save_on_start`) e 16.
 - **Pendência 13: não é próximo passo do jogo.** É só da cópia de teste no navegador (decisão da pessoa responsável,
   2026-12-18). Não mexer no código do jogo por causa dela.
 - **Pendência 14: opcional**, só se a pessoa responsável quiser abrir a cópia num aparelho de verdade. Não é teste do

@@ -9,7 +9,7 @@ Bugs conhecidos, ajustes combinados e decisões em aberto. **Qualquer um da equi
 ---
 
 ### 1. Save da 0.10.4 com arquivo estragado trava o jogo ao atualizar
-- **Estado:** aberta
+- **Estado:** resolvida em 2026-12-18 por Claude, commit `70c9e9c` (testes em `bb5c634`)
 - **Onde:** `scripts/systems/save_generation.gd`, função `_adopt`.
 - **O problema:** ao abrir pela primeira vez um save antigo, sem índice de gerações, o jogo trava com aviso nestes
   casos:
@@ -19,25 +19,45 @@ Bugs conhecidos, ajustes combinados e decisões em aberto. **Qualquer um da equi
   A 0.10.4 se recuperava sozinha pelo `.bak`/`.tmp`; a versão atual nem tenta.
 - **Proposta:** antes de travar, tentar o `.bak`/`.tmp` antigo, com a mesma validação do `save_schema.gd`, e só travar
   se nada servir.
+- **Como ficou (0.10.7):** a proposta, aprovada pela pessoa responsável. Na primeira abertura de uma pasta sem índice,
+  cada arquivo (personagem, mundo e cada região) com o principal inválido ou ausente tenta o `.tmp` e depois o `.bak`,
+  com a mesma validação; só trava se nada servir. Cópia de versão mais nova continua travando, sem tocar em nada. O
+  principal e as cópias estragadas daquele arquivo vão para `_invalido_` (nada é apagado), e o aviso na tela diz que a
+  última gravação pode ter ficado de fora.
+- **Limite aceito:** a 0.10.4 gravava personagem e mundo separados. A cópia `.bak` pode não ter a última ação, e
+  personagem e mundo podem ficar uma ação fora de sincronia (o mesmo risco que a 0.10.4 aceitava). Isso revê de
+  propósito a trava da 0.10.5 (`docs/0105_ARMAZENAMENTO.md`). Detalhes: `docs/0107_RELATORIO.md`, seção 1, e o diário
+  (entrada da 0.10.7).
 
 ### 2. Quando trava, o jogador não tem saída dentro do jogo
-- **Estado:** aberta
+- **Estado:** resolvida em 2026-12-18 por Claude, commit `6973460` (testes em `bb5c634`)
 - **Onde:** `game.gd` (`save_warning` pausa a árvore) e `world.gd` (`_enter_tree`).
 - **O problema:** com `session.blocked`, o jogo pausa com uma mensagem como "preserve a pasta". No Android o jogador não
   acessa a pasta, então fica parado até sair uma atualização.
 - **Proposta:** oferecer na tela uma saída que não apague nada, por exemplo "abrir pela última cópia verificada". O
   arquivo problemático continua guardado de lado.
+- **Como ficou (0.10.7):** painel "PARTIDA PROTEGIDA" (`scripts/ui/save_blocked_panel.gd`), com o motivo da trava e dois
+  botões que não apagam nem gravam nada: TENTAR DE NOVO (recarrega a cena e, se existir, abre pela última cópia
+  verificada; se ainda travar, o painel volta) e SAIR DO JOGO. Aparece quando a partida nem abre (`scripts/main.gd`) e
+  quando trava no meio do jogo (`scripts/hud.gd`, sinal novo `Game.save_blocked`).
+- **O que ficou de fora:** sem nenhuma cópia boa, TENTAR DE NOVO trava de novo e só resta SAIR DO JOGO (pendência 16).
 
 ### 3. Abrir ou fechar porta grava o mundo inteiro na hora
-- **Estado:** aberta
+- **Estado:** resolvida em 2026-12-18 por Claude, commit `ff804ee` (medição na fase `bp_door`, commit `bb5c634`)
 - **Onde:** `scripts/building/building_system.gd`, `toggle_open`.
 - **O problema:** desde a 0.10.5, a porta chama `save_now()` na hora. Antes ia para o intervalo de gravação, com
   `_request_save`. Com 6.000 peças isso custa 40–55 ms por porta num PC, e mais no celular.
 - **Proposta:** porta e janela não gastam nem dão nada, então podem voltar para o intervalo de gravação sem quebrar a
   coerência.
+- **Como ficou (0.10.7):** `toggle_open` voltou para `_request_save()` (intervalo de 0,6 s). Medido no contêiner Linux
+  da nuvem (Intel Xeon @ 2,10 GHz, 4 núcleos visíveis, Godot 4.3 sem janela; não é celular), com 6.001 peças: o toque
+  caiu de 54–67 ms (0.10.6) para 11,5–12,5 ms (médias), e 4 toques seguidos passaram de 4 gravações para 1. A gravação
+  do mundo (45–60 ms) não sumiu: acontece 0,6 s depois do toque.
+- **Limite aceito:** se o jogo for morto à força nos 0,6 s depois do toque, a porta volta ao estado anterior ao reabrir.
+  Fechar normalmente, pausar ou sair pelo Voltar grava.
 
 ### 4. Teste `cache` falha por corrida de tempo (defeito do teste, não do jogo)
-- **Estado:** aberta
+- **Estado:** resolvida em 2026-12-18 por Claude, commit `16b9dc8`
 - **Onde:** `tests/region_cache_0106.gd`, verificação "hashes das projeções, índices e réplicas preservados".
 - **O problema:** o timer de 0,6 s do save do personagem (operação `character`) grava no meio da janela em que o teste
   exige que nenhum arquivo mude.
@@ -45,6 +65,10 @@ Bugs conhecidos, ajustes combinados e decisões em aberto. **Qualquer um da equi
   - O Codex registrou 14/14 na máquina dele.
 - **Proposta:** no teste, parar ou esvaziar o timer do personagem antes da janela, ou tirar a foto dos hashes depois
   dele. **Não** mexer no limite nem desativar a verificação.
+- **Como ficou:** a causa era o save do personagem agendado no começo do jogo (`player._ready` → `Game.report_health` →
+  `request_save`). Só o teste mudou: `_settle_player()` faz o save pendente do personagem antes das duas janelas e
+  confere que nada ficou pendente. Nenhum limite nem expectativa antiga mudou; a fase foi de 14 para 16 conferências.
+  No Linux da nuvem, o teste antigo falhou em 3 de 3 rodadas e o corrigido passou em 10 de 10 (16 conferências cada).
 
 ### 5. Medir a gravação num celular de verdade
 - **Estado:** aberta
@@ -55,6 +79,11 @@ Bugs conhecidos, ajustes combinados e decisões em aberto. **Qualquer um da equi
   - a primeira gravação.
 
   No PC: 40–55 ms com 6.000 peças. No celular, **não medido**.
+- **Observação (2026-12-18, Claude, 0.10.7):** no contêiner Linux da nuvem (Intel Xeon @ 2,10 GHz, 4 núcleos visíveis,
+  Godot 4.3 sem janela; não é celular), com 6.001 peças, o toque na porta ficou em cerca de 12 ms (médias de 11,5 a
+  12,5 ms; na 0.10.6 eram 54–67 ms). A gravação do mundo, agora adiada 0,6 s, continua em 45–60 ms. No celular,
+  continua **não medido**. Na medição no celular, incluir também o toque na porta (no PC, quem mede isso é a fase
+  `bp_door` de `tools/world_authoring/benchmark_persistencia.gd`).
 
 ### 6. Android nunca foi testado em aparelho real
 - **Estado:** aberta
@@ -62,23 +91,31 @@ Bugs conhecidos, ajustes combinados e decisões em aberto. **Qualquer um da equi
   verdade e registrar no diário: modelo, Android e resultados.
 - **Observação (2026-12-18, Claude):** a versão de teste para navegador foi aberta só num celular **emulado** no
   Chromium (pendência 14). Isso **não** conta como teste em aparelho real nem como teste do Android.
+- **Observação (2026-12-18, Claude, 0.10.7):** a 0.10.7 também não rodou em aparelho real. Duas coisas dela só foram
+  conferidas no Linux sem janela e valem olhar no aparelho: o toque de verdade no painel "PARTIDA PROTEGIDA" e o SAIR
+  DO JOGO fechando o aplicativo.
 
 ### 7. `compat0101` às vezes falha (natação, deslocamento em 600 ms)
 - **Estado:** aberta (oscilante)
 - **Registro:** o Codex registrou em `docs/0106_TESTES.md`: uma falha em cada versão em três pares de repetições.
   Passou na rodada do Claude de 2026-12-18.
 - **Proposta:** investigar a dependência do número de passos de física na janela de 600 ms, **sem** mudar limites.
+- **Observação (2026-12-18, Claude):** passou também na rodada da 0.10.7 (suíte oficial, Linux da nuvem).
 
 ### 8. `atlas_optimization_f` às vezes falha (posição sub-pixel da câmera)
 - **Estado:** aberta (oscilante, anterior à 0.10.4)
 - **Registro:** item 25.12 de `docs/0104_RELATORIO_PERSISTENCIA_MUNDO.md`. Passou 34/34 na rodada do Claude de
   2026-12-18.
+- **Observação (2026-12-18, Claude):** passou também na rodada da 0.10.7 (suíte oficial, Linux da nuvem, fase
+  renderizada com xvfb e OpenGL Mesa).
 
 ### 9. Opção `ignore_save_on_start` não faz mais nada
 - **Estado:** decisão da pessoa responsável
 - **Onde:** `scripts/data/game_config.gd` e `data/game_config.tres`.
 - **O problema:** desde a 0.10.5 a opção é ignorada. Antes ela sobrescrevia o save, o que era perigoso.
 - **Decidir:** documentar a opção como desativada, ou fazê-la abrir um personagem novo **sem** apagar o save antigo.
+- **Ligada à pendência 16** (2026-12-18): a 16 pergunta se o painel do save travado deve oferecer "começar de novo
+  guardando a partida antiga de lado", uma ideia parecida com abrir um personagem novo sem apagar o save antigo.
 
 ### 10. Voltar para uma versão anterior perde progresso
 - **Estado:** aberta (documentar para quem testa)
@@ -93,7 +130,7 @@ Bugs conhecidos, ajustes combinados e decisões em aberto. **Qualquer um da equi
 - **Ideia:** estudar como reduzir o custo **sem** perder a garantia de confirmar tudo junto, e medir antes e depois.
 
 ### 12. Juntar a versão completa na `main`
-- **Estado:** decisão da pessoa responsável
+- **Estado:** decisão da pessoa responsável: só quando o jogo estiver 100% concluído (respondida em 2026-12-18)
 - **O que é:** a `main` ainda está no commit inicial. A versão completa (0.10.6 + regras da equipe) está em
   `claude/exciting-gates-7vdupq`, com o PR #1 aberto para a `main`.
 - **Por que importa:** enquanto isso não for feito, uma sessão nova de qualquer uma das IAs que comece pela `main` não
@@ -101,6 +138,13 @@ Bugs conhecidos, ajustes combinados e decisões em aberto. **Qualquer um da equi
 - **Situação em 2026-12-18 (Claude):** PR #1 conferido pela API do GitHub: aberto e não juntado; `main` em `8cf678e`.
   A pergunta "juntar o PR #1 na `main` e fazer os ajustes das pendências 1 a 4" foi feita à pessoa responsável e ainda
   não tem resposta. Não fazer sem um "sim".
+- **Resposta da pessoa responsável (2026-12-18):** não juntar na `main` agora. A `main` só recebe o jogo quando ele
+  estiver 100% concluído. Isso virou regra no `AGENTS.md`, seção 2 (commit `7379027`): até lá, a versão completa é a
+  branch indicada em `ESTADO_ATUAL.md` (hoje `claude/exciting-gates-7vdupq`), e o PR #1 fica aberto, sem ser juntado.
+  A outra parte da pergunta (pendências 1 a 4) foi feita na 0.10.7.
+- **Conferido no fechamento da 0.10.7 (2026-12-18, Claude):** PR #1 pela API REST do GitHub: aberto, não juntado, base
+  `main`. `origin/main` continua em `8cf678e`.
+- **O que fazer:** nada, até a pessoa responsável dizer que o jogo está 100% concluído. Não propor juntar.
 
 ### 13. Navegador: o jogo não grava ao fechar ou recarregar a aba nem ao perder o foco
 - **Estado:** não é do jogo (só da cópia de teste no navegador), desde 2026-12-18, decisão da pessoa responsável
@@ -143,3 +187,31 @@ Bugs conhecidos, ajustes combinados e decisões em aberto. **Qualquer um da equi
   sem salvar).
 - **Até lá:** não dizer que o jogo foi testado no navegador de um aparelho de verdade, nem no celular. O único teste é
   o do container da nuvem sem placa de vídeo (Chromium sem janela, SwiftShader), com um celular **emulado**.
+
+### 15. Regionalizar as peças construídas (custo de fundo da gravação do mundo)
+- **Estado:** aberta
+- **Onde:** `scripts/world/world_state.gd` (`_structures` e `_structure_json`: hoje todas as peças ficam no arquivo do
+  mundo) e `scripts/building/building_system.gd` (restauração das peças).
+- **O problema:** com milhares de peças, cada gravação do mundo custa caro. Medido na 0.10.7 (fase `bp_door`, contêiner
+  Linux da nuvem, Intel Xeon @ 2,10 GHz, 4 núcleos visíveis; não é celular): 45–60 ms por gravação com 6.001 peças. No
+  celular deve ser mais, **não medido** (pendência 5). Desde a 0.10.7 a porta não grava mais no toque (pendência 3),
+  mas cada gravação do mundo continua com esse custo.
+- **Ponto de partida:** o diagnóstico do Codex em `docs/0106_RELATORIO.md`, item 39. Ele lista o que precisa continuar
+  igual: IDs, ocupação, limites da pegada, ligações nas bordas, suporte do teto, portas abertas, obstáculos, interação,
+  progresso, inventário e demolição. Uma casa que cruza chunks não pode reaparecer em dobro nem perder a continuidade.
+- **Como fazer:** medir antes e depois, na mesma máquina, com as fases `bp_measure` e `bp_door` de
+  `tools/world_authoring/benchmark_persistencia.gd`. Cuidado: isso muda onde as peças ficam no save (hoje no arquivo do
+  mundo, formato v4), e os saves que já existem têm que continuar abrindo.
+- **Ver também:** pendência 11 (custo da gravação por gerações).
+- **Registro:** diário, entrada de 2026-12-18 "0.10.7: saídas seguras para o save e porta mais leve".
+
+### 16. Save travado sem nenhuma cópia boa: oferecer "começar de novo guardando a partida antiga de lado"?
+- **Estado:** decisão da pessoa responsável
+- **Onde:** `scripts/ui/save_blocked_panel.gd` (o painel "PARTIDA PROTEGIDA", da 0.10.7).
+- **O problema:** na 0.10.7, quando não existe nenhuma cópia boa (por exemplo, save antigo com o principal e as cópias
+  estragados), o painel aparece, mas TENTAR DE NOVO trava de novo e só resta SAIR DO JOGO. No Android o jogador não
+  acessa a pasta, então fica parado até sair uma atualização.
+- **Pergunta para a pessoa responsável:** oferecer no painel "começar de novo guardando a partida antiga de lado"?
+- **Ligada à pendência 9** (`ignore_save_on_start`).
+- **Não fazer sem o "sim" da pessoa responsável. Nunca apagar o save antigo.**
+- **Registro:** diário, entrada de 2026-12-18 "0.10.7: saídas seguras para o save e porta mais leve".

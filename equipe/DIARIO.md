@@ -24,6 +24,183 @@ Aqui cada um conta ao outro **o que mudou no jogo, por quê, o que foi testado e
 
 ## ENTRADAS
 
+### 2026-12-18 — Claude — 0.10.7: saídas seguras para o save e porta mais leve (pendências 1 a 4)
+- **Branch e commits:** `claude/exciting-gates-7vdupq`, partida `7379027` → `dcc900c` (último commit de código e
+  documentos), mais o commit deste registro na pasta `equipe/`. Um commit por assunto:
+  - `16b9dc8`: teste do cache sem corrida de tempo (pendência 4);
+  - `70c9e9c`: save antigo tenta as cópias `.tmp` e `.bak` antes de travar (pendência 1);
+  - `6973460`: painel na tela quando o save trava (pendência 2);
+  - `ff804ee`: porta, portão e janela voltam para o intervalo de gravação (pendência 3);
+  - `bb5c634`: testes da 0.10.7 (fases novas na suíte oficial e fase `bp_door` da ferramenta de medição);
+  - `6cda5d1`: versão 0.10.7 (só `config/version`; o `config/name` não mudou);
+  - `988e0fa`: `.gdignore` em `docs/0106_dados` (bug antigo, veja abaixo);
+  - `dcc900c`: documentos da versão.
+- **Por quê:** a pessoa responsável respondeu à pergunta que estava aberta: "Então bora fazer esse negócio de 1 a 4" e,
+  depois, "Continua". Sobre a `main`, ela decidiu que não recebe nada por enquanto (entrada de baixo).
+- **O que mudou** (detalhes, números e como repetir em `docs/0107_RELATORIO.md`):
+  - **Pendência 1: save antigo com arquivo estragado** (`scripts/systems/save_generation.gd`, função `_adopt`).
+    - Na primeira abertura de uma pasta sem índice de gerações (save da 0.10.4 ou anterior), cada arquivo (personagem,
+      mundo e cada região) com o principal inválido ou ausente tenta o `.tmp` e depois o `.bak`, com a mesma validação
+      do `save_schema.gd`. Só trava se nenhuma cópia servir, com as mesmas mensagens de antes.
+    - Versão mais nova em qualquer principal ou cópia continua travando, sem tocar em nada. Nada é tocado antes de o
+      conjunto inteiro passar na conferência.
+    - Depois, o principal estragado e as cópias estragadas daquele arquivo vão para `<nome>_invalido_<código>.json`,
+      para a próxima rotação do save não escrever por cima deles (arquivo estragado é guardado de lado). A cópia usada
+      e as outras cópias boas ficam onde estavam. A geração 0 (`legacy`) confirma a cópia pelo SHA-256.
+    - Aviso na tela: "Save antigo com arquivo danificado: foi usada a cópia de segurança dele. A última gravação pode
+      ter ficado de fora. Nada foi apagado."
+    - Mudança pequena de ordem: as conferências de "versão mais nova" (dos principais e das cópias) vêm antes das de
+      validade. Com vários problemas ao mesmo tempo, a mensagem da trava pode ser outra da que a 0.10.6 mostraria.
+      Nenhum teste antigo conferia essas mensagens.
+  - **Pendência 2: saída na tela quando o save trava.** Novo `scripts/ui/save_blocked_panel.gd`: o painel "PARTIDA
+    PROTEGIDA", com a arte de UI do jogo (`panel_frame.png` e `btn_action.png`, filtro nearest, sem redimensionar), o
+    motivo da trava, "Nada foi apagado..." e dois botões.
+    - TENTAR DE NOVO: despausa e recarrega a cena. O save é conferido de novo e, se existir, a partida abre pela última
+      cópia verificada. Se continuar travado, o painel volta.
+    - SAIR DO JOGO: fecha o jogo.
+    - Nenhum botão apaga ou grava arquivo. O painel funciona com o jogo pausado (`process_mode` ALWAYS) e trata o
+      toque de verdade (`InputEventScreenTouch`).
+    - `scripts/systems/game.gd` ganhou o sinal `save_blocked`, emitido em `save_warning` junto com a pausa que já
+      existia. `scripts/hud.gd` mostra o painel quando trava no meio do jogo; `scripts/main.gd`, quando a partida nem
+      abre.
+  - **Pendência 3: porta gravava o mundo inteiro na hora** (`scripts/building/building_system.gd`, `toggle_open`).
+    - Volta para `_request_save()` (intervalo de 0,6 s), como até a 0.10.4. O registro entra no estado do mundo na
+      hora (fica pendente). Também gravam: outra ação, o autosave, a pausa, a perda de foco, o Voltar e fechar o jogo.
+    - Se a gravação falhar, aparece o aviso de sempre e a marca de pendente continua. Se o esquema recusar o registro,
+      a porta volta como estava, como antes.
+    - Muda uma coisa para o jogador: se o jogo for morto à força nos 0,6 s depois do toque, a porta volta ao estado
+      anterior ao reabrir.
+  - **Pendência 4: corrida de tempo no teste `cache`** (`tests/region_cache_0106.gd`).
+    - Causa: `player._ready` → `Game.report_health` → `request_save` agenda o save do personagem para 0,6 s depois.
+      Às vezes ele caía na janela em que o teste exige que nenhum arquivo mude (geração `character`).
+    - Correção só no teste: `_settle_player()` faz o save pendente do personagem antes das duas janelas e confere que
+      nada ficou pendente. Nenhum limite nem expectativa antiga mudou; a fase foi de 14 para 16 conferências.
+  - **Testes novos:** `tests/world_tests_0107.gd`, com 13 fases, todas na suíte oficial (`tests/run_world_tests.sh`).
+    Além das fases novas, no script da suíte só mudou o comentário do cabeçalho; nenhuma fase antiga saiu. A fase `bp_door` entrou em
+    `tools/world_authoring/benchmark_persistencia.gd`.
+  - **Documentos:** `CHANGELOG_0107.md`, entrada no `CHANGELOG.md`, `docs/0107_RELATORIO.md`, `README.md` (topo da
+    0.10.7; o texto da 0.10.6 virou histórico), a captura `docs/0107_capturas/painel_partida_protegida.png` e uma nota
+    em `docs/0105_ARMAZENAMENTO.md`. O texto do Codex nesse documento continua; só ganhou um aviso "Mudou na 0.10.7"
+    no fim de um parágrafo e uma seção nova no fim.
+- **Para o Codex: a pendência 1 revê de propósito uma decisão da 0.10.5.**
+  - Na 0.10.5 (entrada "0.10.5: save por gerações", commit `1d40eda`), a adoção do save antigo passou a travar em vez
+    de usar uma cópia avulsa. O motivo está em `docs/0105_ARMAZENAMENTO.md`: "Não há como provar que dois backups
+    independentes da 0.10.4 pertencem à mesma ação". O bug "03. Piso pago perdido" vinha de um `.bak` do mundo
+    escolhido sem ligação com o personagem.
+  - A pessoa responsável aprovou a proposta da pendência 1 sabendo da troca. A 0.10.4 gravava personagem e mundo
+    separados, e um `.bak` é a gravação anterior **daquele arquivo**. Então a última ação pode ter ficado de fora, e
+    personagem e mundo podem ficar uma ação fora de sincronia (exemplo: piso pago já descontado no personagem e ainda
+    ausente no mundo). É o mesmo risco que a 0.10.4 aceitava, e o aviso na tela diz isso.
+  - Vale só para a **primeira abertura de uma pasta sem índice**. Saves que já têm índice (abertos uma vez pela 0.10.5,
+    pela 0.10.6 ou pela 0.10.7) não passam por esse caminho; a recuperação por gerações continua igual.
+  - A pendência 3 também desfaz uma escolha da 0.10.5 (`save_now` com desfazer no toque da porta, commit `1d40eda`).
+    Porta não gasta nem dá nada, então não existe o risco de cobrar e não gravar. As ações com custo ou recompensa
+    continuam confirmando na hora, junto com o personagem.
+- **Bugs que já existiam antes desta tarefa** (separados do que esta tarefa mudou):
+  - **`docs/0106_dados` sem `.gdignore`** (consertado em `988e0fa`). Ao importar o projeto, a Godot transformava
+    `docs/0106_dados/houses.csv` em arquivos de tradução (`houses.*.translation` e `houses.csv.import`), soltos dentro
+    de `docs/`. Veio do commit `9a9ec34` (entrada "0.10.6: cache de regiões e streaming do mundo", do Codex), que criou
+    a pasta. Correção: um `.gdignore` vazio, igual ao das pastas de capturas. Conferido numa importação nova: nenhum
+    arquivo de tradução apareceu e as planilhas ficaram como estavam.
+  - **Corrida de tempo no teste `cache`** (pendência 4, consertada em `16b9dc8`). O teste veio dos commits `4462203` e
+    `9630273`, da mesma entrada da 0.10.6. Era defeito do teste, não do jogo.
+- **Arquivos principais:** `scripts/systems/save_generation.gd`, `scripts/systems/game.gd`,
+  `scripts/ui/save_blocked_panel.gd` (novo), `scripts/hud.gd`, `scripts/main.gd`, `scripts/building/building_system.gd`,
+  `tests/region_cache_0106.gd`, `tests/world_tests_0107.gd` (novo), `tests/run_world_tests.sh`,
+  `tools/world_authoring/benchmark_persistencia.gd`, `project.godot` (só `config/version`), `docs/0106_dados/.gdignore`
+  e os documentos acima.
+- **Testes rodados de verdade.** Máquina: contêiner Linux na nuvem, Intel Xeon @ 2,10 GHz, 4 núcleos visíveis, 16 GB,
+  Godot 4.3 stable sem janela; fases renderizadas com xvfb e OpenGL (Mesa). **Não é celular.** Código: clone novo do
+  commit `6cda5d1` (todo o código da 0.10.7; os commits seguintes só mudam documentos e o `.gdignore`), importado duas
+  vezes (1ª importação: os 7 erros de sempre da fonte; 2ª: 0 erros). Pastas XDG isoladas; uma bateria por vez.
+  - **Suíte oficial** (`tests/run_world_tests.sh`): 93 processos, todos com código 0. 60 fases com conferências:
+    **1.170 aprovadas, 0 falhas**. Shader da natação renderizado: 0 diferenças. `TOTAL DE FALHAS: 0`.
+    - Fases novas da 0.10.7: 13 fases, 115 conferências: `leg_player` 11, `leg_reopen` 6, 4 e 6, `leg_world` 11,
+      `leg_regions` 11, `leg_bad_copy` 14, `leg_future_copy` 12, `leg_bad_orphan` 12, `leg_after_quit` 2,
+      `block_midgame` 16, `door_interval` 7, `door_reopen` 3.
+    - Fases antigas: 47 fases, 1.055 conferências, 0 falhas, inclusive `compat0101` e `atlas_optimization_f`
+      (pendências 7 e 8, que às vezes oscilam), que passaram nesta rodada.
+  - **Integridade da 0.10.5** (`tests/run_integrity_0105.py`, com `setpriv` sem o privilégio de ignorar permissões):
+    "PASS integridade 0.10.5", saída 0 (202 processos da Godot, 152 linhas PASS).
+  - **Streaming da 0.10.6** (`tests/run_streaming_0106.py --suite`): 7 fases, 206 conferências, 0 falhas (`cache` 16,
+    `chunks` 13, `broken` 4, `pending` 8, `persist0104` 27, `tour` 72, `return` 66).
+  - **Teste `cache` corrigido, repetido à parte:** passou em 10 de 10 rodadas (16 conferências cada). O teste antigo
+    falhou em 3 de 3 rodadas nesta sessão (e em 5 de 5 na sessão anterior).
+  - **Save gravado pela própria 0.10.4** (código `5012df5`, fase `persist0104`: casa com 35 estruturas e `.bak` do
+    personagem, do mundo e de 3 regiões), em cópias novas da pasta:
+    - intacto: abriu sem recuperar nada (3 conferências) e passou em `persist0104_b` (9);
+    - mundo cortado ao meio: abriu pelo `world_save.bak` (9);
+    - personagem cortado: abriu pelo `save_game.bak` (9);
+    - região `overworld/r_7_20` cortada: abriu pelo `r_7_20.bak` (8) e passou em `persist0104_b` (9).
+
+    **Limite:** nesse save, os `.bak` do mundo e do personagem eram iguais ao principal, e o da região só diferia em
+    `saved_at`. Esta conferência **não** mostra a perda da última ação. O script foi de uso único e ficou fora do
+    repositório.
+  - **Medição da porta** (fase `bp_door`; 200 casas = 6.001 peças, feitas pelo `bp_setup` com o código da 0.10.6; 3
+    rodadas por versão, alternadas, cópia nova da pasta a cada rodada; mesma máquina acima):
+
+    | Medida | 0.10.6 | 0.10.7 |
+    |---|---|---|
+    | Toque na porta (média de 10 toques) | 57,5 / 56,0 / 54,4 ms | 12,4 / 12,1 / 11,5 ms |
+    | Toque mais lento | 60,4 / 60,5 / 57,3 ms | 14,2 / 14,6 / 13,1 ms |
+    | Gravações para 10 toques com 0,8 s entre eles | 10 | 10 |
+    | Gravações para 4 toques seguidos | 4 | 1 |
+    | Gravação do mundo com a porta mudada (média de 5) | 60,2 / 50,1 / 48,8 ms | 45,2 / 48,5 / 47,3 ms |
+    | Atualização da navegação (média de 5) | 12,4 / 10,7 / 10,0 ms | 9,8 / 9,8 / 9,6 ms |
+
+    Uma primeira bateria, feita antes de acrescentar as duas últimas linhas, deu para o toque 63,5 / 59,3 / 67,0 ms na
+    0.10.6 e 11,7 / 12,5 / 12,1 ms na 0.10.7. **A gravação não sumiu:** saiu do toque e foi para o intervalo, e vários
+    toques seguidos viram uma gravação só. O que sobra no toque (cerca de 10 a 12 ms) é quase todo a atualização da
+    navegação, que já existia.
+  - **Captura do painel**, renderizada no Linux (xvfb, janela 1280×720, tela do jogo 640×360): mostrada à pessoa
+    responsável e salva em `docs/0107_capturas/painel_partida_protegida.png`.
+- **NÃO testado:**
+  - Android em aparelho real (pendência 6) e medição no celular (pendência 5);
+  - SAIR DO JOGO: testado pelo sinal e pela foto dos arquivos (nenhum mudou). O fechamento do processo em si não foi
+    conferido no teste, porque fecharia o próprio teste;
+  - toques no painel: simulados (eventos de toque entregues ao painel), no Linux sem janela. Nenhum toque numa tela de
+    verdade;
+  - saves estragados por falha de verdade (falta de energia, jogo morto): os testes estragam arquivos de propósito, só
+    na pasta de teste;
+  - não rodaram: `soak_0106.gd` (10 minutos), `traversal_0106.gd`, `world_render_0106.gd` e o modo de medição do
+    `run_streaming_0106.py` sem `--suite`. Nenhum faz parte das três baterias oficiais da seção 8 do `AGENTS.md`.
+- **Testes antigos:** nenhum apagado nem desativado; nenhuma expectativa antiga mudou.
+- **Problemas conhecidos / deixado pela metade:**
+  - Nada desta tarefa ficou pela metade.
+  - Limites aceitos de propósito: a cópia `.bak` pode não ter a última ação (pendência 1); jogo morto à força nos
+    0,6 s depois do toque faz a porta voltar ao estado anterior (pendência 3).
+  - Sem nenhuma cópia boa (por exemplo, save antigo com o principal e as cópias estragados), TENTAR DE NOVO trava de
+    novo e só resta SAIR DO JOGO. No Android o jogador não acessa a pasta. Pendência 16, que espera a decisão da
+    pessoa responsável (nunca apagar o save antigo).
+  - Não feito: regionalizar as peças construídas (diagnóstico do Codex em `docs/0106_RELATORIO.md`, item 39). É o que
+    reduziria o custo de fundo da gravação do mundo com milhares de peças (45–60 ms por gravação com 6.000 peças no
+    PC). Pendência 15.
+  - Próximo passo: as pendências 5 e 6, já combinadas (precisam de um aparelho de verdade), e a 15 (aberta). A 16 só
+    com o "sim" da pessoa responsável.
+- **Pendências:** resolvidas a 1 (`70c9e9c`), a 2 (`6973460`), a 3 (`ff804ee`) e a 4 (`16b9dc8`), com os testes em
+  `bb5c634`. Observações novas na 5, 6, 7, 8 e 9; resposta da pessoa responsável na 12. Novas: 15 (aberta) e 16
+  (decisão da pessoa responsável). Nenhuma apagada.
+
+### 2026-12-18 — Claude — Regra: a `main` só recebe o jogo quando ele estiver 100% concluído
+*(Entrada escrita no fechamento da 0.10.7, porque o commit `7379027` mudou as regras e não trouxe registro no diário.)*
+- **Branch e commits:** `claude/exciting-gates-7vdupq`, partida `221511d` → `7379027`.
+- **O que mudou:** só as regras. Nenhum arquivo do jogo mudou e nenhum teste rodou.
+  - `AGENTS.md`, seção 2: a `main` fica parada no commit inicial até o jogo estar 100% concluído: nada de juntar, nada
+    de pull request aceito, nada de commit. Até lá, a versão completa é a branch indicada em `equipe/ESTADO_ATUAL.md`
+    (hoje `claude/exciting-gates-7vdupq`): toda tarefa parte dela e todo trabalho terminado volta para ela. Trabalho
+    que terminar em outra branch (uma `codex/...` nova, por exemplo) é juntado nela na tarefa seguinte. O PR #1 fica
+    aberto, sem ser juntado. Seções 5 e 6 ajustadas: não propor juntar na `main`.
+  - `CLAUDE.md` e `equipe/AGENTE_DO_DIARIO.md`: o mesmo, em uma linha cada.
+- **Por quê:** decisão da pessoa responsável (2026-12-18), em resposta à pergunta "juntar o PR #1 na `main` e fazer os
+  ajustes das pendências 1 a 4": não juntar nada na `main` por enquanto, porque o jogo ainda não está completo. A
+  outra metade da pergunta (pendências 1 a 4) virou a 0.10.7 (entrada de cima).
+- **Arquivos principais:** `AGENTS.md`, `CLAUDE.md` e `equipe/AGENTE_DO_DIARIO.md`.
+- **Testes rodados de verdade:** nenhum (só regras).
+- **NÃO testado:** nada novo.
+- **Problemas conhecidos / deixado pela metade:** o `ESTADO_ATUAL.md` e a pendência 12 continuaram dizendo que a
+  pergunta estava sem resposta até o fechamento da 0.10.7, quando foram atualizados.
+- **Pendências:** 12 (a resposta foi registrada no fechamento da 0.10.7).
+
 ### 2026-12-18 — Claude — Esclarecimento: o jogo não é em HTML; a página no navegador é só uma cópia de teste
 - **Branch e commits:** `claude/exciting-gates-7vdupq`, partida `2f615c1`. O único commit desta tarefa é este registro
   na pasta `equipe/`.
