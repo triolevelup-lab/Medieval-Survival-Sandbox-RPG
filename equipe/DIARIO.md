@@ -24,6 +24,93 @@ Aqui cada um conta ao outro **o que mudou no jogo, por quê, o que foi testado e
 
 ## ENTRADAS
 
+### 2026-12-18 — Claude — Versão de teste para navegador (HTML) da 0.10.6; o jogo não mudou
+- **Branch e commits:** `claude/exciting-gates-7vdupq`, partida `33c1c65` (0.10.6 + regras da equipe). O único commit
+  desta tarefa é este registro na pasta `equipe/`.
+- **O que mudou:** **nenhum arquivo do jogo**. A 0.10.6 foi exportada para navegador e entregue numa página privada da
+  pessoa responsável. O repositório só recebe este registro.
+  - **Exportação:** Godot 4.3 stable, modelo oficial "web nothreads release". Do pacote oficial de modelos 4.3 só foram
+    extraídos os dois arquivos web. O renderizador `gl_compatibility` já era o do projeto; nada foi trocado.
+  - **Cópia isolada fora do repositório** (feita com `git archive`), importada duas vezes: a 1ª importação deu 7 erros
+    de fonte, como sempre; a 2ª, 0.
+  - **O `export_presets.cfg` ficou só na cópia isolada e NÃO foi commitado.** Valores, para quem precisar refazer:
+    - plataforma Web;
+    - excluir `tests/*`, `tools/*`, `docs/*` e `equipe/*`;
+    - `variant/thread_support=false` e `variant/extensions_support=false`;
+    - `html/canvas_resize_policy=2`;
+    - `progressive_web_app/enabled=false`.
+  - **Resultado:** exportação sem erros. `index.wasm` (motor) 35.376.909 bytes; `index.pck` (dados do jogo)
+    10.963.520 bytes; `index.js` 331.495 bytes.
+  - **Entrega:** página privada da pessoa responsável no claude.ai, <https://claude.ai/artifact/SU6GPtL3N4NJnvwqAKhDmb>
+    (só ela abre).
+    - O servidor de páginas não aceita `.pck` nem `.gz` e limita cada arquivo a 32 MiB. Por isso o motor e os dados
+      foram como anexos `.zip` da página: `engine.zip` 7.976.081 bytes e `game.zip` 8.582.097 bytes, cerca de 17 MB no
+      primeiro carregamento.
+    - A página descomprime os dois no próprio navegador, com `DecompressionStream("deflate-raw")`.
+    - Para refazer: o `index.html` da página tem o embrulho inteiro (ler com `read_artifact`).
+  - **A regra "Não inclua JavaScript e HTML no runtime do jogo" continua valendo.** O HTML/JS existe só na página: é a
+    casca da Godot para navegador mais o descompressor dos `.zip`. O runtime do jogo no repositório continua sem HTML e
+    sem JS. Os únicos `.js` do repositório são da ferramenta da Oficina, em `tools/oficina_export/` (pasta com
+    `.gdignore`, fora do jogo, desde `949cb3d`); ficaram fora da exportação.
+- **Por quê:** pedido da pessoa responsável: "Me dá uma versão em HTML para eu testar do nosso jogo 'completinho'.
+  Basicamente uma versão teste só para eu ver como tá o jogo."
+- **Arquivos principais:** no repositório, só `equipe/DIARIO.md`, `equipe/ESTADO_ATUAL.md` e `equipe/PENDENCIAS.md`.
+  Fora do repositório: a página do link acima (`index.html`, `engine.zip` e `game.zip`).
+- **Testes rodados de verdade.** Máquina: este container da nuvem (Linux), Chromium sem janela e **sem placa de vídeo**,
+  com desenho por software (SwiftShader). **Não é celular de verdade nem computador com placa de vídeo.**
+  1. **Computador 1280x720**, versão com os `.zip` servida localmente:
+     - iniciou em 4,0 s na primeira abertura e em 2,7 s ao recarregar;
+     - console: "[Construção 0.7] Peças carregadas: 51 (0 com problema)", nenhum `SCRIPT ERROR`, nenhum erro de
+       página;
+     - o personagem andou com a tecla D; o inventário abriu com espada, túnica, machado e picareta; pixel art nítida.
+  2. **Celular emulado** no Chromium (Pixel 7 deitado; emulação, **não** aparelho real): iniciou em 3,8 s; arrastar o
+     joystick de toque moveu o personagem.
+  3. **Quadros por segundo** do navegador neste container: 13,7 (medido por 5 s). É desenho por software: o número
+     **não** representa computador nem celular de verdade.
+  4. **Onde ficam os saves no navegador:** no IndexedDB, em
+     `/userfs/godot/app_userdata/Medieval MMORPG - Prototipo 0.3/`: `generations/index0` e `index1`, imagens `.data`,
+     `save_game.json` e `.bak`, `shader_cache`. É o mesmo nome de pasta do jogo nativo.
+  5. **Save depois de equipar a espada:**
+     - o arquivo foi gravado na memória 0,62 s depois do clique (o intervalo de save é de 0,6 s) e chegou ao IndexedDB
+       4,34 s depois do clique;
+     - com o navegador fechado e aberto de novo, a espada continuava equipada;
+     - numa tentativa anterior, a página foi recarregada 2,5 s depois do clique e a mudança se perdeu: o save ainda não
+       tinha chegado ao IndexedDB;
+     - conferência nativa (Linux, sem janela, pastas XDG isoladas): equipar gravou depois de 0,6 s e continuou equipado
+       ao reabrir;
+     - conclusão: não é bug do save; é a demora do navegador para guardar.
+  6. **Tirar o foco do jogo (`canvas.blur`) não gravou o mundo.** A Godot 4.3 para navegador não envia
+     `NOTIFICATION_APPLICATION_FOCUS_OUT`, `NOTIFICATION_APPLICATION_PAUSED` nem `NOTIFICATION_WM_CLOSE_REQUEST`, que
+     são as que `game.gd` e `world_state.gd` usam (na função `_notification`) para salvar ao sair. No navegador, o jogo
+     grava só nas ações: o `world_save.json` só aparece depois de uma ação no mundo. Pendência 13.
+  7. **Conferência no visualizador de páginas** (o mesmo quadro onde a pessoa abre o link):
+     - a página iniciou, mas o verificador não consegue servir anexos `.zip`, então o jogo não carregou **dentro da
+       conferência** (erro 404 nos anexos; limitação da conferência);
+     - uma página de diagnóstico no mesmo quadro mostrou: WebAssembly (compile e streaming) funciona; WebGL2 sim;
+       `DecompressionStream("deflate-raw")` sim; IndexedDB abre; `AudioContext` com `audioWorklet` sim;
+       `crossOriginIsolated` false (sem problema: o modelo nothreads não precisa).
+  - **Suíte oficial** (`tests/run_world_tests.sh`): não informado nesta tarefa. O código do jogo é o mesmo da rodada
+    da entrada abaixo: de `9a9ec34` a `33c1c65` só mudaram documentos da equipe e o `README.md`.
+- **NÃO testado:**
+  - celular de verdade;
+  - computador com placa de vídeo;
+  - o link real aberto dentro do claude.ai (só a pessoa responsável consegue);
+  - Safari e Firefox;
+  - sessões longas;
+  - se o IndexedDB fica disponível dentro do quadro do claude.ai. Se não ficar, o jogo roda, mas sem salvar;
+  - Android em aparelho real continua nunca testado. O celular emulado do teste 2 **não** conta como teste de Android.
+- **Problemas conhecidos / deixado pela metade:**
+  - Desta tarefa, nada ficou pela metade.
+  - No navegador, a última mudança pode se perder se a aba for fechada ou recarregada poucos segundos depois dela (aqui
+    o save levou 4,34 s até o IndexedDB). Pendência 13. Mexe no código do jogo: precisa do "sim" da pessoa
+    responsável.
+  - Continua sem resposta a pergunta feita à pessoa responsável **antes** desta tarefa: juntar o PR #1 na `main` e
+    fazer os ajustes das pendências 1 a 4. **Não fazer sem um "sim".**
+  - Próximo passo: esperar a pessoa responsável testar o link (pendência 14) e responder sobre o PR #1 e as pendências
+    1 a 4.
+- **Pendências:** abertas a 13 (navegador não grava ao fechar, recarregar ou perder o foco) e a 14 (testar o link num
+  aparelho de verdade). Nenhuma resolvida. A 12 (PR #1) continua esperando a decisão da pessoa responsável.
+
 ### 2026-12-18 — Claude — Equipe unificada: uma versão só e as regras da equipe
 - **Branch e commits:** `claude/exciting-gates-7vdupq`. Avanço direto de `fd2c3a0` (0.10.4) até `9a9ec34` (0.10.6 do
   Codex), mais um commit com as regras da equipe.

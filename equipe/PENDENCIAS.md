@@ -60,6 +60,8 @@ Bugs conhecidos, ajustes combinados e decisões em aberto. **Qualquer um da equi
 - **Estado:** aberta
 - **O que fazer:** seguir o roteiro de `docs/0106_TESTES.md` ("Roteiro Android para uma cópia de teste") num aparelho de
   verdade e registrar no diário: modelo, Android e resultados.
+- **Observação (2026-12-18, Claude):** a versão de teste para navegador foi aberta só num celular **emulado** no
+  Chromium (pendência 14). Isso **não** conta como teste em aparelho real nem como teste do Android.
 
 ### 7. `compat0101` às vezes falha (natação, deslocamento em 600 ms)
 - **Estado:** aberta (oscilante)
@@ -96,3 +98,37 @@ Bugs conhecidos, ajustes combinados e decisões em aberto. **Qualquer um da equi
   `claude/exciting-gates-7vdupq`, com o PR #1 aberto para a `main`.
 - **Por que importa:** enquanto isso não for feito, uma sessão nova de qualquer uma das IAs que comece pela `main` não
   encontra o jogo nem estas regras.
+- **Situação em 2026-12-18 (Claude):** PR #1 conferido pela API do GitHub: aberto e não juntado; `main` em `8cf678e`.
+  A pergunta "juntar o PR #1 na `main` e fazer os ajustes das pendências 1 a 4" foi feita à pessoa responsável e ainda
+  não tem resposta. Não fazer sem um "sim".
+
+### 13. Navegador: o jogo não grava ao fechar ou recarregar a aba nem ao perder o foco
+- **Estado:** aberta
+- **Onde:** `scripts/systems/game.gd` e `scripts/world/world_state.gd`, função `_notification` de cada um.
+- **O problema:** na versão para navegador (Godot 4.3, modelo web), o jogo grava só nas ações.
+  - Para gravar ao sair, os dois arquivos esperam `NOTIFICATION_WM_CLOSE_REQUEST`, `NOTIFICATION_APPLICATION_PAUSED`,
+    `NOTIFICATION_APPLICATION_FOCUS_OUT` ou `NOTIFICATION_WM_GO_BACK_REQUEST`. A Godot 4.3 para navegador não envia as
+    três primeiras; a quarta é a do botão Voltar do Android.
+  - Além disso, o navegador demora para passar o save da memória para o IndexedDB: equipar a espada gravou na memória
+    em 0,62 s e chegou ao IndexedDB em 4,34 s (container da nuvem sem placa de vídeo). Recarregar a página 2,5 s
+    depois da ação perdeu a mudança.
+  - Não é bug do save por gerações: no nativo (Linux, sem janela, pastas XDG isoladas), a mesma ação gravou em 0,6 s e
+    continuou equipada ao reabrir.
+- **Ideia (sem JavaScript; ainda não testada):** no navegador, tratar também `NOTIFICATION_WM_WINDOW_FOCUS_OUT` em
+  `game.gd` e `world_state.gd`. Conferir antes se a Godot 4.3 para navegador envia essa notificação ao perder o foco;
+  depois da mudança, medir de novo quanto tempo o save leva até o IndexedDB.
+- **Mexe no código do jogo:** só com o "sim" da pessoa responsável.
+- **Registro:** diário, entrada de 2026-12-18 "Versão de teste para navegador (HTML) da 0.10.6".
+
+### 14. Navegador: testar o link num celular de verdade e num computador com placa de vídeo
+- **Estado:** aberta (só a pessoa responsável consegue fazer)
+- **O que fazer:** a pessoa responsável abre o link da versão de teste (está em `ESTADO_ATUAL.md`, seção "Versão de
+  teste para navegador") num celular de verdade e num computador com placa de vídeo. Quando ela contar o resultado,
+  registrar no diário: aparelho, sistema, navegador, se carregou, quadros por segundo, se os controles responderam e se
+  o save voltou depois de fechar e abrir de novo (esperar alguns segundos depois da última ação antes de fechar, por
+  causa da pendência 13).
+- **Ainda não testado:** celular de verdade; computador com placa de vídeo; o link aberto dentro do claude.ai; Safari e
+  Firefox; sessões longas; se o IndexedDB fica disponível dentro do quadro do claude.ai (se não ficar, o jogo roda, mas
+  sem salvar).
+- **Até lá:** não dizer que o jogo foi testado no navegador de um aparelho de verdade, nem no celular. O único teste é
+  o do container da nuvem sem placa de vídeo (Chromium sem janela, SwiftShader), com um celular **emulado**.
