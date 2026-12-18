@@ -30,6 +30,16 @@ func _hashes(path: String) -> Dictionary:
 	return out
 
 
+## 0.10.7 (pendência 4): o personagem pede um save ao nascer (player._ready → Game.report_health → request_save,
+## intervalo de 0,6 s). Se esse temporizador vencesse dentro de uma janela de hashes, a operação "character" mudava
+## save_game.json, o índice e uma réplica, e a verificação falhava por corrida de tempo, não por defeito do cache.
+## O pedido pendente é confirmado antes de cada janela. Os limites e as verificações continuam os mesmos.
+func _settle_player() -> void:
+	var timer: Timer = game._save_timer
+	var flushed: bool = timer.is_stopped() or game.save_now()
+	check("nenhum save do personagem pendente antes da janela", flushed and timer.is_stopped())
+
+
 func _cache() -> void:
 	var w := ws()
 	world.set_process(false)
@@ -38,6 +48,7 @@ func _cache() -> void:
 	w.notification(Node.NOTIFICATION_OS_MEMORY_WARNING)
 	await frames(2)
 	check("sem dependentes sob aviso de memória",w.loaded_region_count()==0)
+	_settle_player()
 	var before := _hashes(SANDBOX)
 	for i in 48:
 		w.region_records("overworld/r_%d_0" % i)
@@ -66,6 +77,7 @@ func _cache() -> void:
 	check("nova tentativa confirmada",w.save_now())
 	await frames(2)
 	check("retorna ao limite após commit",w.loaded_region_count()==48 and w._region_dirty.is_empty())
+	_settle_player()
 	before = _hashes(SANDBOX)
 	var start := Time.get_ticks_usec()
 	var ok := true
