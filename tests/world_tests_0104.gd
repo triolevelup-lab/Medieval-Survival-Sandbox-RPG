@@ -568,6 +568,16 @@ func _phase_recover_break() -> void:
 	check("quebra: as cópias .bak existem e podem ser lidas (mundo, região do toco, personagem)",
 			_parse_file(SANDBOX + "world_save.bak") is Dictionary and _parse_file(region.get_basename() + ".bak") is Dictionary
 			and _parse_file(SANDBOX + "save_game.bak") is Dictionary)
+	# Uma rotação que atravessa a troca do segundo pode mudar saved_at. Antes de
+	# truncar, registrar a imagem exata e a prioridade de recuperação de cada arquivo.
+	var expected := {}
+	for file in [master, player_save]:
+		var sha := FileAccess.get_sha256(file)
+		var backup: String = file.get_basename()+".bak"
+		var source: String = backup if FileAccess.get_sha256(backup)==sha else SANDBOX+"generations/"+sha+".data"
+		check("candidato anterior ao dano " + file, not sha.is_empty() and FileAccess.get_sha256(source)==sha)
+		expected[file] = {"sha":sha,"source":source}
+	write_json(SANDBOX+"expected_recovery_0104.json",expected)
 	var text: String = FileAccess.get_file_as_string(master)
 	var f := FileAccess.open(master, FileAccess.WRITE)
 	f.store_string(text.left(text.length() / 2))   # gravação cortada no meio
@@ -593,11 +603,13 @@ func _invalid_copies(dir: String, prefix: String) -> Array:
 func _phase_recover0104() -> void:
 	await start_game()
 	var e: Dictionary = read_json(EXPECT_0104)
-	check("recuperação: o mundo abriu pela cópia da gravação anterior (%s)" % str(ws().get("recovered_from")).get_file(),
-			str(ws().get("recovered_from")).ends_with("world_save.bak"))
+	var expected := read_json(SANDBOX+"expected_recovery_0104.json")
+	for name in ["world_save.json","save_game.json"]:
+		var file: String = SANDBOX+name
+		var source: String = ws().get("recovered_from") if name=="world_save.json" else game.get("recovered_from")
+		check("recuperação: origem verificada de "+name,source == expected[file].source,source.get_file())
+		check("recuperação: bytes confirmados de "+name,FileAccess.get_sha256(file)==expected[file].sha)
 	check("recuperação: o jogador é avisado", str(ws().get("load_notice")).contains("cópia"), str(ws().get("load_notice")))
-	check("recuperação: o personagem abriu pela cópia (%s)" % str(game.get("recovered_from")).get_file(),
-			str(game.get("recovered_from")).ends_with("save_game.bak"))
 	var bad_world: Array = _invalid_copies(_abs(SANDBOX), "world_save_invalido_")
 	var bad_player: Array = _invalid_copies(_abs(SANDBOX), "save_game_invalido_")
 	check("recuperação: os arquivos estragados foram guardados, não apagados (%s, %s)" % [str(bad_world), str(bad_player)],
