@@ -256,9 +256,9 @@ func _ghost_mask() -> int:
 	var dirs: Array = [Vector2i(0, -1), Vector2i(1, 0), Vector2i(0, 1), Vector2i(-1, 0)]
 	for i in 4:
 		var sid: String = str(layer.get(cell + dirs[i], ""))
-		if sid == "" or sid == moving_sid or not building.pieces.has(sid):
+		if sid == "" or sid == moving_sid or not building.stream.entries.has(sid):
 			continue
-		var other: Node2D = building.pieces[sid]
+		var other = building.stream.entries[sid]
 		if _data.is_roof() or other.data.material_type == _data.material_type:
 			m |= 1 << i
 	return m

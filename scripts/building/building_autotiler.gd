@@ -6,6 +6,7 @@ extends RefCounted
 ##   cruz, ponta exposta ou encontro com parede norte-sul. Em trechos retos leste-oeste não há junta (emenda lisa).
 ##   Num vértice com pilar/coluna, o próprio pilar faz a junta.
 
+const Stream = preload("res://scripts/building/building_stream.gd")
 const Grid = preload("res://scripts/building/building_grid.gd")
 const BuildPieceData = preload("res://scripts/data/build_piece_data.gd")
 const POSTS_SHEET: Texture2D = preload("res://assets/building/details/wall_joints_sheet.png")
@@ -29,16 +30,16 @@ func setup(building_system: Node) -> void:
 # ---------------------------------------------------------------- pisos e telhados
 
 ## 0.7.1: só peças PRONTAS entram nas conexões (a peça em construção mostra o próprio andaime).
-func _piece(sid: String) -> Node2D:
+func _piece(sid: String) -> Stream.Entry:
 	if sid == "":
 		return null
-	var p: Node2D = system.pieces.get(sid, null)
+	var p: Stream.Entry = system.stream.entries.get(sid)
 	if p == null or p.state != 2:
 		return null
 	return p
 
 
-func _connects(a: Node2D, b: Node2D) -> bool:
+func _connects(a: Stream.Entry, b: Stream.Entry) -> bool:
 	if a == null or b == null:
 		return false
 	if a.data.is_roof():
@@ -48,16 +49,16 @@ func _connects(a: Node2D, b: Node2D) -> bool:
 
 func refresh_cell(c: Vector2i) -> void:
 	for layer in [system.grid.floors, system.grid.roofs]:
-		var me: Node2D = _piece(str(layer.get(c, "")))
-		if me == null:
+		var me: Stream.Entry = _piece(str(layer.get(c, "")))
+		if me == null or not system.pieces.has(layer[c]):
 			continue
 		var m: int = 0
 		var bits := [Vector2i(0, -1), Vector2i(1, 0), Vector2i(0, 1), Vector2i(-1, 0)]
 		for i in 4:
-			var other: Node2D = _piece(str(layer.get(c + bits[i], "")))
+			var other: Stream.Entry = _piece(str(layer.get(c + bits[i], "")))
 			if _connects(me, other):
 				m |= 1 << i
-		me.call("set_mask", m)
+		system.pieces[layer[c]].set_mask(m)
 
 
 ## Atualiza as células e as vizinhas (uma peça nova muda a borda das peças ao lado).
@@ -74,8 +75,8 @@ func refresh_cells_around(cells: Array) -> void:
 
 # ---------------------------------------------------------------- juntas das paredes
 
-func _edge_piece(e: Vector3i) -> Node2D:
-	var p: Node2D = _piece(system.grid.get_edge(e))
+func _edge_piece(e: Vector3i) -> Stream.Entry:
+	var p: Stream.Entry = _piece(system.grid.get_edge(e))
 	if p == null:
 		return null
 	var g: String = p.data.autotile_group
@@ -85,10 +86,16 @@ func _edge_piece(e: Vector3i) -> Node2D:
 
 
 func refresh_vertex(v: Vector2i) -> void:
-	var key: String = _post_key(v)
+	var resident := false
+	for edge in Grid.vertex_edges(v).values():
+		if system.pieces.has(system.grid.get_edge(edge)):
+			resident = true
+			break
+	var key: String = _post_key(v) if resident else ""
 	if key == "":
 		if _posts.has(v):
 			var old: Sprite2D = _posts[v]
+			old.get_parent().remove_child(old)
 			old.queue_free()
 			_posts.erase(v)
 		return
@@ -112,15 +119,15 @@ func _post_key(v: Vector2i) -> String:
 	if system.grid.get_vertex(v) != "":
 		return ""   # pilar ou coluna no vértice: ele é a junta
 	var e: Dictionary = Grid.vertex_edges(v)
-	var left: Node2D = _edge_piece(e["left"])
-	var right: Node2D = _edge_piece(e["right"])
-	var up: Node2D = _edge_piece(e["up"])
-	var down: Node2D = _edge_piece(e["down"])
+	var left: Stream.Entry = _edge_piece(e["left"])
+	var right: Stream.Entry = _edge_piece(e["right"])
+	var up: Stream.Entry = _edge_piece(e["up"])
+	var down: Stream.Entry = _edge_piece(e["down"])
 	if left == null and right == null and up == null and down == null:
 		return ""
 	if up == null and down == null and left != null and right != null:
 		return ""   # trecho reto leste-oeste: emenda sem junta
-	var tallest: Node2D = null
+	var tallest: Stream.Entry = null
 	for p in [left, right, up, down]:
 		if p != null and (tallest == null or int(p.data.wall_height) > int(tallest.data.wall_height)):
 			tallest = p

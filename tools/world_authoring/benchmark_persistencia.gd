@@ -98,8 +98,9 @@ func _measure() -> void:
 	var open_ms: float = float(Time.get_ticks_usec() - t0) / 1000.0
 	await frames(30)
 	var bsys: Node = world.call("get_building")
-	var pieces: int = (bsys.get("pieces") as Dictionary).size()
+	var pieces: int = bsys.grid.floors.size()+bsys.grid.roofs.size()+bsys.grid.edges.size()+bsys.grid.vertices.size()
 	var res: Dictionary = {"pieces": pieces, "open_ms": open_ms}
+	res["stream"] = bsys.stream_info()
 	res["nodes"] = int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT))
 	res["objects"] = int(Performance.get_monitor(Performance.OBJECT_COUNT))
 	res["rss_mb"] = float(_rss_kib()) * 1024.0 / 1000000.0

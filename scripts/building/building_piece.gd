@@ -308,6 +308,10 @@ func set_open(value: bool, animate: bool = true) -> void:
 # ---------------------------------------------------------------- colisão e navegação
 
 func _local_rects() -> Array:
+	return local_rects(data, edge_key().x == Grid.H)
+
+
+static func local_rects(data: BuildPieceData, horizontal: bool) -> Array:
 	var kind: int = data.collision_kind
 	if kind == BuildPieceData.CollisionKind.NONE or not data.blocks_player:
 		return []
@@ -316,7 +320,6 @@ func _local_rects() -> Array:
 		return [Rect2(-fs.x * 0.5, -fs.y * 0.5, fs.x, fs.y)]
 	if data.is_cell():
 		return []
-	var horizontal: bool = edge_key().x == Grid.H
 	if kind == BuildPieceData.CollisionKind.JAMBS:
 		if horizontal:
 			return [Rect2(-16, -fs.y * 0.5, 6, fs.y), Rect2(10, -fs.y * 0.5, 6, fs.y)]

@@ -70,6 +70,7 @@ func _ready() -> void:
 	building.piece_built.connect(func(node: Node2D) -> void: _last_placed_sid = node.structure_id)
 	building.piece_completed.connect(_on_piece_completed)
 	building.changed.connect(_on_building_changed)
+	building.view_leaving.connect(_on_view_leaving)
 	worker = ConstructionWorker.new()
 	worker.name = "ConstructionWorker"
 	add_child(worker)
@@ -233,6 +234,19 @@ func _select_construction(sid: String) -> void:
 		player.harvester.clear_interaction_target()
 		building.pieces[sid].call("set_selected", true)
 	hud.set_construction_target(sid)
+
+
+func _on_view_leaving(sid: String, node: Node2D) -> void:
+	if sid == selected_building_structure_id:
+		_select_construction("")
+	if sid == _edit_selected:
+		_select_for_edit(null)
+	if sid == _pending_demolish:
+		_pending_demolish = ""
+	if sid == build_placement.moving_sid:
+		build_placement.cancel()
+	if node.is_in_group("structures") and (hud.crafting_table_window.get_bench() == node or hud.construction_window.get_bench() == node):
+		hud.close_all_windows()
 
 
 func _on_build_action() -> void:

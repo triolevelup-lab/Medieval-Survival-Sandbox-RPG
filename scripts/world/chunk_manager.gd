@@ -8,7 +8,7 @@ extends Node
 ##   Os chunks mais perto do jogador são montados primeiro.
 ## - Descarregar NÃO apaga nada: o estado de cada árvore/rocha está no WorldState (gravado por região),
 ##   e quando o chunk volta, cada objeto recebe o estado salvo pelo ID.
-## - Nós "globais" (mapa antigo, bancadas, construções, slimes) não são criados nem apagados aqui: ficam
+## - Nós "globais" (slimes) não são criados nem apagados aqui: ficam
 ##   desligados (sem processar, sem física, invisíveis) enquanto o chunk onde estão não está carregado.
 
 const MapSource = preload("res://scripts/world/map_source.gd")
@@ -36,6 +36,7 @@ const STATE_PAINTED := 3
 signal chunk_loaded(chunk: Vector2i)
 signal chunk_unloaded(chunk: Vector2i)
 
+var buildings: RefCounted
 var config: WorldConfig
 var src: MapSource
 var tiles: TerrainTileset
@@ -201,7 +202,11 @@ func update(view: Rect2, focus: Vector2) -> void:
 		_unload(c)
 	_enforce_limit(focus, view)
 	stats["max_unload_ms"] = maxf(float(stats.get("max_unload_ms", 0.0)), float(Time.get_ticks_usec() - u0) / 1000.0)
-	_build_with_budget(focus, config.build_budget_ms * 1000.0)
+	var budget := config.build_budget_ms * 1000.0
+	var before := Time.get_ticks_usec()
+	if buildings != null:
+		buildings.update(view,focus,budget * 0.5)
+	_build_with_budget(focus, maxf(0.0,budget-(Time.get_ticks_usec()-before)))
 	if _globals_dirty:
 		var g0: int = Time.get_ticks_usec()
 		refresh_globals()
@@ -219,6 +224,8 @@ func load_area_now(view: Rect2, focus: Vector2) -> void:
 		if not _chunks.has(c):
 			_chunks[c] = {"state": STATE_QUEUED, "objects": [], "plan": [], "next": 0, "us": 0}
 	_build_with_budget(focus, INF)
+	if buildings != null and not _blocked():
+		buildings.update(view,focus,INF)
 	refresh_globals()
 	_update_stats()
 
@@ -485,25 +492,7 @@ func merge_saved_records(chunk: Vector2i, objects: Array) -> int:
 ## novo, uma árvore pode ser planejada onde antes não havia nada e o jogador construiu.
 func _drop_under_buildings(chunk: Vector2i, objects: Array) -> void:
 	var area: Rect2 = chunk_rect_px(chunk).grow(64.0)
-	var blockers: Array = []
-	if entities == null or not entities.is_inside_tree():
-		return
-	# pelos grupos (as peças restauradas ao abrir o jogo ficam fora do índice espacial)
-	for nd in entities.get_tree().get_nodes_in_group("building_pieces"):
-		if not area.has_point((nd as Node2D).global_position) or (nd as Node).is_queued_for_deletion():
-			continue
-		var r: Rect2 = nd.call("get_footprint_rect")
-		var pd: Resource = nd.get("data")
-		if r.size == Vector2.ZERO and pd != null and pd.call("is_cell") and not pd.call("is_roof"):
-			r = nd.call("get_touch_rect")   # piso: a célula inteira (o telhado fica no alto e não conta)
-		if r.size != Vector2.ZERO:
-			blockers.append(r)
-	for nd in entities.get_tree().get_nodes_in_group("structures"):
-		if not area.has_point((nd as Node2D).global_position) or (nd as Node).is_queued_for_deletion():
-			continue
-		var r2: Rect2 = nd.call("get_blocking_rect") if nd.has_method("get_blocking_rect") else Rect2()
-		if r2.size != Vector2.ZERO:
-			blockers.append(r2)
+	var blockers: Array = buildings.blockers(area,true) if buildings != null else []
 	if blockers.is_empty():
 		return
 	for i in range(objects.size() - 1, -1, -1):
@@ -590,6 +579,8 @@ func _unload(chunk: Vector2i) -> void:
 
 
 func unload_all() -> void:
+	if buildings != null:
+		buildings.clear_views()
 	for c in _chunks.keys():
 		_unload(c)
 	refresh_globals()

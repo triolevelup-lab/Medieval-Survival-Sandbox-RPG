@@ -559,6 +559,15 @@ func get_structures() -> Dictionary:
 	return _structures.duplicate(true)
 
 
+## O streaming consulta um registro por vez. A cópia impede alterações fora de add_structure.
+func structure_ids() -> Array:
+	return _structures.keys()
+
+
+func structure_record(sid: String) -> Dictionary:
+	return _structures.get(sid, {}).duplicate(true)
+
+
 func has_structure(structure_id: String) -> bool:
 	return _structures.has(structure_id)
 

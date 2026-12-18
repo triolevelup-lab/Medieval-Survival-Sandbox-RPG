@@ -253,16 +253,17 @@ func _setup_world_state() -> void:
 		return
 	_world_state.connect("before_save", _on_before_world_save)
 	chunks.setup(config, terrain_tiles, terrain_root, entities, _world_state, _on_resource_nav_changed)
-	# 0.6: estruturas são restauradas depois dos recursos e antes da navegação.
-	_restore_structures()
-	# 0.7: peças de construção (grade, estados de portas/janelas, conexões, colisões) e só depois a navegação.
 	building.setup(self, _world_state, entities, floor_layer, roof_layer)
+	chunks.buildings = building.stream
 	building.restore_from_world_state()
-	for sid in building.pieces.keys():
-		chunks.register_global(building.pieces[sid])
-	# 0.8.0: tudo o que for colocado depois (peças, bancadas) também liga/desliga com o chunk.
-	for container in [entities, floor_layer, roof_layer]:
-		(container as Node).child_entered_tree.connect(_on_container_child_entered)
+
+
+## O formato histórico das construções usa posições globais, também nos mapas deslocados.
+func structure_map(pos: Vector2) -> String:
+	for id in _sources:
+		if _sources[id].bounds_px().has_point(pos):
+			return id
+	return config.start_map_id
 
 
 ## 0.9.0: o que a migração de um save antigo (versões 1 a 3) faz: a superfície (mapa inicial) é arquivada, porque a
@@ -273,21 +274,6 @@ func _migration_config() -> Dictionary:
 		if str(id) != config.start_map_id:
 			keep.append((_sources[id] as MapSource).bounds_px())
 	return {"archive_maps": [config.start_map_id], "keep_rects": keep}
-
-
-func _on_container_child_entered(node: Node) -> void:
-	if node.has_meta("chunk_object") or node is WorldLink:
-		return
-	_register_new_global.call_deferred(node)
-
-
-func _register_new_global(node: Node) -> void:
-	if not is_instance_valid(node) or node.is_queued_for_deletion() or not node.is_inside_tree():
-		return
-	if node.is_in_group("building_pieces") or node.is_in_group("structures"):
-		if node.is_in_group("structures"):
-			chunks.index_add(node as Node2D)
-		chunks.register_global(node as Node2D)
 
 
 ## 0.7: camada dos pisos (logo acima do chão, abaixo de tudo o que ordena por Y),
@@ -659,13 +645,10 @@ func _blockers_in_window() -> Array:
 	var rect: Rect2 = navigation.window_px()
 	var out: Array = []
 	for n in chunks.nodes_near(rect):
-		if n.has_method("get_blocking_rect") and (n as Node2D).is_visible_in_tree():
+		if not n.is_in_group("structures") and n.has_method("get_blocking_rect") and (n as Node2D).is_visible_in_tree():
 			out.append(n)
 	if building != null:
-		for sid in building.pieces.keys():
-			var p: Node2D = building.pieces[sid]
-			if is_instance_valid(p) and rect.has_point(p.global_position):
-				out.append(p)
+		out.append_array(building.stream.blockers(rect))
 	return out
 
 
@@ -683,29 +666,6 @@ func _recenter_navigation(force: bool) -> void:
 
 
 # ---------------------------------------------------------------- estruturas colocadas (0.6)
-
-## Recria as estruturas salvas no arquivo do mundo. Tipo desconhecido fica preservado no arquivo (não aparece).
-func _restore_structures() -> void:
-	var saved: Dictionary = _world_state.call("get_structures")
-	var restored: int = 0
-	for key in saved.keys():
-		var id: String = str(key)
-		var rec: Dictionary = saved[key]
-		if str(rec.get("type", "")) == BuildingSystem.RECORD_TYPE:
-			continue   # 0.7: peças de construção são restauradas pelo BuildingSystem
-		var def: ItemData = Game.items.get_placeable(str(rec.get("type", "")))
-		if def == null:
-			push_warning("Mundo: estrutura de tipo desconhecido preservada no arquivo: %s (%s)" % [id, str(rec.get("type", ""))])
-			continue
-		var pos: Vector2 = Vector2(float(rec.get("x", 0)), float(rec.get("y", 0)))
-		var node: Node2D = _spawn_structure(def, id, pos, int(rec.get("placed_at", 0)))
-		if node != null:
-			restored += 1
-			chunks.index_add(node)
-			chunks.register_global(node)
-	if restored > 0:
-		print("[Mundo 0.6] Estruturas restauradas: %d" % restored)
-
 
 func _spawn_structure(def: ItemData, id: String, pos: Vector2, placed_at: int) -> Node2D:
 	var node := def.placeable_scene.instantiate() as Node2D
@@ -769,8 +729,10 @@ func check_placement(item_id: String, world_pos: Vector2) -> Dictionary:
 				result["reason"] = "Há um obstáculo aqui."
 				return result
 	# 0.7: paredes, pilares e outras construções sólidas
-	for bp in get_tree().get_nodes_in_group("building_pieces"):
-		var br: Rect2 = bp.call("get_footprint_rect")
+	for bp in building.stream.query(foot.grow(PLACE_CLEARANCE)).values():
+		if bp.bench != null:
+			continue
+		var br: Rect2 = bp.foot
 		if br.size != Vector2.ZERO and br.grow(2.0).intersects(foot):
 			result["reason"] = "Há uma construção aqui."
 			return result
@@ -782,10 +744,10 @@ func check_placement(item_id: String, world_pos: Vector2) -> Dictionary:
 		if r.size != Vector2.ZERO and r.grow(PLACE_CLEARANCE).intersects(foot):
 			result["reason"] = "Muito perto de uma árvore ou pedra."
 			return result
-	for s in near:
-		if not s.is_in_group("structures") or s.is_queued_for_deletion():
+	for s in building.stream.query(foot.grow(PLACE_CLEARANCE)).values():
+		if s.bench == null:
 			continue
-		var sr: Rect2 = s.call("get_blocking_rect")
+		var sr: Rect2 = s.foot
 		if sr.grow(PLACE_CLEARANCE).intersects(foot):
 			result["reason"] = "Já existe uma estrutura aqui."
 			return result
@@ -922,6 +884,8 @@ func place_structure(item_id: String, world_pos: Vector2) -> Dictionary:
 	Game.end_inventory(ok)
 	if not ok:
 		return {"ok": false, "reason": "Não foi possível salvar. O item foi mantido."}
+	building.stream.add_bench(id,def,node.global_position)
+	building.stream.benches[id] = node
 	chunks.index_add(node)
 	_refresh_resource_navigation()
 	return {"ok": true, "reason": ""}

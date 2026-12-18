@@ -12,6 +12,7 @@ extends Node
 ## (can_work_on_piece / apply_work_to_piece). Peça em construção ocupa a grade, mas não bloqueia o jogador,
 ## não entra na navegação, nas conexões automáticas nem nos cômodos.
 
+signal view_leaving(sid: String, node: Node2D)
 signal changed
 signal piece_built(piece: Node2D)
 ## 0.7.1: uma peça em construção terminou (todas as marteladas dadas e o mundo gravado).
@@ -20,6 +21,7 @@ signal piece_completed(piece: Node2D)
 signal work_progressed(piece: Node2D)
 
 const BuildPieceData = preload("res://scripts/data/build_piece_data.gd")
+const Stream = preload("res://scripts/building/building_stream.gd")
 const Grid = preload("res://scripts/building/building_grid.gd")
 const Autotiler = preload("res://scripts/building/building_autotiler.gd")
 const RoomDetector = preload("res://scripts/building/building_room_detector.gd")
@@ -43,6 +45,7 @@ var entities: Node2D
 var floor_layer: Node2D
 var roof_layer: Node2D
 var grid: Grid = Grid.new()
+var stream: Stream
 var pieces: Dictionary = {}        # structure_id -> nó da peça
 var autotiler: Autotiler = Autotiler.new()
 var rooms: RoomDetector = RoomDetector.new()
@@ -62,6 +65,7 @@ func setup(the_world: Node2D, world_state: Node, entities_node: Node2D, floor_no
 	entities = entities_node
 	floor_layer = floor_node
 	roof_layer = roof_node
+	stream = Stream.new(self, world.get_chunk_manager())
 	autotiler.setup(self)
 	_save_timer = Timer.new()
 	_save_timer.one_shot = true
@@ -77,13 +81,17 @@ func _db():
 
 ## Recria as peças salvas. Depois: grade, conexões, colisões e cômodos. Só então libera a construção.
 func restore_from_world_state() -> void:
-	var saved: Dictionary = _world_state.call("get_structures")
 	var restored: int = 0
 	var skipped: int = 0
 	var finished_now: Array = []
-	for key in saved.keys():
-		var rec: Dictionary = saved[key]
+	for key in _world_state.structure_ids():
+		var rec := structure_record(key)
 		if str(rec.get("type", "")) != RECORD_TYPE:
+			var def: Resource = Game.items.get_placeable(rec.type)
+			if def != null:
+				stream.add_bench(key,def,Vector2(rec.x,rec.y))
+			else:
+				push_warning("Estrutura desconhecida preservada: "+str(key))
 			continue
 		var sid: String = str(key)
 		var data: BuildPieceData = _db().get_piece(str(rec.get("piece_id", "")))
@@ -93,7 +101,6 @@ func restore_from_world_state() -> void:
 			continue
 		var c: Vector2i = Vector2i(_as_int(rec.get("cell_x", 0)), _as_int(rec.get("cell_y", 0)))
 		var rot: int = _as_int(rec.get("rotation", 0))
-		var mirror: bool = bool(rec.get("mirror", false))
 		var slot: Variant = _slot_for(data, c, rot)
 		if _occupant(data, slot) != "":
 			push_warning("Construção: peça '%s' disputa o lugar de outra; preservada no arquivo, mas não aparece." % sid)
@@ -105,19 +112,19 @@ func restore_from_world_state() -> void:
 		# 0.7.1: só registros novos (com "construction_progress") voltam em construção.
 		# Registros da 0.7.0 sem esse campo terminam agora, como antes, sem cobrar nada de novo.
 		var manual: bool = unfinished and rec.has("construction_progress")
-		var node: Node2D = _spawn(data, sid, c, rot, mirror, 1 if manual else 2, is_open and not manual)
-		node.placed_at = _as_int(rec.get("placed_at", 0))
-		if manual:
-			node.call("begin_manual_construction", _as_int(rec.get("construction_progress", 0)), _as_int(rec.get("construction_hits_required", data.construction_hits_required)))
-		_occupy(node)
+		_index_piece(sid,data,c,rot,1 if manual else 2,is_open and not manual and data.is_openable())
 		if not manual and not rec.has("construction_progress"):
 			finished_now.append(sid)   # registro da 0.7.0: regrava já com os campos novos (peça pronta)
 		restored += 1
 	for sid in finished_now:
-		_world_state.call("add_structure", sid, _record(pieces[sid]))
+		# Migração 0.7.0 já existente. Não precisa montar a cena.
+		var rec := structure_record(sid)
+		rec.construction_state = "COMPLETED"
+		rec.construction_hits_required = stream.entries[sid].data.construction_hits_required
+		rec.construction_progress = rec.construction_hits_required
+		_world_state.add_structure(sid,rec)
 	if not finished_now.is_empty():
 		_request_save()
-	autotiler.refresh_all()
 	_rooms_dirty = true
 	ready_for_building = true
 	print("[Construção 0.7.1] Peças restauradas: %d | ignoradas (preservadas no arquivo): %d" % [restored, skipped])
@@ -139,17 +146,38 @@ func _occupant(data: BuildPieceData, slot: Variant) -> String:
 	return grid.get_roof(slot) if data.is_roof() else grid.get_floor(slot)
 
 
+func structure_record(sid: String) -> Dictionary:
+	return _world_state.structure_record(sid)
+
+
+func stream_info() -> Dictionary:
+	return stream.info()
+
+
+func restore_view(sid: String, e: Stream.Entry, rec: Dictionary) -> void:
+	var node := _spawn(e.data,sid,e.cell,e.rotation_step,rec.get("mirror",false),e.state,e.is_open)
+	node.placed_at = _as_int(rec.get("placed_at",0))
+	if e.state == 1:
+		node.begin_manual_construction(int(rec.construction_progress),int(rec.get("construction_hits_required",e.data.construction_hits_required)))
+	var t := Time.get_ticks_usec()
+	if e.data.is_cell():
+		autotiler.refresh_cell(e.cell)
+		if e.data.is_roof() and _faded.has(e.cell):
+			node.set_faded(true)
+	elif e.data.is_edge():
+		autotiler.refresh_vertices(Grid.edge_vertices(Grid.edge_for(e.cell,e.rotation_step)))
+	stream.stats.autotile_us += Time.get_ticks_usec()-t
+
+
+func _index_piece(sid: String, data: BuildPieceData, c: Vector2i, rot: int, state: int, opened: bool) -> void:
+	var slot: Variant = _slot_for(data,c,rot)
+	var layer: Dictionary = grid.edges if data.is_edge() else (grid.vertices if data.is_vertex() else (grid.roofs if data.is_roof() else grid.floors))
+	layer[slot] = sid
+	stream.add_piece(sid,data,c,rot,state,opened)
+
+
 func _occupy(node: Node2D) -> void:
-	var data: BuildPieceData = node.data
-	var slot: Variant = node.call("slot_key")
-	if data.is_edge():
-		grid.edges[slot] = node.structure_id
-	elif data.is_vertex():
-		grid.vertices[slot] = node.structure_id
-	elif data.is_roof():
-		grid.roofs[slot] = node.structure_id
-	else:
-		grid.floors[slot] = node.structure_id
+	_index_piece(node.structure_id,node.data,node.cell,node.rotation_step,node.state,node.is_open)
 
 
 func _vacate(node: Node2D) -> void:
@@ -158,6 +186,7 @@ func _vacate(node: Node2D) -> void:
 	var layer: Dictionary = grid.edges if data.is_edge() else (grid.vertices if data.is_vertex() else (grid.roofs if data.is_roof() else grid.floors))
 	if str(layer.get(slot, "")) == node.structure_id:
 		layer.erase(slot)
+	stream.erase(node.structure_id)
 
 
 func _spawn(data: BuildPieceData, sid: String, c: Vector2i, rot: int, mirror: bool, state: int, open_state: bool) -> Node2D:
@@ -248,7 +277,7 @@ func can_place(piece_id: String, c: Vector2i, rot: int, mirror: bool, moving_sid
 	var slot: Variant = _slot_for(data, c, rot)
 	var occ: String = _occupant(data, slot)
 	if occ != "" and occ != moving_sid:
-		var other: Node2D = pieces.get(occ, null)
+		var other: Stream.Entry = stream.entries.get(occ)
 		if data.replaces_walls and moving_sid == "" and other != null and other.data.category == BuildPieceData.Category.WALL and other.data.wall_height >= data.wall_height:
 			res["replaces"] = occ
 		else:
@@ -277,22 +306,22 @@ func can_place(piece_id: String, c: Vector2i, rot: int, mirror: bool, moving_sid
 				res["reason"] = "Muito perto de uma árvore ou pedra."
 				return res
 		if ghost_rect.size != Vector2.ZERO:
-			for s in get_tree().get_nodes_in_group("structures"):
-				if s.is_queued_for_deletion():
+			for s in stream.query(ghost_rect.grow(1.0)).values():
+				if s.bench == null:
 					continue
-				var sr: Rect2 = s.call("get_blocking_rect")
+				var sr: Rect2 = s.foot
 				if sr.grow(1.0).intersects(ghost_rect):
 					res["reason"] = "Há uma bancada neste lugar."
 					return res
 	# peças sólidas de outros lugares que se cruzam (ex.: pilar encostado no meio de uma parede)
 	if ghost_rect.size != Vector2.ZERO:
-		for sid in pieces.keys():
+		for sid in stream.query(ghost_rect):
 			if sid == moving_sid or sid == res["replaces"]:
 				continue
-			var p: Node2D = pieces[sid]
-			if p.data.is_cell():
+			var p: Stream.Entry = stream.entries[sid]
+			if p.data == null or p.data.is_cell():
 				continue
-			var pr: Rect2 = p.call("get_footprint_rect")
+			var pr: Rect2 = p.foot
 			if pr.size == Vector2.ZERO:
 				continue
 			if _rects_conflict(data, ghost_rect, p, pr):
@@ -350,7 +379,7 @@ func moving_sid_rect(sid: String) -> Rect2:
 	return pieces[sid].call("get_footprint_rect")
 
 
-func _rects_conflict(data: BuildPieceData, a: Rect2, other: Node2D, b: Rect2) -> bool:
+func _rects_conflict(data: BuildPieceData, a: Rect2, other: Stream.Entry, b: Rect2) -> bool:
 	# Paredes que se encontram num vértice só se tocam nas pontas: isso é permitido (vira canto/T/cruz).
 	var shrink_a: Rect2 = a.grow(-3.0) if data.is_edge() else a.grow(-1.0)
 	var shrink_b: Rect2 = b.grow(-3.0) if other.data.is_edge() else b.grow(-1.0)
@@ -397,17 +426,16 @@ func _cells_of_rect(r: Rect2) -> Array:
 
 func _door_rects() -> Array:
 	var out: Array = []
-	for sid in pieces.keys():
-		var p: Node2D = pieces[sid]
-		if p.data.collision_kind == BuildPieceData.CollisionKind.DOOR:
-			out.append(p.call("get_footprint_rect"))
+	for p in stream.query(world.navigation.window_px()).values():
+		if p.data != null and p.data.collision_kind == BuildPieceData.CollisionKind.DOOR:
+			out.append(p.foot)
 	return out
 
 
 # ---------------------------------------------------------------- apoio (telhados e vigas)
 
 func _alive(sid: String, ignore: Dictionary) -> bool:
-	return sid != "" and not ignore.has(sid) and pieces.has(sid)
+	return sid != "" and not ignore.has(sid) and stream.entries.has(sid)
 
 
 ## Célula com apoio direto: piso, parede/porta/janela/arco numa das bordas, ou pilar num dos cantos.
@@ -416,7 +444,7 @@ func _direct_support(c: Vector2i, ignore: Dictionary) -> bool:
 		return true
 	for e in Grid.cell_edges(c):
 		var sid: String = grid.get_edge(e)
-		if _alive(sid, ignore) and (pieces[sid].data.is_wall_like() or pieces[sid].data.autotile_group == "beam"):
+		if _alive(sid, ignore) and (stream.entries[sid].data.is_wall_like() or stream.entries[sid].data.autotile_group == "beam"):
 			return true
 	for v in Grid.cell_vertices(c):
 		if _alive(grid.get_vertex(v), ignore):
@@ -441,7 +469,7 @@ func _vertex_supported(v: Vector2i, ignore: Dictionary) -> bool:
 	var e: Dictionary = Grid.vertex_edges(v)
 	for k in e.keys():
 		var sid: String = grid.get_edge(e[k])
-		if _alive(sid, ignore) and pieces[sid].data.is_wall_like():
+		if _alive(sid, ignore) and stream.entries[sid].data.is_wall_like():
 			return true
 	return false
 
@@ -459,15 +487,15 @@ func _support_ok(data: BuildPieceData, c: Vector2i, rot: int, ignore: Dictionary
 ## Peças que perderiam o apoio se `sid` sumisse (telhados e vigas por perto). Lista de IDs.
 func dependents_of(sid: String) -> Array:
 	var out: Array = []
-	if not pieces.has(sid):
+	if not stream.entries.has(sid):
 		return out
-	var node: Node2D = pieces[sid]
 	var ignore: Dictionary = {sid: true}
-	var center: Vector2i = node.cell
-	for other_sid in pieces.keys():
-		if other_sid == sid:
+	var center: Vector2i = stream.entries[sid].cell
+	var neighborhood := Rect2(Vector2((center-Vector2i(3,3))*32),Vector2(224,224))
+	for other_sid in stream.query(neighborhood):
+		var p: Stream.Entry = stream.entries[other_sid]
+		if other_sid == sid or p.data == null:
 			continue
-		var p: Node2D = pieces[other_sid]
 		if p.data.support_requirements == BuildPieceData.Support.NONE:
 			continue
 		if absi(p.cell.x - center.x) > 3 or absi(p.cell.y - center.y) > 3:
@@ -510,6 +538,8 @@ func place_piece(piece_id: String, c: Vector2i, rot: int, mirror: bool) -> Dicti
 	var missing: Dictionary = missing_materials(piece_id)
 	if not missing.is_empty():
 		return {"ok": false, "reason": describe_missing(missing)}
+	if check.replaces != "" and not pieces.has(check.replaces):
+		return {"ok":false,"reason":"Aguarde a montagem da parede."}
 	if not Game.begin_inventory():
 		return {"ok":false, "reason":"Gravação indisponível."}
 	var sid: String = str(_world_state.call("new_structure_id", "bp"))
@@ -577,8 +607,10 @@ func unfinished_piece(sid: String) -> Node2D:
 ## Peça em construção tocada nesta posição (paredes, pilares, telhados e pisos). Só peças em construção.
 func unfinished_piece_at(world_pos: Vector2) -> Node2D:
 	var best: Node2D = null
-	for sid in pieces.keys():
-		var p: Node2D = pieces[sid]
+	for sid in stream.query(Rect2(world_pos,Vector2.ONE)):
+		var p: Node2D = pieces.get(sid)
+		if p == null:
+			continue
 		if p.state != 1 or p.data.is_cell():
 			continue
 		if p.call("contains_point", world_pos) and (best == null or p.global_position.y > best.global_position.y):
@@ -695,6 +727,7 @@ func apply_work_to_piece(structure_id: String) -> Dictionary:
 	out["progress"] = int(node.construction_progress)
 	out["completed"] = done
 	if done:
+		stream.entries[structure_id].state = 2
 		_after_change([_touched(node.data, node.cell, node.rotation_step)])
 		_world_state.call("add_structure", structure_id, _record(node))   # cômodo atualizado
 		_request_save()
@@ -831,6 +864,7 @@ func toggle_open(sid: String) -> Dictionary:
 		node.call("set_open", not opening, false)
 		_world_state.call("add_structure", sid, _record(node))
 		return {"ok":false, "reason":"Falha ao salvar. A alteração foi desfeita."}
+	stream.entries[sid].is_open = opening
 	_request_save()
 	world.call("refresh_navigation")
 	return {"ok": true, "reason": "", "open": opening}
@@ -841,8 +875,10 @@ func toggle_open(sid: String) -> Dictionary:
 ## Peça tocada (posição do mundo) ou null. Prioridade: peças em pé (a da frente), telhado visível, piso.
 func piece_at(world_pos: Vector2, include_floors: bool = true, include_roofs: bool = true) -> Node2D:
 	var best: Node2D = null
-	for sid in pieces.keys():
-		var p: Node2D = pieces[sid]
+	for sid in stream.query(Rect2(world_pos,Vector2.ONE)):
+		var p: Node2D = pieces.get(sid)
+		if p == null:
+			continue
 		if p.data.is_cell():
 			continue
 		if p.call("contains_point", world_pos) and (best == null or p.global_position.y > best.global_position.y):
@@ -882,7 +918,9 @@ func _physics_process(_delta: float) -> void:
 	_player_cell = pc
 	if _rooms_dirty:
 		_rooms_dirty = false
+		var t := Time.get_ticks_usec()
 		rooms.rebuild(grid, _is_room_boundary)
+		stream.stats.rooms_us += Time.get_ticks_usec()-t
 	var target: Dictionary = rooms.roofs_to_fade(grid, pc)
 	for c in _faded.keys():
 		if not target.has(c):
@@ -897,7 +935,7 @@ func _physics_process(_delta: float) -> void:
 
 
 func _is_room_boundary(sid: String) -> bool:
-	return pieces.has(sid) and pieces[sid].state == 2 and pieces[sid].data.is_wall_like()
+	return stream.entries.has(sid) and stream.entries[sid].state == 2 and stream.entries[sid].data.is_wall_like()
 
 
 func room_id_at(c: Vector2i) -> int:

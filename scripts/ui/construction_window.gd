@@ -103,6 +103,10 @@ func setup(ui: Node) -> void:
 	Game.inventory.changed.connect(_on_inventory_changed)
 
 
+func get_bench() -> Node:
+	return _bench
+
+
 func open(bench: Node) -> void:
 	_bench = bench
 	visible = true

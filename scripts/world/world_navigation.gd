@@ -77,9 +77,13 @@ func refresh_blockers(blockers: Array) -> void:
 
 func _mark_blockers(blockers: Array) -> void:
 	for n in blockers:
-		if not is_instance_valid(n) or (n as Node).is_queued_for_deletion():
+		var rect: Rect2
+		if n is Rect2:
+			rect = n
+		elif is_instance_valid(n) and not n.is_queued_for_deletion():
+			rect = n.call("get_blocking_rect")
+		else:
 			continue
-		var rect: Rect2 = n.call("get_blocking_rect")
 		if rect.size == Vector2.ZERO:
 			continue
 		var first: Vector2i = to_cell(rect.position)

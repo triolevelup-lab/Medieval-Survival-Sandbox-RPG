@@ -25,9 +25,16 @@ var _token: int = 0
 func setup(building_system: Node, the_player: CharacterBody2D) -> void:
 	building = building_system
 	player = the_player
+	building.connect("view_leaving", _on_view_leaving)
 	player.connect("build_impact", _on_impact)
 	player.connect("build_ended", _on_ended)
 	player.connect("died", _reset)
+
+
+func _on_view_leaving(sid: String, _node: Node2D) -> void:
+	if _busy and sid == _sid:
+		_reset()
+		player.call("cancel_build")
 
 
 func is_busy() -> bool:
