@@ -5,8 +5,9 @@ const Piece = preload("res://scripts/building/building_piece.gd")
 const Data = preload("res://scripts/data/build_piece_data.gd")
 const Grid = preload("res://scripts/building/building_grid.gd")
 
+
 class Entry:
-	var data: Data                 # null para bancadas
+	var data: Data  # null para bancadas
 	var bench: Resource
 	var cell: Vector2i
 	var rotation_step: int
@@ -18,9 +19,15 @@ class Entry:
 	var map_id: String
 
 	func get_blocking_rect() -> Rect2:
-		if data != null and (state != 2 or not data.blocks_navigation or (is_open and data.collision_kind == Data.CollisionKind.DOOR)):
+		if (
+			data != null
+			and (
+				state != 2 or not data.blocks_navigation or (is_open and data.collision_kind == Data.CollisionKind.DOOR)
+			)
+		):
 			return Rect2()
 		return foot
+
 
 var system: Node
 var cm: Node
@@ -33,8 +40,20 @@ var _release := {}
 var _window := Rect2()
 var _focus_cell := Vector2i.ZERO
 var _dirty := true
-var stats := {"loads":0,"unloads":0,"cancelled":0,"retained":0,"load_us":0,"unload_us":0,
-	"query_us":0,"index_us":0,"autotile_us":0,"rooms_us":0,"peak_step_us":0,"urgent":0}
+var stats := {
+	"loads": 0,
+	"unloads": 0,
+	"cancelled": 0,
+	"retained": 0,
+	"load_us": 0,
+	"unload_us": 0,
+	"query_us": 0,
+	"index_us": 0,
+	"autotile_us": 0,
+	"rooms_us": 0,
+	"peak_step_us": 0,
+	"urgent": 0
+}
 
 
 func _init(owner: Node, manager: Node) -> void:
@@ -44,11 +63,11 @@ func _init(owner: Node, manager: Node) -> void:
 
 func _keys(bounds: Rect2) -> Array:
 	var first: Vector2i = cm.chunk_of_pos(bounds.position)
-	var last: Vector2i = cm.chunk_of_pos(bounds.end-Vector2(0.01,0.01))
+	var last: Vector2i = cm.chunk_of_pos(bounds.end - Vector2(0.01, 0.01))
 	var out := []
-	for y in range(first.y,last.y+1):
-		for x in range(first.x,last.x+1):
-			out.append(Vector2i(x,y))
+	for y in range(first.y, last.y + 1):
+		for x in range(first.x, last.x + 1):
+			out.append(Vector2i(x, y))
 	return out
 
 
@@ -67,26 +86,26 @@ func add_piece(sid: String, data: Data, cell: Vector2i, rot: int, state: int, op
 	var e := Entry.new()
 	e.data = data
 	e.cell = cell
-	e.rotation_step = rot
+	e.rotation_step = posmod(rot, 4 if data.is_edge() else maxi(1, data.rotation_steps))
 	e.state = state
 	e.is_open = opened
-	var edge := Grid.edge_for(cell,rot)
-	e.pos = Grid.edge_position(edge) if data.is_edge() else Vector2(cell*Grid.TILE)
+	var edge := Grid.edge_for(cell, rot)
+	e.pos = Grid.edge_position(edge) if data.is_edge() else Vector2(cell * Grid.TILE)
 	# Inclui os dois batentes, a célula, o telhado elevado e as juntas nas extremidades.
-	for local in Piece.local_rects(data,edge.x==Grid.H):
-		var r := Rect2(e.pos+local.position,local.size)
+	for local in Piece.local_rects(data, edge.x == Grid.H):
+		var r := Rect2(e.pos + local.position, local.size)
 		e.foot = r if not e.foot.has_area() else e.foot.merge(r)
-	e.bounds = Rect2(Vector2(cell*Grid.TILE),Vector2.ONE*Grid.TILE)
+	e.bounds = Rect2(Vector2(cell * Grid.TILE), Vector2.ONE * Grid.TILE)
 	if data.is_cell():
-		e.bounds = e.bounds.merge(Rect2(e.pos+data.tile_draw_offset,Vector2(data.tile_size)))
+		e.bounds = e.bounds.merge(Rect2(e.pos + data.tile_draw_offset, Vector2(data.tile_size)))
 	else:
 		# Quadro de 56 x 104 ancorado em (28,96), mais uma célula até a junta vizinha.
-		var pad := data.anchor_offset+Vector2.ONE*Grid.TILE
-		e.bounds = e.bounds.merge(Rect2(e.pos-pad,pad*2))
+		var pad := data.anchor_offset + Vector2.ONE * Grid.TILE
+		e.bounds = e.bounds.merge(Rect2(e.pos - pad, pad * 2))
 		if e.foot.has_area():
 			e.bounds = e.bounds.merge(e.foot)
-	_insert(sid,e)
-	stats.index_us += Time.get_ticks_usec()-t
+	_insert(sid, e)
+	stats.index_us += Time.get_ticks_usec() - t
 
 
 func add_bench(sid: String, def: Resource, pos: Vector2) -> void:
@@ -96,7 +115,7 @@ func add_bench(sid: String, def: Resource, pos: Vector2) -> void:
 		var shape: CollisionShape2D = sample.get_node("Footprint")
 		var size: Vector2 = shape.shape.size
 		var sprite: Sprite2D = sample.get_node("Sprite")
-		_bench_shapes[def] = [Rect2(shape.position-size*0.5,size),sprite.get_rect()]
+		_bench_shapes[def] = [Rect2(shape.position - size * 0.5, size), sprite.get_rect()]
 		sample.free()
 	var e := Entry.new()
 	e.bench = def
@@ -106,7 +125,7 @@ func add_bench(sid: String, def: Resource, pos: Vector2) -> void:
 	e.bounds = _bench_shapes[def][1]
 	e.bounds.position += pos
 	e.bounds = e.bounds.merge(e.foot)
-	_insert(sid,e)
+	_insert(sid, e)
 
 
 func erase(sid: String) -> void:
@@ -133,7 +152,7 @@ func query(rect: Rect2) -> Dictionary:
 			var e: Entry = bucket[sid]
 			if e.map_id == map_id and e.bounds.intersects(rect):
 				out[sid] = e
-	stats.query_us += Time.get_ticks_usec()-t
+	stats.query_us += Time.get_ticks_usec() - t
 	return out
 
 
@@ -142,7 +161,7 @@ func blockers(rect: Rect2, natural := false) -> Array:
 	for e in query(rect).values():
 		var r: Rect2 = e.foot if natural else e.get_blocking_rect()
 		if natural and e.data != null and e.data.is_cell() and not e.data.is_roof():
-			r = Rect2(e.pos+e.data.tile_draw_offset,Vector2(e.data.tile_size.x,mini(32,e.data.tile_size.y)))
+			r = Rect2(e.pos + e.data.tile_draw_offset, Vector2(e.data.tile_size.x, mini(32, e.data.tile_size.y)))
 		if r.has_area() and r.intersects(rect):
 			out.append(r)
 	return out
@@ -159,23 +178,23 @@ func _load(sid: String) -> void:
 	if rec.is_empty():
 		return
 	if e.data != null:
-		system.restore_view(sid,e,rec)
+		system.restore_view(sid, e, rec)
 	else:
-		var node: Node2D = system.world._spawn_structure(e.bench,sid,e.pos,int(rec.get("placed_at",0)))
+		var node: Node2D = system.world._spawn_structure(e.bench, sid, e.pos, int(rec.get("placed_at", 0)))
 		if node == null:
 			return
 		benches[sid] = node
 		cm.index_add(node)
 	stats.loads += 1
-	stats.load_us += Time.get_ticks_usec()-t
+	stats.load_us += Time.get_ticks_usec() - t
 
 
 func _unload(sid: String) -> void:
 	var t := Time.get_ticks_usec()
-	var node: Node2D = benches.get(sid,system.pieces.get(sid))
+	var node: Node2D = benches.get(sid, system.pieces.get(sid))
 	if node == null:
 		return
-	system.view_leaving.emit(sid,node)
+	system.view_leaving.emit(sid, node)
 	if benches.erase(sid):
 		cm.index_remove(node)
 	else:
@@ -184,55 +203,61 @@ func _unload(sid: String) -> void:
 	node.queue_free()
 	var e: Entry = entries[sid]
 	if e.data != null and e.data.is_edge():
-		system.autotiler.refresh_vertices(Grid.edge_vertices(Grid.edge_for(e.cell,e.rotation_step)))
+		system.autotiler.refresh_vertices(Grid.edge_vertices(Grid.edge_for(e.cell, e.rotation_step)))
 	stats.unloads += 1
-	stats.unload_us += Time.get_ticks_usec()-t
+	stats.unload_us += Time.get_ticks_usec() - t
 
 
 func clear_views() -> void:
 	stats.cancelled += _pending.size()
 	_pending.clear()
 	_release.clear()
-	for sid in system.pieces.keys()+benches.keys():
+	for sid in system.pieces.keys() + benches.keys():
 		_unload(sid)
 	_dirty = true
 
 
 func _plan(view: Rect2, focus: Vector2) -> void:
 	# Replaneja somente nas mudanças de tile, zoom ou índice. Uma margem extra cobre o arredondamento.
-	var window := Rect2((view.position/Grid.TILE).floor()*Grid.TILE,view.size+Vector2.ONE*Grid.TILE)
-	var cell := Vector2i((focus/Grid.TILE).floor())
-	if not _dirty and window==_window and cell==_focus_cell:
+	var window := Rect2((view.position / Grid.TILE).floor() * Grid.TILE, view.size + Vector2.ONE * Grid.TILE)
+	var cell := Vector2i((focus / Grid.TILE).floor())
+	if not _dirty and window == _window and cell == _focus_cell:
 		return
 	_window = window
 	_focus_cell = cell
 	_dirty = false
-	var near := Rect2(Vector2(cell*Grid.TILE),Vector2.ONE*Grid.TILE).grow(system.BUILD_RANGE)
-	var load_area := window.grow(cm.config.load_margin_tiles*Grid.TILE)
-	var keep := window.grow(cm.config.unload_margin_tiles*Grid.TILE)
+	var player_tile := Rect2(Vector2(cell * Grid.TILE), Vector2.ONE * Grid.TILE)
+	var near := player_tile.grow(system.BUILD_RANGE)
+	var critical := player_tile.grow(system.INTERACT_RANGE)
+	var load_area := window.grow(cm.config.load_margin_tiles * Grid.TILE)
+	var keep := window.grow(cm.config.unload_margin_tiles * Grid.TILE)
 	var wanted := query(load_area)
 	if not load_area.encloses(near):
 		wanted.merge(query(near))
 	var urgent := {}
+	var nearby := {}
 	var visible := {}
 	var prepare := {}
 	for sid in wanted:
 		if system.pieces.has(sid) or benches.has(sid):
 			continue
 		var e: Entry = wanted[sid]
-		if e.foot.has_area() and e.foot.intersects(near):
+		if e.foot.has_area() and e.foot.intersects(critical):
 			urgent[sid] = true
-		elif window.intersects(e.bounds) or near.intersects(e.bounds):
+		elif near.intersects(e.bounds):
+			nearby[sid] = true
+		elif window.intersects(e.bounds):
 			visible[sid] = true
 		else:
 			prepare[sid] = true
 	for sid in _pending:
 		if not wanted.has(sid):
 			stats.cancelled += 1
-	_pending = visible
+	_pending = nearby
+	_pending.merge(visible)
 	_pending.merge(prepare)
 	_release.clear()
-	for sid in system.pieces.keys()+benches.keys():
+	for sid in system.pieces.keys() + benches.keys():
 		if wanted.has(sid):
 			continue
 		if keep.intersects(entries[sid].bounds):
@@ -247,24 +272,37 @@ func _plan(view: Rect2, focus: Vector2) -> void:
 
 func update(view: Rect2, focus: Vector2, budget_us: float) -> void:
 	var t := Time.get_ticks_usec()
-	_plan(view,focus)
-	for queue in [_pending,_release]:
+	_plan(view, focus)
+	# Mesmo saltos sucessivos não podem adiar para sempre a descarga anterior.
+	if not _release.is_empty() and not _pending.is_empty():
+		var first: String = _release.keys()[0]
+		_release.erase(first)
+		_unload(first)
+	for queue in [_pending, _release]:
 		for sid in queue.keys():
 			queue.erase(sid)
-			if is_same(queue,_pending):
+			if is_same(queue, _pending):
 				_load(sid)
 			else:
 				_unload(sid)
-			if Time.get_ticks_usec()-t >= budget_us:
+			if Time.get_ticks_usec() - t >= budget_us:
 				break
-		if Time.get_ticks_usec()-t >= budget_us:
+		if Time.get_ticks_usec() - t >= budget_us:
 			break
-	stats.peak_step_us = maxi(stats.peak_step_us,Time.get_ticks_usec()-t)
+	stats.peak_step_us = maxi(stats.peak_step_us, Time.get_ticks_usec() - t)
 
 
 func info() -> Dictionary:
 	var result := stats.duplicate()
-	result.merge({"indexed":entries.size(),"pieces":system.pieces.size(),"benches":benches.size(),
-		"posts":system.autotiler._posts.size(),"queued":_pending.size(),"releasing":_release.size(),
-		"buckets":_buckets.size()})
+	result.merge(
+		{
+			"indexed": entries.size(),
+			"pieces": system.pieces.size(),
+			"benches": benches.size(),
+			"posts": system.autotiler._posts.size(),
+			"queued": _pending.size(),
+			"releasing": _release.size(),
+			"buckets": _buckets.size()
+		}
+	)
 	return result

@@ -4,9 +4,9 @@ extends Node
 ## Preparado para um servidor no futuro: cada operação recebe só dados simples (IDs, célula, rotação) e devolve
 ## um dicionário {"ok", "reason", ...}.
 ##
-## Ordem segura ao construir: conferir peça, local e materiais -> criar a peça (em construção) e registrar no
-## estado do mundo -> gravar o mundo -> consumir os materiais (troca atômica do inventário) -> gravar o personagem
-## -> animar. Se a gravação falhar, a peça é desfeita e nada é consumido.
+## A grade e o índice existem também fora da tela. Só as cenas residentes entram em pieces.
+## Material e construção são confirmados juntos. Uma recusa restaura o registro original,
+## inclusive campos históricos que a representação não utiliza.
 ##
 ## 0.7.1: a peça colocada fica EM CONSTRUÇÃO até o jogador terminar com o Martelo de Construção
 ## (can_work_on_piece / apply_work_to_piece). Peça em construção ocupa a grade, mas não bloqueia o jogador,
@@ -79,7 +79,7 @@ func _db():
 
 # ---------------------------------------------------------------- restauração (ao abrir o jogo)
 
-## Recria as peças salvas. Depois: grade, conexões, colisões e cômodos. Só então libera a construção.
+## Indexa a partida sem criar cenas distantes. A câmera determina a residência depois.
 func restore_from_world_state() -> void:
 	var restored: int = 0
 	var skipped: int = 0
@@ -87,9 +87,9 @@ func restore_from_world_state() -> void:
 	for key in _world_state.structure_ids():
 		var rec := structure_record(key)
 		if str(rec.get("type", "")) != RECORD_TYPE:
-			var def: Resource = Game.items.get_placeable(rec.type)
+			var def: Resource = Game.items.get_placeable(str(rec.get("type", "")))
 			if def != null:
-				stream.add_bench(key,def,Vector2(rec.x,rec.y))
+				stream.add_bench(key,def,Vector2(rec.get("x",0),rec.get("y",0)))
 			else:
 				push_warning("Estrutura desconhecida preservada: "+str(key))
 			continue
@@ -548,7 +548,7 @@ func place_piece(piece_id: String, c: Vector2i, rot: int, mirror: bool) -> Dicti
 	var replaced_record: Dictionary = {}
 	var areas: Array = [_touched(data, c, rot)]
 	if replaced != null:
-		replaced_record = replaced.call("to_record")
+		replaced_record = structure_record(replaced_sid)
 		areas.append(_touched(replaced.data, replaced.cell, replaced.rotation_step))
 		_vacate(replaced)
 		_world_state.call("remove_structure", replaced_sid)
@@ -556,12 +556,12 @@ func place_piece(piece_id: String, c: Vector2i, rot: int, mirror: bool) -> Dicti
 	node.placed_at = int(Time.get_unix_time_from_system())
 	_occupy(node)
 	if not _world_state.call("add_structure", sid, _record(node)):
-		_undo_place(node, replaced)
+		_undo_place(node, replaced, replaced_record)
 		Game.end_inventory(false)
 		return {"ok":false, "reason":"Registro inválido. Nada foi gasto."}
 	var outcome: int = Game.inventory.exchange(data.material_costs, [])
 	if outcome != Inventory.Exchange.OK:
-		_undo_place(node, replaced)
+		_undo_place(node, replaced, replaced_record)
 		Game.end_inventory(false)
 		return {"ok": false, "reason": "Materiais insuficientes."}
 	var refund_text: String = ""
@@ -570,7 +570,7 @@ func place_piece(piece_id: String, c: Vector2i, rot: int, mirror: bool) -> Dicti
 		if rdata != null:
 			refund_text = _give_refund(rdata.get_refund())
 	if not _world_state.call("commit_action", "build"):
-		_undo_place(node, replaced)
+		_undo_place(node, replaced, replaced_record)
 		Game.end_inventory(false)
 		return {"ok": false, "reason": "Não foi possível salvar o mundo. Nada foi gasto."}
 	if replaced != null:
@@ -583,15 +583,14 @@ func place_piece(piece_id: String, c: Vector2i, rot: int, mirror: bool) -> Dicti
 	return {"ok": true, "reason": "", "sid": sid, "position": node.global_position, "refund": refund_text}
 
 
-func _undo_place(node: Node2D, replaced: Node2D) -> void:
+func _undo_place(node: Node2D, replaced: Node2D, original: Dictionary) -> void:
 	_vacate(node)
 	_world_state.call("remove_structure", node.structure_id)
 	_remove_node(node)
 	if replaced != null:
 		_occupy(replaced)
-		_world_state.call("add_structure", replaced.structure_id, _record(replaced))
-	autotiler.refresh_all()
-	world.call("refresh_navigation")
+		_world_state.call("add_structure", replaced.structure_id, original)
+	# Nenhuma conexão ou rota foi publicada antes do commit.
 
 
 # ---------------------------------------------------------------- construção manual (0.7.1)
@@ -711,13 +710,14 @@ func apply_work_to_piece(structure_id: String) -> Dictionary:
 		out["reason"] = "Equipe o Martelo de Construção no espaço Ferramenta."
 		return out
 	var node: Node2D = pieces[structure_id]
+	var original := structure_record(structure_id)
 	var before: int = int(node.construction_progress)
 	var done: bool = bool(node.call("apply_work_progress", 1))
 	if not _world_state.call("add_structure", structure_id, _record(node)) or not _world_state.call("save_now"):
 		if done:
 			node.call("reopen_construction")
 		node.call("revert_work_progress", before)
-		_world_state.call("add_structure", structure_id, _record(node))
+		_world_state.call("add_structure", structure_id, original)
 		out["reason"] = "Não foi possível salvar o mundo. A martelada foi desfeita."
 		out["progress"] = before
 		work_progressed.emit(node)
@@ -764,6 +764,7 @@ func move_piece(sid: String, c: Vector2i, rot: int, mirror: bool) -> Dictionary:
 	var deps: Array = dependents_of(sid)
 	if not deps.is_empty():
 		return {"ok": false, "reason": "Há telhado ou viga apoiado nesta peça. Remova-os primeiro."}
+	var original := structure_record(sid)
 	var old_cell: Vector2i = node.cell
 	var old_rot: int = node.rotation_step
 	var old_mirror: bool = node.mirrored
@@ -775,7 +776,7 @@ func move_piece(sid: String, c: Vector2i, rot: int, mirror: bool) -> Dictionary:
 		_vacate(node)
 		node.call("setup", data, sid, old_cell, old_rot, old_mirror, 2, node.is_open)
 		_occupy(node)
-		_world_state.call("add_structure", sid, _record(node))
+		_world_state.call("add_structure", sid, original)
 		_after_change(areas)
 		return {"ok": false, "reason": "Não foi possível salvar o mundo. A peça voltou ao lugar."}
 	_after_change(areas)
@@ -807,7 +808,7 @@ func demolish(sid: String) -> Dictionary:
 		return {"ok": false, "reason": "Há telhado ou viga apoiado nesta peça. Demola-os primeiro."}
 	if not Game.begin_inventory():
 		return {"ok":false, "reason":"Gravação indisponível."}
-	var rec: Dictionary = _record(node)
+	var rec := structure_record(sid)
 	var area: Dictionary = _touched(data, node.cell, node.rotation_step)
 	var pos: Vector2 = node.global_position
 	if not _world_state.call("remove_structure", sid):

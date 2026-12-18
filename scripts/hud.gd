@@ -228,6 +228,13 @@ func _on_resource_hp(current: int, maximum: int) -> void:
 
 
 func _process(_delta: float) -> void:
+	# O livro suspende a janela 3x3, mas ainda usa a mesma bancada.
+	if _player != null:
+		var bench: Node = crafting_table_window.get_bench()
+		if bench == null:
+			bench = construction_window.get_bench()
+		if bench != null and (not is_instance_valid(bench) or not bench.is_in_reach(_player.global_position)):
+			close_all_windows()
 	_refresh_resource_status()
 	_refresh_construction_status()
 
