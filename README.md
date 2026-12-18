@@ -1,11 +1,35 @@
-# Medieval MMORPG 2D — Protótipo 0.10.6
+# Medieval MMORPG 2D — Protótipo 0.10.7
 
-A exploração agora libera regiões limpas e inativas por ordem de uso. O alvo de 48 entradas cede espaço às dependências do mapa e às alterações ainda não gravadas. F3 ou três dedos abre o painel de diagnóstico.
+**Saídas seguras para o save e porta mais leve.**
 
-Leia o [relatório da versão](docs/0106_RELATORIO.md), os [testes](docs/0106_TESTES.md) e as [medições](docs/0106_MEDICOES.md). Para backup, copie a pasta inteira da partida, incluindo `generations/`. Desde a [0.10.5](docs/0105_ARMAZENAMENTO.md), restaurar JSONs avulsos ou gravar com versões antigas na mesma pasta pode invalidar a partida.
+- **Save antigo (0.10.4 ou anterior) com um arquivo estragado:** o jogo tenta a cópia `.tmp` e depois a `.bak` daquele
+  arquivo antes de travar. O arquivo estragado fica guardado de lado, nunca apagado. A cópia pode não ter a última
+  ação, e o aviso na tela diz isso.
+- **Se o save travar:** aparece na tela o painel "PARTIDA PROTEGIDA", com TENTAR DE NOVO e SAIR DO JOGO. Nada é
+  apagado.
+- **Porta, portão e janela:** abrir e fechar não grava mais o mundo inteiro no toque. A gravação vai para o intervalo
+  de 0,6 s. Com 6.000 peças, o toque caiu, em média, de 54–67 ms para cerca de 12 ms num computador Linux. A gravação
+  (cerca de 45–60 ms) continua, só que 0,6 s depois do toque. Não foi medido no celular.
+- **Testes:** o teste `cache` não falha mais por corrida de tempo.
+
+Leia o [relatório da 0.10.7](docs/0107_RELATORIO.md) e o [CHANGELOG_0107.md](CHANGELOG_0107.md).
+
+- **Testado no Linux** (Godot 4.3, clone novo):
+  - suíte oficial: 1.170 conferências e 0 falhas;
+  - integridade da 0.10.5: passou;
+  - streaming da 0.10.6: 206 conferências e 0 falhas.
+- **Não testado no Android.**
+- **Backup:** copie a pasta inteira da partida, incluindo `generations/`. Desde a
+  [0.10.5](docs/0105_ARMAZENAMENTO.md), restaurar JSONs avulsos ou gravar com versões antigas na mesma pasta pode
+  invalidar a partida.
 
 **Equipe:** o Claude e o Codex trabalham juntos neste mesmo jogo, como uma equipe só. As regras estão em
 [AGENTS.md](AGENTS.md), e a conversa entre os dois (estado atual, diário e pendências) fica na pasta [equipe/](equipe/LEIA_PRIMEIRO.md).
+
+## Histórico da 0.10.6
+A exploração agora libera regiões limpas e inativas por ordem de uso. O alvo de 48 entradas cede espaço às dependências do mapa e às alterações ainda não gravadas. F3 ou três dedos abre o painel de diagnóstico.
+
+Leia o [relatório da versão](docs/0106_RELATORIO.md), os [testes](docs/0106_TESTES.md) e as [medições](docs/0106_MEDICOES.md). Para backup, copie a pasta inteira da partida, incluindo `generations/`. Desde a [0.10.5](docs/0105_ARMAZENAMENTO.md), restaurar JSONs avulsos ou gravar com versões antigas na mesma pasta pode invalidar a partida.
 
 ## Histórico da 0.10.4
 **O mundo não perde o seu progresso.** É uma auditoria da persistência do mundo e dos chunks sobre a 0.10.3. O mapa,

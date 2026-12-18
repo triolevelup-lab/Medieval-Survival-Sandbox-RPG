@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.10.7 — Saídas seguras para o save e porta mais leve
+[Save antigo aberto pelas cópias, painel quando o save trava, porta no intervalo de gravação e teste do cache sem corrida de tempo](CHANGELOG_0107.md).
+
 ## 0.10.6 — Streaming do mundo e gestão de memória
 [Cache regional, proteção das alterações e testes de exploração](CHANGELOG_0106.md).
 
