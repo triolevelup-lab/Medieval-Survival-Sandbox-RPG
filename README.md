@@ -4,6 +4,9 @@ A exploração agora libera regiões limpas e inativas por ordem de uso. O alvo 
 
 Leia o [relatório da versão](docs/0106_RELATORIO.md), os [testes](docs/0106_TESTES.md) e as [medições](docs/0106_MEDICOES.md). Para backup, copie a pasta inteira da partida, incluindo `generations/`. Desde a [0.10.5](docs/0105_ARMAZENAMENTO.md), restaurar JSONs avulsos ou gravar com versões antigas na mesma pasta pode invalidar a partida.
 
+**Equipe:** o Claude e o Codex trabalham juntos neste mesmo jogo, como uma equipe só. As regras estão em
+[AGENTS.md](AGENTS.md), e a conversa entre os dois (estado atual, diário e pendências) fica na pasta [equipe/](equipe/LEIA_PRIMEIRO.md).
+
 ## Histórico da 0.10.4
 **O mundo não perde o seu progresso.** É uma auditoria da persistência do mundo e dos chunks sobre a 0.10.3. O mapa,
 a arte, os sistemas e o save continuam iguais; muda como os arquivos são gravados e lidos.
