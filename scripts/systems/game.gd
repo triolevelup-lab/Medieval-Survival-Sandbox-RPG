@@ -5,6 +5,8 @@ extends Node
 
 signal reward_granted(summary: Dictionary)
 signal notice(text: String, kind: String)
+## 0.10.7: a sessão do save travou e o jogo foi pausado (o HUD mostra a saída na tela).
+signal save_blocked(message: String)
 
 const GameConfig = preload("res://scripts/data/game_config.gd")
 const ItemData = preload("res://scripts/data/item_data.gd")
@@ -283,10 +285,13 @@ func end_inventory(ok: bool) -> bool:
 
 
 func save_warning(message: String) -> void:
-	if session != null and session.blocked != "":
+	var blocked: bool = session != null and session.blocked != ""
+	if blocked:
 		message = session.blocked
 		get_tree().paused = true
 	notice.emit(message, "warning")
+	if blocked:
+		save_blocked.emit(message)
 
 
 func player_committed() -> void:

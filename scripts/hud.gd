@@ -27,6 +27,7 @@ signal build_action_pressed
 const HarvestRules = preload("res://scripts/harvesting/harvest_rules.gd")
 const CraftingRecipe = preload("res://scripts/data/crafting_recipe.gd")
 const BuildingHud = preload("res://scripts/ui/building_hud.gd")
+const SaveBlockedPanel = preload("res://scripts/ui/save_blocked_panel.gd")
 
 const HINT_SECONDS := 12.0
 const HINT_SWITCH_SECONDS := 6.0
@@ -72,6 +73,8 @@ const MATERIAL_NAMES := {"wood": "Madeira", "stone": "Pedra"}
 @onready var construction_window: Control = $Root/ConstructionWindow
 ## 0.7: barras de posicionamento e edição e a caixa de confirmação (montadas por código).
 var building_hud: BuildingHud
+## 0.10.7: painel "partida protegida" (save travado). Criado só quando a sessão trava.
+var save_blocked_panel: SaveBlockedPanel = null
 ## 0.7.1: construção selecionada (painel e botão CONSTRUIR).
 @onready var build_action_button: Control = $Root/BuildActionButton
 @onready var build_action_caption: Label = $Root/BuildActionButton/Caption
@@ -102,6 +105,7 @@ var _book_source: String = ""
 
 func _ready() -> void:
 	Game.notice.connect(_on_notice)
+	Game.save_blocked.connect(show_save_blocked)
 	touch.move_vector_changed.connect(func(v: Vector2) -> void: move_vector_changed.emit(v))
 	touch.attack_pressed.connect(func() -> void: attack_pressed.emit())
 	touch.attack_held.connect(func() -> void: attack_held.emit())
@@ -531,6 +535,16 @@ func _on_reward_granted(summary: Dictionary) -> void:
 	var drops: Array = summary.get("drops", [])
 	for drop in drops:
 		_feed("+%d %s" % [int(drop["amount"]), str(drop["name"])], COLOR_LOOT)
+
+
+## 0.10.7 (pendência 2): saída na tela quando o save trava. A pausa e o aviso no canto continuam; o painel fica por
+## cima de tudo com TENTAR DE NOVO e SAIR DO JOGO (scripts/ui/save_blocked_panel.gd). Nada é apagado nem gravado.
+func show_save_blocked(message: String) -> void:
+	if save_blocked_panel == null:
+		save_blocked_panel = SaveBlockedPanel.new()
+		save_blocked_panel.name = "SaveBlockedPanel"
+		$Root.add_child(save_blocked_panel)
+	save_blocked_panel.show_message(message)
 
 
 func _on_notice(text: String, kind: String) -> void:
