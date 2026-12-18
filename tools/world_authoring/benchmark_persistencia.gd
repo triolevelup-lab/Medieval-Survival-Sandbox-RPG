@@ -123,8 +123,12 @@ func _measure() -> void:
 	res["master_save_max_ms"] = _max(ts)
 	res["master_save_first_ms"] = float(ts[0])
 	res["master_save_rest_ms"] = _avg(ts.slice(1))   # 2ª a 10ª gravação
+	# memória do texto guardado das estruturas (0.10.4): memória estática com o texto guardado e depois de soltá-lo
+	res["static_after_saves_mb"] = float(OS.get_static_memory_usage()) / 1000000.0
 	# gravação "fria": sem nenhum texto guardado (0.10.4), o custo de converter tudo (a 1ª gravação depois de abrir)
 	ws().set("_structure_json", {})
+	res["static_cache_freed_mb"] = float(OS.get_static_memory_usage()) / 1000000.0
+	res["structure_text_mb"] = float(res["static_after_saves_mb"]) - float(res["static_cache_freed_mb"])
 	ws().set("_master_dirty", true)
 	var c0s: int = Time.get_ticks_usec()
 	ws().call("save_now")

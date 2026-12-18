@@ -87,10 +87,11 @@ var _node_keys: Dictionary = {}
 var _regions: Dictionary = {}
 var _region_dirty: Dictionary = {}
 var _master_dirty: bool = false
-## 0.10.4: texto JSON já pronto de cada estrutura gravada: {id: [registro, texto]}. A gravação do arquivo principal
-## (a cada peça colocada, martelada, porta...) reaproveita o texto das estruturas que não mudaram em vez de
+## 0.10.4: texto JSON já pronto (em UTF-8) de cada estrutura gravada: {id: [registro, bytes]}. A gravação do arquivo
+## principal (a cada peça colocada, martelada, porta...) reaproveita o texto das estruturas que não mudaram em vez de
 ## converter tudo de novo. Só vale enquanto o registro guardado é o MESMO objeto (add_structure guarda sempre um
-## objeto novo), então um registro trocado nunca usa texto velho.
+## objeto novo), então um registro trocado nunca usa texto velho. Guardado em UTF-8 (1 byte por letra) e não como
+## String (4 bytes por letra na Godot): ocupa cerca de 1/4 da memória.
 var _structure_json: Dictionary = {}
 ## 0.10.4: de onde o mundo foi recuperado nesta abertura ("" = do arquivo principal, normal). Testes/depuração.
 var recovered_from: String = ""
@@ -664,7 +665,7 @@ func to_dict() -> Dictionary:
 ## copiar os dicionários (só leitura). As estruturas saem na mesma ordem de antes (ids em ordem alfabética, como o
 ## JSON.stringify fazia) e cada uma reaproveita o texto guardado se o registro não mudou. O arquivo continua um
 ## JSON com as mesmas chaves e valores: qualquer versão anterior lê do mesmo jeito.
-func master_text() -> String:
+func master_bytes() -> PackedByteArray:
 	var head: Dictionary = _extra.duplicate(false)
 	head["version"] = WORLD_SAVE_VERSION
 	head["world_id"] = world_id
@@ -677,19 +678,28 @@ func master_text() -> String:
 		head["migrations"] = _migrations
 	var ids: Array = _structures.keys()
 	ids.sort()
-	var parts := PackedStringArray()
-	parts.resize(ids.size())
-	var i: int = 0
+	var head_bytes: PackedByteArray = JSON.stringify(head).to_utf8_buffer()
+	# tira o "}" final do cabeçalho e emenda as estruturas: ...,"structures":{"id":{...},"id2":{...}}}
+	var out: PackedByteArray = head_bytes.slice(0, head_bytes.size() - 1)
+	out.append_array(",\"structures\":{".to_utf8_buffer())
+	var first: bool = true
 	for sid in ids:
 		var rec: Dictionary = _structures[sid]
 		var cached: Array = _structure_json.get(sid, [])
 		if cached.size() != 2 or not is_same(cached[0], rec):
-			cached = [rec, JSON.stringify(str(sid)) + ":" + JSON.stringify(rec)]
+			cached = [rec, (JSON.stringify(str(sid)) + ":" + JSON.stringify(rec)).to_utf8_buffer()]
 			_structure_json[sid] = cached
-		parts[i] = str(cached[1])
-		i += 1
-	var text: String = JSON.stringify(head)
-	return text.left(text.length() - 1) + ",\"structures\":{" + ",".join(parts) + "}}"
+		if not first:
+			out.append(44)   # ","
+		first = false
+		out.append_array(cached[1])
+	out.append_array("}}".to_utf8_buffer())
+	return out
+
+
+## O mesmo de master_bytes(), como texto (testes e depuração).
+func master_text() -> String:
+	return master_bytes().get_string_from_utf8()
 
 
 func _region_dict(key: String) -> Dictionary:
@@ -721,7 +731,7 @@ func save_now() -> bool:
 		else:
 			ok = false
 	if _master_dirty:
-		if _store.save_master_text(master_text()):
+		if _store.save_master_bytes(master_bytes()):
 			_master_dirty = false
 			stats["master_writes"] = int(stats["master_writes"]) + 1
 		else:

@@ -36,9 +36,9 @@ func save_data(data: Dictionary) -> bool:
 	return _save_json(SavePaths.resolve(PATH), SavePaths.resolve(TMP_PATH), data, "Mundo")
 
 
-## 0.10.4: grava o arquivo principal a partir do texto JSON já montado (WorldState.master_text()).
-func save_master_text(text: String) -> bool:
-	return save_text(SavePaths.resolve(PATH), SavePaths.resolve(TMP_PATH), text, "Mundo")
+## 0.10.4: grava o arquivo principal a partir do JSON já montado em UTF-8 (WorldState.master_bytes()).
+func save_master_bytes(bytes: PackedByteArray) -> bool:
+	return save_bytes(SavePaths.resolve(PATH), SavePaths.resolve(TMP_PATH), bytes, "Mundo")
 
 
 ## Guarda uma cópia do arquivo que não serviu (para não perder dados por engano).
@@ -243,11 +243,14 @@ func _save_json(path: String, tmp_path: String, data: Dictionary, label: String)
 	return save_text(path, tmp_path, JSON.stringify(data, "\t"), label)
 
 
-## Grava um texto JSON já pronto com a gravação segura: temporário, conferência do tamanho, o arquivo atual vira
+func save_text(path: String, tmp_path: String, text: String, label: String) -> bool:
+	return save_bytes(path, tmp_path, text.to_utf8_buffer(), label)
+
+
+## Grava um JSON já pronto (UTF-8) com a gravação segura: temporário, conferência do tamanho, o arquivo atual vira
 ## .bak (0.10.4) e o temporário assume o lugar. Se o temporário não ficou completo (ex.: disco cheio), NADA muda:
 ## o arquivo atual e o .bak continuam como estavam e a função retorna false (a mudança continua pendente).
-func save_text(path: String, tmp_path: String, text: String, label: String) -> bool:
-	var bytes: PackedByteArray = text.to_utf8_buffer()
+func save_bytes(path: String, tmp_path: String, bytes: PackedByteArray, label: String) -> bool:
 	var tmp := FileAccess.open(tmp_path, FileAccess.WRITE)
 	if tmp == null:
 		push_error("%s: não foi possível gravar o arquivo temporário (erro %d)." % [label, FileAccess.get_open_error()])
