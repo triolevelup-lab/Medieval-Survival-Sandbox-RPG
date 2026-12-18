@@ -13,5 +13,6 @@ traz esse arquivo inteiro para cá. Leia e siga tudo.
   - Chame-o no **fim**, para escrever o diário, o estado atual e as pendências.
   - O commit e o push ficam com você, junto com o trabalho.
 - A sessão na nuvem pode obrigar uma branch `claude/...`. Tudo bem: ela tem que partir da versão completa (AGENTS.md,
-  seção 2). Se a branch da sessão nasceu de uma `main` atrasada, traga a versão completa antes de mudar qualquer coisa.
+  seção 2). A `main` fica parada no commit inicial até o jogo estar 100% concluído: se a branch da sessão nasceu dela,
+  traga a versão completa (a branch indicada em `equipe/ESTADO_ATUAL.md`) antes de mudar qualquer coisa.
 - O Codex é colega de equipe, não outro projeto. O que ele fez, você continua e conserta como se fosse seu.

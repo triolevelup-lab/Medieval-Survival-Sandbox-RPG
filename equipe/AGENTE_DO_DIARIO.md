@@ -56,7 +56,8 @@ e o push são feitos por quem está trabalhando, junto com o trabalho.
    - item novo: no fim da lista, com o próximo número livre e o estado `aberta`;
    - item resolvido: troque para `resolvida em AAAA-MM-DD por <Claude|Codex>, commit <hash>`. **Não apague o item.**
 5. **Lembrar quem está trabalhando** de fazer commit e push de tudo, inclusive desta pasta, e de avisar a pessoa
-   responsável do que precisa para ir à `main`.
+   responsável do que foi feito. A `main` só recebe o jogo quando a pessoa responsável disser que ele está 100%
+   concluído (`AGENTS.md`, seção 2).
 
 ---
 

@@ -48,18 +48,22 @@ coisa com o Claude, ela faz com o Codex; quando não consegue com o Codex, faz c
 
 ## 2. A versão completa (a fonte única do jogo)
 
-- **A versão completa e oficial do jogo é a branch `main` no GitHub.** Toda tarefa começa a partir dela, e todo
-  trabalho terminado volta para ela (por pull request que a pessoa responsável aceita, ou que uma IA junta quando a
-  pessoa pedir).
+- **Decisão da pessoa responsável (18/12/2026): a `main` só recebe o jogo quando ele estiver 100% concluído.** Até lá,
+  ninguém mexe na `main`: nada de juntar, nada de pull request aceito, nada de commit. Ela fica no commit inicial.
+- **Enquanto isso, a versão completa é a branch indicada em `equipe/ESTADO_ATUAL.md`.** Hoje é
+  `claude/exciting-gates-7vdupq`. Toda tarefa começa a partir dela, e todo trabalho terminado volta para ela.
 - As ferramentas podem obrigar um nome de branch: o Claude na nuvem usa `claude/...` e o Codex usa `codex/...`.
   **Tudo bem: o nome da branch não importa, o conteúdo importa.** A branch de trabalho tem que **nascer da versão
-  completa**. Se ela nasceu de algo mais velho, traga a versão completa para ela **antes** de mudar qualquer coisa.
+  completa**. Se ela nasceu de algo mais velho (por exemplo, da `main`, que está parada), traga a versão completa para
+  ela **antes** de mudar qualquer coisa.
+- Se o trabalho terminou numa branch diferente da versão completa (uma `codex/...` nova, por exemplo), a próxima tarefa
+  junta esse trabalho na versão completa (seção 3, passo 2) e o `equipe/ESTADO_ATUAL.md` passa a dizer onde ela está.
 - O arquivo `equipe/ESTADO_ATUAL.md` diz, sempre atualizado, **onde está a versão completa agora**, qual é a versão do
   jogo e o resultado dos últimos testes.
-- **Situação em 18/12/2026:** a `main` ainda estava no commit inicial. A versão completa (0.10.6, com o trabalho do
-  Claude e do Codex juntos, e com estas regras) estava na branch `claude/exciting-gates-7vdupq`, esperando ir para a
-  `main` pelo PR #1. As branches `codex/save-integrity-0.10.5` e `codex/world-streaming-0.10.6` **já estão inteiras**
-  dentro dela. Depois que o PR #1 for aceito, a `main` passa a ser a versão completa e esta nota vira só histórico.
+- **Histórico:** em 18/12/2026 a versão completa (0.10.6, com o trabalho do Claude e do Codex juntos, e com estas
+  regras) foi reunida na branch `claude/exciting-gates-7vdupq`. As branches `codex/save-integrity-0.10.5` e
+  `codex/world-streaming-0.10.6` **já estão inteiras** dentro dela. O PR #1 (`claude/exciting-gates-7vdupq` → `main`)
+  fica aberto e **não** deve ser juntado até a pessoa responsável dizer que o jogo está 100% concluído.
 
 ---
 
@@ -120,7 +124,8 @@ coisa com o Claude, ela faz com o Codex; quando não consegue com o Codex, faz c
    - itens resolvidos ficam marcados com data, quem resolveu e commit. **Não se apaga item.**
 4. **Commit e push** na branch de trabalho. **Nunca** deixe trabalho só no computador ou só na sessão: se não está no
    GitHub, a outra IA não enxerga.
-5. **Avisar a pessoa responsável**, em português, do que precisa para ir à `main` (o PR), e do que ficou pendente.
+5. **Avisar a pessoa responsável**, em português, do que foi feito e do que ficou pendente. Não proponha juntar na
+   `main`: ela só recebe o jogo quando a pessoa responsável disser que ele está 100% concluído (seção 2).
 6. Parou no meio? Tudo isso vale igual. Escreva no diário **exatamente** onde parou e qual é o próximo passo, para quem
    pegar depois (o outro ou você mesmo) continuar sem adivinhar.
 
@@ -172,7 +177,7 @@ coisa com o Claude, ela faz com o Codex; quando não consegue com o Codex, faz c
 **Outras**
 - "Não inclua JavaScript e HTML no runtime do jogo."
 - "Trabalhe exclusivamente na branch de desenvolvimento." / "Não faça alterações diretamente na `main`." A `main` só
-  recebe trabalho por pull request.
+  recebe trabalho por pull request, e só quando o jogo estiver 100% concluído (seção 2).
 - Natação: `swim_speed_factor = 0.75` não muda.
 - **Sempre responder à pessoa responsável em português do Brasil**, de um jeito claro e direto.
 
