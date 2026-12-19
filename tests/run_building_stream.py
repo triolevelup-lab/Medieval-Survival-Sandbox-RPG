@@ -44,12 +44,14 @@ def snapshot(folder):
 
 run(out, "populate")
 expected = snapshot(out)
-for name in ("cycle", "operations", "before_drop", "after_drop", "bench", "partial_load",
+for name in ("cycle", "operations", "interaction", "before_drop", "after_drop", "bench", "partial_load",
              "move", "demolish", "travel"):
     child = out / name
     shutil.copytree(out / "data", child / "data")
-    kill = name not in ("cycle", "operations")
+    kill = name not in ("cycle", "operations", "interaction")
     run(child, name, kill)
+    if name == "operations":
+        run(child, "demolished")
     if kill:
         for attempt in range(2):
             run(child, "verify")

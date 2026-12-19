@@ -210,7 +210,7 @@ func _on_resource_target_changed(new_node) -> void:
 		_resource = null
 		resource_panel.visible = false
 		harvest_button.visible = false
-		set_process(_construction_sid != "")
+		_update_processing()
 		return
 	_resource.hp_changed.connect(_on_resource_hp)
 	resource_name.text = str(_resource.get_display_name())
@@ -225,6 +225,10 @@ func _on_resource_hp(current: int, maximum: int) -> void:
 	resource_bar.max_value = maximum
 	resource_bar.value = current
 	resource_hp_label.text = "%d/%d" % [current, maximum]
+
+
+func _update_processing() -> void:
+	set_process(_resource != null or _construction_sid != "" or crafting_table_window.is_open() or construction_window.is_open())
 
 
 func _process(_delta: float) -> void:
@@ -270,7 +274,7 @@ func set_construction_target(sid: String) -> void:
 		set_process(true)
 		_refresh_construction_status()
 	else:
-		set_process(_resource != null)
+		_update_processing()
 
 
 func _refresh_construction_status() -> void:
@@ -409,6 +413,7 @@ func open_crafting_table(bench: Node) -> void:
 	inventory_window.close()
 	character_window.close()
 	crafting_table_window.open(bench)
+	_update_processing()
 	touch.release_all()
 	if _player != null:
 		_player.set_touch_vector(Vector2.ZERO)
@@ -416,6 +421,7 @@ func open_crafting_table(bench: Node) -> void:
 
 
 func _on_crafting_table_closed() -> void:
+	_update_processing()
 	if _player != null:
 		_player.input_locked = false
 
@@ -428,6 +434,7 @@ func open_construction(bench: Node) -> void:
 		return
 	close_all_windows()
 	construction_window.open(bench)
+	_update_processing()
 	touch.release_all()
 	if _player != null:
 		_player.set_touch_vector(Vector2.ZERO)
@@ -435,6 +442,7 @@ func open_construction(bench: Node) -> void:
 
 
 func _on_construction_window_closed() -> void:
+	_update_processing()
 	if _player != null and not crafting_table_window.is_open():
 		_player.input_locked = false
 

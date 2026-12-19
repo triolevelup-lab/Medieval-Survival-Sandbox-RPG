@@ -15,6 +15,23 @@ func _run() -> void:
 	world._enter_map("overworld", HERE)
 	view = world._view_rect_at(HERE)
 	await frames(4)
+	if phase == "demolished":
+		var saved := read_json(SANDBOX + "refund.json")
+		check(
+			"sem reconstrução após reinício",
+			(
+				ws().structure_count() == 65
+				and not ws().has_structure(FLOOR_ID)
+				and not b.stream.entries.has(FLOOR_ID)
+				and not b.pieces.has(FLOOR_ID)
+			)
+		)
+		check(
+			"sem devolução repetida",
+			int(saved.pending) == game.inventory.get_pending_total() and saved.items == counts_key(owned_counts())
+		)
+		await finish()
+		return
 	if not check(
 		"64 peças e duas bancadas", b.pieces.size() == 64 and b.stream.benches.size() == 2, str(b.stream_info())
 	):
@@ -22,6 +39,8 @@ func _run() -> void:
 		return
 	check("estabiliza gravações da entrada", game.save_now() and ws().save_now())
 	match phase:
+		"interaction":
+			await _interaction()
 		"cycle":
 			await _cycle()
 		"operations":
@@ -257,6 +276,9 @@ func _operations() -> void:
 			and b.grid.get_floor(c) == ""
 		)
 	)
+	write_json(
+		SANDBOX + "refund.json", {"pending": game.inventory.get_pending_total(), "items": counts_key(owned_counts())}
+	)
 
 
 func _interrupt() -> void:
@@ -334,3 +356,45 @@ func _refuse_build(id: String, replace: bool) -> void:
 				)
 				return
 	check("nenhum candidato " + id, false)
+
+
+func _interaction() -> void:
+	b.stream.clear_views()
+	await frames(3)
+	world.refresh_navigation()
+	var point: Vector2 = b.stream.entries[DOOR].foot.get_center()
+	var nav_cell: Vector2i = world._world_to_nav(point)
+	check("porta sem cena ainda bloqueia A*", world._nav.is_point_solid(nav_cell))
+	b.stream.update(view, HERE, INF)
+	await frames(3)
+	check("abrir libera A*", b.toggle_open(DOOR).ok and not world._nav.is_point_solid(nav_cell))
+	var enemy: Node = get_nodes_in_group("enemies")[0]
+	var old: Vector2 = enemy.global_position
+	enemy.global_position = point
+	check("slime impede fechamento", not b.toggle_open(DOOR).ok)
+	enemy.global_position = old
+	check("fechar repõe bloqueio", b.toggle_open(DOOR).ok and world._nav.is_point_solid(nav_cell))
+	var table: Node = b.stream.benches.workbench
+	player.global_position = table.global_position + Vector2(0, 22)
+	game.inventory.add_item("wood_plank", 10)
+	main._interact_with_structure(table, player)
+	main.hud.open_recipe_book("table")
+	await frames(2)
+	var sticks: int = game.inventory.get_count("stick")
+	var result: Dictionary = main.hud.recipe_book_window.controller.craft("sticks")
+	check("livro da bancada reconstruída", result.ok and game.inventory.get_count("stick") == sticks + 4)
+	player.global_position = HERE
+	await frames(3)
+	check(
+		"afastamento fecha livro e grade",
+		not main.hud.recipe_book_window.is_open() and not main.hud.is_crafting_table_open() and not player.input_locked
+	)
+	var bench: Node = b.stream.benches.construction_bench
+	player.global_position = bench.global_position + Vector2(0, 22)
+	main._interact_with_structure(bench, player)
+	await frames(2)
+	check(
+		"catálogo da bancada reconstruída",
+		main.hud.construction_window.is_open() and main.hud.construction_window.list.get_child_count() > 0
+	)
+	main.hud.close_all_windows()
