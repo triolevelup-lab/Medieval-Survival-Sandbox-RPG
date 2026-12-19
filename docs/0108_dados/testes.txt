@@ -647,3 +647,79 @@ PASS recuperacao 1 build obtido (1, 0) esperado (1, 0)
 PASS recuperacao 2 build obtido (1, 0) esperado (1, 0)
 PASS recuperacao 3 build obtido (1, 0) esperado (1, 0)
 PASS integridade 0.10.5
+---- atlas-base
+[INFO] empate andando direita tunica + espada: e = (0.00684, 0.50000) atlas x 0.10.2 = 0 pixels; sem compensação = 623
+[INFO] empate andando direita tunica + espada: e = (0.00879, 0.50000) atlas x 0.10.2 = 0 pixels; sem compensação = 623
+[INFO] empate andando direita tunica + espada: e = (0.01074, 0.50000) atlas x 0.10.2 = 0 pixels; sem compensação = 0
+[INFO] empate andando direita tunica + espada: e = (0.01416, 0.50000) atlas x 0.10.2 = 0 pixels; sem compensação = 0
+[INFO] empate andando direita tunica + espada: e = (0.01758, 0.50000) atlas x 0.10.2 = 0 pixels; sem compensação = 0
+[INFO] empate andando direita tunica + espada: e = (0.50049, 0.00781) atlas x 0.10.2 = 0 pixels; sem compensação = 778
+[INFO] empates numéricos em andando direita tunica + espada: 6 posições, 0 com diferença (0 pixels)
+[INFO] empate nadando lago azul tunica: e = (0.00684, 0.05469) atlas x 0.10.2 = 0 pixels; sem compensação = 690
+[INFO] empate nadando lago azul tunica: e = (0.00879, 0.05469) atlas x 0.10.2 = 0 pixels; sem compensação = 690
+[INFO] empate nadando lago azul tunica: e = (0.01074, 0.05469) atlas x 0.10.2 = 0 pixels; sem compensação = 954
+[INFO] empate nadando lago azul tunica: e = (0.01416, 0.05469) atlas x 0.10.2 = 0 pixels; sem compensação = 954
+[INFO] empate nadando lago azul tunica: e = (0.01758, 0.05469) atlas x 0.10.2 = 954 pixels; sem compensação = 0
+[INFO] empate nadando lago azul tunica: e = (0.50000, 0.00781) atlas x 0.10.2 = 0 pixels; sem compensação = 777
+[INFO] empates numéricos em nadando lago azul tunica: 6 posições, 1 com diferença (954 pixels)
+[INFO] diferença saindo lago azul tunica: e = (0.50000, 1.00000) atlas x 0.10.2 = 16 pixels
+[INFO] diferença saindo lago azul tunica: e = (0.00586, 1.00000) atlas x 0.10.2 = 16 pixels
+[INFO] diferença saindo lago azul tunica: e = (0.01221, 1.00000) atlas x 0.10.2 = 16 pixels
+[INFO] diferença saindo lago azul tunica: e = (0.01562, 1.00000) atlas x 0.10.2 = 16 pixels
+[INFO] empate saindo lago azul tunica: e = (0.00684, 0.40234) atlas x 0.10.2 = 0 pixels; sem compensação = 872
+[INFO] empate saindo lago azul tunica: e = (0.00879, 0.40234) atlas x 0.10.2 = 0 pixels; sem compensação = 872
+[INFO] empate saindo lago azul tunica: e = (0.01074, 0.40234) atlas x 0.10.2 = 0 pixels; sem compensação = 1329
+[INFO] empate saindo lago azul tunica: e = (0.01416, 0.40234) atlas x 0.10.2 = 1329 pixels; sem compensação = 0
+[INFO] empate saindo lago azul tunica: e = (0.01758, 0.40234) atlas x 0.10.2 = 0 pixels; sem compensação = 0
+[INFO] empate saindo lago azul tunica: e = (0.50000, 0.00781) atlas x 0.10.2 = 0 pixels; sem compensação = 1068
+[TESTE] FALHOU  F câmera em 31 posições fracionárias fora de empate (14 com o ponto lido a menos de 0,02 px da borda do pixel da textura), saindo lago azul tunica [swim_wade_up 1]: atlas x 0.10.2 = 64 pixels diferentes (4 posições); controle sem a compensação do 1e-5: 14 posições diferentes
+[INFO] empates numéricos em saindo lago azul tunica: 6 posições, 1 com diferença (1329 pixels)
+[INFO] tela (1280, 720), escala 2.00
+[INFO] empates numéricos (registro, não é critério; ver docs/0103_RELATORIO_OTIMIZACAO.md): 18 posições forçadas no empate, 2 com diferença (2283 pixels)
+[TESTE] FASE atlas_optimization_f: 33 ok, 1 falhas
+---- atlas-verify
+[INFO] empate andando direita tunica + espada: e = (0.00684, 0.50000) atlas x 0.10.2 = 0 pixels; sem compensação = 623
+[INFO] empate andando direita tunica + espada: e = (0.00879, 0.50000) atlas x 0.10.2 = 0 pixels; sem compensação = 623
+[INFO] empate andando direita tunica + espada: e = (0.01074, 0.50000) atlas x 0.10.2 = 0 pixels; sem compensação = 0
+[INFO] empate andando direita tunica + espada: e = (0.01416, 0.50000) atlas x 0.10.2 = 0 pixels; sem compensação = 0
+[INFO] empate andando direita tunica + espada: e = (0.01758, 0.50000) atlas x 0.10.2 = 0 pixels; sem compensação = 0
+[INFO] empate andando direita tunica + espada: e = (0.50049, 0.00781) atlas x 0.10.2 = 0 pixels; sem compensação = 778
+[INFO] empates numéricos em andando direita tunica + espada: 6 posições, 0 com diferença (0 pixels)
+[INFO] empate nadando lago azul tunica: e = (0.00684, 0.65625) atlas x 0.10.2 = 0 pixels; sem compensação = 618
+[INFO] empate nadando lago azul tunica: e = (0.00879, 0.65625) atlas x 0.10.2 = 0 pixels; sem compensação = 618
+[INFO] empate nadando lago azul tunica: e = (0.01074, 0.65625) atlas x 0.10.2 = 0 pixels; sem compensação = 878
+[INFO] empate nadando lago azul tunica: e = (0.01416, 0.65625) atlas x 0.10.2 = 0 pixels; sem compensação = 878
+[INFO] empate nadando lago azul tunica: e = (0.01758, 0.65625) atlas x 0.10.2 = 705 pixels; sem compensação = 173
+[INFO] empate nadando lago azul tunica: e = (0.50000, 0.00781) atlas x 0.10.2 = 0 pixels; sem compensação = 768
+[INFO] empates numéricos em nadando lago azul tunica: 6 posições, 1 com diferença (705 pixels)
+[INFO] empate saindo lago azul tunica: e = (0.00684, 0.80078) atlas x 0.10.2 = 0 pixels; sem compensação = 872
+[INFO] empate saindo lago azul tunica: e = (0.00879, 0.80078) atlas x 0.10.2 = 0 pixels; sem compensação = 872
+[INFO] empate saindo lago azul tunica: e = (0.01074, 0.80078) atlas x 0.10.2 = 0 pixels; sem compensação = 1329
+[INFO] empate saindo lago azul tunica: e = (0.01416, 0.80078) atlas x 0.10.2 = 1329 pixels; sem compensação = 0
+[INFO] empate saindo lago azul tunica: e = (0.01758, 0.80078) atlas x 0.10.2 = 0 pixels; sem compensação = 0
+[INFO] empate saindo lago azul tunica: e = (0.50000, 0.00781) atlas x 0.10.2 = 0 pixels; sem compensação = 1068
+[INFO] empates numéricos em saindo lago azul tunica: 6 posições, 1 com diferença (1329 pixels)
+[INFO] tela (1280, 720), escala 2.00
+[INFO] empates numéricos (registro, não é critério; ver docs/0103_RELATORIO_OTIMIZACAO.md): 18 posições forçadas no empate, 2 com diferença (2034 pixels)
+[TESTE] FASE atlas_optimization_f: 34 ok, 0 falhas
+---- final108-maps
+persist0104_.log [TESTE] FASE persist0104: 27 ok, 0 falhas
+reject_missing.log [TESTE] FASE reject: 4 ok, 0 falhas
+reject_empty.log [TESTE] FASE reject: 4 ok, 0 falhas
+reject_biome.log [TESTE] FASE reject: 4 ok, 0 falhas
+reject_size.log [TESTE] FASE reject: 4 ok, 0 falhas
+reject_outside.log [TESTE] FASE reject: 4 ok, 0 falhas
+reject_duplicate.log [TESTE] FASE reject: 4 ok, 0 falhas
+reject_definition.log [TESTE] FASE reject: 4 ok, 0 falhas
+reject_overlap.log [TESTE] FASE reject: 4 ok, 0 falhas
+bad_link_.log [TESTE] FASE bad_link: 16 ok, 0 falhas
+release_.log [TESTE] FASE release: 15 ok, 0 falhas
+entry_cave_small.log [TESTE] FASE entry: 5 ok, 0 falhas
+reject_saved_map.log [TESTE] FASE reject: 4 ok, 0 falhas
+return_map_cave_small.log [TESTE] FASE return_map: 16 ok, 0 falhas
+entry_cave_medium.log [TESTE] FASE entry: 5 ok, 0 falhas
+return_map_cave_medium.log [TESTE] FASE return_map: 16 ok, 0 falhas
+entry_cave_large.log [TESTE] FASE entry: 5 ok, 0 falhas
+return_map_cave_large.log [TESTE] FASE return_map: 16 ok, 0 falhas
+---- final108-route
+[TESTE] FASE route: 20 ok, 0 falhas

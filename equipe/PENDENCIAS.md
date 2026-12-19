@@ -97,6 +97,8 @@ Bugs conhecidos, ajustes combinados e decisões em aberto. **Qualquer um da equi
   `955793e`, o `bp_door` grava à parte as peças da grade (`pieces`, 6.001) e as cenas montadas (`resident`, 1). **Ainda
   falta um celular de verdade:** no celular, nada medido.
 
+- **0.10.8, 19/12/2026, Codex.** No teste de 58 viagens com 6.000 peças distantes, a confirmação mediana levou 26,521 ms e a mais lenta 76,088 ms em Linux. A medição no celular continua aberta.
+
 ### 6. Android nunca foi testado em aparelho real
 - **Estado:** aberta
 - **O que fazer:** seguir o roteiro de `docs/0106_TESTES.md` ("Roteiro Android para uma cópia de teste") num aparelho de
@@ -106,6 +108,8 @@ Bugs conhecidos, ajustes combinados e decisões em aberto. **Qualquer um da equi
 - **Observação (2026-12-18, Claude, 0.10.7):** a 0.10.7 também não rodou em aparelho real. Duas coisas dela só foram
   conferidas no Linux sem janela e valem olhar no aparelho: o toque de verdade no painel "PARTIDA PROTEGIDA" e o SAIR
   DO JOGO fechando o aplicativo.
+
+- **0.10.8, 19/12/2026, Codex.** A pessoa responsável informou que a saída da água funciona na prática. Sem validação física desta entrega nem APK aqui. [Roteiro](../docs/0108_TESTES.md#teste-manual-no-android).
 
 ### 7. `compat0101` às vezes falha (natação, deslocamento em 600 ms)
 - **Estado:** aberta (oscilante)
@@ -135,6 +139,8 @@ Bugs conhecidos, ajustes combinados e decisões em aberto. **Qualquer um da equi
   tinha passado. **A decisão é da pessoa responsável**, como diz o item 25.12 de
   `docs/0104_RELATORIO_PERSISTENCIA_MUNDO.md`: tornar a cena determinística ou tratar a fração 1,0 como empate. O teste
   não foi alterado.
+
+- **0.10.8, 19/12/2026, Codex.** A suíte em clone de `c1032e5` encontrou 52 pixels em quatro posições ao sair do lago azul. A fase isolada na base `df06a00` encontrou 64 pixels em quatro posições. A repetição isolada da entrega passou em 34/34. O shader passou nos 27 casos. A pessoa responsável aprovou a saída da água no jogo e pediu preservar o comportamento. Não alteramos o teste.
 
 ### 9. Opção `ignore_save_on_start` não faz mais nada
 - **Estado:** decisão da pessoa responsável
@@ -263,3 +269,9 @@ Bugs conhecidos, ajustes combinados e decisões em aberto. **Qualquer um da equi
 - **Observação (2026-12-19, Claude):** a linha de estado foi posta no formato padrão (`aberta`), sem mudar o conteúdo.
   O `building_city` não rodou na conferência numa segunda máquina (Intel). O pico de 131,93 ms só foi medido na máquina
   do Codex (AMD).
+
+### 18. Conferir a abertura e a recriação do minimapa em aparelho real
+- **Estado** — aberta em 19/12/2026 pelo Codex, 0.10.8.
+- No Linux, a abertura ficou 147 ms mais lenta na mediana em bloco e 69,5 ms mais lenta nos pares alternados. O preparo das quatro fontes levou menos de 1 ms nas cinco rotas. A causa da diferença total está em aberto.
+- Em Mesa llvmpipe, após 20 ciclos do diagnóstico, o RSS da nova versão ficou 5,11 MB acima da base apesar da liberação de 5,24 MB no contador de texturas. A diferença apareceu principalmente ao reabrir pela segunda vez. A partida normal não abre o minimapa sozinha.
+- Repetir o controle de [medições](../docs/0108_MEDICOES.md) no mesmo aparelho Android e comparar separadamente abertura, desempenho em jogo e memória com o painel fechado. Não inferir economia geral da contagem de texturas. Não alterar arte ou natação para isso.

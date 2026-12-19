@@ -35,3 +35,11 @@ São partidas produzidas pelo código das versões de origem em usuários de tes
 ## Controles adicionais
 
 As chaves `pairs` e `toggles` do JSON guardam os controles por ordem e por reabertura. Para `pairs`, repetir a fase `route` do mesmo `map_route_0108.gd` em oito usuários novos na ordem nova, base, base, nova, nova, base, base, nova. Para `toggles`, executar o comando do painel de [testes](0108_TESTES.md) com `--phase=toggle` em três pares alternados, base primeiro, sempre em diretórios novos. O instrumento estendido está em `9a2659630238026141ea4f884dd72a20e2717fd2` e aguarda quatro quadros por mudança de visibilidade mais o desenho. O controle curto de duas aberturas aguarda 12 mais o desenho.
+
+## Fechamento
+
+[Resumos de fases e mensagens](0108_dados/testes.txt) e [hashes de geografia, planos e capturas](0108_dados/geografia.txt). São extratos dos logs, sem arquivos de partida. A compilação do jogo em `65b01fe42e02f3a05b649e738fe9c38b51a987c6` foi exercitada pelas baterias completas em clone local limpo de `c1032e5f3104409cd8230d975230c8188c4a14bc`. A bateria de segurança também foi executada na árvore de trabalho desse commit.
+
+O controle isolado usou Xvfb da mesma forma que a fase renderizada de `tests/run_world_tests.sh`, em diretórios XDG novos, com `--script res://tests/world_tests_atlas.gd -- --test-saves --phase=atlas_optimization_f`. Em `df06a00`, 33 aprovações e uma falha na mesma animação em quatro posições (64 pixels). Em `c1032e5`, 34 aprovações. Isso confirma que o problema pode ocorrer sem as mudanças de mapas. A falha da execução oficial permanece contabilizada.
+
+O segundo clone local limpo com o número de versão em `68e2e2b1e1434be5c3eaba3f99f5ec64f390571f` confirmou 0.10.8, sete erros preexistentes na primeira importação e nenhum na segunda, tabela reproduzida dos dados arquivados, 157/157 em `run_maps_0108.py --base` e 20/20 na rota. Nenhuma alteração de runtime após esse ponto. Para identificar a revisão que contém o fechamento de documentação, consultar `git log -1 --format=%H -- docs/0108_EVIDENCIAS.md` na entrega.

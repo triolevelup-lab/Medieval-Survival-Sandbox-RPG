@@ -1,42 +1,32 @@
-# Estado atual do jogo (a foto de agora)
+# Estado atual do jogo
 
-*Esta página é **reescrita** a cada tarefa. O histórico fica no `DIARIO.md`.*
+Atualizado em 2026-12-19 pelo Codex. O histórico das duas ferramentas permanece em [DIARIO.md](DIARIO.md).
 
-**Atualizado em:** 2026-12-19, pelo Claude, depois de trazer as construções por proximidade (Codex) para a versão
-completa e conferir tudo numa segunda máquina.
+## Versão e ponto de partida
 
-## Versão
-- **0.10.7, com as construções por proximidade**: `config/version` em `project.godot`. O número foi trocado em
-  `6cda5d1` e não mudou depois.
-- Nome do projeto (não muda nunca): `Medieval MMORPG - Prototipo 0.3`.
-- Formatos dos arquivos de save (não mudaram na 0.10.7): personagem v2, mundo v4, região v1, índice 1.
-- **Duas pontas do histórico dizem 0.10.7:** `6203ffc` (primeira parte, sem streaming) e `b6393af` em diante (com
-  streaming). O Codex manteve o número por solicitação da pessoa responsável (diário dele e `docs/0107_RELATORIO.md`).
-  Nenhuma das duas foi publicada para jogadores. A 0.10.7 que vale é a da versão completa, abaixo.
-- **Próxima versão: 0.10.8.**
+- **Versão completa de desenvolvimento na branch `codex/world-data-streaming-0.10.8`**, com `config/version="0.10.8"` a partir de `68e2e2b`. Essa branch reúne todo o histórico até `claude/exciting-gates-7vdupq` em `df06a00`, inclusive a integração de `b6393af` e as quatro contribuições posteriores do Claude. O nome é da ferramenta, o trabalho é da equipe.
+- A nova tarefa começa conferindo esta ponta e as demais com `git fetch origin`. Se for trabalhar em outra branch, incorpore esta entrega antes de editar. A branch de integração anterior, a 0.10.7 de construções, a 0.10.6 e a 0.10.5 foram preservadas.
+- **`main` parada em `8cf678e`** por decisão da pessoa responsável em 18/12/2026. PR #1 continua separado deste trabalho. Não juntar ou propor integração na main.
+- Nome do projeto continua `Medieval MMORPG - Prototipo 0.3`. Mundo `demo_world`. Personagem v2, mundo v4, região v1, índice 1. Nunca mudar o nome para versionar.
+- A próxima etapa ficará a critério da pessoa responsável. Uma versão intermediária de otimização não está decidida. A intenção é estudar animais na 0.11.0.
 
-## Onde está a versão completa
-- **Na branch `claude/exciting-gates-7vdupq`**, como diz o `AGENTS.md`, seção 2. Ela voltou a ser a versão completa em
-  2026-12-19.
-- Ela tem tudo de `codex/dynamic-building-streaming-0.10.7` (ponta `b6393af`: 13 commits do Codex em cima de
-  `6203ffc`), trazido por avanço direto, sem conflito e sem descartar nada, mais:
-  - `955793e`: a fase `bp_door` conta as peças registradas, não só as montadas;
-  - `8cc0869`: `AGENTS.md` com a bateria das construções (seção 8) e o mapa do streaming (seção 7);
-  - `0abb8c1`: documentos da conferência numa segunda máquina;
-  - o commit deste fechamento (pasta `equipe/`).
-- Também tem, inteiras, `codex/save-integrity-0.10.5` e `codex/world-streaming-0.10.6`.
-- Último commit de código do jogo: `60e4ae5` (Codex). Depois dele só mudaram testes, ferramentas de medição e
-  documentos.
-- A `codex/dynamic-building-streaming-0.10.7` fica como está: **não apagar**. O `ESTADO_ATUAL.md` dentro dela ainda diz
-  que ela é a versão completa, porque é a foto de `b6393af`. Vale esta página.
-- Os commits do Codex aparecem no git com o autor configurado na máquina da pessoa responsável, não "Codex". Para achar
-  o trabalho dele, use o diário e os hashes.
-- **`main`:** parada no commit inicial (`8cf678e`), por decisão da pessoa responsável (2026-12-18): ela só recebe o jogo
-  quando ele estiver 100% concluído (`AGENTS.md`, seção 2; pendência 12). O **PR #1** (`claude/exciting-gates-7vdupq` →
-  `main`) fica aberto e **não** é juntado. Conferido pela API REST do GitHub neste fechamento: aberto, não juntado, base
-  `main`. **Não propor juntar.**
-- Toda tarefa nova, de qualquer uma das IAs, parte desta branch. Se a ferramenta obrigar outro nome (`claude/...` ou
-  `codex/...`), a branch de trabalho tem que nascer daqui (`AGENTS.md`, seção 2).
+## 0.10.8 · Dados do mundo
+
+Ver [relatório](../docs/0108_RELATORIO.md), [medições](../docs/0108_MEDICOES.md), [testes e roteiro Android](../docs/0108_TESTES.md) e [evidências](../docs/0108_EVIDENCIAS.md).
+
+- As quatro fontes ficam residentes de propósito. Retirar as fontes com as definições vivas liberou só 59.880 bytes internos. Descarregar também as imagens da superfície liberou 10,49 MB internos, sem redução observada de RSS, e custou de 37 a 45 ms para reler. Nada de criar um cache de mapas sem evidência nova.
+- Validar camadas, marcadores, limites e posição antes de montar ou confirmar viagens. Se faltar o mapa salvo, usar a proteção da partida. Não gerar um mapa vazio. Mantidos os sistemas de chunks, regiões, construções, natação e salvamento.
+- O diagnóstico F3 ou três dedos mostra dados e tempos. Ao fechar, a textura do minimapa sai. Acompanhar a recriação se o painel for usado repetidamente. A Godot indicou 5,24 MB a menos de texturas no fechamento e o Linux com llvmpipe terminou com 5,11 MB a mais no RSS após 20 ciclos.
+- Nenhuma economia de RAM geral demonstrada. Mediana do RSS com 6.000 peças distantes de 251,69 MB, 1.739 nós e zero cenas dessas peças. A sessão de 619,865 s fez 58 viagens, sem órfãos nas amostras. Abertura mais lenta nas duas séries. Sem Android físico.
+
+## Últimas verificações da 0.10.8
+
+Linux AMD EPYC 9V45, duas CPUs de cota, Godot 4.3, XDG separados, Mesa por software. Primeira importação com os sete erros conhecidos de fonte e tema e segunda sem erros.
+
+- Suíte oficial com 1.169 aprovações e uma falha em `atlas_optimization_f`, saída do lago azul. A 0.10.7 também falhou no controle. `compat0101` passou, shader sem diferenças em 27 casos. A pessoa responsável aprovou a saída da água em jogo. Não mudar natação ou tolerâncias nesta tarefa.
+- Integridade passou em 202 processos, 23 encerramentos forçados e 147 comparações. Regiões passaram 206/206 e construções 341/341 com sete interrupções forçadas.
+- Para a segurança das viagens, executar `python3 tests/run_maps_0108.py /pasta/nova` em clone importado duas vezes e com GODOT definido. Na comparação com `--base` foram 157/157 com preparação e reaberturas. Casa de 36 registros passou em 10 + 80 + 73. Saves de 0.10.3 a 0.10.7 testados nos cenários documentados.
+- Iguais os 1.321.984 tiles e planos dos quatro mapas, assim como 28 capturas RGBA entre a 0.10.7 e a 0.10.8. A falha do atlas compara com a 0.10.2, em condições diferentes.
 
 ## O que a 0.10.7 trouxe
 Detalhes no diário (entradas de 2026-12-18 e 2026-12-19), em `docs/0107_RELATORIO.md` (primeira parte) e em
@@ -83,62 +73,11 @@ sendo o projeto da Godot de sempre. Esta cópia não é plataforma do jogo e nã
 - **Ainda não testado:** celular de verdade, computador com placa de vídeo, o link aberto dentro do claude.ai, Safari,
   Firefox, sessões longas e se o IndexedDB fica disponível dentro do quadro do claude.ai (pendência 14).
 
-## Últimos testes
-
-**Android: nunca testado em aparelho real.** Celular: nada medido. Nenhum dos testes abaixo é de celular.
-
-### Conferência numa segunda máquina (2026-12-19, Claude)
-**Máquina:** contêiner Linux na nuvem, Intel Xeon @ 2,30 GHz, 4 núcleos visíveis, 15 GiB, Godot 4.3. Clone novo de
-`b6393af`, importado duas vezes (1ª: os 7 erros conhecidos da fonte; 2ª: 0). Pastas XDG isoladas, uma Godot por vez,
-fases gráficas com Xvfb e Mesa. Detalhes no diário e no fim de `docs/0107_STREAMING_EVIDENCIAS.md`.
-- Suíte oficial: 93 processos, 92 com código 0; 60 fases, **1.169 aprovações e 1 falha**. A falha é
-  `atlas_optimization_f` (saída do lago azul, 64 pixels em 4 posições), a mesma do Codex (pendência 8). Shader da
-  natação: `TUDO CERTO`.
-- Integridade da 0.10.5: **PASS** (202 processos, 152 linhas PASS, 0 falhas).
-- Regiões da 0.10.6 (`--suite`): **206 verificações em 7 fases, 0 falhas**.
-- Construções da 0.10.7 (`run_building_stream.py`): **PASS**, 341 verificações, 0 falhas, 7 interrupções por SIGKILL,
-  14 reaberturas.
-- Fases avulsas: salão 1 + 98; viagem `persist0104` 27, depois 10 + 80 + 73; travessia 2/2; legados 5 + 7 + 8.
-- `atlas_optimization_f` repetido do jeito da suíte: falhou 5 de 5 com streaming (`b6393af`) e 4 de 5 sem streaming
-  (`6cda5d1`). A falha vem de antes do streaming.
-- Memória (mediana de 5 execuções, partidas geradas pela 0.10.6): 0 casas, 205,90 → 206,31 MB; 6.000 peças,
-  333,39 → 249,53 MB (**83,86 MB a menos**). Com 6.000 peças: 20.139 → 1.739 nós; abertura de 1.431,8 para 1.043,1 ms;
-  save do mesmo tamanho.
-- Porta com 6.001 peças (`bp_door`, 3 execuções em cada versão): toque médio de 8,54–9,13 ms (sem streaming) para
-  2,14–2,23 ms (com streaming). A gravação adiada do mundo ficou em 33–36 ms nas duas versões.
-- **Não testado:** Android ou qualquer celular; sessões de 30 ou 60 minutos; `building_city`, `building_soak`,
-  `building_io` e `building_route`; as capturas e comparações de imagem do Codex; as medições de 12.000 e 24.000 peças.
-
-### Construções por proximidade (2026-12-19, Codex)
-**Máquina:** Linux x86-64, AMD EPYC 9V45 com duas CPUs de cota, Godot 4.3, XDG isolado, Xvfb e Mesa para os gráficos.
-Resultados e limites em `docs/0107_STREAMING_EVIDENCIAS.md`.
-- Suíte oficial no clone de `60e4ae5`: 1.169 aprovações e 1 falha em `atlas_optimization_f` (saída do lago azul, 64
-  pixels em 4 posições). Na repetição isolada, a 0.10.6 e a entrega passaram 34/34.
-- Integridade da 0.10.5: PASS (202 processos, 23 interrupções, 147 comparações). Regiões da 0.10.6: 206/206.
-  `run_building_stream.py`: 341 verificações, 7 interrupções, 14 reaberturas. Legados: 20/20.
-- Sessão de 600,938 s: 441 deslocamentos automáticos e zero órfãos nas 55 amostras da clareira.
-- Memória: com 6.000 peças distantes, RSS mediano de 334,73 para 251,01 MB (83,72 MB a menos). Dentro da cidade
-  sintética, de 337,20 para 287,87 MB. A chegada à cidade teve picos de até 131,93 ms (pendência 17).
-- Sem validação Android.
-
-### Primeira parte da 0.10.7 (2026-12-18, Claude)
-**Máquina:** contêiner Linux na nuvem, Intel Xeon @ 2,10 GHz, 4 núcleos visíveis, 16 GB, Godot 4.3 stable. Clone novo
-de `6cda5d1` (todo o código da primeira parte).
-- Suíte oficial: 93 processos com código 0; 60 fases, 1.170 aprovadas, 0 falhas (inclusive `atlas_optimization_f`).
-- Integridade da 0.10.5: PASS. Regiões da 0.10.6: 206 conferências, 0 falhas. Teste `cache` corrigido: 10 de 10.
-- Save gravado pela própria 0.10.4: abriu intacto e, com um arquivo cortado ao meio, abriu pelo `.bak`.
-- Porta com 6.001 peças, nessa máquina: toque médio de 54–67 ms (0.10.6) para 11,5–12,5 ms. Gravação do mundo adiada,
-  em 45–60 ms. Máquina diferente da de 2026-12-19: não compare os números das duas.
-
-### Cópia de teste para navegador (2026-12-18, Claude; feita da 0.10.6)
-Não conta como teste do jogo nem do Android. Resumo na seção "Versão de teste para navegador (HTML)", acima; detalhes
-no diário (entrada de 2026-12-18 "Versão de teste para navegador (HTML) da 0.10.6").
-
 ## Em andamento
 - **Nada pela metade.**
 - **Abertas mais importantes:**
   - **17:** pico na montagem inicial em áreas densas (até 131,93 ms no AMD do Codex). Reproduzir com
-    `tests/building_city.gd` antes de mexer. Não rodou na conferência do Claude.
+    `tests/building_city.gd` antes de mexer. Na 0.10.8 houve passo de até 241,658 ms na chegada durante o ensaio da cidade.
   - **8:** `atlas_optimization_f`, anterior ao streaming e quase constante no Intel do Claude. A decisão é da pessoa
     responsável: tornar a cena determinística ou tratar a fração 1,0 como empate. Não alterar o teste sem ela.
   - **5 e 6:** medir num celular de verdade e testar o Android em aparelho real. Precisam de um aparelho.
@@ -153,4 +92,4 @@ no diário (entrada de 2026-12-18 "Versão de teste para navegador (HTML) da 0.1
   2026-12-18). Não mexer no código do jogo por causa dela.
 - **Pendência 14: opcional**, só se a pessoa responsável quiser abrir a cópia num aparelho de verdade. Não é teste do
   jogo nem do Android (esses são as pendências 5 e 6).
-- **Próxima versão: 0.10.8.**
+- **18** acompanha a abertura e o uso repetido do diagnóstico. Comparar no aparelho junto das pendências 5 e 6.
