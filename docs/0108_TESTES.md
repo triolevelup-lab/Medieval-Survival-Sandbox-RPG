@@ -76,3 +76,29 @@ As ferramentas do ensaio `disk/pack` alteram apenas referências transitórias d
 4. Abra e feche o diagnóstico com três dedos. Confira que o minimapa volta inteiro. A memória exibida pela Godot é diferente da RAM do processo. Se o aparelho não mostrar a RAM do jogo, registre como indisponível.
 5. Atravesse mata, neve e um rio. Entre na gruta pequena, minere uma vez e feche normalmente. Abra, confira o local e a iluminação e volte pela saída. Repita para a média e a grande. Observe pausas ou tela preta persistente.
 6. Retorne à casa. Compare as fotos, teste portas, colisões, telhado e bancadas e complete a parede. Confira árvores, pedras e materiais. Feche e abra mais uma vez. Se algo divergir, guarde a cópia original e informe o mapa, o último passo e o que viu. Não apague a partida.
+
+## Resultados na candidata
+
+Código do jogo em `65b01fe`, suíte no clone de `c1032e5f3104409cd8230d975230c8188c4a14bc`. A primeira importação registrou os sete erros conhecidos da fonte pixel_font.fnt e do tema pixel_theme.tres. A segunda teve zero erros. A Godot reescreveu o metadado de importação de pixel_font.png na cópia descartável, como na referência. Esse arquivo gerado não entrou na alteração.
+
+| Bateria | Resultado |
+|---|---|
+| Suíte oficial | 59 fases sem janela, 1.136 aprovações. Com o atlas renderizado, 1.169 aprovações e **1 falha**, saída do executor 1. |
+| Atlas renderizado | 33/34. A câmera na saída do lago azul com túnica, swim_wade_up 1, divergiu da 0.10.2 em 52 pixels em quatro posições fora de empate. Os empates exatos são relatados separadamente pelo teste antigo. |
+| Shader de natação | 27 casos sem diferenças. Compatibilidade de movimento compat0101 passou 7/7 na mesma suíte. |
+| Integridade 0.10.5 | PASS, 202 processos, 23 SIGKILL e 147 verificações de pares de estado e hashes. São métricas distintas. |
+| Cache 0.10.6 | 206/206, incluindo alteração pendente, região ilegível e retorno após descarte. |
+| Construções 0.10.7 | PASS, 341/341 e sete encerramentos forçados com reaberturas. Inclui interação, falhas nas operações, demolição e interrupção da viagem logo após publicação. |
+| Segurança 0.10.8 | 157/157 em 18 processos, incluindo 27 da preparação na base, 36 de nove rejeições, 16 de passagem, 15 de liberação, 15 de gravação na base e 48 de reabertura e retorno na candidata. |
+| Casa de 36 registros | 10 + 80 + 73, em processos separados. Duas bancadas, 30 peças da casa, portas e janelas abertas e fechadas, telhado, piso, martelada parcial, árvores e pedras, viagem recusada e viagens válidas. O teste confere a destruição das cenas de porta e bancada, a retirada da superfície nas cavernas, os registros e o inventário após voltar. |
+| Saves produzidos em versões antigas | 0.10.3 passou 8/8 em cômodos. 0.10.4 a 0.10.7 passaram 9/9 cada em persist0104_b. A partida da 0.10.7 salva nadando passou 3/3. Cada caverna teve sua própria reabertura, com posição, luz, terreno, navegação, personagem, rocha danificada, ausência de duplicatas, saída e retorno à casa. |
+| Geografia | Validador sem problemas. Digest 4/4 de cada lado e resumos iguais para todos os mapas. |
+| Imagens | 57/57 em cada versão, mesmos 28 hashes RGBA e mesmos 28 arquivos PNG em 1280 × 720. Não há tolerância de pixels nessa comparação. |
+| Movimento | Joystick no corredor aquático passou 2/2. De x = 2384 a 3184,8 em três chunks, zero lacunas registradas e fila de até dois. Passeio e cidade em medições. Não há ensaio independente de corrida contínua por todos os biomas. |
+| Viagens | 5 rotas de 20 verificações e 3 séries de 51 por versão, além dos quatro pares de controle. Na sessão longa, 59/59. |
+
+Os resumos do digest incluem os 1.321.984 tiles dos quatro mapas mais uma borda externa de um tile, terreno convencional e rápido, bioma, densidade em 8 bits, profundidade, bloqueio, possibilidade de construir, natação e prioridade. Também cobrem seed, origens, limites, iluminação, permissões, spawn, marcadores e regiões. Os planos originais de todos os chunks compararam 61.127 objetos por ID, espécie e posição a duas casas decimais, além de 33.798 decorações. Os testes de persistência verificam estados modificados em cenários concretos, não todas as combinações possíveis de alterações.
+
+As capturas usam a mesma câmera com suavização reiniciada, jogador, inimigos e HUD ocultos, sprites no quadro zero e animações do TileSet quase paradas no processo de teste. Incluem a queda, a casa, florestas, pinheiros, as áreas seca, fria, nevada, colorida e de montanhas, cerejeiras, margens, água azul e dourada, entradas e interiores. A posição tropical da rota está em água. Acrescentamos uma segunda captura tropical em terra. Os testes específicos do personagem continuam separados.
+
+As mensagens de erro deliberadas incluem estruturas sem células em format0104 e worlds0104, saves antigos inválidos, cópias futuras e bloqueios provocados. A matriz de integridade cobre publicação interrompida e recuperação de ações. Os ensaios não simulam perda física de energia, defeito de flash ou o encerramento de um carregador assíncrono. Não há carregador assíncrono novo. Android físico, exportação e APK seguem fora desta execução.

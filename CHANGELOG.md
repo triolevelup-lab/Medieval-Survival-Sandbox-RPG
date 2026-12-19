@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.8 — Dados do mundo e segurança nas viagens
+
+[Validação dos mapas, proteção da chegada, ciclo da textura do minimapa e comparação de memória](CHANGELOG_0108.md).
+
 ## 0.10.7 — Construções sob demanda, saídas seguras para o save e porta mais leve
 
 [Carregamento de peças e bancadas por proximidade, índice espacial e testes de retorno](docs/0107_STREAMING_RELATORIO.md).

@@ -1,4 +1,10 @@
-# Medieval MMORPG 2D — Protótipo 0.10.7
+# Medieval MMORPG 2D — Protótipo 0.10.8
+
+**Dados do mundo e viagens.** O jogo valida os mapas antes de abrir a partida e confere a chegada antes de gravar uma viagem. O minimapa de diagnóstico libera sua textura ao fechar. As imagens lógicas dos quatro mapas continuam em memória por decisão baseada em medições.
+
+[Relatório da 0.10.8](docs/0108_RELATORIO.md) · [Tabela antes e depois](docs/0108_MEDICOES.md) · [Roteiro para celular](docs/0108_TESTES.md) · [Changelog](CHANGELOG_0108.md)
+
+## Histórico da 0.10.7
 
 **Construções carregadas por proximidade.** O jogo libera cenas distantes de casas e bancadas, preservando a grade, o progresso e os registros. Com 6.000 peças distantes o RSS mediano em Linux caiu de 334,73 para 251,01 MB. Android físico segue pendente.
 
