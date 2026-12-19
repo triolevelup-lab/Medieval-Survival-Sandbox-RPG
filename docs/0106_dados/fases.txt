@@ -1,0 +1,126 @@
+Primeira execução
+[TESTE] FASE fresh: 115 ok, 0 falhas
+[TESTE] FASE restart: 16 ok, 0 falhas
+[TESTE] FASE migrate071: 20 ok, 0 falhas
+[TESTE] FASE migrate071b: 8 ok, 0 falhas
+[TESTE] FASE migrate080: 24 ok, 0 falhas
+[TESTE] FASE migrate080b: 12 ok, 0 falhas
+[TESTE] FASE rooms_setup: 3 ok, 0 falhas
+[TESTE] FASE rooms_check: 8 ok, 0 falhas
+[TESTE] FASE map010: 84 ok, 0 falhas
+[TESTE] FASE habitat: 20 ok, 0 falhas
+[TESTE] FASE durability: 48 ok, 0 falhas
+[TESTE] FASE durability_b: 6 ok, 0 falhas
+[TESTE] FASE plane010: 18 ok, 0 falhas
+[TESTE] FASE caves010: 58 ok, 0 falhas
+[TESTE] FASE caves010_b: 4 ok, 0 falhas
+[TESTE] FASE records: 8 ok, 0 falhas
+[TESTE] FASE records_b: 7 ok, 0 falhas
+[TESTE] FASE persist010: 21 ok, 0 falhas
+[TESTE] FASE persist010_b: 13 ok, 0 falhas
+[TESTE] FASE play010: 22 ok, 0 falhas
+[TESTE] FASE restart: 16 ok, 0 falhas
+[TESTE] FASE compat090: 6 ok, 0 falhas
+[TESTE] FASE states0101: 46 ok, 0 falhas
+[TESTE] FASE states0101_b: 7 ok, 0 falhas
+[TESTE] FASE water0101: 44 ok, 0 falhas
+[TESTE] FASE shore0101: 14 ok, 0 falhas
+[TESTE] FASE swim0101: 80 ok, 0 falhas
+[TESTE] FASE swim0101_b: 3 ok, 0 falhas
+[TESTE] FASE compat0100: 15 ok, 0 falhas
+[TESTE] FASE persist010_b: 13 ok, 0 falhas
+[TESTE] FASE swimanim: 85 ok, 0 falhas
+[TESTE] FASE compat0101: 6 ok, 1 falhas
+[TESTE] FASE swim0101_b: 3 ok, 0 falhas
+[TESTE] FASE atlas_optimization: 36 ok, 0 falhas
+[TESTE] FASE atlas_optimization_g: 10 ok, 0 falhas
+[TESTE] FASE persist010_b: 13 ok, 0 falhas
+[TESTE] FASE persist0104: 27 ok, 0 falhas
+[TESTE] FASE persist0104_b: 9 ok, 0 falhas
+[TESTE] FASE recover0104_break: 2 ok, 0 falhas
+[TESTE] FASE recover0104: 12 ok, 1 falhas
+[TESTE] FASE recover0104_tmp_break: 1 ok, 0 falhas
+[TESTE] FASE recover0104_tmp: 10 ok, 0 falhas
+[TESTE] FASE goback0104: 5 ok, 0 falhas
+[TESTE] FASE savefail0104: 5 ok, 0 falhas
+[TESTE] FASE format0104: 18 ok, 0 falhas
+[TESTE] FASE worlds0104: 14 ok, 0 falhas
+Execução final
+[TESTE] FASE fresh: 115 ok, 0 falhas
+[TESTE] FASE restart: 16 ok, 0 falhas
+[TESTE] FASE migrate071: 20 ok, 0 falhas
+[TESTE] FASE migrate071b: 8 ok, 0 falhas
+[TESTE] FASE migrate080: 24 ok, 0 falhas
+[TESTE] FASE migrate080b: 12 ok, 0 falhas
+[TESTE] FASE rooms_setup: 3 ok, 0 falhas
+[TESTE] FASE rooms_check: 8 ok, 0 falhas
+[TESTE] FASE map010: 84 ok, 0 falhas
+[TESTE] FASE habitat: 20 ok, 0 falhas
+[TESTE] FASE durability: 48 ok, 0 falhas
+[TESTE] FASE durability_b: 6 ok, 0 falhas
+[TESTE] FASE plane010: 18 ok, 0 falhas
+[TESTE] FASE caves010: 58 ok, 0 falhas
+[TESTE] FASE caves010_b: 4 ok, 0 falhas
+[TESTE] FASE records: 8 ok, 0 falhas
+[TESTE] FASE records_b: 7 ok, 0 falhas
+[TESTE] FASE persist010: 21 ok, 0 falhas
+[TESTE] FASE persist010_b: 13 ok, 0 falhas
+[TESTE] FASE play010: 22 ok, 0 falhas
+[TESTE] FASE restart: 16 ok, 0 falhas
+[TESTE] FASE compat090: 6 ok, 0 falhas
+[TESTE] FASE states0101: 46 ok, 0 falhas
+[TESTE] FASE states0101_b: 7 ok, 0 falhas
+[TESTE] FASE water0101: 44 ok, 0 falhas
+[TESTE] FASE shore0101: 14 ok, 0 falhas
+[TESTE] FASE swim0101: 80 ok, 0 falhas
+[TESTE] FASE swim0101_b: 3 ok, 0 falhas
+[TESTE] FASE compat0100: 15 ok, 0 falhas
+[TESTE] FASE persist010_b: 13 ok, 0 falhas
+[TESTE] FASE swimanim: 85 ok, 0 falhas
+[TESTE] FASE compat0101: 7 ok, 0 falhas
+[TESTE] FASE swim0101_b: 3 ok, 0 falhas
+[TESTE] FASE atlas_optimization: 36 ok, 0 falhas
+[TESTE] FASE atlas_optimization_g: 10 ok, 0 falhas
+[TESTE] FASE persist010_b: 13 ok, 0 falhas
+[TESTE] FASE persist0104: 27 ok, 0 falhas
+[TESTE] FASE persist0104_b: 9 ok, 0 falhas
+[TESTE] FASE recover0104_break: 4 ok, 0 falhas
+[TESTE] FASE recover0104: 15 ok, 0 falhas
+[TESTE] FASE recover0104_tmp_break: 1 ok, 0 falhas
+[TESTE] FASE recover0104_tmp: 10 ok, 0 falhas
+[TESTE] FASE goback0104: 5 ok, 0 falhas
+[TESTE] FASE savefail0104: 5 ok, 0 falhas
+[TESTE] FASE format0104: 18 ok, 0 falhas
+[TESTE] FASE worlds0104: 14 ok, 0 falhas
+gateFinal [TESTE] FASE persist0104: 27 ok, 0 falhas
+gateFinal [TESTE] FASE persist0104_b: 9 ok, 0 falhas
+gateFinal [TESTE] FASE recover0104: 15 ok, 0 falhas
+gateFinal [TESTE] FASE recover0104_break: 4 ok, 0 falhas
+gateFinal [TESTE] FASE recover0104_tmp: 10 ok, 0 falhas
+gateFinal [TESTE] FASE recover0104_tmp_break: 1 ok, 0 falhas
+gateFinal [TESTE] FASE format0104: 18 ok, 0 falhas
+gateFinal [TESTE] FASE goback0104: 5 ok, 0 falhas
+gateFinal [TESTE] FASE savefail0104: 5 ok, 0 falhas
+gateFinal [TESTE] FASE worlds0104: 14 ok, 0 falhas
+clean [TESTE] FASE broken: 4 ok, 0 falhas
+clean [TESTE] FASE cache: 14 ok, 0 falhas
+clean [TESTE] FASE chunks: 13 ok, 0 falhas
+clean [TESTE] FASE persist0104: 27 ok, 0 falhas
+clean [TESTE] FASE return: 66 ok, 0 falhas
+clean [TESTE] FASE tour: 72 ok, 0 falhas
+clean [TESTE] FASE pending: 8 ok, 0 falhas
+revalidate [TESTE] FASE fixed: 39 ok, 0 falhas
+revalidate [TESTE] FASE return: 66 ok, 0 falhas
+revalidate [TESTE] FASE tour: 72 ok, 0 falhas
+swim105-0 [TESTE] FASE compat0101: 6 ok, 1 falhas
+swim105-0 [TESTE] FASE swim0101_b: 3 ok, 0 falhas
+swim105-1 [TESTE] FASE compat0101: 7 ok, 0 falhas
+swim105-1 [TESTE] FASE swim0101_b: 3 ok, 0 falhas
+swim105-2 [TESTE] FASE compat0101: 7 ok, 0 falhas
+swim105-2 [TESTE] FASE swim0101_b: 3 ok, 0 falhas
+swim106-0 [TESTE] FASE compat0101: 7 ok, 0 falhas
+swim106-0 [TESTE] FASE swim0101_b: 3 ok, 0 falhas
+swim106-1 [TESTE] FASE compat0101: 6 ok, 1 falhas
+swim106-1 [TESTE] FASE swim0101_b: 3 ok, 0 falhas
+swim106-2 [TESTE] FASE compat0101: 7 ok, 0 falhas
+swim106-2 [TESTE] FASE swim0101_b: 3 ok, 0 falhas

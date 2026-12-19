@@ -1,0 +1,6 @@
+Imagem ORIGINAL enviada pelo dono do projeto (0.10.0): entradas e saídas de cavernas, rocha e raízes, versão escura
+e iluminada (arquivo 1000057174), guardada sem nenhuma alteração.
+O Godot não importa esta pasta (arquivo .gdignore). O jogo usa as ilustrações recortadas e reduzidas a 1/3 por
+tools/world_authoring/user_caves.py (transparência binária, cada pixel novo é um dos pixels da folha, sem filtro),
+na pasta parts/.
+Não apague: é a fonte para gerar tudo de novo.

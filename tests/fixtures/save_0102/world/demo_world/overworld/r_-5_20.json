@@ -1,0 +1,15 @@
+{
+	"key": "overworld/r_-5_20",
+	"nodes": {
+		"overworld:t_-129_652": {
+			"exhausted": false,
+			"exhausted_at": 0,
+			"hp": 1,
+			"resource_id": "arvore_rosa_pequena",
+			"visual": "damaged"
+		}
+	},
+	"saved_at": 1797537777,
+	"version": 1,
+	"world_id": "demo_world"
+}

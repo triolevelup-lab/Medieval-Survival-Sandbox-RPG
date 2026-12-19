@@ -1,0 +1,44 @@
+[gd_resource type="Resource" load_steps=24 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/data/biome_definition.gd" id="1_def"]
+[ext_resource type="Resource" path="res://data/world/species/user/ipe_amarelo.tres" id="t1"]
+[ext_resource type="Resource" path="res://data/world/species/dry_tree.tres" id="t2"]
+[ext_resource type="Resource" path="res://data/world/species/user/baoba.tres" id="t3"]
+[ext_resource type="Resource" path="res://data/world/species/user/baoba_pequeno.tres" id="t4"]
+[ext_resource type="Resource" path="res://data/world/species/user/acacia.tres" id="t5"]
+[ext_resource type="Resource" path="res://data/world/species/user/oliveira.tres" id="t6"]
+[ext_resource type="Resource" path="res://data/world/species/user/arvore_retorcida.tres" id="t7"]
+[ext_resource type="Resource" path="res://data/world/species/small_rock.tres" id="r1"]
+[ext_resource type="Resource" path="res://data/world/species/boulder.tres" id="r2"]
+[ext_resource type="Resource" path="res://data/resources/stone_deposit.tres" id="r3"]
+[ext_resource type="Resource" path="res://data/world/species/user/calcario_grande.tres" id="r4"]
+[ext_resource type="Resource" path="res://data/world/species/user/calcario_media.tres" id="r5"]
+[ext_resource type="Resource" path="res://data/world/species/user/calcario_pequena.tres" id="r6"]
+[ext_resource type="Resource" path="res://data/world/species/user/rocha_vermelha_grande.tres" id="r7"]
+[ext_resource type="Resource" path="res://data/world/species/user/rocha_vermelha_media.tres" id="r8"]
+[ext_resource type="Resource" path="res://data/world/species/user/rocha_vermelha_pequena.tres" id="r9"]
+[ext_resource type="Resource" path="res://data/world/species/user/arenito_grande.tres" id="r10"]
+[ext_resource type="Resource" path="res://data/world/species/user/arenito_media.tres" id="r11"]
+[ext_resource type="Resource" path="res://data/world/species/user/arenito_pequena.tres" id="r12"]
+[ext_resource type="Resource" path="res://data/world/species/user/rocha_marrom_grande.tres" id="r13"]
+[ext_resource type="Resource" path="res://data/world/species/user/rocha_marrom_media.tres" id="r14"]
+[ext_resource type="Resource" path="res://data/world/species/user/rocha_marrom_pequena.tres" id="r15"]
+
+[resource]
+script = ExtResource("1_def")
+biome_id = "dry"
+display_name = "Terras Secas"
+map_color = Color(0.815686, 0.627451, 0.376471, 1)
+debug_color = Color(0.815686, 0.627451, 0.376471, 0.35)
+tree_species = Array[Resource]([ExtResource("t1"), ExtResource("t2"), ExtResource("t3"), ExtResource("t4"), ExtResource("t5"), ExtResource("t6"), ExtResource("t7")])
+tree_weights = PackedFloat32Array(0.5, 3, 1.5, 1, 2, 1.5, 2)
+tree_terrains = PackedStringArray("grass", "stone_ground", "dry_dirt", "sand")
+rock_species = Array[Resource]([ExtResource("r1"), ExtResource("r2"), ExtResource("r3"), ExtResource("r4"), ExtResource("r5"), ExtResource("r6"), ExtResource("r7"), ExtResource("r8"), ExtResource("r9"), ExtResource("r10"), ExtResource("r11"), ExtResource("r12"), ExtResource("r13"), ExtResource("r14"), ExtResource("r15")])
+rock_weights = PackedFloat32Array(2, 2, 1, 0.25, 0.5, 1, 0.5, 1, 2, 0.5, 1, 2, 0.25, 0.5, 1)
+rock_terrains = PackedStringArray("grass", "stone_ground", "dirt", "dry_dirt", "sand")
+tree_density = 0.07
+rock_density = 0.05
+decor_tiles = Array[Vector2i]([Vector2i(9, 0), Vector2i(8, 0)])
+decor_weights = PackedFloat32Array(2, 1)
+decor_density = 0.03
+decor_terrains = PackedStringArray("dry_dirt", "grass")

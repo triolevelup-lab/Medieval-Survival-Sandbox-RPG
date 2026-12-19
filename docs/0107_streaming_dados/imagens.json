@@ -1,0 +1,24 @@
+{
+ "png_sha256": {
+  "scene1.png": "9afb3921df5800871ee8b7d6d729bc03294e29be125694a08dea1db37af66fcf",
+  "scene2.png": "255b9416de48862bfe04c268d1901e5be6164d1df0ee0cf9bf10873f99723452",
+  "scene3.png": "51fb1c3db3be48700ac9fb9c61c23e5ea0a6d0f25d0c66850efe2967697e8343",
+  "scene4.png": "9afb3921df5800871ee8b7d6d729bc03294e29be125694a08dea1db37af66fcf"
+ },
+ "rgba_0106": [
+  "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.",
+  "PIXELS (80, 110) (1280, 720) eb3d71c92395c5a2f9f79755834cef887d52d73d287dc55c3a1987cbc469eba8",
+  "PIXELS (0, 0) (1280, 720) 991b044a0b242d2a5a97261e1dac8756ec91b73a4956010cc110e93597afdf1d",
+  "PIXELS (192, 0) (1280, 720) 4af0a667d930b9e246c911915b1ff3c8641d1fbb3ed36cd415636e27ecc31695",
+  "PIXELS (80, 110) (1280, 720) eb3d71c92395c5a2f9f79755834cef887d52d73d287dc55c3a1987cbc469eba8",
+  "[TESTE] FASE render: 4 ok, 0 falhas"
+ ],
+ "rgba_0107": [
+  "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.",
+  "PIXELS (80, 110) (1280, 720) eb3d71c92395c5a2f9f79755834cef887d52d73d287dc55c3a1987cbc469eba8",
+  "PIXELS (0, 0) (1280, 720) 991b044a0b242d2a5a97261e1dac8756ec91b73a4956010cc110e93597afdf1d",
+  "PIXELS (192, 0) (1280, 720) 4af0a667d930b9e246c911915b1ff3c8641d1fbb3ed36cd415636e27ecc31695",
+  "PIXELS (80, 110) (1280, 720) eb3d71c92395c5a2f9f79755834cef887d52d73d287dc55c3a1987cbc469eba8",
+  "[TESTE] FASE render: 4 ok, 0 falhas"
+ ]
+}

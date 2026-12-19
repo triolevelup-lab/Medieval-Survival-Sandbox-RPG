@@ -1,0 +1,81 @@
+[gd_resource type="Resource" load_steps=11 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/world/user_trees/arvores_16_especies.png" id="1_8rm8r"]
+[ext_resource type="Resource" path="res://data/world/loot/wood_5.tres" id="2_a32tp"]
+[ext_resource type="Script" path="res://scripts/data/resource_node_data.gd" id="3_krd44"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tnom6"]
+atlas = ExtResource("1_8rm8r")
+region = Rect2(398, 402, 163, 69)
+margin = Rect2(15, 76, 15, 76)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jdmoe"]
+atlas = ExtResource("1_8rm8r")
+region = Rect2(129, 2, 63, 144)
+margin = Rect2(0, 0, 115, 1)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y38c5"]
+atlas = ExtResource("1_8rm8r")
+region = Rect2(1679, 2, 56, 134)
+margin = Rect2(3, 10, 122, 11)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fspyu"]
+atlas = ExtResource("1_8rm8r")
+region = Rect2(567, 148, 42, 126)
+margin = Rect2(11, 18, 136, 19)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vi1i1"]
+atlas = ExtResource("1_8rm8r")
+region = Rect2(1679, 2, 56, 134)
+margin = Rect2(3, 10, 122, 11)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jtyoq"]
+atlas = ExtResource("1_8rm8r")
+region = Rect2(1364, 402, 64, 38)
+margin = Rect2(0, 106, 114, 107)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pscig"]
+atlas = ExtResource("1_8rm8r")
+region = Rect2(129, 2, 63, 144)
+margin = Rect2(0, 0, 115, 1)
+filter_clip = true
+
+[resource]
+script = ExtResource("3_krd44")
+resource_id = "cipreste"
+display_name = "Cipreste"
+max_hp = 5
+damaged_below_fraction = 0.67
+required_tool = 1
+min_tool_power = 1
+reward_table = ExtResource("2_a32tp")
+texture_healthy = SubResource("AtlasTexture_pscig")
+texture_damaged = SubResource("AtlasTexture_vi1i1")
+texture_exhausted = SubResource("AtlasTexture_jtyoq")
+sprite_offset = Vector2(-33, -142)
+exhaust_effect = 1
+chip_colors = PackedColorArray(0.137255, 0.0745098, 0.0745098, 1, 0.129412, 0.0705882, 0.0627451, 1, 0.160784, 0.258824, 0.117647, 1, 0.113725, 0.2, 0.109804, 1)
+hit_fx = "chop"
+exhausted_collision_size = Vector2(0, 0)
+select_rect = Rect2(-33, -142, 63, 144)
+footprint_rect = Rect2(-14, -7, 28, 8)
+category = 0
+size_class = 2
+material_label = "Cipreste"
+canopy_fade = true
+placeholder = false
+stage_textures = Array[Texture2D]([SubResource("AtlasTexture_jdmoe"), SubResource("AtlasTexture_y38c5"), SubResource("AtlasTexture_fspyu")])
+stage_footprints = Array[Rect2]([])
+stage_select_rects = Array[Rect2]([])
+falling_texture = SubResource("AtlasTexture_tnom6")
+respawn_enabled = false
+respawn_seconds = 300.0
+allowed_biome_ids = PackedStringArray("mountains", "rocky_highlands")
+allowed_terrain_ids = PackedStringArray("grass", "stone_ground")
+habitat_weight = 1

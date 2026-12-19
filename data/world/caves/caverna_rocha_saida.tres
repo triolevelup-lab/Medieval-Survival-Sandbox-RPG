@@ -1,0 +1,15 @@
+[gd_resource type="Resource" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/data/link_visual.gd" id="1_vis"]
+[ext_resource type="Texture2D" path="res://assets/world/user_caves/parts/rocha_iluminada.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_vis")
+visual_id = "caverna_rocha_saida"
+texture = ExtResource("2_tex")
+sprite_offset = Vector2(-124, -166)
+sort_offset = Vector2(0, -92)
+solid_rects = Array[Rect2]([Rect2(-112, -46, 84, 40), Rect2(26, -52, 82, 48)])
+select_rect = Rect2(-30, -94, 60, 98)
+fade_when_behind = true
+placeholder = false

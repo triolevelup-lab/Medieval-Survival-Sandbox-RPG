@@ -1,0 +1,70 @@
+{
+	"maps": {
+
+	},
+	"nodes": {
+
+	},
+	"player": {
+		"map_id": "cave_medium",
+		"return_map": "overworld",
+		"return_x": 26960,
+		"return_y": 17008,
+		"spawn_x": 29712,
+		"spawn_y": 1368,
+		"x": 29712,
+		"y": 1336
+	},
+	"saved_at": 1797080498,
+	"storage": {
+		"region_tiles": 32
+	},
+	"structures": {
+		"bp_1797080493_0955": {
+			"cell_x": 235,
+			"cell_y": 603,
+			"construction_hits_required": 4,
+			"construction_progress": 4,
+			"construction_state": "COMPLETED",
+			"door_state": "open",
+			"material_type": "wood",
+			"mirror": false,
+			"piece_id": "wood_door_plank",
+			"placed_at": 1797080493,
+			"room_id": 0,
+			"rotation": 0,
+			"structure_id": "bp_1797080493_0955",
+			"type": "building_piece",
+			"variant": 0,
+			"x": 7536,
+			"y": 19328
+		},
+		"bp_1797080493_2245": {
+			"cell_x": 235,
+			"cell_y": 601,
+			"construction_hits_required": 2,
+			"construction_progress": 2,
+			"construction_state": "COMPLETED",
+			"material_type": "stone",
+			"mirror": false,
+			"piece_id": "stone_floor_bricks",
+			"placed_at": 1797080493,
+			"room_id": 0,
+			"rotation": 0,
+			"structure_id": "bp_1797080493_2245",
+			"type": "building_piece",
+			"variant": 0,
+			"x": 7520,
+			"y": 19232
+		},
+		"workbench_1797080493_8797": {
+			"item_id": "workbench",
+			"placed_at": 1797080493,
+			"type": "workbench",
+			"x": 7600,
+			"y": 19192
+		}
+	},
+	"version": 4,
+	"world_id": "demo_world"
+}

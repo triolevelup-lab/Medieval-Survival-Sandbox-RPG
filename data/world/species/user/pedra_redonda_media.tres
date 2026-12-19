@@ -1,0 +1,62 @@
+[gd_resource type="Resource" load_steps=8 format=3]
+
+[ext_resource type="Resource" path="res://data/world/loot/stone_2.tres" id="1_i2n5o"]
+[ext_resource type="Script" path="res://scripts/data/resource_node_data.gd" id="2_4jp7o"]
+[ext_resource type="Texture2D" path="res://assets/world/user_stone/rochas_cinzentas_b.png" id="3_t8ky5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mimic"]
+atlas = ExtResource("3_t8ky5")
+region = Rect2(1304, 169, 83, 90)
+margin = Rect2(2, 0, 2, 0)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k75l3"]
+atlas = ExtResource("3_t8ky5")
+region = Rect2(158, 288, 69, 74)
+margin = Rect2(0, 16, 16, 16)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kujsb"]
+atlas = ExtResource("3_t8ky5")
+region = Rect2(1368, 288, 75, 49)
+margin = Rect2(2, 41, 10, 41)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x0qsp"]
+atlas = ExtResource("3_t8ky5")
+region = Rect2(244, 366, 43, 26)
+margin = Rect2(12, 64, 42, 64)
+filter_clip = true
+
+[resource]
+script = ExtResource("2_4jp7o")
+resource_id = "pedra_redonda_media"
+display_name = "Pedra Redonda (média)"
+max_hp = 4
+damaged_below_fraction = 0.67
+required_tool = 2
+min_tool_power = 1
+reward_table = ExtResource("1_i2n5o")
+texture_healthy = SubResource("AtlasTexture_mimic")
+texture_damaged = SubResource("AtlasTexture_k75l3")
+texture_exhausted = SubResource("AtlasTexture_x0qsp")
+sprite_offset = Vector2(-35, -88)
+exhaust_effect = 2
+chip_colors = PackedColorArray(0.309804, 0.282353, 0.298039, 1, 0.286275, 0.266667, 0.278431, 1, 0.266667, 0.25098, 0.254902, 1)
+hit_fx = "spark"
+exhausted_collision_size = Vector2(0, 0)
+select_rect = Rect2(-33, -88, 83, 91)
+footprint_rect = Rect2(-22, -23, 60, 25)
+category = 1
+size_class = 1
+material_label = "Pedra"
+canopy_fade = true
+placeholder = false
+stage_textures = Array[Texture2D]([SubResource("AtlasTexture_mimic"), SubResource("AtlasTexture_k75l3"), SubResource("AtlasTexture_kujsb")])
+stage_footprints = Array[Rect2]([Rect2(-22, -23, 60, 25), Rect2(-26, -19, 50, 21), Rect2(-23, -12, 54, 14)])
+stage_select_rects = Array[Rect2]([Rect2(-33, -88, 83, 91), Rect2(-35, -72, 69, 75), Rect2(-33, -47, 75, 50)])
+respawn_enabled = false
+respawn_seconds = 300.0
+allowed_biome_ids = PackedStringArray("plains", "rocky_highlands")
+allowed_terrain_ids = PackedStringArray("stone_ground", "grass", "dark_grass", "dirt")
+habitat_weight = 1

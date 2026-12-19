@@ -1,0 +1,147 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/construction_window.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/ui/panel_frame.png" id="2_panel"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_close.png" id="3_close"]
+[ext_resource type="Texture2D" path="res://assets/items/construction_bench.png" id="4_icon"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_panel"]
+texture = ExtResource("2_panel")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+
+[node name="ConstructionWindow" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_script")
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.05, 0.04, 0.08, 0.55)
+
+[node name="Panel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -308.0
+offset_top = -174.0
+offset_right = 308.0
+offset_bottom = 174.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_panel")
+
+[node name="Layout" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Header" type="HBoxContainer" parent="Panel/Layout"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="BenchIcon" type="TextureRect" parent="Panel/Layout/Header"]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("4_icon")
+stretch_mode = 3
+
+[node name="TitleLabel" type="Label" parent="Panel/Layout/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+text = "BANCADA DE CONSTRUÇÃO"
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.96, 0.85, 0.54, 1)
+theme_override_colors/font_shadow_color = Color(0.13, 0.1, 0.17, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+
+[node name="EditSlot" type="Control" parent="Panel/Layout/Header"]
+custom_minimum_size = Vector2(96, 28)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="CloseButton" type="TextureRect" parent="Panel/Layout/Header"]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("3_close")
+expand_mode = 1
+
+[node name="Body" type="HBoxContainer" parent="Panel/Layout"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Categories" type="VBoxContainer" parent="Panel/Layout/Body"]
+custom_minimum_size = Vector2(104, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Middle" type="VBoxContainer" parent="Panel/Layout/Body"]
+custom_minimum_size = Vector2(306, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="MaterialTabs" type="HBoxContainer" parent="Panel/Layout/Body/Middle"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="ListFrame" type="Control" parent="Panel/Layout/Body/Middle"]
+clip_contents = true
+custom_minimum_size = Vector2(306, 236)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="List" type="GridContainer" parent="Panel/Layout/Body/Middle/ListFrame"]
+layout_mode = 0
+offset_right = 300.0
+mouse_filter = 2
+theme_override_constants/h_separation = 4
+theme_override_constants/v_separation = 4
+columns = 2
+
+[node name="ScrollBar" type="ColorRect" parent="Panel/Layout/Body/Middle/ListFrame"]
+visible = false
+layout_mode = 0
+offset_left = 303.0
+offset_right = 306.0
+offset_bottom = 40.0
+mouse_filter = 2
+color = Color(0.96, 0.85, 0.54, 0.7)
+
+[node name="Details" type="VBoxContainer" parent="Panel/Layout/Body"]
+custom_minimum_size = Vector2(170, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="Footer" type="HBoxContainer" parent="Panel/Layout"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6

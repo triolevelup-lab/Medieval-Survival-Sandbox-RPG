@@ -1,0 +1,23 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/crafting_recipe.gd" id="1_recipe"]
+
+[resource]
+script = ExtResource("1_recipe")
+recipe_id = "construction_hammer"
+display_name = "Martelo de Construção"
+station_type = 1
+grid_width = 1
+grid_height = 3
+pattern = PackedStringArray("S", "G", "G")
+ingredients = {
+"S": "stone",
+"G": "stick"
+}
+output_item_id = "construction_hammer"
+output_amount = 1
+allow_mirror = false
+shapeless = false
+shapeless_items = PackedStringArray()
+enabled = true
+category = "ferramentas"

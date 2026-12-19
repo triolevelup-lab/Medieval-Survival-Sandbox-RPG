@@ -1,0 +1,15 @@
+{
+	"key": "overworld/r_-5_19",
+	"nodes": {
+		"overworld:r_-140_636": {
+			"exhausted": true,
+			"exhausted_at": 1797537780,
+			"hp": 0,
+			"resource_id": "rocha_rosa_florida",
+			"visual": "exhausted"
+		}
+	},
+	"saved_at": 1797537780,
+	"version": 1,
+	"world_id": "demo_world"
+}

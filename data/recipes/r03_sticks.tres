@@ -1,0 +1,22 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/crafting_recipe.gd" id="1_recipe"]
+
+[resource]
+script = ExtResource("1_recipe")
+recipe_id = "sticks"
+display_name = "Gravetos"
+station_type = 1
+grid_width = 1
+grid_height = 2
+pattern = PackedStringArray("P", "P")
+ingredients = {
+"P": "wood_plank"
+}
+output_item_id = "stick"
+output_amount = 4
+allow_mirror = false
+shapeless = false
+shapeless_items = PackedStringArray()
+enabled = true
+category = "materiais"

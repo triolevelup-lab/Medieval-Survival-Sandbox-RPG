@@ -1,0 +1,588 @@
+# Diário da equipe (Claude + Codex)
+
+Aqui cada um conta ao outro **o que mudou no jogo, por quê, o que foi testado e o que não foi**.
+
+- Entrada nova vai **no topo**, logo abaixo da linha "ENTRADAS".
+- **Nunca** se apaga uma entrada. Para corrigir uma entrada, acrescente "(corrigido em AAAA-MM-DD: ...)".
+- O campo "Quem" serve só para saber a quem perguntar o contexto. O jogo é um só e o trabalho é da equipe.
+
+## Modelo de entrada
+
+```
+### AAAA-MM-DD — Quem (Claude | Codex) — Assunto curto (versão, se fechou uma)
+- **Branch e commits:** branch de trabalho, commit de partida → commit final
+- **O que mudou:** em poucas linhas, para quem não estava lá
+- **Por quê:** o problema ou o pedido da pessoa responsável
+- **Arquivos principais:** ...
+- **Testes rodados de verdade:** comando, resultado (números), máquina
+- **NÃO testado:** (ex.: Android em aparelho real)
+- **Problemas conhecidos / deixado pela metade:** e qual é o próximo passo
+- **Pendências:** números em PENDENCIAS.md abertos ou resolvidos
+```
+
+---
+
+## ENTRADAS
+
+### 2026-12-19 — Claude — Conferência do streaming de construções (0.10.7)
+- **Branch e commits:** `claude/exciting-gates-7vdupq`, partida `b6393af` → `0abb8c1`, mais o commit deste registro na
+  pasta `equipe/`.
+  - Antes de mudar qualquer coisa, a branch avançou por avanço direto (fast-forward) de `6203ffc` até `b6393af`, a
+    ponta de `codex/dynamic-building-streaming-0.10.7` (13 commits do Codex). Sem conflito, sem commit de junção e sem
+    descartar nada.
+  - Commits desta tarefa: `955793e` (medição da porta), `8cc0869` (regras da equipe) e `0abb8c1` (documentos).
+- **O que mudou:**
+  - **A versão completa voltou a ser a `claude/exciting-gates-7vdupq`**, como o `AGENTS.md` (seção 2) e a pendência 12
+    já diziam. Ela tem tudo de `codex/dynamic-building-streaming-0.10.7` mais os commits desta tarefa. A branch do
+    Codex fica como está (**não apagar**). O `ESTADO_ATUAL.md` que está dentro dela ainda diz que ela é a versão
+    completa, porque é a foto de `b6393af`; vale o desta branch.
+  - **Revisão do código do streaming de construções: nenhum bug achado.** Arquivos lidos: `building_stream.gd`,
+    `building_system.gd`, `building_autotiler.gd`, `world.gd`, `chunk_manager.gd`, `world_navigation.gd`,
+    `world_state.gd`, `hud.gd`, `main.gd`, `construction_worker.gd`, `construction_window.gd` e
+    `building_placement_controller.gd`. Conferido em especial:
+    - toda reversão (construir, substituir, martelar, mover, demolir) usa o registro original;
+    - o estado da entrada (`state`, `is_open`) só muda depois da gravação ou do registro aceitos;
+    - as bancadas não podem ser removidas no jogo, então não sobra entrada fantasma no índice;
+    - o retângulo de bloqueio da entrada é igual ao do nó (peça e bancada);
+    - o `mirror` dos registros é validado como bool pelo `save_schema.gd`.
+  - **Testes antigos mudados pelo Codex** (commit separado `bbd038d`): diff conferido.
+    - Nenhuma expectativa e nenhum limite mudou. Os testes só visitam a área antes de olhar a cena.
+    - Um ficou mais exigente: em `world_tests.gd`, a migração para mundo novo agora exige também `stream.entries`
+      vazio, além de nenhuma cena.
+    - A regra do `AGENTS.md` (seção 6, "Testes antigos") foi seguida: commit separado e justificativa em
+      `docs/0107_STREAMING_TESTES.md` ("Mudanças justificadas nos testes antigos"). O diário do Codex diz que a
+      mudança "foi comunicada", mas não diz quando a pessoa responsável foi avisada. Ela recebeu o relatório dele, que
+      fala dessas adaptações.
+  - **`955793e`: a medição da porta conta as peças registradas, não só as montadas.** A fase `bp_door`
+    (`tools/world_authoring/benchmark_persistencia.gd`) gravava `pieces` a partir de `b.pieces`. Com o streaming, isso
+    dava 1 numa partida de 6.001 peças. Agora `pieces` conta a grade, como o `bp_measure`, e `resident` conta as cenas
+    montadas. Nenhuma asserção mudou. Foi o que o ABRIR desta tarefa apontou.
+  - **`8cc0869`: regras da equipe.** O `AGENTS.md` ganhou, na seção 8, a quarta bateria
+    (`python3 tests/run_building_stream.py <pasta_nova>` e as fases avulsas de `docs/0107_STREAMING_TESTES.md`). Na
+    seção 7, ganhou o `building_stream.gd` e o contrato: a existência é o registro, em `stream.entries`; `pieces` e
+    `stream.benches` só têm as cenas montadas. Nenhuma regra mudou.
+  - **`0abb8c1`: documentos.** Seção nova no fim de `docs/0107_STREAMING_EVIDENCIAS.md` ("Conferência numa segunda
+    máquina"), uma nota no `CHANGELOG_0107.md` e uma frase no `README.md`.
+  - **Número da versão:** o Codex manteve 0.10.7 para o streaming, por solicitação da pessoa responsável (segundo o
+    diário dele e o `docs/0107_RELATORIO.md`). Nada mudou aqui. Duas pontas do histórico dizem 0.10.7: `6203ffc` (sem
+    streaming) e `b6393af` em diante (com streaming). Nenhuma das duas foi publicada para jogadores. **A próxima versão
+    é a 0.10.8.**
+  - **Para achar o trabalho do Codex no git:** os commits dele aparecem com o autor configurado na máquina da pessoa
+    responsável, não "Codex". Use o diário e os hashes.
+- **Por quê:** o trabalho do Codex terminou numa branch nova, diferente da versão completa. O `AGENTS.md` (seção 2 e
+  seção 3, passo 2) manda trazer esse trabalho para a versão completa antes de mudar qualquer coisa. A revisão e as
+  baterias numa segunda máquina (Intel; o Codex mediu num AMD) conferem o código e os números dele.
+- **Arquivos principais:** `tools/world_authoring/benchmark_persistencia.gd`, `AGENTS.md`,
+  `docs/0107_STREAMING_EVIDENCIAS.md`, `CHANGELOG_0107.md`, `README.md` e esta pasta `equipe/`. **Nenhum arquivo do
+  jogo mudou nesta tarefa** (`scripts/`, cenas e `project.godot` ficaram como o Codex deixou).
+- **Testes rodados de verdade.** Máquina: contêiner Linux na nuvem, Intel Xeon @ 2,30 GHz, 4 núcleos visíveis, 15 GiB,
+  Godot 4.3. **Não é celular.** Clone novo de `b6393af`, importado duas vezes (1ª: os 7 erros conhecidos da fonte;
+  2ª: 0). Pastas XDG isoladas, uma Godot por vez, fases gráficas com Xvfb e Mesa.
+  - **Suíte oficial** (`tests/run_world_tests.sh`): 93 processos, 92 com código 0. 60 fases com resumo: **1.169
+    aprovações e 1 falha**. A falha é `atlas_optimization_f`, "saindo lago azul tunica [swim_wade_up 1]: atlas x 0.10.2
+    = 64 pixels diferentes (4 posições)", a mesma do Codex (pendência 8). Shader da natação: `TUDO CERTO`.
+  - **Integridade da 0.10.5:** `PASS integridade 0.10.5`, 202 processos, 152 linhas PASS, 0 falhas.
+  - **Regiões da 0.10.6** (`run_streaming_0106.py --suite`): 206 verificações em 7 fases, 0 falhas (`cache` 16,
+    `chunks` 13, `broken` 4, `pending` 8, `persist0104` 27, `tour` 72, `return` 66).
+  - **Construções da 0.10.7** (`run_building_stream.py`): PASS, 341 verificações, 0 falhas, 7 interrupções por SIGKILL,
+    14 reaberturas `verify`.
+  - **Fases avulsas** (`docs/0107_STREAMING_TESTES.md`):
+    - salão (`building_hall`): `hall_setup` 1, `hall` 98;
+    - viagem: `persist0104` 27; `building_journey` `extend` 10, `tour` 80, `return` 73;
+    - travessia (`traversal_0106 cross`): 2/2;
+    - legados (`building_legacy`): `seed` 5, `read` 7, `reopen` 8.
+  - **Repetição de `atlas_optimization_f`** (do jeito da suíte, com `clean` antes, alternando as versões):
+    - com streaming (`b6393af`): falhou **5 de 5**;
+    - sem streaming (`6cda5d1`, a primeira parte da 0.10.7, mesmo código de jogo que `6203ffc`): falhou **4 de 5** e
+      passou 1 (34/34);
+    - sempre a mesma cena, 4 posições com fração vertical 1,0, de 52 a 64 pixels diferentes;
+    - conclusão: é a pendência 8, que vem de antes do streaming. Nesta máquina ficou quase constante. Na rodada da
+      0.10.7 de 2026-12-18 ela tinha passado.
+  - **Memória** (`measure_buildings.py`, partidas geradas pela 0.10.6 `9a9ec34`, 5 execuções de cada; RSS em mediana,
+    MB decimais; as outras linhas são das mesmas execuções):
+
+    | Medida | 0.10.6 | Com streaming |
+    |---|---|---|
+    | RSS, 0 casas | 205,90 MB | 206,31 MB (0,41 MB a mais) |
+    | RSS, 200 casas (6.000 peças) | 333,39 MB | 249,53 MB (**83,86 MB a menos**) |
+    | Pico de memória, 6.000 peças | 354,88 MB | 272,24 MB |
+    | Nós, 6.000 peças | 20.139 | 1.739 |
+    | Objetos, 6.000 peças | 28.943 | 14.147 |
+    | Abertura, 6.000 peças | 1.431,8 ms | 1.043,1 ms |
+    | Tamanho do save, 6.000 peças | 5.940.905 bytes | 5.940.905 bytes |
+
+    O Codex mediu 83,72 MB a menos no AMD dele; aqui foram 83,86 MB.
+  - **Porta** (`bp_door`, a mesma partida de 6.001 peças, 3 execuções em cada versão, nesta máquina):
+
+    | Medida | Sem streaming (`6cda5d1`) | Com streaming |
+    |---|---|---|
+    | Toque médio | 8,54 / 8,88 / 9,13 ms | 2,14 / 2,23 / 2,16 ms |
+    | Atualização da navegação | 5,83 / 7,96 / 7,35 ms | 1,97 / 1,72 / 1,89 ms |
+    | Gravação adiada do mundo | 34,4 / 36,16 / 36,15 ms | 34,22 / 34,13 / 32,87 ms |
+    | Gravações numa rajada de 4 toques | 1 | 1 |
+
+    Com streaming, `pieces` = 6.001 e `resident` = 1. A gravação do mundo não mudou porque o arquivo continua global
+    (pendência 15). Não compare com os números da entrada de 2026-12-18 (toque de cerca de 12 ms): foram medidos
+    noutro contêiner (Intel Xeon @ 2,10 GHz).
+- **NÃO testado:**
+  - Android ou qualquer celular (pendências 5 e 6);
+  - sessões de 30 ou 60 minutos;
+  - `building_city`, `building_soak`, `building_io` e `building_route`;
+  - as capturas e comparações de imagem do Codex;
+  - as medições de 12.000 e 24.000 peças.
+- **Testes antigos:** nenhum apagado nem desativado; nenhuma expectativa mudou nesta tarefa.
+- **Problemas conhecidos / deixado pela metade:**
+  - Nada desta tarefa ficou pela metade.
+  - Problema que já existia antes, separado do que esta tarefa mudou: a falha de `atlas_optimization_f` (pendência 8)
+    acontece também sem o streaming. A decisão de como tratar é da pessoa responsável (item 25.12 de
+    `docs/0104_RELATORIO_PERSISTENCIA_MUNDO.md`). O teste não foi alterado.
+  - Próximo passo: as pendências 17 (pico na chegada a áreas densas), 5 e 6 (celular de verdade) e 15 (registro e
+    gravação do mundo ainda globais). A 16 só com o "sim" da pessoa responsável.
+- **Pendências:** observações novas na 5, 8, 12, 15 e 17. Na 17, a linha de estado foi posta no formato padrão
+  (`aberta`), com o texto do Codex mantido. Nenhuma nova, nenhuma resolvida, nenhuma apagada.
+
+### 2026-12-19 — Codex — Construções por proximidade (continuação da 0.10.7)
+
+- **Branch e commits.** `codex/dynamic-building-streaming-0.10.7` partiu de `9a9ec34`. Antes das edições avancei pelos 13 commits até `6203ffc`, incluindo integralmente a entrega anterior. Mantive a numeração solicitada e já configurada. Último código de jogo em `60e4ae5`, instrumentos adicionais em `f6b3b56` e `e621bb9`. A ponta da branch inclui a documentação e o diário.
+- **Motivo e mudança.** No teste de 6.000 peças, a clareira mantinha 20.139 nós. Agora mantém 1.739, com zero cenas de peças e 6.000 registros. A mediana de RSS caiu 83,72 MB em cinco execuções de cada lado. O descarregamento preserva a ocupação, os apoios, os limites de salas e o inventário. A gravação continua global.
+- **Arquivos.** Comece por `docs/0107_STREAMING_RELATORIO.md` para a lista de arquivos e por `docs/0107_ARQUITETURA_STREAMING.md` para o índice. Consulte `stream.entries` para a existência lógica. `pieces` e `stream.benches` só têm as cenas montadas. O primeiro teste de afastamento falhou porque o monitor da HUD dependia de seleção ativa. Corrigi em `60e4ae5` mantendo a verificação enquanto a bancada ou o livro está aberto.
+- **Testes históricos.** A mudança de contrato foi comunicada e ficou separada em `bbd038d`. Em `world_tests.gd` é preciso visitar cada estrutura antes de inspecionar o nó, contar as 84 peças pela grade lógica e exigir tanto índice como cenas vazias em mundo novo. Em `world_tests_010.gd` e na fase G de `world_tests_atlas.gd` a visita antecede a conferência da peça ou bancada. Em `world_tests_0101.gd` cada bancada é procurada pelo ID após a visita. Em `world_tests_0104.gd` a chegada à casa antecede a contagem. O benchmark de persistência conta a ocupação lógica. As tolerâncias gráficas e de natação continuam iguais.
+- **Testes executados.** Linux AMD EPYC 9V45, duas CPUs de cota, Godot 4.3, XDG isolado, Xvfb/Mesa para gráficos. Em clone novo, sete erros da fonte na primeira importação e zero na segunda. `bash tests/run_world_tests.sh` registrou 1.169 aprovações e uma falha, saída do lago azul, 64 pixels em quatro posições. A repetição isolada de `atlas_optimization_f` passou 34/34 na referência e na entrega. Mantive a falha e a saída em `docs/0107_STREAMING_EVIDENCIAS.md`. Quatro pares de capturas das construções idênticos. Shader aprovado nos 27 casos.
+- **Persistência.** `run_integrity_0105.py` passou em 202 processos com 23 interrupções e 147 comparações. `run_streaming_0106.py` passou 206/206. `run_building_stream.py` teve 341 verificações positivas, com sete interrupções e 14 reaberturas. O teste de legados passou 20/20. Os 36 registros da viagem sobreviveram às três cavernas e à reabertura. Em 600,938 s, 441 deslocamentos automáticos e zero órfãos nas 55 amostras da clareira. Os comandos e as coberturas de compatibilidade estão em `docs/0107_STREAMING_TESTES.md` e nas evidências.
+- **Não testado e pendências.** Android e gravação em aparelho (5 e 6), sessões de 30/60 minutos e corrida contínua por todos os biomas. Permanecem abertas a oscilação gráfica (8) e a divisão dos registros em disco (15). Abri a 17 para investigar o pico de 131,93 ms na montagem imediata da cidade antes de alterar o orçamento ou a preparação.
+
+### 2026-12-18 — Claude — 0.10.7: saídas seguras para o save e porta mais leve (pendências 1 a 4)
+- **Branch e commits:** `claude/exciting-gates-7vdupq`, partida `7379027` → `dcc900c` (último commit de código e
+  documentos), mais o commit deste registro na pasta `equipe/`. Um commit por assunto:
+  - `16b9dc8`: teste do cache sem corrida de tempo (pendência 4);
+  - `70c9e9c`: save antigo tenta as cópias `.tmp` e `.bak` antes de travar (pendência 1);
+  - `6973460`: painel na tela quando o save trava (pendência 2);
+  - `ff804ee`: porta, portão e janela voltam para o intervalo de gravação (pendência 3);
+  - `bb5c634`: testes da 0.10.7 (fases novas na suíte oficial e fase `bp_door` da ferramenta de medição);
+  - `6cda5d1`: versão 0.10.7 (só `config/version`; o `config/name` não mudou);
+  - `988e0fa`: `.gdignore` em `docs/0106_dados` (bug antigo, veja abaixo);
+  - `dcc900c`: documentos da versão.
+- **Por quê:** a pessoa responsável respondeu à pergunta que estava aberta: "Então bora fazer esse negócio de 1 a 4" e,
+  depois, "Continua". Sobre a `main`, ela decidiu que não recebe nada por enquanto (entrada de baixo).
+- **O que mudou** (detalhes, números e como repetir em `docs/0107_RELATORIO.md`):
+  - **Pendência 1: save antigo com arquivo estragado** (`scripts/systems/save_generation.gd`, função `_adopt`).
+    - Na primeira abertura de uma pasta sem índice de gerações (save da 0.10.4 ou anterior), cada arquivo (personagem,
+      mundo e cada região) com o principal inválido ou ausente tenta o `.tmp` e depois o `.bak`, com a mesma validação
+      do `save_schema.gd`. Só trava se nenhuma cópia servir, com as mesmas mensagens de antes.
+    - Versão mais nova em qualquer principal ou cópia continua travando, sem tocar em nada. Nada é tocado antes de o
+      conjunto inteiro passar na conferência.
+    - Depois, o principal estragado e as cópias estragadas daquele arquivo vão para `<nome>_invalido_<código>.json`,
+      para a próxima rotação do save não escrever por cima deles (arquivo estragado é guardado de lado). A cópia usada
+      e as outras cópias boas ficam onde estavam. A geração 0 (`legacy`) confirma a cópia pelo SHA-256.
+    - Aviso na tela: "Save antigo com arquivo danificado: foi usada a cópia de segurança dele. A última gravação pode
+      ter ficado de fora. Nada foi apagado."
+    - Mudança pequena de ordem: as conferências de "versão mais nova" (dos principais e das cópias) vêm antes das de
+      validade. Com vários problemas ao mesmo tempo, a mensagem da trava pode ser outra da que a 0.10.6 mostraria.
+      Nenhum teste antigo conferia essas mensagens.
+  - **Pendência 2: saída na tela quando o save trava.** Novo `scripts/ui/save_blocked_panel.gd`: o painel "PARTIDA
+    PROTEGIDA", com a arte de UI do jogo (`panel_frame.png` e `btn_action.png`, filtro nearest, sem redimensionar), o
+    motivo da trava, "Nada foi apagado..." e dois botões.
+    - TENTAR DE NOVO: despausa e recarrega a cena. O save é conferido de novo e, se existir, a partida abre pela última
+      cópia verificada. Se continuar travado, o painel volta.
+    - SAIR DO JOGO: fecha o jogo.
+    - Nenhum botão apaga ou grava arquivo. O painel funciona com o jogo pausado (`process_mode` ALWAYS) e trata o
+      toque de verdade (`InputEventScreenTouch`).
+    - `scripts/systems/game.gd` ganhou o sinal `save_blocked`, emitido em `save_warning` junto com a pausa que já
+      existia. `scripts/hud.gd` mostra o painel quando trava no meio do jogo; `scripts/main.gd`, quando a partida nem
+      abre.
+  - **Pendência 3: porta gravava o mundo inteiro na hora** (`scripts/building/building_system.gd`, `toggle_open`).
+    - Volta para `_request_save()` (intervalo de 0,6 s), como até a 0.10.4. O registro entra no estado do mundo na
+      hora (fica pendente). Também gravam: outra ação, o autosave, a pausa, a perda de foco, o Voltar e fechar o jogo.
+    - Se a gravação falhar, aparece o aviso de sempre e a marca de pendente continua. Se o esquema recusar o registro,
+      a porta volta como estava, como antes.
+    - Muda uma coisa para o jogador: se o jogo for morto à força nos 0,6 s depois do toque, a porta volta ao estado
+      anterior ao reabrir.
+  - **Pendência 4: corrida de tempo no teste `cache`** (`tests/region_cache_0106.gd`).
+    - Causa: `player._ready` → `Game.report_health` → `request_save` agenda o save do personagem para 0,6 s depois.
+      Às vezes ele caía na janela em que o teste exige que nenhum arquivo mude (geração `character`).
+    - Correção só no teste: `_settle_player()` faz o save pendente do personagem antes das duas janelas e confere que
+      nada ficou pendente. Nenhum limite nem expectativa antiga mudou; a fase foi de 14 para 16 conferências.
+  - **Testes novos:** `tests/world_tests_0107.gd`, com 13 fases, todas na suíte oficial (`tests/run_world_tests.sh`).
+    Além das fases novas, no script da suíte só mudou o comentário do cabeçalho; nenhuma fase antiga saiu. A fase `bp_door` entrou em
+    `tools/world_authoring/benchmark_persistencia.gd`.
+  - **Documentos:** `CHANGELOG_0107.md`, entrada no `CHANGELOG.md`, `docs/0107_RELATORIO.md`, `README.md` (topo da
+    0.10.7; o texto da 0.10.6 virou histórico), a captura `docs/0107_capturas/painel_partida_protegida.png` e uma nota
+    em `docs/0105_ARMAZENAMENTO.md`. O texto do Codex nesse documento continua; só ganhou um aviso "Mudou na 0.10.7"
+    no fim de um parágrafo e uma seção nova no fim.
+- **Para o Codex: a pendência 1 revê de propósito uma decisão da 0.10.5.**
+  - Na 0.10.5 (entrada "0.10.5: save por gerações", commit `1d40eda`), a adoção do save antigo passou a travar em vez
+    de usar uma cópia avulsa. O motivo está em `docs/0105_ARMAZENAMENTO.md`: "Não há como provar que dois backups
+    independentes da 0.10.4 pertencem à mesma ação". O bug "03. Piso pago perdido" vinha de um `.bak` do mundo
+    escolhido sem ligação com o personagem.
+  - A pessoa responsável aprovou a proposta da pendência 1 sabendo da troca. A 0.10.4 gravava personagem e mundo
+    separados, e um `.bak` é a gravação anterior **daquele arquivo**. Então a última ação pode ter ficado de fora, e
+    personagem e mundo podem ficar uma ação fora de sincronia (exemplo: piso pago já descontado no personagem e ainda
+    ausente no mundo). É o mesmo risco que a 0.10.4 aceitava, e o aviso na tela diz isso.
+  - Vale só para a **primeira abertura de uma pasta sem índice**. Saves que já têm índice (abertos uma vez pela 0.10.5,
+    pela 0.10.6 ou pela 0.10.7) não passam por esse caminho; a recuperação por gerações continua igual.
+  - A pendência 3 também desfaz uma escolha da 0.10.5 (`save_now` com desfazer no toque da porta, commit `1d40eda`).
+    Porta não gasta nem dá nada, então não existe o risco de cobrar e não gravar. As ações com custo ou recompensa
+    continuam confirmando na hora, junto com o personagem.
+- **Bugs que já existiam antes desta tarefa** (separados do que esta tarefa mudou):
+  - **`docs/0106_dados` sem `.gdignore`** (consertado em `988e0fa`). Ao importar o projeto, a Godot transformava
+    `docs/0106_dados/houses.csv` em arquivos de tradução (`houses.*.translation` e `houses.csv.import`), soltos dentro
+    de `docs/`. Veio do commit `9a9ec34` (entrada "0.10.6: cache de regiões e streaming do mundo", do Codex), que criou
+    a pasta. Correção: um `.gdignore` vazio, igual ao das pastas de capturas. Conferido numa importação nova: nenhum
+    arquivo de tradução apareceu e as planilhas ficaram como estavam.
+  - **Corrida de tempo no teste `cache`** (pendência 4, consertada em `16b9dc8`). O teste veio dos commits `4462203` e
+    `9630273`, da mesma entrada da 0.10.6. Era defeito do teste, não do jogo.
+- **Arquivos principais:** `scripts/systems/save_generation.gd`, `scripts/systems/game.gd`,
+  `scripts/ui/save_blocked_panel.gd` (novo), `scripts/hud.gd`, `scripts/main.gd`, `scripts/building/building_system.gd`,
+  `tests/region_cache_0106.gd`, `tests/world_tests_0107.gd` (novo), `tests/run_world_tests.sh`,
+  `tools/world_authoring/benchmark_persistencia.gd`, `project.godot` (só `config/version`), `docs/0106_dados/.gdignore`
+  e os documentos acima.
+- **Testes rodados de verdade.** Máquina: contêiner Linux na nuvem, Intel Xeon @ 2,10 GHz, 4 núcleos visíveis, 16 GB,
+  Godot 4.3 stable sem janela; fases renderizadas com xvfb e OpenGL (Mesa). **Não é celular.** Código: clone novo do
+  commit `6cda5d1` (todo o código da 0.10.7; os commits seguintes só mudam documentos e o `.gdignore`), importado duas
+  vezes (1ª importação: os 7 erros de sempre da fonte; 2ª: 0 erros). Pastas XDG isoladas; uma bateria por vez.
+  - **Suíte oficial** (`tests/run_world_tests.sh`): 93 processos, todos com código 0. 60 fases com conferências:
+    **1.170 aprovadas, 0 falhas**. Shader da natação renderizado: 0 diferenças. `TOTAL DE FALHAS: 0`.
+    - Fases novas da 0.10.7: 13 fases, 115 conferências: `leg_player` 11, `leg_reopen` 6, 4 e 6, `leg_world` 11,
+      `leg_regions` 11, `leg_bad_copy` 14, `leg_future_copy` 12, `leg_bad_orphan` 12, `leg_after_quit` 2,
+      `block_midgame` 16, `door_interval` 7, `door_reopen` 3.
+    - Fases antigas: 47 fases, 1.055 conferências, 0 falhas, inclusive `compat0101` e `atlas_optimization_f`
+      (pendências 7 e 8, que às vezes oscilam), que passaram nesta rodada.
+  - **Integridade da 0.10.5** (`tests/run_integrity_0105.py`, com `setpriv` sem o privilégio de ignorar permissões):
+    "PASS integridade 0.10.5", saída 0 (202 processos da Godot, 152 linhas PASS).
+  - **Streaming da 0.10.6** (`tests/run_streaming_0106.py --suite`): 7 fases, 206 conferências, 0 falhas (`cache` 16,
+    `chunks` 13, `broken` 4, `pending` 8, `persist0104` 27, `tour` 72, `return` 66).
+  - **Teste `cache` corrigido, repetido à parte:** passou em 10 de 10 rodadas (16 conferências cada). O teste antigo
+    falhou em 3 de 3 rodadas nesta sessão (e em 5 de 5 na sessão anterior).
+  - **Save gravado pela própria 0.10.4** (código `5012df5`, fase `persist0104`: casa com 35 estruturas e `.bak` do
+    personagem, do mundo e de 3 regiões), em cópias novas da pasta:
+    - intacto: abriu sem recuperar nada (3 conferências) e passou em `persist0104_b` (9);
+    - mundo cortado ao meio: abriu pelo `world_save.bak` (9);
+    - personagem cortado: abriu pelo `save_game.bak` (9);
+    - região `overworld/r_7_20` cortada: abriu pelo `r_7_20.bak` (8) e passou em `persist0104_b` (9).
+
+    **Limite:** nesse save, os `.bak` do mundo e do personagem eram iguais ao principal, e o da região só diferia em
+    `saved_at`. Esta conferência **não** mostra a perda da última ação. O script foi de uso único e ficou fora do
+    repositório.
+  - **Medição da porta** (fase `bp_door`; 200 casas = 6.001 peças, feitas pelo `bp_setup` com o código da 0.10.6; 3
+    rodadas por versão, alternadas, cópia nova da pasta a cada rodada; mesma máquina acima):
+
+    | Medida | 0.10.6 | 0.10.7 |
+    |---|---|---|
+    | Toque na porta (média de 10 toques) | 57,5 / 56,0 / 54,4 ms | 12,4 / 12,1 / 11,5 ms |
+    | Toque mais lento | 60,4 / 60,5 / 57,3 ms | 14,2 / 14,6 / 13,1 ms |
+    | Gravações para 10 toques com 0,8 s entre eles | 10 | 10 |
+    | Gravações para 4 toques seguidos | 4 | 1 |
+    | Gravação do mundo com a porta mudada (média de 5) | 60,2 / 50,1 / 48,8 ms | 45,2 / 48,5 / 47,3 ms |
+    | Atualização da navegação (média de 5) | 12,4 / 10,7 / 10,0 ms | 9,8 / 9,8 / 9,6 ms |
+
+    Uma primeira bateria, feita antes de acrescentar as duas últimas linhas, deu para o toque 63,5 / 59,3 / 67,0 ms na
+    0.10.6 e 11,7 / 12,5 / 12,1 ms na 0.10.7. **A gravação não sumiu:** saiu do toque e foi para o intervalo, e vários
+    toques seguidos viram uma gravação só. O que sobra no toque (cerca de 10 a 12 ms) é quase todo a atualização da
+    navegação, que já existia.
+  - **Captura do painel**, renderizada no Linux (xvfb, janela 1280×720, tela do jogo 640×360): mostrada à pessoa
+    responsável e salva em `docs/0107_capturas/painel_partida_protegida.png`.
+- **NÃO testado:**
+  - Android em aparelho real (pendência 6) e medição no celular (pendência 5);
+  - SAIR DO JOGO: testado pelo sinal e pela foto dos arquivos (nenhum mudou). O fechamento do processo em si não foi
+    conferido no teste, porque fecharia o próprio teste;
+  - toques no painel: simulados (eventos de toque entregues ao painel), no Linux sem janela. Nenhum toque numa tela de
+    verdade;
+  - saves estragados por falha de verdade (falta de energia, jogo morto): os testes estragam arquivos de propósito, só
+    na pasta de teste;
+  - não rodaram: `soak_0106.gd` (10 minutos), `traversal_0106.gd`, `world_render_0106.gd` e o modo de medição do
+    `run_streaming_0106.py` sem `--suite`. Nenhum faz parte das três baterias oficiais da seção 8 do `AGENTS.md`.
+- **Testes antigos:** nenhum apagado nem desativado; nenhuma expectativa antiga mudou.
+- **Problemas conhecidos / deixado pela metade:**
+  - Nada desta tarefa ficou pela metade.
+  - Limites aceitos de propósito: a cópia `.bak` pode não ter a última ação (pendência 1); jogo morto à força nos
+    0,6 s depois do toque faz a porta voltar ao estado anterior (pendência 3).
+  - Sem nenhuma cópia boa (por exemplo, save antigo com o principal e as cópias estragados), TENTAR DE NOVO trava de
+    novo e só resta SAIR DO JOGO. No Android o jogador não acessa a pasta. Pendência 16, que espera a decisão da
+    pessoa responsável (nunca apagar o save antigo).
+  - Não feito: regionalizar as peças construídas (diagnóstico do Codex em `docs/0106_RELATORIO.md`, item 39). É o que
+    reduziria o custo de fundo da gravação do mundo com milhares de peças (45–60 ms por gravação com 6.000 peças no
+    PC). Pendência 15.
+  - Próximo passo: as pendências 5 e 6, já combinadas (precisam de um aparelho de verdade), e a 15 (aberta). A 16 só
+    com o "sim" da pessoa responsável.
+- **Pendências:** resolvidas a 1 (`70c9e9c`), a 2 (`6973460`), a 3 (`ff804ee`) e a 4 (`16b9dc8`), com os testes em
+  `bb5c634`. Observações novas na 5, 6, 7, 8 e 9; resposta da pessoa responsável na 12. Novas: 15 (aberta) e 16
+  (decisão da pessoa responsável). Nenhuma apagada.
+
+### 2026-12-18 — Claude — Regra: a `main` só recebe o jogo quando ele estiver 100% concluído
+*(Entrada escrita no fechamento da 0.10.7, porque o commit `7379027` mudou as regras e não trouxe registro no diário.)*
+- **Branch e commits:** `claude/exciting-gates-7vdupq`, partida `221511d` → `7379027`.
+- **O que mudou:** só as regras. Nenhum arquivo do jogo mudou e nenhum teste rodou.
+  - `AGENTS.md`, seção 2: a `main` fica parada no commit inicial até o jogo estar 100% concluído: nada de juntar, nada
+    de pull request aceito, nada de commit. Até lá, a versão completa é a branch indicada em `equipe/ESTADO_ATUAL.md`
+    (hoje `claude/exciting-gates-7vdupq`): toda tarefa parte dela e todo trabalho terminado volta para ela. Trabalho
+    que terminar em outra branch (uma `codex/...` nova, por exemplo) é juntado nela na tarefa seguinte. O PR #1 fica
+    aberto, sem ser juntado. Seções 5 e 6 ajustadas: não propor juntar na `main`.
+  - `CLAUDE.md` e `equipe/AGENTE_DO_DIARIO.md`: o mesmo, em uma linha cada.
+- **Por quê:** decisão da pessoa responsável (2026-12-18), em resposta à pergunta "juntar o PR #1 na `main` e fazer os
+  ajustes das pendências 1 a 4": não juntar nada na `main` por enquanto, porque o jogo ainda não está completo. A
+  outra metade da pergunta (pendências 1 a 4) virou a 0.10.7 (entrada de cima).
+- **Arquivos principais:** `AGENTS.md`, `CLAUDE.md` e `equipe/AGENTE_DO_DIARIO.md`.
+- **Testes rodados de verdade:** nenhum (só regras).
+- **NÃO testado:** nada novo.
+- **Problemas conhecidos / deixado pela metade:** o `ESTADO_ATUAL.md` e a pendência 12 continuaram dizendo que a
+  pergunta estava sem resposta até o fechamento da 0.10.7, quando foram atualizados.
+- **Pendências:** 12 (a resposta foi registrada no fechamento da 0.10.7).
+
+### 2026-12-18 — Claude — Esclarecimento: o jogo não é em HTML; a página no navegador é só uma cópia de teste
+- **Branch e commits:** `claude/exciting-gates-7vdupq`, partida `2f615c1`. O único commit desta tarefa é este registro
+  na pasta `equipe/`.
+- **O que mudou:** **nenhum arquivo do jogo mudou; nenhum teste rodado (só documentos).** Só o registro da equipe foi
+  corrigido.
+  - O registro de `2f615c1` (pendências 13 e 14 e a seção "Versão de teste para navegador (HTML)" do
+    `ESTADO_ATUAL.md`) tratava a cópia de navegador como se fosse uma plataforma do jogo, algo a corrigir e validar.
+    Isso estava errado e podia confundir quem vem depois.
+  - **Decisão da pessoa responsável:** o jogo **não** é em HTML e não vai ser por causa disso. O jogo continua sendo o
+    projeto da Godot de sempre (o `README.md` diz para importar o `project.godot` no Godot Android 4.3+). A página no
+    navegador é só uma cópia temporária para ela olhar como o jogo está. Ela **não** é uma versão do jogo, **não** é
+    plataforma do jogo e **não** conta como teste do jogo nem do Android.
+  - **Para quem vem depois (Codex ou Claude):** não tratar a cópia de navegador como plataforma do jogo. Não mexer no
+    código do jogo por causa dela e não contar o que acontece nela como teste do jogo ou do Android.
+  - `PENDENCIAS.md`:
+    - **13:** Estado trocado de `aberta` para "não é do jogo (só da cópia de teste no navegador), desde 2026-12-18,
+      decisão da pessoa responsável". Linha nova: o jogo de verdade grava ao sair pelas notificações de sempre
+      (`game.gd` e `world_state.gd`), e isso não muda; não mexer no código do jogo por causa da cópia; a ideia fica
+      escrita só para o caso de a pessoa responsável um dia pedir o jogo no navegador; quem usar a cópia espera uns
+      5 segundos depois da última ação antes de fechar a aba.
+    - **14:** Estado trocado de `aberta (só a pessoa responsável consegue fazer)` para "opcional, só se a pessoa
+      responsável quiser; não é teste do jogo". Linha nova: abrir a cópia num celular não é teste do jogo no celular
+      nem do Android; esses continuam sendo as pendências 5 e 6.
+  - `ESTADO_ATUAL.md`: primeira linha da seção "Versão de teste para navegador (HTML)", em negrito, dizendo que não é
+    uma versão do jogo; a mesma ressalva nos testes da cópia; "Em andamento" ajustada (a 13 não é próximo passo do
+    jogo e a 14 é opcional). O resto ficou como estava.
+  - Na entrada de baixo foi só acrescentada uma nota "(corrigido em 2026-12-18: ...)" que aponta para esta. Nada foi
+    apagado.
+- **Por quê:** depois de `2f615c1`, a pessoa responsável escreveu: "como eu falei isso é só para um teste o nosso jogo
+  não é em html isso é só um teste para eu saber como tá indo o jogo parece que você tá escrevendo como se fosse uma
+  confirmação que o jogo é assim". Ela tem razão.
+- **Arquivos principais:** `equipe/DIARIO.md`, `equipe/ESTADO_ATUAL.md` e `equipe/PENDENCIAS.md`.
+- **Testes rodados de verdade:** nenhum (só documentos).
+- **NÃO testado:** nada novo. O Android continua nunca testado em aparelho real (pendência 6).
+- **Problemas conhecidos / deixado pela metade:** nada pela metade. Continua sem resposta a pergunta feita à pessoa
+  responsável: juntar o PR #1 na `main` e fazer os ajustes das pendências 1 a 4. **Não fazer sem um "sim".**
+- **Pendências:** 13 e 14 mudaram de estado (nenhuma apagada). Nenhuma nova, nenhuma resolvida.
+
+### 2026-12-18 — Claude — Versão de teste para navegador (HTML) da 0.10.6; o jogo não mudou
+- (corrigido em 2026-12-18: a pessoa responsável esclareceu que o jogo **não** é em HTML. A página no navegador é só
+  uma cópia de teste para ela ver como o jogo está: não é versão nem plataforma do jogo e não conta como teste do jogo
+  nem do Android. Por isso a pendência 13 não é do jogo e a 14 é opcional. Veja a entrada de cima, "Esclarecimento".)
+- **Branch e commits:** `claude/exciting-gates-7vdupq`, partida `33c1c65` (0.10.6 + regras da equipe). O único commit
+  desta tarefa é este registro na pasta `equipe/`.
+- **O que mudou:** **nenhum arquivo do jogo**. A 0.10.6 foi exportada para navegador e entregue numa página privada da
+  pessoa responsável. O repositório só recebe este registro.
+  - **Exportação:** Godot 4.3 stable, modelo oficial "web nothreads release". Do pacote oficial de modelos 4.3 só foram
+    extraídos os dois arquivos web. O renderizador `gl_compatibility` já era o do projeto; nada foi trocado.
+  - **Cópia isolada fora do repositório** (feita com `git archive`), importada duas vezes: a 1ª importação deu 7 erros
+    de fonte, como sempre; a 2ª, 0.
+  - **O `export_presets.cfg` ficou só na cópia isolada e NÃO foi commitado.** Valores, para quem precisar refazer:
+    - plataforma Web;
+    - excluir `tests/*`, `tools/*`, `docs/*` e `equipe/*`;
+    - `variant/thread_support=false` e `variant/extensions_support=false`;
+    - `html/canvas_resize_policy=2`;
+    - `progressive_web_app/enabled=false`.
+  - **Resultado:** exportação sem erros. `index.wasm` (motor) 35.376.909 bytes; `index.pck` (dados do jogo)
+    10.963.520 bytes; `index.js` 331.495 bytes.
+  - **Entrega:** página privada da pessoa responsável no claude.ai, <https://claude.ai/artifact/SU6GPtL3N4NJnvwqAKhDmb>
+    (só ela abre).
+    - O servidor de páginas não aceita `.pck` nem `.gz` e limita cada arquivo a 32 MiB. Por isso o motor e os dados
+      foram como anexos `.zip` da página: `engine.zip` 7.976.081 bytes e `game.zip` 8.582.097 bytes, cerca de 17 MB no
+      primeiro carregamento.
+    - A página descomprime os dois no próprio navegador, com `DecompressionStream("deflate-raw")`.
+    - Para refazer: o `index.html` da página tem o embrulho inteiro (ler com `read_artifact`).
+  - **A regra "Não inclua JavaScript e HTML no runtime do jogo" continua valendo.** O HTML/JS existe só na página: é a
+    casca da Godot para navegador mais o descompressor dos `.zip`. O runtime do jogo no repositório continua sem HTML e
+    sem JS. Os únicos `.js` do repositório são da ferramenta da Oficina, em `tools/oficina_export/` (pasta com
+    `.gdignore`, fora do jogo, desde `949cb3d`); ficaram fora da exportação.
+- **Por quê:** pedido da pessoa responsável: "Me dá uma versão em HTML para eu testar do nosso jogo 'completinho'.
+  Basicamente uma versão teste só para eu ver como tá o jogo."
+- **Arquivos principais:** no repositório, só `equipe/DIARIO.md`, `equipe/ESTADO_ATUAL.md` e `equipe/PENDENCIAS.md`.
+  Fora do repositório: a página do link acima (`index.html`, `engine.zip` e `game.zip`).
+- **Testes rodados de verdade.** Máquina: este container da nuvem (Linux), Chromium sem janela e **sem placa de vídeo**,
+  com desenho por software (SwiftShader). **Não é celular de verdade nem computador com placa de vídeo.**
+  1. **Computador 1280x720**, versão com os `.zip` servida localmente:
+     - iniciou em 4,0 s na primeira abertura e em 2,7 s ao recarregar;
+     - console: "[Construção 0.7] Peças carregadas: 51 (0 com problema)", nenhum `SCRIPT ERROR`, nenhum erro de
+       página;
+     - o personagem andou com a tecla D; o inventário abriu com espada, túnica, machado e picareta; pixel art nítida.
+  2. **Celular emulado** no Chromium (Pixel 7 deitado; emulação, **não** aparelho real): iniciou em 3,8 s; arrastar o
+     joystick de toque moveu o personagem.
+  3. **Quadros por segundo** do navegador neste container: 13,7 (medido por 5 s). É desenho por software: o número
+     **não** representa computador nem celular de verdade.
+  4. **Onde ficam os saves no navegador:** no IndexedDB, em
+     `/userfs/godot/app_userdata/Medieval MMORPG - Prototipo 0.3/`: `generations/index0` e `index1`, imagens `.data`,
+     `save_game.json` e `.bak`, `shader_cache`. É o mesmo nome de pasta do jogo nativo.
+  5. **Save depois de equipar a espada:**
+     - o arquivo foi gravado na memória 0,62 s depois do clique (o intervalo de save é de 0,6 s) e chegou ao IndexedDB
+       4,34 s depois do clique;
+     - com o navegador fechado e aberto de novo, a espada continuava equipada;
+     - numa tentativa anterior, a página foi recarregada 2,5 s depois do clique e a mudança se perdeu: o save ainda não
+       tinha chegado ao IndexedDB;
+     - conferência nativa (Linux, sem janela, pastas XDG isoladas): equipar gravou depois de 0,6 s e continuou equipado
+       ao reabrir;
+     - conclusão: não é bug do save; é a demora do navegador para guardar.
+  6. **Tirar o foco do jogo (`canvas.blur`) não gravou o mundo.** A Godot 4.3 para navegador não envia
+     `NOTIFICATION_APPLICATION_FOCUS_OUT`, `NOTIFICATION_APPLICATION_PAUSED` nem `NOTIFICATION_WM_CLOSE_REQUEST`, que
+     são as que `game.gd` e `world_state.gd` usam (na função `_notification`) para salvar ao sair. No navegador, o jogo
+     grava só nas ações: o `world_save.json` só aparece depois de uma ação no mundo. Pendência 13.
+  7. **Conferência no visualizador de páginas** (o mesmo quadro onde a pessoa abre o link):
+     - a página iniciou, mas o verificador não consegue servir anexos `.zip`, então o jogo não carregou **dentro da
+       conferência** (erro 404 nos anexos; limitação da conferência);
+     - uma página de diagnóstico no mesmo quadro mostrou: WebAssembly (compile e streaming) funciona; WebGL2 sim;
+       `DecompressionStream("deflate-raw")` sim; IndexedDB abre; `AudioContext` com `audioWorklet` sim;
+       `crossOriginIsolated` false (sem problema: o modelo nothreads não precisa).
+  - **Suíte oficial** (`tests/run_world_tests.sh`): não informado nesta tarefa. O código do jogo é o mesmo da rodada
+    da entrada abaixo: de `9a9ec34` a `33c1c65` só mudaram documentos da equipe e o `README.md`.
+- **NÃO testado:**
+  - celular de verdade;
+  - computador com placa de vídeo;
+  - o link real aberto dentro do claude.ai (só a pessoa responsável consegue);
+  - Safari e Firefox;
+  - sessões longas;
+  - se o IndexedDB fica disponível dentro do quadro do claude.ai. Se não ficar, o jogo roda, mas sem salvar;
+  - Android em aparelho real continua nunca testado. O celular emulado do teste 2 **não** conta como teste de Android.
+- **Problemas conhecidos / deixado pela metade:**
+  - Desta tarefa, nada ficou pela metade.
+  - No navegador, a última mudança pode se perder se a aba for fechada ou recarregada poucos segundos depois dela (aqui
+    o save levou 4,34 s até o IndexedDB). Pendência 13. Mexe no código do jogo: precisa do "sim" da pessoa
+    responsável.
+  - Continua sem resposta a pergunta feita à pessoa responsável **antes** desta tarefa: juntar o PR #1 na `main` e
+    fazer os ajustes das pendências 1 a 4. **Não fazer sem um "sim".**
+  - Próximo passo: esperar a pessoa responsável testar o link (pendência 14) e responder sobre o PR #1 e as pendências
+    1 a 4.
+- **Pendências:** abertas a 13 (navegador não grava ao fechar, recarregar ou perder o foco) e a 14 (testar o link num
+  aparelho de verdade). Nenhuma resolvida. A 12 (PR #1) continua esperando a decisão da pessoa responsável.
+
+### 2026-12-18 — Claude — Equipe unificada: uma versão só e as regras da equipe
+- **Branch e commits:** `claude/exciting-gates-7vdupq`. Avanço direto de `fd2c3a0` (0.10.4) até `9a9ec34` (0.10.6 do
+  Codex), mais um commit com as regras da equipe.
+- **O que mudou:**
+  - A linha de trabalho passou a conter a 0.10.5 e a 0.10.6 inteiras. As branches `codex/save-integrity-0.10.5` e
+    `codex/world-streaming-0.10.6` estão dentro dela, sem conflito e sem nada descartado.
+  - Criados `AGENTS.md` (regras da equipe, lido pelo Codex), `CLAUDE.md` (puxa o `AGENTS.md` para o Claude), esta
+    pasta `equipe/` e o agente `.claude/agents/diario-da-equipe.md`.
+  - Nenhuma linha de código do jogo mudou neste passo.
+- **Por quê:** pedido da pessoa responsável. Claude e Codex são uma equipe só, fazendo o mesmo jogo. Não pode existir
+  "branch de um" e "branch do outro"; quem pegar o trabalho continua de onde o outro parou, e quem achar bug no trabalho
+  do outro conserta.
+- **Testes rodados de verdade** (na 0.10.6, em cópia isolada com XDG próprio, Linux x86-64, Godot 4.3 stable):
+  - Suíte oficial `tests/run_world_tests.sh`: **47 fases, 1.055 verificações aprovadas, 0 falhas**, incluindo as duas
+    fases renderizadas em Xvfb (atlas_optimization_f 34/34 e shader "TUDO CERTO").
+  - `tests/run_integrity_0105.py` (sem privilégio de ignorar permissões, via `setpriv`): **PASS integridade 0.10.5**,
+    202 processos e 23 SIGKILL deliberados.
+  - Fases de `run_streaming_0106.py --suite` (rodadas uma a uma, porque a cópia não era um clone git):
+    - chunks 13/13, broken 4/4, pending 8/8;
+    - persist0104 27/27, tour 72/72, return 66/66;
+    - **cache 13 ok / 1 falha, em 5 de 5 rodadas** (pendência 4).
+  - Medição de gravação, mesmo save feito pela 0.10.4, 2 rodadas por versão, este PC:
+
+    | Medida | 0.10.4 | 0.10.6 |
+    |---|---|---|
+    | Gravação morna, 600 peças | 2,1 ms | 5,2 ms |
+    | Gravação morna, 6.000 peças | 14–15 ms | 40–55 ms |
+    | 1ª gravação, 6.000 peças | 160 ms | 257–326 ms |
+    | Abertura, 6.000 peças (inclui adotar o save antigo) | 1,80 s | 2,15–2,18 s |
+    | Disco, 6.000 peças | 3,96 MB | 5,94 MB |
+    | Memória | — | praticamente igual |
+- **NÃO testado:** Android, aparelho real.
+- **Revisão do código da 0.10.5/0.10.6:**
+  - Confirmados no código da 0.10.4 os erros de consistência que a 0.10.5 corrige: piso grátis, piso pago perdido e
+    madeira duplicada (detalhes na entrada da 0.10.5).
+  - Pontos de atenção registrados como pendências 1 a 3 e 9 a 11.
+  - As 11 expectativas trocadas em `tests/world_tests_0104.gd` foram lidas uma a uma. Nenhuma foi afrouxada para
+    esconder bug: todas vêm do novo desenho do save.
+- **Pendências:** abertas de 1 a 12, inclusive a 12 (aceitar o PR #1).
+
+### 2026-12-18 — Codex — 0.10.6: cache de regiões e streaming do mundo
+*(Entrada escrita depois pelo Claude, a partir dos commits e documentos do Codex, para o histórico ficar completo.)*
+- **Branch e commits:** `codex/world-streaming-0.10.6`, de `1d40eda` (0.10.5) até `9a9ec34`: `83f03a9`, `4bf95b0`,
+  `156e281`, `4462203`, `9630273`, `96cfd40`, `8a4c256`, `9a9ec34`.
+- **O que mudou:**
+  - Cache de regiões com limite de 48 (as menos usadas saem primeiro). Ficam protegidas as regiões que os chunks
+    precisam, as de recursos registrados e as que têm gravação pendente.
+  - Limpeza adiada para o fim do quadro; aviso de pouca memória do sistema esvazia mais.
+  - `_enforce_limit` não descarrega mais chunk visível.
+  - Montagem do chunk é interrompida se a recuperação de uma região falhar.
+  - Contadores do cache no painel de depuração.
+- **Arquivos principais:** `scripts/world/world_state.gd`, `scripts/world/chunk_manager.gd`,
+  `scripts/world/debug/world_debug_overlay.gd`.
+  - Testes novos `tests/*_0106.*`.
+  - Documentos `docs/0106_*.md` e `CHANGELOG_0106.md`.
+- **Testes, segundo o Codex** (`docs/0106_TESTES.md`):
+  - suíte sem janela: 1.021 verificações em 46 fases, zero falhas;
+  - bateria de streaming: cache 14/14, chunks 13/13, broken 4/4, pending 8/8, persist0104/tour/return 27/72/66;
+  - integridade com pressão de streaming: PASS.
+- **Resultado medido pelo Codex:**
+  - 48 regiões residentes no fim da exploração, em vez de 540;
+  - RSS por volta de 217 MB, praticamente igual: sem economia expressiva de RAM total, como o próprio Codex registra.
+- **Testes antigos:** commit `83f03a9` trocou 10 expectativas e `8a4c256` trocou mais 1 em `tests/world_tests_0104.gd`.
+  Eram contratos da 0.10.4 que mudaram com o save por gerações:
+  - recuperar pelo `.tmp`/`.bak` virou "recuperar a última gravação confirmada";
+  - peças sem célula agora são recusadas;
+  - arquivo estragado vai inteiro para quarentena;
+  - cada mundo tem a sua pasta.
+
+  A justificativa de cada uma está em `docs/0106_AUDITORIA.md`.
+- **NÃO testado:** Android, aparelho real (roteiro em `docs/0106_TESTES.md`).
+
+### 2026-12-18 — Codex — 0.10.5: save por gerações (personagem, mundo e regiões confirmados juntos)
+*(Entrada escrita depois pelo Claude, a partir dos commits e documentos do Codex.)*
+- **Branch e commit:** `codex/save-integrity-0.10.5`, `1d40eda`, em cima de `fd2c3a0` (0.10.4).
+- **O que mudou:**
+  - Cada ação que gasta ou dá alguma coisa grava personagem + mundo + regiões **juntos**, numa "geração":
+    - dois índices alternados em `generations/index0|index1`;
+    - réplica de cada arquivo por SHA-256 em `generations/<sha>.data`;
+    - um único ponto de confirmação.
+  - Se o jogo morrer no meio, tudo volta para a última geração confirmada.
+  - Validação estrita em `save_schema.gd`.
+  - Mundos diferentes de `demo_world` ganharam pasta própria (`user://worlds/<sha256 do id>/`). O `demo_world`
+    continua nos caminhos antigos.
+- **Por quê:** a 0.10.4 protegia cada arquivo, mas não a coerência entre eles. Os testes do Codex sobre `fd2c3a0`
+  mostraram:
+  - **piso grátis:** o mundo era gravado antes de gastar o material, e a falha do save do personagem era ignorada;
+  - **piso pago perdido:** o `.bak` do mundo era escolhido sem ligação com o personagem;
+  - **madeira duplicada:** o personagem com a madeira era gravado antes da região com a árvore caída;
+  - JSON incompleto era aceito com valores padrão;
+  - um arquivo de região de outro mundo ou de outra posição era aceito.
+
+  O Claude conferiu os três primeiros no código da 0.10.4 e eles procedem. Os dois últimos foram reproduzidos pelo
+  Codex.
+- **Arquivos principais:**
+  - novos: `scripts/systems/save_generation.gd` e `save_schema.gd`;
+  - mudados: `game.gd`, `world_state.gd`, `world_state_store.gd`, `local_save_store.gd`, `building_system.gd`,
+    `harvester.gd`, `world.gd`.
+- **Testes, segundo o Codex** (`docs/0105_TESTES.md`):
+  - suíte antiga: 994 ok e 10 falhas em 1.004. As 10 falhas eram expectativas da 0.10.4, revistas depois na 0.10.6;
+  - bateria transacional: PASS, 202 processos, 23 SIGKILL e 147 conferências.
+- **Custo (medido pelo Codex e confirmado pelo Claude):** gravação 2,5 a 3 vezes mais lenta e cerca de 50% a mais de
+  disco que a 0.10.4.
+- **NÃO testado:** Android, aparelho real, falta física de espaço, queda de energia.
+
+### 2026-12-18 — Claude — 0.10.4: auditoria de persistência do mundo e dos chunks
+- **Branch e commits:** `claude/exciting-gates-7vdupq`: `8dbe261`, `89b7a4f`, `0074353`, `5012df5`, `fd2c3a0`.
+- **O que mudou:**
+  - cópia `.bak` do arquivo anterior para mundo, regiões e personagem;
+  - conferência do tamanho do temporário antes de trocar;
+  - recuperação pelo `.tmp`/`.bak`, guardando o arquivo estragado como `_invalido_`;
+  - gravação no botão Voltar do Android;
+  - registros inválidos preservados em `ignored_structures`/`ignored_nodes`;
+  - texto do arquivo do mundo montado com cache UTF-8 por estrutura.
+- **Resultado:** gravação morna com 6.000 peças passou de ~170 ms para ~9,5 ms (medido na época); arquivo principal 21%
+  menor. Suíte: 47 fases, 1.037 de 1.038. A falha era o `atlas_optimization_f`, oscilante e anterior à 0.10.4.
+- **Problemas descobertos depois:** os erros de coerência entre arquivos listados na entrada da 0.10.5, corrigidos pelo
+  Codex.
+- **Documentos:** `docs/0104_RELATORIO_PERSISTENCIA_MUNDO.md`, `docs/0104_MEDICOES.md`, `CHANGELOG_0104.md`.
+
+### Histórico anterior (0.3 até 0.10.3)
+Feito antes desta pasta existir. Está no `CHANGELOG.md`, nos `CHANGELOG_*.md` e em `docs/`. Inclui:
+- mundo em chunks;
+- construção;
+- coleta;
+- cavernas;
+- bioma rosa;
+- natação própria;
+- atlas do personagem;
+- migrações de save v1 → v5.

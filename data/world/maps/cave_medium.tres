@@ -1,0 +1,37 @@
+[gd_resource type="Resource" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/data/map_definition.gd" id="1_map"]
+[ext_resource type="Script" path="res://scripts/world/data/world_marker.gd" id="2_marker"]
+[ext_resource type="Script" path="res://scripts/world/data/world_region.gd" id="3_region"]
+[ext_resource type="Image" path="res://data/world/maps/cave_medium/terrain.png" id="img_terrain_image"]
+[ext_resource type="Resource" path="res://data/world/caves/caverna_rocha_saida.tres" id="vis_caverna_rocha_saida"]
+
+[sub_resource type="Resource" id="m_0"]
+script = ExtResource("2_marker")
+marker_id = "exit"
+display_name = "Saída"
+kind = 2
+tile = Vector2i(32, 43)
+target_map_id = "overworld"
+target_marker_id = "cave_medium_entrance"
+poi_type = "cave"
+link_visual = ExtResource("vis_caverna_rocha_saida")
+clear_radius_tiles = 3
+
+[resource]
+script = ExtResource("1_map")
+map_id = "cave_medium"
+display_name = "Caverna da Montanha"
+kind = 1
+origin_pixel = Vector2i(0, 0)
+world_offset = Vector2i(896, 0)
+map_seed = 202
+default_biome_id = "cave"
+default_terrain_id = "cave_wall"
+outside_terrain_id = "cave_wall"
+ambient_color = Color(0.55, 0.52, 0.62, 1)
+allows_building = false
+spawn_tile = Vector2i(32, 42)
+terrain_image = ExtResource("img_terrain_image")
+markers = Array[Resource]([SubResource("m_0")])
+regions = Array[Resource]([])

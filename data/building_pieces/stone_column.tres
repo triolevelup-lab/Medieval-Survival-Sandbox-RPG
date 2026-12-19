@@ -1,0 +1,44 @@
+[gd_resource type="Resource" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/build_piece_data.gd" id="1_data"]
+[ext_resource type="Texture2D" path="res://assets/building/icons/stone_column.png" id="2_icon"]
+[ext_resource type="Texture2D" path="res://assets/building/previews/stone_column.png" id="3_preview"]
+[ext_resource type="SpriteFrames" path="res://assets/building/supports/stone_column_frames.tres" id="4_frames"]
+
+[resource]
+script = ExtResource("1_data")
+piece_id = "stone_column"
+display_name = "Coluna de Pedra"
+description = "Coluna redonda com capitel e base."
+category = 5
+subcategory = "Pedra"
+material_type = "stone"
+material_costs = {
+"stone": 3
+}
+icon = ExtResource("2_icon")
+preview_texture = ExtResource("3_preview")
+sprite_frames = ExtResource("4_frames")
+anchor_offset = Vector2(28, 96)
+construction_frames = 4
+render_layer = 1
+placement_mode = 2
+footprint_size = Vector2(14, 10)
+collision_kind = 1
+blocks_player = true
+blocks_enemies = true
+blocks_navigation = true
+rotation_steps = 1
+autotile_group = "support"
+wall_height = 56
+support_requirements = 0
+replaces_walls = false
+is_interactive = false
+interaction_type = 0
+interaction_speed = 10.0
+can_mirror = false
+can_be_rotated = false
+demolition_refund_ratio = 0.50
+build_time = 0.55
+construction_hits_required = 3
+enabled = true

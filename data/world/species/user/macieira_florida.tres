@@ -1,0 +1,81 @@
+[gd_resource type="Resource" load_steps=11 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/world/user_trees/arvores_24_especies.png" id="1_6xfnc"]
+[ext_resource type="Resource" path="res://data/world/loot/wood_3.tres" id="2_pvulp"]
+[ext_resource type="Script" path="res://scripts/data/resource_node_data.gd" id="3_ex4sx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k76m2"]
+atlas = ExtResource("1_6xfnc")
+region = Rect2(723, 293, 111, 65)
+margin = Rect2(40, 34, 40, 34)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jbv0x"]
+atlas = ExtResource("1_6xfnc")
+region = Rect2(640, 2, 101, 99)
+margin = Rect2(0, 0, 50, 0)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7udls"]
+atlas = ExtResource("1_6xfnc")
+region = Rect2(1519, 108, 80, 88)
+margin = Rect2(12, 11, 71, 11)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e6htj"]
+atlas = ExtResource("1_6xfnc")
+region = Rect2(249, 206, 66, 85)
+margin = Rect2(20, 14, 85, 14)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ejium"]
+atlas = ExtResource("1_6xfnc")
+region = Rect2(1519, 108, 80, 88)
+margin = Rect2(12, 11, 71, 11)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mqkun"]
+atlas = ExtResource("1_6xfnc")
+region = Rect2(214, 433, 69, 31)
+margin = Rect2(17, 68, 82, 68)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xiyu3"]
+atlas = ExtResource("1_6xfnc")
+region = Rect2(640, 2, 101, 99)
+margin = Rect2(0, 0, 50, 0)
+filter_clip = true
+
+[resource]
+script = ExtResource("3_ex4sx")
+resource_id = "macieira_florida"
+display_name = "Macieira Florida"
+max_hp = 3
+damaged_below_fraction = 0.67
+required_tool = 1
+min_tool_power = 1
+reward_table = ExtResource("2_pvulp")
+texture_healthy = SubResource("AtlasTexture_xiyu3")
+texture_damaged = SubResource("AtlasTexture_ejium")
+texture_exhausted = SubResource("AtlasTexture_mqkun")
+sprite_offset = Vector2(-51, -97)
+exhaust_effect = 1
+chip_colors = PackedColorArray(0.188235, 0.129412, 0.105882, 1, 0.309804, 0.227451, 0.176471, 1, 1, 1, 1, 1, 1, 1, 0.992157, 1)
+hit_fx = "chop"
+exhausted_collision_size = Vector2(0, 0)
+select_rect = Rect2(-51, -97, 101, 99)
+footprint_rect = Rect2(-14, -7, 28, 8)
+category = 0
+size_class = 1
+material_label = "Macieira"
+canopy_fade = true
+placeholder = false
+stage_textures = Array[Texture2D]([SubResource("AtlasTexture_jbv0x"), SubResource("AtlasTexture_7udls"), SubResource("AtlasTexture_e6htj")])
+stage_footprints = Array[Rect2]([])
+stage_select_rects = Array[Rect2]([])
+falling_texture = SubResource("AtlasTexture_k76m2")
+respawn_enabled = false
+respawn_seconds = 300.0
+allowed_biome_ids = PackedStringArray("plains", "pink_blossom_grove")
+allowed_terrain_ids = PackedStringArray("pink_grass", "grass")
+habitat_weight = 1

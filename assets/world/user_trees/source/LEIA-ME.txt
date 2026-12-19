@@ -1,0 +1,4 @@
+Imagens ORIGINAIS enviadas pelo dono do projeto (0.9.0), guardadas sem nenhuma alteração.
+O Godot não importa esta pasta (arquivo .gdignore). O jogo usa as cópias limpas geradas por
+tools/world_authoring/user_sprites.py (transparência binária, fundo retirado), na pasta de cima.
+Não apague: são a fonte para gerar tudo de novo.

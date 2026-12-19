@@ -1,0 +1,5 @@
+Imagem ORIGINAL enviada pelo dono do projeto (0.10.0): "Conjunto de Tiles de Estrada em Grama Rosa.png"
+(arquivo 1000057175), guardada sem nenhuma alteração.
+O Godot não importa esta pasta (arquivo .gdignore). O jogo usa as imagens geradas por
+tools/world_authoring/user_pink_blossom.py (transparência binária, redução 1/2 por medoide), na pasta de cima.
+Não apague: é a fonte para gerar tudo de novo.

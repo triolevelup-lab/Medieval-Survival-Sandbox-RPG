@@ -1,0 +1,37 @@
+{
+ "nome": "player01",
+ "descricao": "Corpo, armaduras, armas e ferramentas do protagonista (player01): folhas 176 x 152 por quadro da 0.10.2 -> atlas recortados.",
+ "raiz_fontes": "tools/texture_sources/player01_original",
+ "manifesto": "tools/texture_sources/player01_original/geracao/atlas_manifest.json",
+ "relatorio": "tools/texture_sources/player01_original/geracao/verificacao.json",
+ "quadro": [176, 152],
+ "origem_dos_pes": [88, 128],
+ "escala_no_jogo": 0.5,
+ "offset_no_jogo": [0, -20],
+ "alinhamento_recorte": 2,
+ "alinhamento_motivo": "escala 0.5 no jogo + 2d/snap/snap_2d_vertices_to_pixel: cantos do recorte em coordenada par caem em pixel inteiro da tela base, como os do quadro inteiro 176 x 152",
+ "borda_transparente": 1,
+ "borda_motivo": "1 pixel transparente em volta do desenho: um pixel da tela a menos de 0,02 px fora do retângulo desenhado lê a primeira linha/coluna dele por causa do 1e-5; com a borda ele lê transparente, como no quadro inteiro da 0.10.2",
+ "compensar_vies_uv": 1e-05,
+ "compensar_motivo": "o shader 2D do Godot 4.3 soma 1e-5 à coordenada de textura normalizada com snap_2d_vertices_to_pixel; a origem de cada região é deslocada 1e-5 x (tamanho da folha original - tamanho da página) pixels para o pixel lido ser o mesmo da 0.10.2 em qualquer posição de câmera",
+ "espacamento": 4,
+ "larguras": [512, 1024, 2048],
+ "maximo": 2048,
+ "grupos": {
+  "corpo_terra": {"categoria": "corpo terrestre", "pasta": "assets/characters/player01/atlas", "arquivo": "player01_body_land_atlas_{n}.png"},
+  "corpo_agua": {"categoria": "corpo aquático", "pasta": "assets/characters/player01/atlas", "arquivo": "player01_body_water_atlas_{n}.png"},
+  "armaduras": {"categoria": "armaduras", "pasta": "assets/equipment/player01/atlas", "arquivo": "player01_armor_atlas_{n}.png"},
+  "armas": {"categoria": "armas", "pasta": "assets/equipment/player01/atlas", "arquivo": "player01_weapons_atlas_{n}.png"},
+  "ferramentas": {"categoria": "ferramentas", "pasta": "assets/tools/player01/atlas", "arquivo": "player01_tools_atlas_{n}.png"}
+ },
+ "spriteframes": [
+  {"runtime": "assets/characters/player01/player01_base_frames.tres", "grupo": "corpo_terra", "grupo_por_prefixo": {"swim": "corpo_agua"}},
+  {"runtime": "assets/equipment/player01/player01_armor_frames.tres", "grupo": "armaduras"},
+  {"runtime": "assets/equipment/player01/player01_wooden_chestplate_frames.tres", "grupo": "armaduras"},
+  {"runtime": "assets/equipment/player01/player01_sword_frames.tres", "grupo": "armas"},
+  {"runtime": "assets/equipment/player01/player01_wooden_sword_frames.tres", "grupo": "armas"},
+  {"runtime": "assets/tools/player01/player01_axe_frames.tres", "grupo": "ferramentas"},
+  {"runtime": "assets/tools/player01/player01_pickaxe_frames.tres", "grupo": "ferramentas"},
+  {"runtime": "assets/tools/player01/player01_hammer_frames.tres", "grupo": "ferramentas"}
+ ]
+}

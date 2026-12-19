@@ -1,0 +1,21 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/game_config.gd" id="1_config"]
+
+[resource]
+script = ExtResource("1_config")
+base_xp_required = 100
+xp_required_step = 50
+max_health_per_level = 10
+heal_per_level = 10
+strength_per_level = 1
+damage_per_strength = 1
+enemy_xp = {
+"slime": 20
+}
+inventory_slots = 20
+inventory_columns = 5
+starter_items = PackedStringArray("simple_sword", "padded_tunic", "basic_axe", "basic_pickaxe")
+migration_tools = PackedStringArray("basic_axe", "basic_pickaxe")
+save_delay = 0.6
+ignore_save_on_start = false

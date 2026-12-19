@@ -1,0 +1,54 @@
+{
+	"equipment": {
+		"armor": "",
+		"tool": "",
+		"weapon": ""
+	},
+	"hp": 100,
+	"inventory": [
+		{
+			"count": 1,
+			"id": "simple_sword"
+		},
+		{
+			"count": 1,
+			"id": "padded_tunic"
+		},
+		{
+			"count": 1,
+			"id": "basic_axe"
+		},
+		{
+			"count": 1,
+			"id": "basic_pickaxe"
+		},
+		{
+			"count": 3,
+			"id": "wood"
+		},
+		{
+			"count": 7,
+			"id": "stone"
+		},
+		null,
+		null,
+		null,
+		null,
+		null,
+		null,
+		null,
+		null,
+		null,
+		null,
+		null,
+		null,
+		null,
+		null
+	],
+	"level": 1,
+	"pending": [],
+	"starter_items_granted": true,
+	"unknown_items": [],
+	"version": 2,
+	"xp": 0
+}

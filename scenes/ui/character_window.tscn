@@ -1,0 +1,291 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/character_window.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/ui/panel_frame.png" id="panel"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_close.png" id="close"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_action.png" id="btn"]
+[ext_resource type="PackedScene" path="res://scenes/ui/inventory_slot.tscn" id="slot"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_panel"]
+texture = ExtResource("panel")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+
+[node name="CharacterWindow" type="PanelContainer"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -161.0
+offset_top = -128.0
+offset_right = 161.0
+offset_bottom = 128.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_panel")
+script = ExtResource("script")
+
+[node name="Layout" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Header" type="HBoxContainer" parent="Layout"]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="Layout/Header"]
+layout_mode = 2
+mouse_filter = 2
+text = "PERSONAGEM"
+theme_override_colors/font_color = Color(0.96, 0.85, 0.54, 1)
+theme_override_colors/font_shadow_color = Color(0.13, 0.1, 0.17, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+size_flags_horizontal = 3
+vertical_alignment = 1
+
+[node name="CloseButton" type="TextureRect" parent="Layout/Header"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("close")
+expand_mode = 1
+
+[node name="Body" type="HBoxContainer" parent="Layout"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="EquipColumn" type="VBoxContainer" parent="Layout/Body"]
+custom_minimum_size = Vector2(126, 0)
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="WeaponRow" type="HBoxContainer" parent="Layout/Body/EquipColumn"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="WeaponSlot" parent="Layout/Body/EquipColumn/WeaponRow" instance=ExtResource("slot")]
+layout_mode = 2
+
+[node name="WeaponText" type="VBoxContainer" parent="Layout/Body/EquipColumn/WeaponRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="WeaponTitle" type="Label" parent="Layout/Body/EquipColumn/WeaponRow/WeaponText"]
+layout_mode = 2
+mouse_filter = 2
+text = "ARMA"
+theme_override_colors/font_color = Color(0.96, 0.85, 0.54, 1)
+theme_override_colors/font_shadow_color = Color(0.13, 0.1, 0.17, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+
+[node name="WeaponName" type="Label" parent="Layout/Body/EquipColumn/WeaponRow/WeaponText"]
+layout_mode = 2
+mouse_filter = 2
+text = "-"
+theme_override_colors/font_color = Color(0.96, 0.93, 0.84, 1)
+theme_override_colors/font_shadow_color = Color(0.13, 0.1, 0.17, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+autowrap_mode = 3
+custom_minimum_size = Vector2(80, 0)
+
+[node name="ArmorRow" type="HBoxContainer" parent="Layout/Body/EquipColumn"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="ArmorSlot" parent="Layout/Body/EquipColumn/ArmorRow" instance=ExtResource("slot")]
+layout_mode = 2
+
+[node name="ArmorText" type="VBoxContainer" parent="Layout/Body/EquipColumn/ArmorRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="ArmorTitle" type="Label" parent="Layout/Body/EquipColumn/ArmorRow/ArmorText"]
+layout_mode = 2
+mouse_filter = 2
+text = "ARMADURA"
+theme_override_colors/font_color = Color(0.96, 0.85, 0.54, 1)
+theme_override_colors/font_shadow_color = Color(0.13, 0.1, 0.17, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+
+[node name="ArmorName" type="Label" parent="Layout/Body/EquipColumn/ArmorRow/ArmorText"]
+layout_mode = 2
+mouse_filter = 2
+text = "-"
+theme_override_colors/font_color = Color(0.96, 0.93, 0.84, 1)
+theme_override_colors/font_shadow_color = Color(0.13, 0.1, 0.17, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+autowrap_mode = 3
+custom_minimum_size = Vector2(80, 0)
+
+[node name="ToolRow" type="HBoxContainer" parent="Layout/Body/EquipColumn"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="ToolSlot" parent="Layout/Body/EquipColumn/ToolRow" instance=ExtResource("slot")]
+layout_mode = 2
+
+[node name="ToolText" type="VBoxContainer" parent="Layout/Body/EquipColumn/ToolRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="ToolTitle" type="Label" parent="Layout/Body/EquipColumn/ToolRow/ToolText"]
+layout_mode = 2
+mouse_filter = 2
+text = "FERRAMENTA"
+theme_override_colors/font_color = Color(0.96, 0.85, 0.54, 1)
+theme_override_colors/font_shadow_color = Color(0.13, 0.1, 0.17, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+
+[node name="ToolName" type="Label" parent="Layout/Body/EquipColumn/ToolRow/ToolText"]
+layout_mode = 2
+mouse_filter = 2
+text = "-"
+theme_override_colors/font_color = Color(0.96, 0.93, 0.84, 1)
+theme_override_colors/font_shadow_color = Color(0.13, 0.1, 0.17, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+autowrap_mode = 3
+custom_minimum_size = Vector2(80, 0)
+
+[node name="SelBonus" type="Label" parent="Layout/Body/EquipColumn"]
+layout_mode = 2
+mouse_filter = 2
+text = ""
+theme_override_colors/font_color = Color(0.62, 0.9, 0.55, 1)
+theme_override_colors/font_shadow_color = Color(0.13, 0.1, 0.17, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+autowrap_mode = 3
+custom_minimum_size = Vector2(0, 33)
+
+[node name="Spacer" type="Control" parent="Layout/Body/EquipColumn"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="UnequipButton" type="NinePatchRect" parent="Layout/Body/EquipColumn"]
+custom_minimum_size = Vector2(126, 28)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("btn")
+patch_margin_left = 6
+patch_margin_top = 6
+patch_margin_right = 6
+patch_margin_bottom = 6
+
+[node name="Label" type="Label" parent="Layout/Body/EquipColumn/UnequipButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "DESEQUIPAR"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.96, 0.85, 0.54, 1)
+theme_override_colors/font_shadow_color = Color(0.13, 0.1, 0.17, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+
+[node name="StatsColumn" type="VBoxContainer" parent="Layout/Body"]
+custom_minimum_size = Vector2(170, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 3
+
+[node name="StatsTitle" type="Label" parent="Layout/Body/StatsColumn"]
+layout_mode = 2
+mouse_filter = 2
+text = "ATRIBUTOS"
+theme_override_colors/font_color = Color(0.96, 0.85, 0.54, 1)
+theme_override_colors/font_shadow_color = Color(0.13, 0.1, 0.17, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+
+[node name="LevelLabel" type="Label" parent="Layout/Body/StatsColumn"]
+layout_mode = 2
+mouse_filter = 2
+text = ""
+theme_override_colors/font_color = Color(0.96, 0.93, 0.84, 1)
+theme_override_colors/font_shadow_color = Color(0.13, 0.1, 0.17, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+
+[node name="XpLabel" type="Label" parent="Layout/Body/StatsColumn"]
+layout_mode = 2
+mouse_filter = 2
+text = ""
+theme_override_colors/font_color = Color(0.96, 0.93, 0.84, 1)
+theme_override_colors/font_shadow_color = Color(0.13, 0.1, 0.17, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+
+[node name="StrengthLabel" type="Label" parent="Layout/Body/StatsColumn"]
+layout_mode = 2
+mouse_filter = 2
+text = ""
+theme_override_colors/font_color = Color(0.62, 0.9, 0.55, 1)
+theme_override_colors/font_shadow_color = Color(0.13, 0.1, 0.17, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+
+[node name="HpLabel" type="Label" parent="Layout/Body/StatsColumn"]
+layout_mode = 2
+mouse_filter = 2
+text = ""
+theme_override_colors/font_color = Color(0.96, 0.93, 0.84, 1)
+theme_override_colors/font_shadow_color = Color(0.13, 0.1, 0.17, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+
+[node name="BaseDamageLabel" type="Label" parent="Layout/Body/StatsColumn"]
+layout_mode = 2
+mouse_filter = 2
+text = ""
+theme_override_colors/font_color = Color(0.96, 0.93, 0.84, 1)
+theme_override_colors/font_shadow_color = Color(0.13, 0.1, 0.17, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+
+[node name="StrengthBonusLabel" type="Label" parent="Layout/Body/StatsColumn"]
+layout_mode = 2
+mouse_filter = 2
+text = ""
+theme_override_colors/font_color = Color(0.62, 0.9, 0.55, 1)
+theme_override_colors/font_shadow_color = Color(0.13, 0.1, 0.17, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+
+[node name="EquipBonusLabel" type="Label" parent="Layout/Body/StatsColumn"]
+layout_mode = 2
+mouse_filter = 2
+text = ""
+theme_override_colors/font_color = Color(0.62, 0.9, 0.55, 1)
+theme_override_colors/font_shadow_color = Color(0.13, 0.1, 0.17, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+
+[node name="FinalDamageLabel" type="Label" parent="Layout/Body/StatsColumn"]
+layout_mode = 2
+mouse_filter = 2
+text = ""
+theme_override_colors/font_color = Color(0.96, 0.85, 0.54, 1)
+theme_override_colors/font_shadow_color = Color(0.13, 0.1, 0.17, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1

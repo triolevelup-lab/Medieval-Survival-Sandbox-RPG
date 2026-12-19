@@ -1,0 +1,12 @@
+Save de teste da 0.10.0, gerado pelo código REAL da 0.10.0 (commit df76b4f), não escrito à mão:
+numa cópia do projeto naquele commit, tests/world_tests.gd fase "clean" e depois tests/world_tests_010.gd fases
+"play010" (22 ok, 0 falhas) e "persist010" (21 ok, 0 falhas), na mesma pasta de teste, sem limpar entre elas.
+Tem: nível 1 com 20 de XP (slime morto), espada equipada (arma) e picareta (ferramenta), túnica, machado, martelo,
+madeira, tábuas, gravetos, pedra e gel no inventário, vida 95; no Bosque das Cerejeiras (x negativo): árvore rosa
+cortada até o toco, segunda árvore rosa com dano, pedra rosa minerada, bancada, piso de pedra, porta aberta e uma
+casa pronta (piso, paredes e telhado, 30 peças); outra bancada perto do início; pedra com dano na gruta pequena;
+o jogador parado no bosque.
+expect_persist010.json é o arquivo que a própria fase "persist010" da 0.10.0 gravou com o que deve voltar ao reabrir.
+Usado depois de "clean --fixture=0100" pelas fases "compat0100" (tests/world_tests_0101.gd: abre na 0.10.1, confere
+personagem, posição, construções e cada registro das regiões, grava de novo e confere versão 4) e "persist010_b"
+(a conferência da própria 0.10.0, rodada pelo código da 0.10.1).
