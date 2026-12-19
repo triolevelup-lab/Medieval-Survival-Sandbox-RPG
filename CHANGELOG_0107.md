@@ -8,6 +8,11 @@
 - Com 6.000 peças distantes foram 18.400 nós a menos e redução de 83,72 MB no RSS mediano em Linux. A chegada a áreas densas ainda pode ter picos. [Relatório, resultados e limites](docs/0107_STREAMING_RELATORIO.md).
 
 - A suíte completa registrou 1.169 aprovações e uma falha na comparação gráfica da saída do lago azul. A fase isolada passou nas duas versões. A pendência 8 permanece aberta.
+- Conferência numa segunda máquina (Claude, Intel), com [detalhes nas evidências](docs/0107_STREAMING_EVIDENCIAS.md):
+  - as mesmas baterias deram os mesmos números;
+  - com 6.000 peças, a memória caiu 83,86 MB;
+  - o toque na porta caiu de cerca de 9 ms para cerca de 2 ms;
+  - a falha gráfica apareceu em 9 de 10 repetições, também na versão sem streaming. Ela vem de antes do streaming.
 
 ## Saídas seguras para o save e porta mais leve
 

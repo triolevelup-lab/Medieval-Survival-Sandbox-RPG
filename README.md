@@ -4,7 +4,7 @@
 
 [Relatório de streaming](docs/0107_STREAMING_RELATORIO.md) · [Medições](docs/0107_STREAMING_MEDICOES.md) · [Testes e roteiro no celular](docs/0107_STREAMING_TESTES.md)
 
-Na suíte oficial do clone de `60e4ae5` houve 1.169 aprovações e uma falha em `atlas_optimization_f` na saída do lago azul, com 64 pixels diferentes em quatro posições. Na repetição isolada, tanto a 0.10.6 quanto a entrega passaram em 34/34. A pendência 8 continua aberta.
+Na suíte oficial do clone de `60e4ae5` houve 1.169 aprovações e uma falha em `atlas_optimization_f` na saída do lago azul, com 64 pixels diferentes em quatro posições. Na repetição isolada, tanto a 0.10.6 quanto a entrega passaram em 34/34. A pendência 8 continua aberta. Numa segunda máquina, essa falha apareceu em 9 de 10 repetições, também sem o streaming: ela é anterior a ele.
 
 **Saídas seguras para o save e porta mais leve.**
 

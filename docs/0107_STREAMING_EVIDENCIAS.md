@@ -80,3 +80,71 @@ Em [0107_streaming_dados](0107_streaming_dados/), `distancia.json` contém os pr
 | ![Casas de madeira e pedra e bancadas](0107_streaming_dados/scene1.png) | ![Cobertura na posição interna](0107_streaming_dados/scene2.png) |
 
 As capturas são de partidas sintéticas. A comparação estática não exclui transientes de animação ou atraso de montagem em outras configurações de câmera.
+
+## Conferência numa segunda máquina (Claude, 2026-12-19)
+
+Clone novo de `b6393af`, importado duas vezes: 7 erros conhecidos da fonte na primeira importação e 0 na segunda.
+
+- Pastas XDG isoladas e uma Godot por vez.
+- Contêiner Linux na nuvem: Intel Xeon @ 2,30 GHz, 4 núcleos visíveis e 15 GiB.
+- Godot 4.3. As fases gráficas rodaram com Xvfb e Mesa.
+
+| Bateria | Resultado |
+|---|---|
+| Suíte oficial | 93 processos e 60 fases: 1.169 aprovações e 1 falha. É a mesma falha de `atlas_optimization_f` (saída do lago azul, 64 pixels em 4 posições). Shader `TUDO CERTO` |
+| Integridade 0.10.5 | `PASS integridade 0.10.5`: 202 processos e 152 linhas PASS |
+| Regiões 0.10.6 (`--suite`) | 206/206 |
+| `run_building_stream.py` | PASS: 341 verificações, 7 interrupções e 14 reaberturas |
+| Salão | 1 + 98 |
+| Viagem com a casa | `persist0104` 27, depois 10 + 80 + 73 |
+| Travessia (natação) | 2/2 |
+| Legados | 5 + 7 + 8 |
+
+**Repetição de `atlas_optimization_f`**
+
+- Rodou do jeito da suíte (`clean` antes), alternando as versões.
+- Com o streaming (`b6393af`), falhou 5 de 5 vezes.
+- Sem o streaming (`6cda5d1`, a primeira parte da 0.10.7), falhou 4 de 5 vezes.
+- Foi sempre a mesma cena (`swim_wade_up 1`): 4 posições com fração vertical 1,0 e de 52 a 64 pixels diferentes.
+- É a falha da pendência 8, que vem de antes do streaming. Nesta máquina ela ficou quase constante.
+
+**Memória**
+
+Medida com `measure_buildings.py`, em partidas geradas pela 0.10.6. Foram 5 execuções de cada; a tabela mostra a
+mediana em MB decimais.
+
+| Casas (peças) | 0.10.6 | Com streaming | Diferença |
+|---|---|---|---|
+| 0 (0) | 205,90 MB | 206,31 MB | 0,41 MB a mais |
+| 200 (6.000) | 333,39 MB | 249,53 MB | 83,86 MB a menos |
+
+Com 6.000 peças, nas mesmas execuções:
+
+| Medida | 0.10.6 | Com streaming |
+|---|---|---|
+| Pico de memória | 354,88 MB | 272,24 MB |
+| Nós | 20.139 | 1.739 |
+| Objetos | 28.943 | 14.147 |
+| Abertura | 1.431,8 ms | 1.043,1 ms |
+| Tamanho do save | 5.940.905 bytes | 5.940.905 bytes |
+
+**Porta com 6.001 peças**
+
+Medida com `bp_door`, na mesma partida, 3 execuções em cada versão.
+
+| Medida | Sem streaming (`6cda5d1`) | Com streaming |
+|---|---|---|
+| Toque médio | 8,54–9,13 ms | 2,14–2,23 ms |
+| Atualização da navegação | 5,8–8,0 ms | 1,7–2,0 ms |
+| Gravação adiada do mundo | 34–36 ms | 33–34 ms |
+
+- A gravação adiada não mudou porque o arquivo do mundo continua global.
+- Uma rajada de 4 toques continua dando 1 gravação.
+- O `bp_door` passou a registrar à parte as peças da grade (`pieces`, 6.001) e as cenas montadas (`resident`, 1).
+
+**Não testado aqui:**
+
+- Android ou qualquer celular.
+- Sessões de 30 ou 60 minutos.
+- `building_city`, `building_soak` e `building_io`.
+- As capturas.
