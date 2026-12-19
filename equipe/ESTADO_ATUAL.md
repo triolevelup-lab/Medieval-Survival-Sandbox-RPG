@@ -1,32 +1,74 @@
-# Estado atual do jogo
+# Estado atual do jogo (a foto de agora)
 
-Atualizado em 2026-12-19 pelo Codex. O histórico das duas ferramentas permanece em [DIARIO.md](DIARIO.md).
+*Esta página é **reescrita** a cada tarefa. O histórico fica no `DIARIO.md`.*
 
-## Versão e ponto de partida
+**Atualizado em:** 2026-12-19, pelo Claude, depois de trazer a 0.10.8 do Codex para a versão completa e conferir tudo
+numa segunda máquina.
 
-- **Versão completa de desenvolvimento na branch `codex/world-data-streaming-0.10.8`**, com `config/version="0.10.8"` a partir de `68e2e2b`. Essa branch reúne todo o histórico até `claude/exciting-gates-7vdupq` em `df06a00`, inclusive a integração de `b6393af` e as quatro contribuições posteriores do Claude. O nome é da ferramenta, o trabalho é da equipe.
-- A nova tarefa começa conferindo esta ponta e as demais com `git fetch origin`. Se for trabalhar em outra branch, incorpore esta entrega antes de editar. A branch de integração anterior, a 0.10.7 de construções, a 0.10.6 e a 0.10.5 foram preservadas.
-- **`main` parada em `8cf678e`** por decisão da pessoa responsável em 18/12/2026. PR #1 continua separado deste trabalho. Não juntar ou propor integração na main.
-- Nome do projeto continua `Medieval MMORPG - Prototipo 0.3`. Mundo `demo_world`. Personagem v2, mundo v4, região v1, índice 1. Nunca mudar o nome para versionar.
-- A próxima etapa ficará a critério da pessoa responsável. Uma versão intermediária de otimização não está decidida. A intenção é estudar animais na 0.11.0.
+## Versão
+- **0.10.8**: `config/version` em `project.godot`. O número foi trocado pelo Codex em `68e2e2b` e não mudou depois.
+- Nome do projeto (não muda nunca): `Medieval MMORPG - Prototipo 0.3`. Mundo: `demo_world`.
+- Formatos dos arquivos de save (não mudaram na 0.10.8): personagem v2, mundo v4, região v1, índice 1.
+- **Android: nunca testado em aparelho real.** Celular: nada medido (pendências 5, 6 e 18).
+- **Próxima versão: 0.10.9**, na linha normal (`AGENTS.md`, seção 4). A próxima etapa é decisão da pessoa responsável.
+  Uma versão intermediária de otimização não está decidida. A intenção registrada pelo Codex é estudar animais na
+  0.11.0. Se a pessoa responsável decidir pular direto para a 0.11.0, vale o que ela disser.
 
-## 0.10.8 · Dados do mundo
+## Onde está a versão completa
+- **Na branch `claude/exciting-gates-7vdupq`**, como diz o `AGENTS.md`, seção 2. Ela voltou a ser a versão completa em
+  2026-12-19, depois da 0.10.8.
+- Ela tem tudo de `codex/world-data-streaming-0.10.8` (ponta `754ddd2`: 8 commits do Codex em cima de `df06a00`),
+  trazido por avanço direto, sem conflito e sem descartar nada, mais:
+  - `7b4328b`: `AGENTS.md` com o mapa da validação dos mapas (seção 7) e a bateria de mapas e viagens (seção 8);
+  - `0b1c705`: a conferência numa segunda máquina em `docs/0108_EVIDENCIAS.md` e uma linha no `CHANGELOG_0108.md`;
+  - o commit deste fechamento (pasta `equipe/`).
+- Também tem, inteiras, `codex/dynamic-building-streaming-0.10.7` (`b6393af`), `codex/world-streaming-0.10.6`
+  (`9a9ec34`) e `codex/save-integrity-0.10.5` (`1d40eda`). Neste fechamento, nenhuma branch remota tinha trabalho
+  faltando nela.
+- Último commit de código do jogo: `65b01fe` (Codex). Depois dele só mudaram testes, medições e documentos.
+- A `codex/world-data-streaming-0.10.8` fica como está: **não apagar**. O `ESTADO_ATUAL.md` dentro dela diz que ela é a
+  versão completa, porque é a foto de `754ddd2`. Vale esta página.
+- Os commits do Codex aparecem no git com o autor configurado na máquina da pessoa responsável, não "Codex". Para achar
+  o trabalho dele, use o diário e os hashes.
+- **`main`:** parada no commit inicial (`8cf678e`), por decisão da pessoa responsável (2026-12-18): ela só recebe o jogo
+  quando ele estiver 100% concluído (`AGENTS.md`, seção 2; pendência 12). O **PR #1** (`claude/exciting-gates-7vdupq` →
+  `main`) fica aberto e **não** é juntado. Conferido pela API REST do GitHub neste fechamento: aberto, não juntado, base
+  `main`. **Não propor juntar.**
+- Toda tarefa nova, de qualquer uma das IAs, parte desta branch. Comece com `git fetch origin` e confira se alguma
+  outra branch tem trabalho faltando aqui (`git log --oneline HEAD..origin/<branch>`). Se a ferramenta obrigar outro
+  nome (`claude/...` ou `codex/...`), a branch de trabalho tem que nascer daqui (`AGENTS.md`, seção 2).
 
-Ver [relatório](../docs/0108_RELATORIO.md), [medições](../docs/0108_MEDICOES.md), [testes e roteiro Android](../docs/0108_TESTES.md) e [evidências](../docs/0108_EVIDENCIAS.md).
+## O que a 0.10.8 trouxe (dados do mundo e viagens seguras, Codex)
+Detalhes no diário (entradas de 2026-12-19), em `docs/0108_RELATORIO.md`, `docs/0108_MAP_DATA_STREAMING.md`
+(alternativas e contrato), `docs/0108_MEDICOES.md`, `docs/0108_TESTES.md` (com o roteiro Android) e
+`docs/0108_EVIDENCIAS.md`.
 
-- As quatro fontes ficam residentes de propósito. Retirar as fontes com as definições vivas liberou só 59.880 bytes internos. Descarregar também as imagens da superfície liberou 10,49 MB internos, sem redução observada de RSS, e custou de 37 a 45 ms para reler. Nada de criar um cache de mapas sem evidência nova.
-- Validar camadas, marcadores, limites e posição antes de montar ou confirmar viagens. Se faltar o mapa salvo, usar a proteção da partida. Não gerar um mapa vazio. Mantidos os sistemas de chunks, regiões, construções, natação e salvamento.
-- O diagnóstico F3 ou três dedos mostra dados e tempos. Ao fechar, a textura do minimapa sai. Acompanhar a recriação se o painel for usado repetidamente. A Godot indicou 5,24 MB a menos de texturas no fechamento e o Linux com llvmpipe terminou com 5,11 MB a mais no RSS após 20 ciclos.
-- Nenhuma economia de RAM geral demonstrada. Mediana do RSS com 6.000 peças distantes de 251,69 MB, 1.739 nós e zero cenas dessas peças. A sessão de 619,865 s fez 58 viagens, sem órfãos nas amostras. Abertura mais lenta nas duas séries. Sem Android físico.
-
-## Últimas verificações da 0.10.8
-
-Linux AMD EPYC 9V45, duas CPUs de cota, Godot 4.3, XDG separados, Mesa por software. Primeira importação com os sete erros conhecidos de fonte e tema e segunda sem erros.
-
-- Suíte oficial com 1.169 aprovações e uma falha em `atlas_optimization_f`, saída do lago azul. A 0.10.7 também falhou no controle. `compat0101` passou, shader sem diferenças em 27 casos. A pessoa responsável aprovou a saída da água em jogo. Não mudar natação ou tolerâncias nesta tarefa.
-- Integridade passou em 202 processos, 23 encerramentos forçados e 147 comparações. Regiões passaram 206/206 e construções 341/341 com sete interrupções forçadas.
-- Para a segurança das viagens, executar `python3 tests/run_maps_0108.py /pasta/nova` em clone importado duas vezes e com GODOT definido. Na comparação com `--base` foram 157/157 com preparação e reaberturas. Casa de 36 registros passou em 10 + 80 + 73. Saves de 0.10.3 a 0.10.7 testados nos cenários documentados.
-- Iguais os 1.321.984 tiles e planos dos quatro mapas, assim como 28 capturas RGBA entre a 0.10.7 e a 0.10.8. A falha do atlas compara com a 0.10.2, em condições diferentes.
+- **Decisões do Codex (resumo dele, mantido):**
+  - As quatro fontes ficam residentes de propósito. Retirar as fontes com as definições vivas liberou só 59.880 bytes
+    internos. Descarregar também as imagens da superfície liberou 10,49 MB internos, sem redução observada de RSS, e
+    custou de 37 a 45 ms para reler. Nada de criar um cache de mapas sem evidência nova.
+  - Validar camadas, marcadores, limites e posição antes de montar ou confirmar viagens. Se faltar o mapa salvo, usar a
+    proteção da partida. Não gerar um mapa vazio. Mantidos os sistemas de chunks, regiões, construções, natação e
+    salvamento.
+  - O diagnóstico F3 ou três dedos mostra dados e tempos. Ao fechar, a textura do minimapa sai. Acompanhar a recriação
+    se o painel for usado repetidamente. A Godot indicou 5,24 MB a menos de texturas no fechamento e o Linux com
+    llvmpipe terminou com 5,11 MB a mais no RSS após 20 ciclos.
+  - Nenhuma economia de RAM geral demonstrada. Mediana do RSS com 6.000 peças distantes de 251,69 MB, 1.739 nós e zero
+    cenas dessas peças. A sessão de 619,865 s fez 58 viagens, sem órfãos nas amostras. Abertura mais lenta nas duas
+    séries. Sem Android físico.
+- **Contrato novo** (documentado pelo Codex em `docs/0108_MAP_DATA_STREAMING.md`):
+  - mapa inválido ou sobreposto trava no painel "PARTIDA PROTEGIDA" (antes virava um mapa fictício de 16 × 16);
+  - `map_id` salvo que não existe mais trava (antes voltava ao início);
+  - viagem sem chegada livre é recusada, e a origem continua ativa.
+  - Saves antigos não caem nessa trava (conferido pelo Claude): as fixtures guardam `map_id` que existem, e os saves de
+    antes da 0.9.0 perdem a posição do jogador na migração (`world_state.gd`, `_migrate_pre090`), voltando ao ponto
+    inicial como antes.
+- **Código do jogo que mudou:** só `scripts/world/map_source.gd` (preparação e validação; `terrain_at`, `biome_at` e
+  `density_at` não mudaram), `scripts/world.gd` e `scripts/world/debug/world_debug_overlay.gd`. O `chunk_manager.gd`, os
+  formatos de save, a arte, os mapas e a natação não mudaram. Nenhum teste antigo mudou.
+- **Conferência no Intel do Claude:** a abertura mais lenta, medida pelo Codex no AMD, **não se repetiu**. O RSS cerca
+  de 5 MB maior depois de reabrir o minimapa **se repetiu**, uma vez só, na segunda abertura, sem crescer depois
+  (pendência 18).
 
 ## O que a 0.10.7 trouxe
 Detalhes no diário (entradas de 2026-12-18 e 2026-12-19), em `docs/0107_RELATORIO.md` (primeira parte) e em
@@ -54,8 +96,8 @@ sendo o projeto da Godot de sempre. Esta cópia não é plataforma do jogo e nã
 (decisão da pessoa responsável, 2026-12-18).**
 - **Link:** <https://claude.ai/artifact/SU6GPtL3N4NJnvwqAKhDmb>. É uma página privada da pessoa responsável no
   claude.ai: só ela abre.
-- **Origem:** a **0.10.6**, commit `33c1c65`. É uma foto desse commit: **a 0.10.7 não está nela.** O que mudar no jogo
-  só chega ao link se alguém exportar de novo.
+- **Origem:** a **0.10.6**, commit `33c1c65`. É uma foto desse commit: **a 0.10.7 e a 0.10.8 não estão nela.** O que
+  mudar no jogo só chega ao link se alguém exportar de novo.
 - **Como foi feita** (resumo; os detalhes e os valores da exportação estão no diário, entrada de 2026-12-18):
   - Godot 4.3 stable, modelo oficial "web nothreads release", renderizador `gl_compatibility` (o do projeto);
   - exportada de uma cópia isolada fora do repositório (`git archive`, importada duas vezes), sem erros;
@@ -73,16 +115,73 @@ sendo o projeto da Godot de sempre. Esta cópia não é plataforma do jogo e nã
 - **Ainda não testado:** celular de verdade, computador com placa de vídeo, o link aberto dentro do claude.ai, Safari,
   Firefox, sessões longas e se o IndexedDB fica disponível dentro do quadro do claude.ai (pendência 14).
 
+## Últimos testes
+
+**Android: nunca testado em aparelho real.** Celular: nada medido. Nenhum dos testes abaixo é de celular.
+
+### Conferência da 0.10.8 numa segunda máquina (2026-12-19, Claude)
+**Máquina:** contêiner Linux na nuvem, Intel Xeon @ 2,30 GHz, 4 núcleos visíveis, 15 GiB,
+Godot 4.3.stable.official.77dcf97d8, fases gráficas com Xvfb e Mesa 25.2.8 llvmpipe. Clone novo de `754ddd2` (e um de
+`df06a00` para as comparações), cada um importado duas vezes (1ª: os 7 erros conhecidos da fonte; 2ª: 0). Pastas XDG
+isoladas, uma Godot por vez. Detalhes no diário e em `docs/0108_EVIDENCIAS.md` ("Conferência numa segunda máquina").
+- Mapas e viagens (`run_maps_0108.py --base`, base `df06a00`): 18 processos, **157/157**.
+- Suíte oficial: 93 processos, 92 com código 0; 60 fases, **1.169 aprovações e 1 falha**. A falha é
+  `atlas_optimization_f` (saída do lago azul, 52 pixels em 4 posições), a mesma cena e o mesmo número do Codex
+  (pendência 8). Shader da natação: `TUDO CERTO`. `compat0101`: 7/7.
+- Integridade da 0.10.5: **PASS** (202 processos, 23 interrupções forçadas, 152 linhas PASS, 0 falhas).
+- Regiões da 0.10.6 (`--suite`): **206/206** em 7 fases.
+- Construções da 0.10.7 (`run_building_stream.py`): **PASS**, 341 verificações, 0 falhas, 7 interrupções forçadas.
+- Validador do mundo: 0 problemas, as 6 passagens de caverna ok. Corredor 2/2. Casa 10 + 80 + 73. Salão 1 + 98.
+  Registros antigos 5 + 7 + 8.
+- Partidas antigas abertas na 0.10.8: a da 0.10.7 (`df06a00`) e a da 0.10.6 (`9a9ec34`) passaram em `persist0104_b`,
+  9/9 cada (a da 0.10.6 passou antes em `persist0104` na própria 0.10.6, 27/27).
+- Abertura, em pares alternados contra a 0.10.7 (`open_ms` da fase `bp_measure`; outro medidor, não o do Codex): sem
+  casas, mediana 756,1 → 732,2 ms (0.10.8 mais rápida em 5 de 6 pares); com 6.000 peças, 1.169,3 → 1.260,5 ms, sem
+  diferença consistente (por par: −12,3; +31,7; −12,6; +269,8 ms). **A abertura mais lenta do Codex não se repetiu.**
+- Minimapa (20 aberturas, 3 processos de cada versão): RSS final 400,23 / 398,35 / 400,23 MB (0.10.7) contra
+  404,77 / 405,25 / 405,43 MB (0.10.8), **cerca de 5,0 MB a mais**, como o Codex mediu. Sobe uma vez só, na segunda
+  abertura; nas 18 seguintes, de +0,02 a +0,16 MB. Textura presa ao fechar: 20 de 20 (0.10.7) contra 0 de 20 (0.10.8).
+- **Não testado:** Android ou qualquer celular, e APK; sessões de 30 ou 60 minutos e o `soak` de 600 s; os
+  experimentos `inventory` / `disk` / `pack`; a série `measure_maps_0108.py` e as fases `walk` e `debug`; as
+  comparações `map_digest` / `map_render` (28 capturas); `building_city`; partidas da 0.10.3, 0.10.4 e 0.10.5.
+
+### 0.10.8 · Dados do mundo (2026-12-19, Codex)
+**Máquina:** Linux AMD EPYC 9V45, duas CPUs de cota, Godot 4.3, XDG separados, Mesa por software. Primeira importação
+com os sete erros conhecidos de fonte e tema e segunda sem erros. Resultados e limites em `docs/0108_EVIDENCIAS.md` e
+`docs/0108_TESTES.md`.
+- Suíte oficial com 1.169 aprovações e uma falha em `atlas_optimization_f`, saída do lago azul (52 pixels em 4
+  posições). A 0.10.7 também falhou no controle. `compat0101` passou (7/7), shader sem diferenças em 27 casos. A pessoa
+  responsável aprovou a saída da água em jogo. Não mudar natação nem tolerâncias sem a pessoa responsável (pendência 8).
+- Integridade passou em 202 processos, 23 encerramentos forçados e 147 comparações. Regiões passaram 206/206 e
+  construções 341/341 com sete interrupções forçadas.
+- Mapas e viagens: `python3 tests/run_maps_0108.py /pasta/nova`, em clone importado duas vezes e com `GODOT` definido.
+  Na comparação com `--base` foram 157/157, com preparação e reaberturas. Casa de 36 registros: 10 + 80 + 73. Saves de
+  0.10.3 a 0.10.7 testados nos cenários documentados.
+- Iguais os 1.321.984 tiles e planos dos quatro mapas, assim como 28 capturas RGBA entre a 0.10.7 e a 0.10.8. A falha
+  do atlas compara com a 0.10.2, em condições diferentes.
+- Sem Android físico, sem APK, sem sessões de 30 ou 60 minutos, sem falha física do armazenamento.
+
+Os testes das versões anteriores (0.10.7 e antes) estão no diário.
+
 ## Em andamento
 - **Nada pela metade.**
+- **Próximo passo:** decisão da pessoa responsável (0.10.9 na linha normal; a intenção registrada pelo Codex é estudar
+  animais na 0.11.0). O Codex anotou que a base já permite experimentar poucas entidades próximas do jogador, sem criar
+  outra camada de mapas antes de evidência nova.
 - **Abertas mais importantes:**
-  - **17:** pico na montagem inicial em áreas densas (até 131,93 ms no AMD do Codex). Reproduzir com
-    `tests/building_city.gd` antes de mexer. Na 0.10.8 houve passo de até 241,658 ms na chegada durante o ensaio da cidade.
-  - **8:** `atlas_optimization_f`, anterior ao streaming e quase constante no Intel do Claude. A decisão é da pessoa
-    responsável: tornar a cena determinística ou tratar a fração 1,0 como empate. Não alterar o teste sem ela.
+  - **18 (junto das 5 e 6, no aparelho):** conferir a abertura e o minimapa num aparelho real. No Intel do Claude, a
+    abertura mais lenta não se repetiu; o RSS cerca de 5 MB maior depois de reabrir o minimapa se repetiu, uma vez só.
   - **5 e 6:** medir num celular de verdade e testar o Android em aparelho real. Precisam de um aparelho.
-- **Também aberta:** 15 (o registro e a gravação do mundo continuam globais; 33–36 ms por gravação adiada com 6.001
-  peças no Intel do Claude).
+  - **17:** pico na chegada a áreas densas, no AMD do Codex: até 131,93 ms no ensaio da 0.10.7; no ensaio da 0.10.8, um
+    passo de 235,708 ms (0.10.7) e 241,658 ms (0.10.8). Compare só dentro de cada ensaio. Reproduzir com
+    `tests/building_city.gd` antes de mexer.
+  - **15:** o registro e a gravação do mundo continuam globais (33–36 ms por gravação adiada com 6.001 peças no Intel
+    do Claude, medido na 0.10.7).
+  - **8:** `atlas_optimization_f` falhou de novo na suíte da 0.10.8 nas duas máquinas (52 pixels em 4 posições). A
+    decisão é da pessoa responsável: tornar a cena determinística ou tratar a fração 1,0 como empate. Não alterar o
+    teste sem ela.
+- **Também abertas:** 7 (`compat0101`, oscilante; passou 7/7 nas duas suítes da 0.10.8), 10 (voltar para uma versão
+  anterior perde progresso) e 11 (custo da gravação por gerações).
 - **Recomendação do Codex** (`docs/0107_STREAMING_RELATORIO.md`, último parágrafo): medir as pausas de chegada a áreas
   densas num aparelho real, junto com o custo das gravações; dividir os registros em disco (pendência 15) só com
   orçamento, migração e recuperação transacional próprios. Mapas sob demanda, texturas, animais e rede ficaram fora da
@@ -92,4 +191,3 @@ sendo o projeto da Godot de sempre. Esta cópia não é plataforma do jogo e nã
   2026-12-18). Não mexer no código do jogo por causa dela.
 - **Pendência 14: opcional**, só se a pessoa responsável quiser abrir a cópia num aparelho de verdade. Não é teste do
   jogo nem do Android (esses são as pendências 5 e 6).
-- **18** acompanha a abertura e o uso repetido do diagnóstico. Comparar no aparelho junto das pendências 5 e 6.

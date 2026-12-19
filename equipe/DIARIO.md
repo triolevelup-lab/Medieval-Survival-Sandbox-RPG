@@ -24,6 +24,119 @@ Aqui cada um conta ao outro **o que mudou no jogo, por quê, o que foi testado e
 
 ## ENTRADAS
 
+### 2026-12-19 — Claude — 0.10.8 do Codex trazida para a versão completa e conferida numa segunda máquina
+- **Branch e commits:** `claude/exciting-gates-7vdupq`, partida `754ddd2` → `0b1c705`, mais o commit deste registro na
+  pasta `equipe/`.
+  - Antes de mudar qualquer coisa, a branch avançou por avanço direto (fast-forward) de `df06a00` até `754ddd2`, a
+    ponta de `codex/world-data-streaming-0.10.8`: os 8 commits do Codex (`2aca00b`, `7eb072c`, `65b01fe`, `c1032e5`,
+    `9a26596`, `4ff93ec`, `68e2e2b` e `754ddd2`). Sem conflito, sem commit de junção e sem descartar nada. Nenhuma
+    outra branch remota tinha trabalho faltando.
+  - Commits desta tarefa: `7b4328b` (regras da equipe) e `0b1c705` (evidências e changelog).
+- **O que mudou:**
+  - **A versão completa voltou a ser a `claude/exciting-gates-7vdupq`**, como o `AGENTS.md` (seção 2) já dizia. Ela
+    tem tudo de `codex/world-data-streaming-0.10.8` mais os commits desta tarefa. O `ESTADO_ATUAL.md` do Codex dizia que
+    a versão completa era a `codex/world-data-streaming-0.10.8`; o desta branch agora diz
+    `claude/exciting-gates-7vdupq`. A branch do Codex fica como está (**não apagar**): o `ESTADO_ATUAL.md` dentro dela
+    é a foto de `754ddd2`; vale o desta branch.
+  - **Revisão do código da 0.10.8: nenhum bug achado.** Só três arquivos do jogo mudaram: `scripts/world/map_source.gd`,
+    `scripts/world.gd` e `scripts/world/debug/world_debug_overlay.gd`. Conferido em especial:
+    - as mudanças de contrato estão documentadas pelo Codex em `docs/0108_MAP_DATA_STREAMING.md`: mapa inválido ou
+      sobreposto trava no painel "PARTIDA PROTEGIDA" (antes virava um mapa fictício de 16 × 16); `map_id` salvo que não
+      existe mais trava (antes voltava ao início); viagem sem chegada livre é recusada;
+    - a trava do mapa salvo desconhecido não pega saves antigos. As fixtures guardam `map_id` que existem (`save_0100`,
+      `save_0101` e `save_0102`: `overworld`; `save_080` e `save_090`: `cave_medium`; `save_071`: sem posição), e os
+      saves de antes da 0.9.0 têm a posição do jogador apagada na migração (`world_state.gd`, `_migrate_pre090`,
+      `_player.clear()`), então voltam ao ponto inicial como antes;
+    - as funções chamadas o tempo todo (`terrain_at`, `biome_at`, `density_at`) e o `chunk_manager.gd` não mudaram. O
+      diff do `map_source.gd` é só na preparação (setup, validação, `pixel_bytes`, `_image_info`);
+    - nenhum teste antigo mudou: os 8 commits só acrescentaram arquivos novos `tests/*_0108.*` (10 arquivos). Em
+      `project.godot`, só `config/version` mudou (0.10.7 → 0.10.8).
+  - **`7b4328b`: regras da equipe.** O `AGENTS.md` ganhou, na seção 7, o mapa da validação dos mapas (onde fica, o
+    painel "PARTIDA PROTEGIDA", nunca um mapa vazio no lugar, as imagens dos quatro mapas na memória de propósito) e, na
+    seção 8, a bateria `python3 tests/run_maps_0108.py <pasta_nova> [--base <clone anterior>]`, como foi feito na
+    0.10.7 com `8cc0869`. Nenhuma regra mudou.
+  - **`0b1c705`: documentos.** Seção nova no fim de `docs/0108_EVIDENCIAS.md` ("Conferência numa segunda máquina
+    (Claude, 2026-12-19)") e uma linha no `CHANGELOG_0108.md` sobre essa conferência.
+  - **Número da versão:** continua 0.10.8 (trocado pelo Codex em `68e2e2b`). Nada mudou aqui. A próxima, na linha
+    normal, é a 0.10.9. A próxima etapa é decisão da pessoa responsável (o Codex registrou a intenção de estudar animais
+    na 0.11.0).
+- **Por quê:** o trabalho do Codex terminou numa branch nova, diferente da versão completa. O `AGENTS.md` (seção 2 e
+  seção 3, passo 2) manda trazer esse trabalho para a versão completa antes de mudar qualquer coisa. A revisão e as
+  baterias numa segunda máquina (Intel; o Codex mediu num AMD) conferem o código dele e os dois pontos que ele deixou em
+  aberto na pendência 18: a abertura mais lenta e o RSS maior depois de reabrir o minimapa.
+- **Arquivos principais:** `AGENTS.md`, `docs/0108_EVIDENCIAS.md`, `CHANGELOG_0108.md` e esta pasta `equipe/`.
+  **Nenhum arquivo do jogo mudou nesta tarefa** (`scripts/`, cenas e `project.godot` ficaram como o Codex deixou; o
+  último commit de código do jogo é `65b01fe`, do Codex).
+- **Testes rodados de verdade.** Máquina: contêiner Linux na nuvem, Intel Xeon @ 2,30 GHz, 4 núcleos visíveis, 15 GiB,
+  Godot 4.3.stable.official.77dcf97d8, fases gráficas com Xvfb e Mesa 25.2.8 llvmpipe. **Não é celular.** Clone novo
+  de `754ddd2` e clone de `df06a00` com os `tests/map_*0108.gd` e o `tests/measure_maps_0108.py` copiados. Cada um foi
+  importado duas vezes (1ª: os 7 erros conhecidos da fonte; 2ª: 0). Pastas XDG isoladas, uma Godot por vez.
+  - **Mapas e viagens** (`run_maps_0108.py --base`, base `df06a00`): 18 processos, **157/157**.
+  - **Suíte oficial** (`tests/run_world_tests.sh`): 93 processos, 92 com código 0. 60 fases: **1.169 aprovações e 1
+    falha**. A falha é `atlas_optimization_f`, "saindo lago azul tunica [swim_wade_up 1]: atlas x 0.10.2 = 52 pixels
+    diferentes (4 posições)", a mesma cena e o mesmo número do Codex (pendência 8). Shader da natação: `TUDO CERTO`.
+    `compat0101`: 7/7.
+  - **Integridade da 0.10.5:** PASS, 202 processos, 23 interrupções forçadas, 152 linhas PASS, 0 falhas.
+  - **Regiões da 0.10.6** (`run_streaming_0106.py --suite`): 206/206 em 7 fases.
+  - **Construções da 0.10.7** (`run_building_stream.py`): PASS, 341 verificações, 0 falhas, 7 interrupções forçadas.
+  - **Validador do mundo:** 0 problemas; as 6 passagens de caverna ok.
+  - **Fases avulsas:** corredor (`traversal_0106 cross`) 2/2; casa (cópia da partida feita pela `df06a00`) `extend`
+    10, `tour` 80, `return` 73; salão 1 + 98; registros antigos 5 + 7 + 8.
+  - **Partidas antigas abertas na 0.10.8:** a da 0.10.7 (`df06a00`) passou em `persist0104_b`, 9/9. A da 0.10.6
+    (`9a9ec34`) passou em `persist0104` na própria 0.10.6, 27/27, e depois em `persist0104_b` na 0.10.8, 9/9.
+  - **Abertura** (pares alternados contra `df06a00`, a ordem trocando a cada par). O tempo é o `open_ms` da fase
+    `bp_measure`, de antes de `start_game` até o jogador no ponto inicial. **É outro medidor, não o `map_route_0108` do
+    Codex.** As partidas são cópias das de `bp_setup` feitas pela 0.10.6.
+
+    | Partida | Pares | 0.10.7 (`df06a00`), mediana | 0.10.8 (`754ddd2`), mediana | Diferenças por par (0.10.8 − 0.10.7) |
+    |---|---:|---:|---:|---|
+    | 0 casas | 6 | 756,1 ms | 732,2 ms | −31,6; +30,8; −16,2; −30,1; −12,8; −187,7 |
+    | 200 casas (6.000 peças) | 4 | 1.169,3 ms | 1.260,5 ms | −12,3; +31,7; −12,6; +269,8 |
+
+    - sem casas, a 0.10.8 foi mais rápida em 5 de 6 pares (mediana das diferenças: −23 ms);
+    - com 6.000 peças, dois pares para cada lado (mediana das diferenças: +10 ms, puxada por um par de +270 ms): sem
+      diferença consistente;
+    - **conclusão: nesta máquina, a abertura mais lenta (+69,5 ms nos pares do Codex) não se repetiu.**
+  - **Minimapa** (`map_controls_0108 --phase=toggle`, 20 aberturas, 3 processos de cada versão, alternados):
+
+    | | 0.10.7 (`df06a00`) | 0.10.8 (`754ddd2`) |
+    |---|---|---|
+    | RSS no fim | 400,23 / 398,35 / 400,23 MB | 404,77 / 405,25 / 405,43 MB |
+    | Textura presa depois de fechar | 20 de 20, nos três processos | 0 de 20, nos três processos |
+    | Contador de texturas no fim | 97.982.414 bytes | 92.739.539 bytes (5,24 MB a menos) |
+
+    - o RSS final ficou **cerca de 5,0 MB maior** na 0.10.8, como o Codex mediu (+5,11 MB);
+    - o aumento aparece **uma vez só, na segunda abertura**. Nas 18 aberturas seguintes, o RSS sobe só +0,02, +0,06 e
+      +0,16 MB nos três processos;
+    - não parece um vazamento que cresce a cada uso. Continua na pendência 18, para conferir no aparelho real.
+  - Detalhes e tabelas completas: `docs/0108_EVIDENCIAS.md`, seção "Conferência numa segunda máquina (Claude,
+    2026-12-19)".
+- **NÃO testado:**
+  - Android ou qualquer celular, e APK (pendências 5, 6 e 18);
+  - sessões de 30 ou 60 minutos e o `soak` de 600 s;
+  - os experimentos `inventory` / `disk` / `pack`;
+  - a série `measure_maps_0108.py` e as fases `walk` e `debug`;
+  - as comparações `map_digest` / `map_render` (28 capturas);
+  - a cidade (`building_city`);
+  - partidas da 0.10.3, 0.10.4 e 0.10.5. Aqui só foram abertas as da 0.10.6 e da 0.10.7 (o Codex abriu de 0.10.3 a
+    0.10.7).
+- **Testes antigos:** nenhum apagado, desativado ou alterado, nem nesta tarefa nem nos 8 commits do Codex.
+- **Observações (sem culpa, só registro):**
+  - A mensagem do Codex no chat falava em "clone baixado do GitHub 20/20"; os documentos dele
+    (`docs/0108_EVIDENCIAS.md`) dizem "segundo clone local limpo" de `68e2e2b`. O clone desta conferência também foi
+    local (de `754ddd2`).
+  - O `tests/report_maps_0108.py` só lê os dados guardados (`docs/0108_dados/amostras.json.gz`). Não há script que
+    monte esse arquivo a partir dos `sample.json` de uma rodada nova. Não é bug; é só um limite para quem quiser refazer
+    a tabela inteira de `docs/0108_MEDICOES.md`.
+- **Problemas conhecidos / deixado pela metade:**
+  - **Nada desta tarefa ficou pela metade.**
+  - Problema que já existia antes, separado do que a 0.10.8 mudou: a falha de `atlas_optimization_f` (pendência 8). O
+    teste não foi alterado; a decisão é da pessoa responsável.
+  - Próximo passo: a pessoa responsável decide a próxima etapa. No aparelho real: a 18, junto das 5 e 6. Também
+    abertas: 17 e 15. A 16 só com o "sim" dela.
+- **Pendências:** observações novas na 7, 8, 12, 17 e 18. Na 18, a linha de estado foi posta no formato padrão
+  (`aberta`), sem mudar o conteúdo. Nenhuma nova, nenhuma resolvida, nenhuma apagada.
+
 ### 2026-12-19 — Codex — 0.10.8 · Dados do mundo e viagens seguras
 
 - **Branch e commits.** `codex/world-data-streaming-0.10.8` partiu de `df06a00`, depois da conferência do Claude na entrada logo abaixo. Confirmei que a ponta de construções `b6393af` já está incluída e preservei os quatro commits seguintes. Medição inicial em `2aca00b`, alterações no jogo em `7eb072c` e `65b01fe`, testes em `c1032e5` e `9a26596`, medições em `4ff93ec` e versão em `68e2e2b`. O fechamento deste diário acrescenta só documentação e evidências. Preservar as outras branches.

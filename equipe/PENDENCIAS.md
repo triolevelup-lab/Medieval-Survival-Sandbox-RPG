@@ -117,6 +117,9 @@ Bugs conhecidos, ajustes combinados e decisões em aberto. **Qualquer um da equi
   Passou na rodada do Claude de 2026-12-18.
 - **Proposta:** investigar a dependência do número de passos de física na janela de 600 ms, **sem** mudar limites.
 - **Observação (2026-12-18, Claude):** passou também na rodada da 0.10.7 (suíte oficial, Linux da nuvem).
+- **Observação (2026-12-19, Claude, 0.10.8):** passou 7/7 na suíte oficial do Codex (0.10.8, AMD; registrado em
+  `docs/0108_TESTES.md`) e na do Claude (clone de `754ddd2`, contêiner Linux da nuvem, Intel Xeon @ 2,30 GHz). Continua
+  aberta (oscilante).
 
 ### 8. `atlas_optimization_f` às vezes falha (posição sub-pixel da câmera)
 - 2026-12-19, Codex. Na suíte oficial do clone de `60e4ae5` houve 1.169 aprovações e uma falha em `atlas_optimization_f` na saída do lago azul, com 64 pixels diferentes em quatro posições. Na repetição isolada, tanto a 0.10.6 quanto a entrega passaram em 34/34. A pendência 8 continua aberta. Ver saída literal em [evidências](../docs/0107_STREAMING_EVIDENCIAS.md).
@@ -141,6 +144,11 @@ Bugs conhecidos, ajustes combinados e decisões em aberto. **Qualquer um da equi
   não foi alterado.
 
 - **0.10.8, 19/12/2026, Codex.** A suíte em clone de `c1032e5` encontrou 52 pixels em quatro posições ao sair do lago azul. A fase isolada na base `df06a00` encontrou 64 pixels em quatro posições. A repetição isolada da entrega passou em 34/34. O shader passou nos 27 casos. A pessoa responsável aprovou a saída da água no jogo e pediu preservar o comportamento. Não alteramos o teste.
+- **Observação (2026-12-19, Claude, 0.10.8):** contêiner Linux da nuvem, Intel Xeon @ 2,30 GHz, 4 núcleos visíveis,
+  Xvfb e Mesa 25.2.8 llvmpipe. A suíte oficial do clone de `754ddd2` falhou na mesma cena: "saindo lago azul tunica
+  [swim_wade_up 1]: atlas x 0.10.2 = 52 pixels diferentes (4 posições)". O teste não foi alterado. O Codex registrou
+  que a pessoa responsável aprovou a saída da água no jogo e pediu para preservar o comportamento. A decisão sobre o
+  teste (tornar a cena determinística ou tratar a fração 1,0 como empate) continua com ela. Continua aberta.
 
 ### 9. Opção `ignore_save_on_start` não faz mais nada
 - **Estado:** decisão da pessoa responsável
@@ -182,6 +190,11 @@ Bugs conhecidos, ajustes combinados e decisões em aberto. **Qualquer um da equi
   direto (sem conflito, nada descartado) e **voltou a ser a versão completa**, com `955793e`, `8cc0869`, `0abb8c1` e o
   commit do fechamento em cima. A branch do Codex fica como está. PR #1 conferido pela API REST do GitHub neste
   fechamento: aberto, não juntado, base `main`. `origin/main` continua em `8cf678e`.
+- **Atualização (2026-12-19, Claude, 0.10.8):** a versão completa ficou um tempo na `codex/world-data-streaming-0.10.8`
+  (ponta `754ddd2`, entrada do Codex de 2026-12-19). A `claude/exciting-gates-7vdupq` trouxe esse trabalho por avanço
+  direto (sem conflito, nada descartado) e **voltou a ser a versão completa**, com `7b4328b`, `0b1c705` e o commit do
+  fechamento em cima. A branch do Codex fica como está. PR #1 conferido pela API REST do GitHub neste fechamento:
+  aberto, não juntado, base `main`, cabeça `claude/exciting-gates-7vdupq`. `origin/main` continua em `8cf678e`.
 - **O que fazer:** nada, até a pessoa responsável dizer que o jogo está 100% concluído. Não propor juntar.
 
 ### 13. Navegador: o jogo não grava ao fechar ou recarregar a aba nem ao perder o foco
@@ -269,9 +282,35 @@ Bugs conhecidos, ajustes combinados e decisões em aberto. **Qualquer um da equi
 - **Observação (2026-12-19, Claude):** a linha de estado foi posta no formato padrão (`aberta`), sem mudar o conteúdo.
   O `building_city` não rodou na conferência numa segunda máquina (Intel). O pico de 131,93 ms só foi medido na máquina
   do Codex (AMD).
+- **Observação (2026-12-19, Claude, 0.10.8):** o número da 0.10.8 está em `docs/0108_MEDICOES.md`, seção "Verificação
+  da diferença de tempo", no parágrafo que começa com "O passeio curto". Na cidade do Codex, um passo do streaming de
+  construções, incluindo a chegada antes da janela de quadros, chegou a 235,708 ms na 0.10.7 e a 241,658 ms na 0.10.8
+  (máquina AMD do Codex). O documento diz que o orçamento normal de chunks não limita toda a operação síncrona da
+  chegada. **Cuidado ao comparar:** o mesmo código de jogo da 0.10.7 (`60e4ae5`) marcou até 131,93 ms no ensaio da
+  0.10.7 (`docs/0107_STREAMING_MEDICOES.md`) e 235,708 ms no ensaio da 0.10.8, os dois no AMD do Codex. Compare só
+  dentro de cada ensaio. O `building_city` também não rodou na conferência da 0.10.8 no Intel do Claude. Continua
+  aberta.
 
 ### 18. Conferir a abertura e a recriação do minimapa em aparelho real
-- **Estado** — aberta em 19/12/2026 pelo Codex, 0.10.8.
+- **Estado:** aberta (desde 2026-12-19, Codex, 0.10.8)
 - No Linux, a abertura ficou 147 ms mais lenta na mediana em bloco e 69,5 ms mais lenta nos pares alternados. O preparo das quatro fontes levou menos de 1 ms nas cinco rotas. A causa da diferença total está em aberto.
 - Em Mesa llvmpipe, após 20 ciclos do diagnóstico, o RSS da nova versão ficou 5,11 MB acima da base apesar da liberação de 5,24 MB no contador de texturas. A diferença apareceu principalmente ao reabrir pela segunda vez. A partida normal não abre o minimapa sozinha.
 - Repetir o controle de [medições](../docs/0108_MEDICOES.md) no mesmo aparelho Android e comparar separadamente abertura, desempenho em jogo e memória com o painel fechado. Não inferir economia geral da contagem de texturas. Não alterar arte ou natação para isso.
+- **Observação (2026-12-19, Claude):** a linha de estado foi posta no formato padrão, sem mudar o conteúdo.
+- **Observação (2026-12-19, Claude, 0.10.8, conferência numa segunda máquina):** contêiner Linux da nuvem, Intel Xeon
+  @ 2,30 GHz, 4 núcleos visíveis, 15 GiB, Godot 4.3, Xvfb e Mesa 25.2.8 llvmpipe. **Não é celular.**
+  - **Abertura:** pares alternados contra `df06a00`. O tempo é o `open_ms` da fase `bp_measure`, de antes de
+    `start_game` até o jogador no ponto inicial (é outro medidor, não o `map_route_0108` do Codex).
+    - Sem casas, 6 pares: mediana 756,1 ms (0.10.7) → 732,2 ms (0.10.8). A 0.10.8 foi mais rápida em 5 de 6 pares
+      (mediana das diferenças: −23 ms).
+    - Com 6.000 peças, 4 pares: mediana 1.169,3 → 1.260,5 ms, mas as diferenças por par foram −12,3; +31,7; −12,6;
+      +269,8 ms (mediana +10 ms): sem diferença consistente.
+    - **Nesta máquina, a abertura mais lenta (+69,5 ms nos pares do Codex) não se repetiu.**
+  - **Minimapa** (`map_controls_0108 --phase=toggle`, 20 aberturas, 3 processos de cada versão, alternados):
+    - RSS final 400,23 / 398,35 / 400,23 MB (0.10.7) contra 404,77 / 405,25 / 405,43 MB (0.10.8): cerca de 5,0 MB a
+      mais, como o Codex mediu (+5,11 MB).
+    - O aumento aparece uma vez só, na segunda abertura. Nas 18 seguintes, o RSS sobe só +0,02 / +0,06 / +0,16 MB. Não
+      parece um vazamento que cresce a cada uso.
+    - Contador de texturas 5,24 MB menor. Textura presa depois de fechar: 20 de 20 na 0.10.7, 0 de 20 na 0.10.8.
+  - Detalhes em `docs/0108_EVIDENCIAS.md`, seção "Conferência numa segunda máquina (Claude, 2026-12-19)".
+  - **Continua aberta:** falta o aparelho real (junto das pendências 5 e 6).
