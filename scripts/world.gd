@@ -80,6 +80,10 @@ var _ambient: CanvasModulate
 var _fade_layer: CanvasLayer
 var _fade_rect: ColorRect
 var _traveling: bool = false
+var _map_times := {}
+var _map_setup_us := 0
+var _config_us := 0
+var _travel_count := 0
 var _faded_canopies: Dictionary = {}
 var _canopy_timer: float = 0.0
 var _location_timer: float = 0.0
@@ -101,13 +105,18 @@ func _enter_tree() -> void:
 func _ready() -> void:
 	if not save_ready or Game.session == null or Game.session.blocked != "" or Game.session.world_id != world_id:
 		return
+	var started := Time.get_ticks_usec()
 	var cfg: Resource = world_config if world_config != null else load(DEFAULT_CONFIG_PATH)
 	config = cfg as WorldConfig
+	_config_us = Time.get_ticks_usec()-started
 	if config == null:
-		push_error("Mundo: configuração do mundo inválida (%s)." % DEFAULT_CONFIG_PATH)
+		_block_map("Configuração de mundo indisponível.")
 		return
 	# 1) mundo: mapas, terrenos, chunks (0.9.0: não existe mais o mapa de teste da 0.7.1)
-	_setup_world_maps()
+	var problem := _setup_world_maps()
+	if not problem.is_empty():
+		_block_map(problem)
+		return
 	_create_building_layers()
 	# 2) estado salvo: estruturas, construções (os recursos do mundo são registrados pelos chunks)
 	_setup_world_state()
@@ -115,6 +124,9 @@ func _ready() -> void:
 		return
 	# 3) onde o jogador começa (posição salva ou ponto inicial: o local da queda do avião)
 	var start: Dictionary = _start_location()
+	if start.is_empty():
+		_block_map("O mapa salvo está indisponível.")
+		return
 	player.call("set_water_probe", self)   # 0.10.1: a natação consulta a profundidade da água pelo mundo
 	_enter_map(str(start["map_id"]), start["pos"])
 	_spawn_map_enemies()
@@ -195,8 +207,42 @@ func link_at(world_pos: Vector2) -> Node:
 	return null
 
 
-## 0.8.0: lê a configuração, prepara cada mapa, o TileSet dos terrenos e o gerenciador de chunks.
-func _setup_world_maps() -> void:
+## A tela de proteção de main.gd funciona mesmo antes de o mundo ser montado.
+func _block_map(reason: String) -> void:
+	save_ready = false
+	Game.session.blocked = reason + " Partida preservada. Confira os arquivos do jogo."
+	get_tree().paused = true
+	set_process(false)
+	push_error(Game.session.blocked)
+
+
+## Diagnóstico sob demanda. Os tempos de chegada abrangem somente a última montagem.
+func map_metrics() -> Dictionary:
+	var result := _map_times.duplicate()
+	var pixels := 0
+	for s in _sources.values():
+		pixels += s.pixel_bytes()
+	result.merge({"maps":_sources.size(), "pixel_bytes":pixels, "setup_us":_map_setup_us,
+		"config_us":_config_us, "travels":_travel_count})
+	return result
+
+
+func _setup_world_maps() -> String:
+	var started := Time.get_ticks_usec()
+	for m in config.maps:
+		var def := m as MapDefinition
+		if def == null or def.map_id.is_empty() or _sources.has(def.map_id):
+			return "Definição de mapa ausente ou repetida."
+		var src := MapSource.new()
+		if not src.setup(def, config.terrains, config.biomes):
+			return "Dados inválidos no mapa %s." % def.map_id
+		for other in _sources.values():
+			if src.bounds_tiles.intersects(other.bounds_tiles):
+				return "Limites de mapas sobrepostos."
+		_sources[def.map_id] = src
+	if not _sources.has(config.start_map_id):
+		return "Mapa inicial ausente."
+	_map_setup_us = Time.get_ticks_usec()-started
 	var decor_tiles: Dictionary = {}
 	for b in config.biomes:
 		if b.get("decor_texture") != null:
@@ -207,11 +253,6 @@ func _setup_world_maps() -> void:
 	terrain_tiles.build(config.terrains, DECOR_TEXTURE, decor_tiles.keys(), config.biomes)
 	for p in terrain_tiles.problems:
 		push_warning("Terrenos 0.8.0: " + str(p))
-	for m in config.maps:
-		var def: MapDefinition = m
-		var src := MapSource.new()
-		src.setup(def, config.terrains, config.biomes)
-		_sources[def.map_id] = src
 	# camada dos terrenos: a primeira do mundo (tudo o resto é desenhado por cima)
 	terrain_root = Node2D.new()
 	terrain_root.name = "Terrain"
@@ -234,6 +275,7 @@ func _setup_world_maps() -> void:
 	chunks = ChunkManager.new()
 	chunks.name = "Chunks"
 	add_child(chunks)
+	return ""
 
 
 func _setup_debug_overlay() -> void:
@@ -302,7 +344,9 @@ func get_building() -> BuildingSystem:
 func _start_location() -> Dictionary:
 	var loc: Dictionary = _world_state.call("get_player_location")
 	var map_id: String = str(loc.get("map_id", ""))
-	if map_id != "" and _sources.has(map_id):
+	if map_id != "" and not _sources.has(map_id):
+		return {}
+	if map_id != "":
 		var pos := Vector2(float(loc.get("x", 0.0)), float(loc.get("y", 0.0)))
 		var src: MapSource = _sources[map_id]
 		var tile: Vector2i = _world_to_cell(pos)
@@ -321,7 +365,7 @@ func _start_location() -> Dictionary:
 					_player_extra[k] = loc[k]
 			return {"map_id": map_id, "pos": pos}
 		push_warning("Mundo: posição salva inválida (%s em %s). O jogador volta ao início." % [pos, map_id])
-	var start_id: String = config.start_map_id if _sources.has(config.start_map_id) else str(_sources.keys()[0])
+	var start_id: String = config.start_map_id
 	var start_src: MapSource = _sources[start_id]
 	return {"map_id": start_id, "pos": _cell_to_feet(start_src.spawn_tile_world())}
 
@@ -344,7 +388,9 @@ func _enter_map(map_id: String, pos: Vector2) -> void:
 	var src: MapSource = _sources[map_id]
 	_clear_canopy_fade()
 	current_map = src
+	var started := Time.get_ticks_usec()
 	chunks.set_map(src)
+	_map_times.switch_us = Time.get_ticks_usec()-started
 	_build_landmarks(src)
 	_rebuild_bounds()
 	player.set_camera_limits(Rect2i(src.bounds_px()))
@@ -354,7 +400,9 @@ func _enter_map(map_id: String, pos: Vector2) -> void:
 	var cam: Camera2D = player.get("camera")
 	if cam != null:
 		cam.reset_smoothing()
+	started = Time.get_ticks_usec()
 	chunks.load_area_now(_view_rect_at(pos), pos)
+	_map_times.chunks_us = Time.get_ticks_usec()-started
 	_recenter_navigation(true)
 	_save_player_location(true)
 
@@ -439,12 +487,18 @@ func _on_before_world_save() -> void:
 func travel_through(link: Node) -> String:
 	if _traveling:
 		return "..."
+	var started := Time.get_ticks_usec()
+	if not is_instance_valid(link) or not link is WorldLink or link.is_queued_for_deletion() or link.map_id != current_map_id():
+		return "Passagem indisponível."
 	var mk: WorldMarker = link.get("marker")
-	if mk == null or not _sources.has(mk.target_map_id):
+	if mk == null or not mk.is_link() or current_map.find_marker(mk.marker_id) != mk or not _sources.has(mk.target_map_id):
 		return "Esta passagem ainda não leva a lugar nenhum."
 	var target: MapSource = _sources[mk.target_map_id]
 	var arrival: WorldMarker = target.find_marker(mk.target_marker_id)
-	if arrival == null:
+	if not target.valid_layers():
+		return "Não foi possível carregar o mapa de destino."
+	if (arrival == null or not arrival.is_link() or arrival.kind == mk.kind
+			or not target.contains_tile(target.marker_world_tile(arrival))):
 		return "Esta passagem ainda não leva a lugar nenhum."
 	var pos: Vector2
 	var leaving_to_overworld: bool = arrival.kind == WorldMarker.Kind.CAVE_ENTRANCE
@@ -454,6 +508,9 @@ func travel_through(link: Node) -> String:
 			pos = _arrival_position(target, arrival)
 	else:
 		pos = _arrival_position(target, arrival)
+	if not pos.is_finite() or target.is_tile_blocked(_world_to_cell(pos)):
+		return "Não há chegada livre nesta passagem."
+	_map_times.validation_us = Time.get_ticks_usec()-started
 	var extra := {}
 	if not leaving_to_overworld:
 		extra = {"return_map": current_map.map_id, "return_x": snappedf(player.global_position.x, 0.5),
@@ -464,6 +521,8 @@ func travel_through(link: Node) -> String:
 
 func _travel(map_id: String, pos: Vector2, extra: Dictionary) -> void:
 	_traveling = true
+	var started := Time.get_ticks_usec()
+	var session := Game.session
 	player.call("clear_target")
 	var harvester: Node = player.get("harvester")
 	if harvester != null:
@@ -473,19 +532,30 @@ func _travel(map_id: String, pos: Vector2, extra: Dictionary) -> void:
 	var tw := create_tween()
 	tw.tween_property(_fade_rect, "color:a", 1.0, 0.25)
 	await tw.finished
+	_map_times.fade_out_us = Time.get_ticks_usec()-started
 	# A posição de chegada e o ponto de retorno são confirmados antes da troca.
-	var dest: MapSource = _sources[map_id]
-	_world_state.call("set_player_location", map_id, pos, _cell_to_feet(dest.spawn_tile_world()), extra, 0.0)
-	var saved := bool(_world_state.call("commit_action", "travel"))
+	var dest: MapSource = _sources.get(map_id)
+	var saved := false
+	# O fade cedeu a execução. Conferir a sessão e a chegada antes de alterar a posição salva.
+	if (Game.session == session and session.blocked.is_empty() and dest != null
+			and dest.valid_layers() and not dest.is_tile_blocked(_world_to_cell(pos))):
+		_world_state.call("set_player_location", map_id, pos, _cell_to_feet(dest.spawn_tile_world()), extra, 0.0)
+		saved = bool(_world_state.call("commit_action", "travel"))
+	else:
+		Game.notice.emit("Viagem cancelada. Destino indisponível.", "warning")
 	if saved:
+		_travel_count += 1
 		_player_extra = extra
 		_enter_map(map_id, pos)
-	else:
+	elif Game.session == session:
 		_save_player_location(true)
 	player.process_mode = Node.PROCESS_MODE_INHERIT
+	var restoring := Time.get_ticks_usec()
 	var tw2 := create_tween()
 	tw2.tween_property(_fade_rect, "color:a", 0.0, 0.3)
 	await tw2.finished
+	_map_times.fade_in_us = Time.get_ticks_usec()-restoring
+	_map_times.last_trip_us = Time.get_ticks_usec()-started
 	_traveling = false
 	var name_text: String = current_map.def.display_name
 	if saved and name_text != "":
@@ -504,7 +574,7 @@ func _arrival_position(src: MapSource, m: WorldMarker) -> Vector2:
 				var c := first + Vector2i(dx, dy)
 				if src.contains_tile(c) and not src.is_tile_blocked(c):
 					return _cell_to_feet(c)
-	return _cell_to_feet(first)
+	return Vector2.INF
 
 
 func is_traveling() -> bool:

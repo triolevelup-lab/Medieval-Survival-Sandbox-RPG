@@ -70,6 +70,10 @@ func set_enabled(value: bool) -> void:
 	set_process(value)
 	if value:
 		_refresh()
+	else:
+		# TextureRect invisível ainda retém a cópia integral enviada ao renderizador.
+		_minimap.texture = null
+		_minimap_map = ""
 
 
 func _input(event: InputEvent) -> void:
@@ -121,7 +125,12 @@ func _refresh() -> void:
 		Engine.get_frames_per_second(), "%.1f MB" % (bytes / 1e6) if bytes > 0 else "N/D",
 		int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT)),
 		int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME))])
-	lines.append("Mapa: %s (%s)" % [src.map_id, src.def.display_name])
+	var maps: Dictionary = world.map_metrics()
+	lines.append("Mapa: %s (%s) | %d residentes | %.2f MB pixels" % [
+		src.map_id, src.def.display_name, maps.maps, maps.pixel_bytes / 1e6])
+	lines.append("Dados %.2f ms | viagens %d | última %s" % [
+		maps.setup_us / 1000.0, maps.travels,
+		"%.1f ms" % (maps.last_trip_us / 1000.0) if maps.has("last_trip_us") else "N/D"])
 	lines.append("Pos %d, %d px | tile global %d, %d | local %d, %d" % [int(p.x), int(p.y), tile.x, tile.y, local.x, local.y])
 	lines.append("Chunk %d, %d | gravação: %s" % [chunk.x, chunk.y, str(ws.call("storage_key_for", src.map_id, p)) if ws != null else "?"])
 	lines.append("Região: %s | bioma: %s" % [region.get("display_name") if region != null else "?", bdef.get("display_name") if bdef != null else "?"])

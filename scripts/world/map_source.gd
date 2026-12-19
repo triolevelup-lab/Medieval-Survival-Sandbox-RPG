@@ -48,13 +48,46 @@ var _region_list: Array = []
 var _marker_list: Array = []
 
 
-func setup(map_def: MapDefinition, terrain_list: Array, biome_list: Array) -> void:
+## Bytes de pixels referenciados, não somar às Images (buffers compartilhados).
+func pixel_bytes() -> int:
+	var total := 0
+	for layer in [_t, _b, _d]:
+		if not layer.is_empty():
+			total += layer.data.size()
+	return total
+
+
+func _valid_layer(layer: Dictionary, scale: int) -> bool:
+	if scale < 1 or layer.is_empty():
+		return false
+	var expected := Vector2i(ceili(float(bounds_tiles.size.x)/scale), ceili(float(bounds_tiles.size.y)/scale))
+	return Vector2i(layer.w, layer.h) == expected and layer.data.size() >= layer.w * layer.h * layer.bpp
+
+
+## Só aceitar camadas opcionais ausentes onde a definição prevê o fallback.
+func valid_layers() -> bool:
+	if def.terrain_image == null or not _valid_layer(_t, 1):
+		return false
+	if def.biome_image != null or map_id == "overworld":
+		if not _valid_layer(_b, def.biome_scale):
+			return false
+	if def.density_image != null or map_id == "overworld":
+		if not _valid_layer(_d, def.density_scale):
+			return false
+	return true
+
+
+func setup(map_def: MapDefinition, terrain_list: Array, biome_list: Array) -> bool:
+	if map_def == null or map_def.map_id.is_empty():
+		return false
 	def = map_def
 	map_id = def.map_id
 	terrains = terrain_list
 	biomes = biome_list
 	for i in terrains.size():
-		var t: TerrainDefinition = terrains[i]
+		var t := terrains[i] as TerrainDefinition
+		if t == null or terrain_index.has(t.terrain_id):
+			return false
 		terrain_index[t.terrain_id] = i
 		_terrain_by_color[_color_key(t.map_color)] = i
 		_blocks.append(1 if t.blocks_movement else 0)
@@ -62,7 +95,9 @@ func setup(map_def: MapDefinition, terrain_list: Array, biome_list: Array) -> vo
 		_buildable.append(1 if t.allows_building else 0)
 		_priority.append(t.priority)
 	for i in biomes.size():
-		var b: BiomeDefinition = biomes[i]
+		var b := biomes[i] as BiomeDefinition
+		if b == null or biome_index.has(b.biome_id):
+			return false
 		biome_index[b.biome_id] = i
 		_biome_by_color[_color_key(b.map_color)] = i
 	default_terrain = int(terrain_index.get(def.default_terrain_id, 0))
@@ -71,14 +106,23 @@ func setup(map_def: MapDefinition, terrain_list: Array, biome_list: Array) -> vo
 	_t = _image_info(def.terrain_image)
 	_b = _image_info(def.biome_image)
 	_d = _image_info(def.density_image)
-	if _t.is_empty():
-		push_error("Mapa '%s': imagem de terreno ausente ou inválida." % map_id)
-		bounds_tiles = Rect2i(def.world_offset, Vector2i(16, 16))
-	else:
-		bounds_tiles = Rect2i(def.world_offset - def.origin_pixel, Vector2i(int(_t["w"]), int(_t["h"])))
+	if _t.is_empty() or not terrain_index.has(def.default_terrain_id) or not biome_index.has(def.default_biome_id):
+		return false
+	bounds_tiles = Rect2i(def.world_offset - def.origin_pixel, Vector2i(_t.w, _t.h))
+	if not valid_layers() or not contains_tile(spawn_tile_world()):
+		return false
+	var ids := {}
+	for m in def.markers:
+		if not m is WorldMarker or m.marker_id.is_empty() or ids.has(m.marker_id) or not contains_tile(marker_world_tile(m)):
+			return false
+		ids[m.marker_id] = true
+	for r in def.regions:
+		if not r is WorldRegion:
+			return false
 	_region_list = def.regions.duplicate()
 	_marker_list = def.markers.duplicate()
 	_collect_landmark_tiles()
+	return not is_tile_blocked(spawn_tile_world())
 
 
 ## 0.9.0: marca os tiles cobertos (ao menos 8 px em cada direção) pelos retângulos sólidos de cada LANDMARK.
@@ -122,7 +166,8 @@ func _image_info(res: Resource) -> Dictionary:
 		return {}
 	if img.is_compressed():
 		img = img.duplicate() as Image
-		img.decompress()
+		if img.decompress() != OK:
+			return {}
 	var bpp: int = 0
 	match img.get_format():
 		Image.FORMAT_RGB8:
