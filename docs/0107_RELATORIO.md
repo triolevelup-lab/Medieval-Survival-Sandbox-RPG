@@ -1,5 +1,7 @@
 # 0.10.7 — Saídas seguras para o save e porta mais leve
 
+O trabalho posterior de [streaming de construções](0107_STREAMING_RELATORIO.md) preserva esta primeira entrega e usa o mesmo número por solicitação da pessoa responsável. Os resultados abaixo se referem à etapa anterior.
+
 Base: `7379027` (0.10.6 com as regras da equipe), na versão completa `claude/exciting-gates-7vdupq`. Feita pelo Claude
 a pedido da pessoa responsável ("bora fazer esse negócio de 1 a 4"), a partir das pendências 1 a 4 de
 `equipe/PENDENCIAS.md`.

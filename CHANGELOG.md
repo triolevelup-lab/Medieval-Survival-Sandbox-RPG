@@ -1,6 +1,9 @@
 # Changelog
 
-## 0.10.7 — Saídas seguras para o save e porta mais leve
+## 0.10.7 — Construções sob demanda, saídas seguras para o save e porta mais leve
+
+[Carregamento de peças e bancadas por proximidade, índice espacial e testes de retorno](docs/0107_STREAMING_RELATORIO.md).
+
 [Save antigo aberto pelas cópias, painel quando o save trava, porta no intervalo de gravação e teste do cache sem corrida de tempo](CHANGELOG_0107.md).
 
 ## 0.10.6 — Streaming do mundo e gestão de memória

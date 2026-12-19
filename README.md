@@ -1,5 +1,11 @@
 # Medieval MMORPG 2D — Protótipo 0.10.7
 
+**Construções carregadas por proximidade.** O jogo libera cenas distantes de casas e bancadas, preservando a grade, o progresso e os registros. Com 6.000 peças distantes o RSS mediano em Linux caiu de 334,73 para 251,01 MB. Android físico segue pendente.
+
+[Relatório de streaming](docs/0107_STREAMING_RELATORIO.md) · [Medições](docs/0107_STREAMING_MEDICOES.md) · [Testes e roteiro no celular](docs/0107_STREAMING_TESTES.md)
+
+Na suíte oficial do clone de `60e4ae5` houve 1.169 aprovações e uma falha em `atlas_optimization_f` na saída do lago azul, com 64 pixels diferentes em quatro posições. Na repetição isolada, tanto a 0.10.6 quanto a entrega passaram em 34/34. A pendência 8 continua aberta.
+
 **Saídas seguras para o save e porta mais leve.**
 
 - **Save antigo (0.10.4 ou anterior) com um arquivo estragado:** o jogo tenta a cópia `.tmp` e depois a `.bak` daquele
@@ -14,7 +20,7 @@
 
 Leia o [relatório da 0.10.7](docs/0107_RELATORIO.md) e o [CHANGELOG_0107.md](CHANGELOG_0107.md).
 
-- **Testado no Linux** (Godot 4.3, clone novo):
+- **Primeira parte da 0.10.7 antes do streaming** (Linux, Godot 4.3, clone novo)
   - suíte oficial: 1.170 conferências e 0 falhas;
   - integridade da 0.10.5: passou;
   - streaming da 0.10.6: 206 conferências e 0 falhas.

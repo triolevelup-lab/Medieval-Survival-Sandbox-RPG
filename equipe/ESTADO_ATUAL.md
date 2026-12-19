@@ -2,7 +2,7 @@
 
 *Esta página é **reescrita** a cada tarefa. O histórico fica no `DIARIO.md`.*
 
-**Atualizado em:** 2026-12-18, pelo Claude, no fechamento da 0.10.7 (pendências 1 a 4).
+**Atualizado em:** 2026-12-19, pelo Codex, na continuação da 0.10.7 com streaming de construções.
 
 ## Versão
 - **0.10.7**: `config/version` em `project.godot` (commit `6cda5d1`).
@@ -10,18 +10,9 @@
 - Formatos dos arquivos de save (não mudaram na 0.10.7): personagem v2, mundo v4, região v1, índice 1.
 
 ## Onde está a versão completa
-- **Branch:** `claude/exciting-gates-7vdupq`, na ponta (o último commit dela).
-  - O último commit de código e documentos do jogo é `dcc900c`. Em cima dele vem só o registro desta pasta `equipe/`.
-- **Contém:**
-  - todo o histórico até a 0.10.4;
-  - a 0.10.5 e a 0.10.6 do Codex, inteiras: as branches `codex/save-integrity-0.10.5` e
-    `codex/world-streaming-0.10.6` estão dentro dela;
-  - as regras da equipe (`AGENTS.md`, `CLAUDE.md`, `equipe/`, `.claude/agents/diario-da-equipe.md`), inclusive a regra
-    da `main` (commit `7379027`);
-  - a 0.10.7, de `16b9dc8` a `dcc900c`.
-- **Conferido em 2026-12-18, no fechamento da 0.10.7** (`git fetch`): nenhuma branch remota tem trabalho que falte
-  nela. `origin/codex/save-integrity-0.10.5` (`1d40eda`), `origin/codex/world-streaming-0.10.6` (`9a9ec34`) e
-  `origin/main` (`8cf678e`) estão todas dentro.
+- A versão completa está na ponta de `codex/dynamic-building-streaming-0.10.7`. A solicitação manteve o número 0.10.7 e pediu entrega apenas nessa nova branch.
+- Inclui o histórico de `codex/save-integrity-0.10.5` e `codex/world-streaming-0.10.6` até `9a9ec34`, além de todo o trabalho em `claude/exciting-gates-7vdupq` até `6203ffc` (primeira parte da 0.10.7 e regras da equipe). Esses pontos permanecem disponíveis.
+- O último commit do código do jogo é `60e4ae5`. A instrumentação complementar está em `f6b3b56`. O teste de registros desconhecidos está em `e621bb9`. Os commits posteriores registram evidências, documentação e este diário.
 - **`main`:** parada no commit inicial (`8cf678e`), por decisão da pessoa responsável (2026-12-18): ela só recebe o jogo
   quando ele estiver 100% concluído (`AGENTS.md`, seção 2; pendência 12). O **PR #1** (`claude/exciting-gates-7vdupq` →
   `main`) fica aberto e **não** é juntado. Conferido pela API REST do GitHub no fechamento: aberto, não juntado.
@@ -30,7 +21,10 @@
   `codex/...`), a branch de trabalho tem que nascer daqui (`AGENTS.md`, seção 2).
 
 ## O que a 0.10.7 trouxe
-Detalhes no diário (entrada da 0.10.7) e em `docs/0107_RELATORIO.md`.
+Detalhes nas duas entradas de entrega e em `docs/0107_RELATORIO.md` e `docs/0107_STREAMING_RELATORIO.md`.
+
+- Casas e bancadas distantes liberam cenas, postes e corpos. Os IDs ocupam a grade e o índice mesmo sem nó. Para consultar existência use o registro ou `building.stream.entries`. `building.pieces` representa somente peças montadas.
+- Restam os picos da entrada em áreas densas e o custo de confirmar o arquivo inteiro do mundo. As pendências 15 e 17 são distintas.
 - **Save antigo** (0.10.4 ou anterior, pasta sem índice) com arquivo estragado: tenta o `.tmp` e o `.bak` antes de
   travar. **Limite aceito pela pessoa responsável:** a cópia pode não ter a última ação. Revê de propósito a trava da
   0.10.5.
@@ -66,7 +60,13 @@ sendo o projeto da Godot de sempre. Esta cópia não é plataforma do jogo e nã
 
 ## Últimos testes
 
-### Jogo, 0.10.7 (2026-12-18, Claude)
+### Construções por proximidade (2026-12-19, Codex)
+
+Na suíte oficial do clone de `60e4ae5` houve 1.169 aprovações e uma falha em `atlas_optimization_f` na saída do lago azul, com 64 pixels diferentes em quatro posições. Na repetição isolada, tanto a 0.10.6 quanto a entrega passaram em 34/34. A pendência 8 continua aberta.
+
+Linux x86-64, AMD EPYC 9V45 com duas CPUs de cota, Godot 4.3. Veja [resultados e limites](../docs/0107_STREAMING_EVIDENCIAS.md). Com 6.000 peças distantes o RSS mediano passou de 334,73 a 251,01 MB. Dentro da cidade sintética, de 337,20 a 287,87 MB. A chegada ainda teve picos de até 131,93 ms. Sem validação Android.
+
+### Jogo, primeira parte da 0.10.7 (2026-12-18, Claude)
 **Máquina:** contêiner Linux na nuvem, Intel Xeon @ 2,10 GHz, 4 núcleos visíveis, 16 GB, Godot 4.3 stable sem janela;
 fases renderizadas com xvfb e OpenGL (Mesa). Clone novo do commit `6cda5d1` (todo o código da 0.10.7), importado duas
 vezes (1ª: os 7 erros de sempre da fonte; 2ª: 0). Pastas XDG isoladas, uma bateria por vez. **Não é celular.**

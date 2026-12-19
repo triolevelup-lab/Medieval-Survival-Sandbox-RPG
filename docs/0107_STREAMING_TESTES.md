@@ -33,6 +33,9 @@ for passo in extend tour return; do
     fase viagem building_journey "$passo"
 done
 fase natacao traversal_0106 cross
+for passo in seed read reopen; do
+    fase legado building_legacy "$passo"
+done
 ```
 
 O primeiro import pode tentar abrir `pixel_font.fnt` antes de existir o recurso importado necessário ao `pixel_theme.tres`. Verifique a saída das duas importações separadamente. A Godot reescreve `assets/ui/pixel_font.png.import` no clone. Não inclua essa mudança no commit. O problema de importação e o histórico da fonte continuam registrados.

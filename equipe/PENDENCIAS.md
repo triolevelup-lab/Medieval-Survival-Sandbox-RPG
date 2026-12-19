@@ -103,6 +103,7 @@ Bugs conhecidos, ajustes combinados e decisões em aberto. **Qualquer um da equi
 - **Observação (2026-12-18, Claude):** passou também na rodada da 0.10.7 (suíte oficial, Linux da nuvem).
 
 ### 8. `atlas_optimization_f` às vezes falha (posição sub-pixel da câmera)
+- 2026-12-19, Codex. Na suíte oficial do clone de `60e4ae5` houve 1.169 aprovações e uma falha em `atlas_optimization_f` na saída do lago azul, com 64 pixels diferentes em quatro posições. Na repetição isolada, tanto a 0.10.6 quanto a entrega passaram em 34/34. A pendência 8 continua aberta. Ver saída literal em [evidências](../docs/0107_STREAMING_EVIDENCIAS.md).
 - **Estado:** aberta (oscilante, anterior à 0.10.4)
 - **Registro:** item 25.12 de `docs/0104_RELATORIO_PERSISTENCIA_MUNDO.md`. Passou 34/34 na rodada do Claude de
   2026-12-18.
@@ -189,6 +190,7 @@ Bugs conhecidos, ajustes combinados e decisões em aberto. **Qualquer um da equi
   o do container da nuvem sem placa de vídeo (Chromium sem janela, SwiftShader), com um celular **emulado**.
 
 ### 15. Regionalizar as peças construídas (custo de fundo da gravação do mundo)
+- **2026-12-19, Codex.** O streaming até `60e4ae5` libera as representações. Os registros e a confirmação continuam no mesmo arquivo global. Esta pendência continua aberta. Ver `docs/0107_STREAMING_MEDICOES.md`.
 - **Estado:** aberta
 - **Onde:** `scripts/world/world_state.gd` (`_structures` e `_structure_json`: hoje todas as peças ficam no arquivo do
   mundo) e `scripts/building/building_system.gd` (restauração das peças).
@@ -215,3 +217,10 @@ Bugs conhecidos, ajustes combinados e decisões em aberto. **Qualquer um da equi
 - **Ligada à pendência 9** (`ignore_save_on_start`).
 - **Não fazer sem o "sim" da pessoa responsável. Nunca apagar o save antigo.**
 - **Registro:** diário, entrada de 2026-12-18 "0.10.7: saídas seguras para o save e porta mais leve".
+
+### 17. Reduzir o pico de montagem inicial em áreas densas
+- **Estado** em aberto desde 2026-12-19, Codex, streaming até `60e4ae5`.
+- **Onde** em `scripts/building/building_stream.gd` e `ChunkManager.load_area_now`.
+- Na cidade sintética com 6.000 peças, o maior passo do gerenciador chegou a 131,93 ms no Linux. A caminhada já estabilizada foi medida separadamente. Medir chegada e retomada em aparelho nas pendências 5 e 6.
+- Investigar como deixar somente a entrada segura e imediatamente visível na carga síncrona e preparar a periferia por etapas. Não liberar passagem antes das colisões, ignorar apoios distantes ou reduzir a área da câmera.
+- Reproduzir com `tests/building_city.gd`. Ver `docs/0107_STREAMING_MEDICOES.md`, seção da cidade.

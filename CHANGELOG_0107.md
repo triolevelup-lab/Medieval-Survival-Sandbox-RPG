@@ -1,4 +1,15 @@
-# 0.10.7 — Saídas seguras para o save e porta mais leve
+# 0.10.7 — Construções por proximidade e recuperação de saves
+
+## Carregamento dinâmico de construções
+
+- Cenas, corpos e postes de casas distantes saem da árvore. Os registros e a grade continuam disponíveis. As duas bancadas acompanham o mesmo ciclo.
+- O índice por chunk permite consultar suporte, colisão, passagem, salas e geração de recursos mesmo durante a montagem parcial. A troca de mapa cancela tarefas obsoletas.
+- A reversão de ações recusadas recupera os registros originais. O afastamento da bancada encerra também o livro de receitas. Não houve migração de arquivos.
+- Com 6.000 peças distantes foram 18.400 nós a menos e redução de 83,72 MB no RSS mediano em Linux. A chegada a áreas densas ainda pode ter picos. [Relatório, resultados e limites](docs/0107_STREAMING_RELATORIO.md).
+
+- A suíte completa registrou 1.169 aprovações e uma falha na comparação gráfica da saída do lago azul. A fase isolada passou nas duas versões. A pendência 8 permanece aberta.
+
+## Saídas seguras para o save e porta mais leve
 
 Feita a partir das pendências 1 a 4 de `equipe/PENDENCIAS.md`. Os formatos dos arquivos não mudaram (personagem v2,
 mundo v4, região v1, índice 1). O `config/name`, o `world_id` e os caminhos dos saves também não mudaram.
@@ -27,7 +38,7 @@ mundo v4, região v1, índice 1). O `config/name`, o `world_id` e os caminhos do
 - **Não feito nesta versão:** regionalizar as peças construídas (o diagnóstico do Codex em `docs/0106_RELATORIO.md`,
   item 39). Continua para depois.
 
-**Testado no Linux** (contêiner na nuvem, Godot 4.3, clone novo importado duas vezes, pastas isoladas):
+**Primeira parte da versão, testada antes do streaming no Linux** (contêiner na nuvem, Godot 4.3, clone novo importado duas vezes, pastas isoladas):
 
 - suíte oficial: 1.170 conferências e 0 falhas, 115 delas nas 13 fases novas;
 - integridade da 0.10.5: PASS;
