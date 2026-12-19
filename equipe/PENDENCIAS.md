@@ -84,6 +84,18 @@ Bugs conhecidos, ajustes combinados e decisões em aberto. **Qualquer um da equi
   12,5 ms; na 0.10.6 eram 54–67 ms). A gravação do mundo, agora adiada 0,6 s, continua em 45–60 ms. No celular,
   continua **não medido**. Na medição no celular, incluir também o toque na porta (no PC, quem mede isso é a fase
   `bp_door` de `tools/world_authoring/benchmark_persistencia.gd`).
+- **Observação (2026-12-19, Claude, 0.10.7 com streaming):** fase `bp_door`, a mesma partida de 6.001 peças, 3
+  execuções em cada versão, no contêiner Linux da nuvem (Intel Xeon @ 2,30 GHz, 4 núcleos visíveis, 15 GiB, Godot 4.3;
+  não é celular):
+  - sem streaming (`6cda5d1`): toque médio 8,54 / 8,88 / 9,13 ms; navegação 5,83 / 7,96 / 7,35 ms; gravação adiada
+    34,4 / 36,16 / 36,15 ms;
+  - com streaming: toque médio 2,14 / 2,23 / 2,16 ms; navegação 1,97 / 1,72 / 1,89 ms; gravação adiada
+    34,22 / 34,13 / 32,87 ms;
+  - rajada de 4 toques: 1 gravação nas duas versões.
+
+  A máquina é outra que a da observação de 2026-12-18 (2,10 GHz), então não compare os números das duas. Desde
+  `955793e`, o `bp_door` grava à parte as peças da grade (`pieces`, 6.001) e as cenas montadas (`resident`, 1). **Ainda
+  falta um celular de verdade:** no celular, nada medido.
 
 ### 6. Android nunca foi testado em aparelho real
 - **Estado:** aberta
@@ -109,6 +121,20 @@ Bugs conhecidos, ajustes combinados e decisões em aberto. **Qualquer um da equi
   2026-12-18.
 - **Observação (2026-12-18, Claude):** passou também na rodada da 0.10.7 (suíte oficial, Linux da nuvem, fase
   renderizada com xvfb e OpenGL Mesa).
+- **Observação (2026-12-19, Claude, 0.10.7 com streaming):** contêiner Linux da nuvem, Intel Xeon @ 2,30 GHz, 4 núcleos
+  visíveis, Xvfb e Mesa. Na suíte oficial do clone de `b6393af`, falhou a mesma cena do Codex: "saindo lago azul tunica
+  [swim_wade_up 1]: atlas x 0.10.2 = 64 pixels diferentes (4 posições)". Depois, a fase foi repetida do jeito da suíte
+  (`clean` antes), alternando as versões:
+  - com streaming (`b6393af`): falhou **5 de 5**;
+  - sem streaming (`6cda5d1`, a primeira parte da 0.10.7, mesmo código de jogo que `6203ffc`): falhou **4 de 5** e
+    passou 1 (34/34);
+  - sempre a mesma cena: 4 posições com fração vertical 1,0, de 52 a 64 pixels diferentes.
+
+  Conclusão: a falha vem de antes do streaming e, nesta máquina, ficou quase constante. Na máquina do Codex (AMD), a
+  repetição isolada passou 34/34 nas duas versões; na rodada da 0.10.7 de 2026-12-18 (outro contêiner Intel), ela
+  tinha passado. **A decisão é da pessoa responsável**, como diz o item 25.12 de
+  `docs/0104_RELATORIO_PERSISTENCIA_MUNDO.md`: tornar a cena determinística ou tratar a fração 1,0 como empate. O teste
+  não foi alterado.
 
 ### 9. Opção `ignore_save_on_start` não faz mais nada
 - **Estado:** decisão da pessoa responsável
@@ -145,6 +171,11 @@ Bugs conhecidos, ajustes combinados e decisões em aberto. **Qualquer um da equi
   A outra parte da pergunta (pendências 1 a 4) foi feita na 0.10.7.
 - **Conferido no fechamento da 0.10.7 (2026-12-18, Claude):** PR #1 pela API REST do GitHub: aberto, não juntado, base
   `main`. `origin/main` continua em `8cf678e`.
+- **Atualização (2026-12-19, Claude):** a versão completa ficou um tempo na `codex/dynamic-building-streaming-0.10.7`
+  (ponta `b6393af`, entrada do Codex de 2026-12-19). A `claude/exciting-gates-7vdupq` trouxe esse trabalho por avanço
+  direto (sem conflito, nada descartado) e **voltou a ser a versão completa**, com `955793e`, `8cc0869`, `0abb8c1` e o
+  commit do fechamento em cima. A branch do Codex fica como está. PR #1 conferido pela API REST do GitHub neste
+  fechamento: aberto, não juntado, base `main`. `origin/main` continua em `8cf678e`.
 - **O que fazer:** nada, até a pessoa responsável dizer que o jogo está 100% concluído. Não propor juntar.
 
 ### 13. Navegador: o jogo não grava ao fechar ou recarregar a aba nem ao perder o foco
@@ -206,6 +237,11 @@ Bugs conhecidos, ajustes combinados e decisões em aberto. **Qualquer um da equi
   mundo, formato v4), e os saves que já existem têm que continuar abrindo.
 - **Ver também:** pendência 11 (custo da gravação por gerações).
 - **Registro:** diário, entrada de 2026-12-18 "0.10.7: saídas seguras para o save e porta mais leve".
+- **Observação (2026-12-19, Claude, 0.10.7 com streaming):** com o streaming das construções, as cenas das peças
+  distantes saem da memória, mas o registro e a gravação do mundo continuam globais. Com 6.000 peças, o arquivo do save
+  tem o mesmo tamanho com e sem streaming (5.940.905 bytes). Fase `bp_door`, 6.001 peças, contêiner Linux da nuvem
+  (Intel Xeon @ 2,30 GHz, 4 núcleos visíveis; não é celular): a gravação adiada do mundo ficou em 33–36 ms (sem
+  streaming 34,4 / 36,16 / 36,15 ms; com streaming 34,22 / 34,13 / 32,87 ms).
 
 ### 16. Save travado sem nenhuma cópia boa: oferecer "começar de novo guardando a partida antiga de lado"?
 - **Estado:** decisão da pessoa responsável
@@ -219,8 +255,11 @@ Bugs conhecidos, ajustes combinados e decisões em aberto. **Qualquer um da equi
 - **Registro:** diário, entrada de 2026-12-18 "0.10.7: saídas seguras para o save e porta mais leve".
 
 ### 17. Reduzir o pico de montagem inicial em áreas densas
-- **Estado** em aberto desde 2026-12-19, Codex, streaming até `60e4ae5`.
+- **Estado:** aberta (desde 2026-12-19, Codex; streaming até `60e4ae5`)
 - **Onde** em `scripts/building/building_stream.gd` e `ChunkManager.load_area_now`.
 - Na cidade sintética com 6.000 peças, o maior passo do gerenciador chegou a 131,93 ms no Linux. A caminhada já estabilizada foi medida separadamente. Medir chegada e retomada em aparelho nas pendências 5 e 6.
 - Investigar como deixar somente a entrada segura e imediatamente visível na carga síncrona e preparar a periferia por etapas. Não liberar passagem antes das colisões, ignorar apoios distantes ou reduzir a área da câmera.
 - Reproduzir com `tests/building_city.gd`. Ver `docs/0107_STREAMING_MEDICOES.md`, seção da cidade.
+- **Observação (2026-12-19, Claude):** a linha de estado foi posta no formato padrão (`aberta`), sem mudar o conteúdo.
+  O `building_city` não rodou na conferência numa segunda máquina (Intel). O pico de 131,93 ms só foi medido na máquina
+  do Codex (AMD).

@@ -24,6 +24,123 @@ Aqui cada um conta ao outro **o que mudou no jogo, por quê, o que foi testado e
 
 ## ENTRADAS
 
+### 2026-12-19 — Claude — Conferência do streaming de construções (0.10.7)
+- **Branch e commits:** `claude/exciting-gates-7vdupq`, partida `b6393af` → `0abb8c1`, mais o commit deste registro na
+  pasta `equipe/`.
+  - Antes de mudar qualquer coisa, a branch avançou por avanço direto (fast-forward) de `6203ffc` até `b6393af`, a
+    ponta de `codex/dynamic-building-streaming-0.10.7` (13 commits do Codex). Sem conflito, sem commit de junção e sem
+    descartar nada.
+  - Commits desta tarefa: `955793e` (medição da porta), `8cc0869` (regras da equipe) e `0abb8c1` (documentos).
+- **O que mudou:**
+  - **A versão completa voltou a ser a `claude/exciting-gates-7vdupq`**, como o `AGENTS.md` (seção 2) e a pendência 12
+    já diziam. Ela tem tudo de `codex/dynamic-building-streaming-0.10.7` mais os commits desta tarefa. A branch do
+    Codex fica como está (**não apagar**). O `ESTADO_ATUAL.md` que está dentro dela ainda diz que ela é a versão
+    completa, porque é a foto de `b6393af`; vale o desta branch.
+  - **Revisão do código do streaming de construções: nenhum bug achado.** Arquivos lidos: `building_stream.gd`,
+    `building_system.gd`, `building_autotiler.gd`, `world.gd`, `chunk_manager.gd`, `world_navigation.gd`,
+    `world_state.gd`, `hud.gd`, `main.gd`, `construction_worker.gd`, `construction_window.gd` e
+    `building_placement_controller.gd`. Conferido em especial:
+    - toda reversão (construir, substituir, martelar, mover, demolir) usa o registro original;
+    - o estado da entrada (`state`, `is_open`) só muda depois da gravação ou do registro aceitos;
+    - as bancadas não podem ser removidas no jogo, então não sobra entrada fantasma no índice;
+    - o retângulo de bloqueio da entrada é igual ao do nó (peça e bancada);
+    - o `mirror` dos registros é validado como bool pelo `save_schema.gd`.
+  - **Testes antigos mudados pelo Codex** (commit separado `bbd038d`): diff conferido.
+    - Nenhuma expectativa e nenhum limite mudou. Os testes só visitam a área antes de olhar a cena.
+    - Um ficou mais exigente: em `world_tests.gd`, a migração para mundo novo agora exige também `stream.entries`
+      vazio, além de nenhuma cena.
+    - A regra do `AGENTS.md` (seção 6, "Testes antigos") foi seguida: commit separado e justificativa em
+      `docs/0107_STREAMING_TESTES.md` ("Mudanças justificadas nos testes antigos"). O diário do Codex diz que a
+      mudança "foi comunicada", mas não diz quando a pessoa responsável foi avisada. Ela recebeu o relatório dele, que
+      fala dessas adaptações.
+  - **`955793e`: a medição da porta conta as peças registradas, não só as montadas.** A fase `bp_door`
+    (`tools/world_authoring/benchmark_persistencia.gd`) gravava `pieces` a partir de `b.pieces`. Com o streaming, isso
+    dava 1 numa partida de 6.001 peças. Agora `pieces` conta a grade, como o `bp_measure`, e `resident` conta as cenas
+    montadas. Nenhuma asserção mudou. Foi o que o ABRIR desta tarefa apontou.
+  - **`8cc0869`: regras da equipe.** O `AGENTS.md` ganhou, na seção 8, a quarta bateria
+    (`python3 tests/run_building_stream.py <pasta_nova>` e as fases avulsas de `docs/0107_STREAMING_TESTES.md`). Na
+    seção 7, ganhou o `building_stream.gd` e o contrato: a existência é o registro, em `stream.entries`; `pieces` e
+    `stream.benches` só têm as cenas montadas. Nenhuma regra mudou.
+  - **`0abb8c1`: documentos.** Seção nova no fim de `docs/0107_STREAMING_EVIDENCIAS.md` ("Conferência numa segunda
+    máquina"), uma nota no `CHANGELOG_0107.md` e uma frase no `README.md`.
+  - **Número da versão:** o Codex manteve 0.10.7 para o streaming, por solicitação da pessoa responsável (segundo o
+    diário dele e o `docs/0107_RELATORIO.md`). Nada mudou aqui. Duas pontas do histórico dizem 0.10.7: `6203ffc` (sem
+    streaming) e `b6393af` em diante (com streaming). Nenhuma das duas foi publicada para jogadores. **A próxima versão
+    é a 0.10.8.**
+  - **Para achar o trabalho do Codex no git:** os commits dele aparecem com o autor configurado na máquina da pessoa
+    responsável, não "Codex". Use o diário e os hashes.
+- **Por quê:** o trabalho do Codex terminou numa branch nova, diferente da versão completa. O `AGENTS.md` (seção 2 e
+  seção 3, passo 2) manda trazer esse trabalho para a versão completa antes de mudar qualquer coisa. A revisão e as
+  baterias numa segunda máquina (Intel; o Codex mediu num AMD) conferem o código e os números dele.
+- **Arquivos principais:** `tools/world_authoring/benchmark_persistencia.gd`, `AGENTS.md`,
+  `docs/0107_STREAMING_EVIDENCIAS.md`, `CHANGELOG_0107.md`, `README.md` e esta pasta `equipe/`. **Nenhum arquivo do
+  jogo mudou nesta tarefa** (`scripts/`, cenas e `project.godot` ficaram como o Codex deixou).
+- **Testes rodados de verdade.** Máquina: contêiner Linux na nuvem, Intel Xeon @ 2,30 GHz, 4 núcleos visíveis, 15 GiB,
+  Godot 4.3. **Não é celular.** Clone novo de `b6393af`, importado duas vezes (1ª: os 7 erros conhecidos da fonte;
+  2ª: 0). Pastas XDG isoladas, uma Godot por vez, fases gráficas com Xvfb e Mesa.
+  - **Suíte oficial** (`tests/run_world_tests.sh`): 93 processos, 92 com código 0. 60 fases com resumo: **1.169
+    aprovações e 1 falha**. A falha é `atlas_optimization_f`, "saindo lago azul tunica [swim_wade_up 1]: atlas x 0.10.2
+    = 64 pixels diferentes (4 posições)", a mesma do Codex (pendência 8). Shader da natação: `TUDO CERTO`.
+  - **Integridade da 0.10.5:** `PASS integridade 0.10.5`, 202 processos, 152 linhas PASS, 0 falhas.
+  - **Regiões da 0.10.6** (`run_streaming_0106.py --suite`): 206 verificações em 7 fases, 0 falhas (`cache` 16,
+    `chunks` 13, `broken` 4, `pending` 8, `persist0104` 27, `tour` 72, `return` 66).
+  - **Construções da 0.10.7** (`run_building_stream.py`): PASS, 341 verificações, 0 falhas, 7 interrupções por SIGKILL,
+    14 reaberturas `verify`.
+  - **Fases avulsas** (`docs/0107_STREAMING_TESTES.md`):
+    - salão (`building_hall`): `hall_setup` 1, `hall` 98;
+    - viagem: `persist0104` 27; `building_journey` `extend` 10, `tour` 80, `return` 73;
+    - travessia (`traversal_0106 cross`): 2/2;
+    - legados (`building_legacy`): `seed` 5, `read` 7, `reopen` 8.
+  - **Repetição de `atlas_optimization_f`** (do jeito da suíte, com `clean` antes, alternando as versões):
+    - com streaming (`b6393af`): falhou **5 de 5**;
+    - sem streaming (`6cda5d1`, a primeira parte da 0.10.7, mesmo código de jogo que `6203ffc`): falhou **4 de 5** e
+      passou 1 (34/34);
+    - sempre a mesma cena, 4 posições com fração vertical 1,0, de 52 a 64 pixels diferentes;
+    - conclusão: é a pendência 8, que vem de antes do streaming. Nesta máquina ficou quase constante. Na rodada da
+      0.10.7 de 2026-12-18 ela tinha passado.
+  - **Memória** (`measure_buildings.py`, partidas geradas pela 0.10.6 `9a9ec34`, 5 execuções de cada; RSS em mediana,
+    MB decimais; as outras linhas são das mesmas execuções):
+
+    | Medida | 0.10.6 | Com streaming |
+    |---|---|---|
+    | RSS, 0 casas | 205,90 MB | 206,31 MB (0,41 MB a mais) |
+    | RSS, 200 casas (6.000 peças) | 333,39 MB | 249,53 MB (**83,86 MB a menos**) |
+    | Pico de memória, 6.000 peças | 354,88 MB | 272,24 MB |
+    | Nós, 6.000 peças | 20.139 | 1.739 |
+    | Objetos, 6.000 peças | 28.943 | 14.147 |
+    | Abertura, 6.000 peças | 1.431,8 ms | 1.043,1 ms |
+    | Tamanho do save, 6.000 peças | 5.940.905 bytes | 5.940.905 bytes |
+
+    O Codex mediu 83,72 MB a menos no AMD dele; aqui foram 83,86 MB.
+  - **Porta** (`bp_door`, a mesma partida de 6.001 peças, 3 execuções em cada versão, nesta máquina):
+
+    | Medida | Sem streaming (`6cda5d1`) | Com streaming |
+    |---|---|---|
+    | Toque médio | 8,54 / 8,88 / 9,13 ms | 2,14 / 2,23 / 2,16 ms |
+    | Atualização da navegação | 5,83 / 7,96 / 7,35 ms | 1,97 / 1,72 / 1,89 ms |
+    | Gravação adiada do mundo | 34,4 / 36,16 / 36,15 ms | 34,22 / 34,13 / 32,87 ms |
+    | Gravações numa rajada de 4 toques | 1 | 1 |
+
+    Com streaming, `pieces` = 6.001 e `resident` = 1. A gravação do mundo não mudou porque o arquivo continua global
+    (pendência 15). Não compare com os números da entrada de 2026-12-18 (toque de cerca de 12 ms): foram medidos
+    noutro contêiner (Intel Xeon @ 2,10 GHz).
+- **NÃO testado:**
+  - Android ou qualquer celular (pendências 5 e 6);
+  - sessões de 30 ou 60 minutos;
+  - `building_city`, `building_soak`, `building_io` e `building_route`;
+  - as capturas e comparações de imagem do Codex;
+  - as medições de 12.000 e 24.000 peças.
+- **Testes antigos:** nenhum apagado nem desativado; nenhuma expectativa mudou nesta tarefa.
+- **Problemas conhecidos / deixado pela metade:**
+  - Nada desta tarefa ficou pela metade.
+  - Problema que já existia antes, separado do que esta tarefa mudou: a falha de `atlas_optimization_f` (pendência 8)
+    acontece também sem o streaming. A decisão de como tratar é da pessoa responsável (item 25.12 de
+    `docs/0104_RELATORIO_PERSISTENCIA_MUNDO.md`). O teste não foi alterado.
+  - Próximo passo: as pendências 17 (pico na chegada a áreas densas), 5 e 6 (celular de verdade) e 15 (registro e
+    gravação do mundo ainda globais). A 16 só com o "sim" da pessoa responsável.
+- **Pendências:** observações novas na 5, 8, 12, 15 e 17. Na 17, a linha de estado foi posta no formato padrão
+  (`aberta`), com o texto do Codex mantido. Nenhuma nova, nenhuma resolvida, nenhuma apagada.
+
 ### 2026-12-19 — Codex — Construções por proximidade (continuação da 0.10.7)
 
 - **Branch e commits.** `codex/dynamic-building-streaming-0.10.7` partiu de `9a9ec34`. Antes das edições avancei pelos 13 commits até `6203ffc`, incluindo integralmente a entrega anterior. Mantive a numeração solicitada e já configurada. Último código de jogo em `60e4ae5`, instrumentos adicionais em `f6b3b56` e `e621bb9`. A ponta da branch inclui a documentação e o diário.
