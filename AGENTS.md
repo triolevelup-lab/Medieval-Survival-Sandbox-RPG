@@ -194,6 +194,9 @@ coisa com o Claude, ela faz com o Codex; quando não consegue com o Codex, faz c
   - `scripts/systems/save_schema.gd`: validação;
   - `scripts/systems/game.gd`: personagem.
 - Construção: `scripts/building/building_system.gd`. Coleta: `scripts/harvesting/`.
+- Construções por proximidade, desde a 0.10.7: `scripts/building/building_stream.gd`.
+  - A existência de uma peça ou bancada é o registro, em `stream.entries`.
+  - `pieces` e `stream.benches` só têm as cenas montadas perto do jogador.
 - Documentos por versão em `docs/` e `CHANGELOG_*.md`. Histórico completo no `CHANGELOG.md`.
 
 ---
@@ -224,6 +227,11 @@ coisa com o Claude, ela faz com o Codex; quando não consegue com o Codex, faz c
     `setpriv --bounding-set -dac_override,-dac_read_search --inh-caps -dac_override,-dac_read_search`.
 - **Streaming da 0.10.6:** `python3 tests/run_streaming_0106.py <pasta_nova> --suite`. Esse script chama
   `git rev-parse`, então precisa estar num clone git.
+- **Construções por proximidade da 0.10.7:** `python3 tests/run_building_stream.py <pasta_nova>`.
+  - Cobre ciclos, operações, interações e sete interrupções de processo.
+  - As fases avulsas (salão de 24 cômodos, viagem com a casa, registros antigos) e as medições estão em
+    `docs/0107_STREAMING_TESTES.md`.
+  - Rode quando mexer em construção, bancada, chunks ou save.
 - Problemas conhecidos dos testes (oscilações e corridas de tempo) ficam em `equipe/PENDENCIAS.md`.
 
 ---
