@@ -12,6 +12,8 @@ with gzip.open(sys.argv[1] if len(sys.argv) > 1 else source, "rt") as f:
 
 
 def number(v):
+    if v == int(v):
+        return str(int(v))
     return f"{v:.3f}".replace(".", ",")
 
 
@@ -52,7 +54,7 @@ row("Estática MB na abertura", lambda s: route(s, "open", "static"))
 row("Estática MB na gruta pequena", lambda s: route(s, "cave_small", "static"))
 for k, text in [("nodes", "Nós"), ("objects", "Objetos"), ("resources", "Recursos"), ("orphans", "Órfãos"),
                 ("resident", "MapSource"), ("open_ms", "Tempo de abertura ms")]:
-    row(text + " na abertura", lambda s: route(s, "open", k, 1))
+    row(text if k == "open_ms" else text + " na abertura", lambda s: route(s, "open", k, 1))
 for enter, text in [(True, "Entrada"), (False, "Saída")]:
     row(text + " ms", lambda s: median(p["trip_us"] for p in trips(s) if (p["id"] != "overworld") == enter)/1000)
 for k in ("request_us", "commit_us", "nav_ms"):
