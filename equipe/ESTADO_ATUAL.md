@@ -2,17 +2,17 @@
 
 *Esta página é **reescrita** a cada tarefa. O histórico fica no `DIARIO.md`.*
 
-**Atualizado em:** 2026-12-19, pelo Claude, depois de trazer a 0.10.8 do Codex para a versão completa e conferir tudo
-numa segunda máquina.
+**Atualizado em 2026-12-19 pelo Codex.** A pessoa responsável colocou a Oficina e o personagem antes dos animais.
+O estudo visual está pronto para escolha. O jogo continua na 0.10.8.
 
 ## Versão
 - **0.10.8**: `config/version` em `project.godot`. O número foi trocado pelo Codex em `68e2e2b` e não mudou depois.
 - Nome do projeto (não muda nunca): `Medieval MMORPG - Prototipo 0.3`. Mundo: `demo_world`.
 - Formatos dos arquivos de save (não mudaram na 0.10.8): personagem v2, mundo v4, região v1, índice 1.
 - **Android: nunca testado em aparelho real.** Celular: nada medido (pendências 5, 6 e 18).
-- **Próxima versão: 0.10.9**, na linha normal (`AGENTS.md`, seção 4). A próxima etapa é decisão da pessoa responsável.
-  Uma versão intermediária de otimização não está decidida. A intenção registrada pelo Codex é estudar animais na
-  0.11.0. Se a pessoa responsável decidir pular direto para a 0.11.0, vale o que ela disser.
+- **A próxima versão do jogo é a 0.10.9.** A pessoa responsável definiu a ordem de trabalho em 2026-12-19.
+  Primeiro a Oficina externa e, depois da aprovação, o player01. O criador nativo na Godot virá quando ela decidir.
+  Os animais ficam para depois, sem versão definida. Este estudo não abre uma versão do jogo.
 
 ## Onde está a versão completa
 - **Na branch `claude/exciting-gates-7vdupq`**, como diz o `AGENTS.md`, seção 2. Ela voltou a ser a versão completa em
@@ -21,7 +21,9 @@ numa segunda máquina.
   trazido por avanço direto, sem conflito e sem descartar nada, mais:
   - `7b4328b`: `AGENTS.md` com o mapa da validação dos mapas (seção 7) e a bateria de mapas e viagens (seção 8);
   - `0b1c705`: a conferência numa segunda máquina em `docs/0108_EVIDENCIAS.md` e uma linha no `CHANGELOG_0108.md`;
-  - o commit deste fechamento (pasta `equipe/`).
+  - `d8e99f8` com o fechamento da 0.10.8 pelo Claude na pasta `equipe/`.
+- Depois vieram `f3d441c` com as [provas da Oficina](../docs/oficina_estilos_01/LEIA-ME.md)
+  e o commit deste registro em `equipe/`. Só mudaram documentos e imagens de estudo fora da importação.
 - Também tem, inteiras, `codex/dynamic-building-streaming-0.10.7` (`b6393af`), `codex/world-streaming-0.10.6`
   (`9a9ec34`) e `codex/save-integrity-0.10.5` (`1d40eda`). Neste fechamento, nenhuma branch remota tinha trabalho
   faltando nela.
@@ -119,6 +121,17 @@ sendo o projeto da Godot de sempre. Esta cópia não é plataforma do jogo e nã
 
 **Android: nunca testado em aparelho real.** Celular: nada medido. Nenhum dos testes abaixo é de celular.
 
+### Oficina · provas estáticas (2026-12-19, Codex)
+
+- Linux na nuvem, AMD EPYC 9V74, Mesa llvmpipe, Godot 4.3 oficial e Chrome for Testing 151.0.7922.34.
+- A Oficina 1 conferiu pelo SHA-256. O exportador de natação reproduziu 9 folhas originais do player01
+  (336 quadros) sem diferença RGBA. O ZIP de parado passou na conferência de 12 arquivos.
+- A, B e C, desenhadas separadamente, mediram 17 × 49 de frente em 640 × 360 e 34 × 98 em 1280 × 720.
+  Foram 48 capturas em três locais. Nenhuma diferença em 249.402 amostras opacas verificadas.
+  O comparador externo passou em 384 combinações simuladas sem rede.
+- Só poses paradas das propostas. As peças novas ainda não foram ligadas ao esqueleto.
+  O jogo não mudou e a suíte oficial não foi repetida nesta etapa.
+
 ### Conferência da 0.10.8 numa segunda máquina (2026-12-19, Claude)
 **Máquina:** contêiner Linux na nuvem, Intel Xeon @ 2,30 GHz, 4 núcleos visíveis, 15 GiB,
 Godot 4.3.stable.official.77dcf97d8, fases gráficas com Xvfb e Mesa 25.2.8 llvmpipe. Clone novo de `754ddd2` (e um de
@@ -164,10 +177,12 @@ com os sete erros conhecidos de fonte e tema e segunda sem erros. Resultados e l
 Os testes das versões anteriores (0.10.7 e antes) estão no diário.
 
 ## Em andamento
-- **Nada pela metade.**
-- **Próximo passo:** decisão da pessoa responsável (0.10.9 na linha normal; a intenção registrada pelo Codex é estudar
-  animais na 0.11.0). O Codex anotou que a base já permite experimentar poucas entidades próximas do jogador, sem criar
-  outra camada de mapas antes de evidência nova.
+
+- **Oficina de personagens, pendência 19.** Aguardar a escolha de A, B, C ou combinação a partir das
+  [provas de estilo](../docs/oficina_estilos_01/LEIA-ME.md). A guerreira foi desenhada pela descrição.
+  Ainda faltam a folha específica da guerreira prateada e o print da Oficina no celular.
+- **Próximo passo após a escolha.** Melhorar uma cópia da Oficina, em arquivo novo, preservando o esqueleto e as
+  276 animações. Só depois da aprovação da ferramenta, perguntar como a pessoa responsável quer o novo protagonista.
 - **Abertas mais importantes:**
   - **18 (junto das 5 e 6, no aparelho):** conferir a abertura e o minimapa num aparelho real. No Intel do Claude, a
     abertura mais lenta não se repetiu; o RSS cerca de 5 MB maior depois de reabrir o minimapa se repetiu, uma vez só.

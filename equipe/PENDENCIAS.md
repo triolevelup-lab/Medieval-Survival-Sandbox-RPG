@@ -314,3 +314,19 @@ Bugs conhecidos, ajustes combinados e decisões em aberto. **Qualquer um da equi
     - Contador de texturas 5,24 MB menor. Textura presa depois de fechar: 20 de 20 na 0.10.7, 0 de 20 na 0.10.8.
   - Detalhes em `docs/0108_EVIDENCIAS.md`, seção "Conferência numa segunda máquina (Claude, 2026-12-19)".
   - **Continua aberta:** falta o aparelho real (junto das pendências 5 e 6).
+
+### 19. Escolher o estilo da Oficina e validar a montagem por peças antes de refazer o player01
+
+- **Estado:** aberta (desde 2026-12-19, Codex, aguarda a pessoa responsável).
+- Ver [provas e diagnóstico](../docs/oficina_estilos_01/LEIA-ME.md) de `f3d441c`. Escolher A (traço fino),
+  B (olhar marcado), C (pixel do cenário) ou combinação. Faltam a folha da guerreira prateada e o print
+  do celular para conferir a semelhança. As três poses frontais mantêm 17 × 49 no mundo.
+- Depois da escolha, criar uma cópia com nome novo da Oficina 1. Preservar o original, 22 corpos, 276 animações,
+  as 49 receitas, as vistas de diagnóstico e o exportador. Prever setas e controles grandes, referência local,
+  cabelo e roupa por módulos com cores por região, histórico e receita JSON completa.
+- Validar a fenda, as botas, o rosto, o laço e o cabelo em movimento com ordem por direção, balanço determinístico
+  e folha de conferência. Testar a exportação por camadas com os pés em (88, 128) e quadro de 176 × 152.
+- Só depois da aprovação da Oficina, perguntar sobre o novo player01. Exigir aprovação das capturas no cenário
+  antes da troca, preservar as fontes antigas e a saída da água. Se mudar expectativas de `swimanim`,
+  `compat0101` ou `atlas_optimization`, avisar antes, separar o commit e explicar cada troca no diário.
+  Nenhuma mudança de contrato foi feita neste estudo.

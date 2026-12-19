@@ -24,6 +24,40 @@ Aqui cada um conta ao outro **o que mudou no jogo, por quê, o que foi testado e
 
 ## ENTRADAS
 
+### 2026-12-19 — Codex — Provas de estilo para a Oficina, antes de alterar a ferramenta
+
+- **Branch e commits.** `claude/exciting-gates-7vdupq`, de `d8e99f8` até `f3d441c`, mais o commit deste registro.
+  Nenhuma das outras branches remotas tinha trabalho faltando. A `main` continua em `8cf678e`.
+- **Pedido e decisão.** A pessoa responsável colocou a Oficina e o personagem antes dos animais. Quer reconhecer as
+  referências no tamanho do player01 e comparar a densidade com a arte dela antes de escolher o estilo.
+- **O que mudou.** Apenas [documentação e imagens de estudo](../docs/oficina_estilos_01/LEIA-ME.md) sob
+  `docs/oficina_estilos_01/` com `.gdignore` e os registros da equipe. Três provas da guerreira, mais os estudos
+  frontais de vinho e ouro, inverno e casaco aberto. O comparador e o pacote com as capturas e os códigos de desenho
+  foram entregues à pessoa responsável fora do projeto. Oficina 1, player01, testes, saves e versão 0.10.8 intactos.
+- **Diagnóstico.** A saia longa envolve as pernas num volume fechado. A bota alta começa abaixo do joelho e a
+  mecha central do rabo de cavalo mede um quinto da altura. O celular ainda precisa de uma interface por peças.
+  O player usa escala 0,5 e os 55 recursos de nomes distintos observados no mundo usaram escala 1.
+- **Testes rodados.** Linux na nuvem, AMD EPYC 9V74, Chrome for Testing 151.0.7922.34 e Godot 4.3 oficial
+  `77dcf97d8` com Mesa llvmpipe. Em cópia isolada do jogo, XDG separado e `--test-saves`.
+  - `sha256sum` do HTML confere com o pedido. `fazer_copia_de_trabalho.py` e Playwright permitiram conferir
+    22 modelos, 276 animações distintas, 25 de natação e oito direções. `node estudo/angulos.cjs` renderizou
+    64 quadros da Oficina 1 em quatro direções. `unzip -t` passou nos 12 arquivos de parado.
+  - `node tools/oficina_export/exportar_natacao.js` com a cópia da Oficina 1, seguido de comparação RGBA
+    com as fontes do player01. Nove folhas iguais, 336 quadros somando corpo e duas armaduras.
+  - Primeiro `--import` com 7 erros de fonte e tema. Segundo com 0. O driver avisou que não ajusta V-Sync.
+    Ensaios externos com `--rendering-driver opengl3` e `--phase=provas` passaram em 12/12 locais de inspeção
+    e 24/24 capturas em cada resolução. `node estudo/verificar.cjs` comparou 249.402 amostras opacas em
+    48 capturas, zero diferenças. De frente, as três medem 34 × 98 no quadro e 17 × 49 na tela base.
+    De lado, o cabelo leva a silhueta a 32 px de largura ante 20 do player01.
+  - Comparador local sem rede no Chrome, 96 casos em cada uma de quatro larguras simuladas, 384/384.
+    O ZIP de entrega passou em `unzip -t`. A reprodução em outra pasta gerou os mesmos PNGs e HTML.
+- **Não testado.** Android real, animação e equipamentos nas propostas novas, oito direções das peças novas
+  e exportação da futura Oficina 2. Nenhuma alteração no jogo. A suíte oficial e as baterias de versão
+  não foram repetidas. Os números de natação valem para o personagem atual.
+- **Pendência 19 aberta.** A guerreira segue a descrição. Ainda faltam a folha específica e o print do celular.
+  Aguardar a escolha da pessoa responsável entre A, B, C ou combinação antes de editar uma nova cópia da Oficina.
+  Perguntar pelo protagonista apenas depois que ela aprovar a ferramenta.
+
 ### 2026-12-19 — Claude — 0.10.8 do Codex trazida para a versão completa e conferida numa segunda máquina
 - **Branch e commits:** `claude/exciting-gates-7vdupq`, partida `754ddd2` → `0b1c705`, mais o commit deste registro na
   pasta `equipe/`.
