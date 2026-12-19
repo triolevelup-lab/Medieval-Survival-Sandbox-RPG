@@ -197,6 +197,11 @@ coisa com o Claude, ela faz com o Codex; quando não consegue com o Codex, faz c
 - Construções por proximidade, desde a 0.10.7: `scripts/building/building_stream.gd`.
   - A existência de uma peça ou bancada é o registro, em `stream.entries`.
   - `pieces` e `stream.benches` só têm as cenas montadas perto do jogador.
+- Mapas, desde a 0.10.8: `scripts/world/map_source.gd` confere cada mapa ao abrir (camadas, marcadores, limites e
+  ponto inicial livre), e `world.gd` confere o destino antes de confirmar uma viagem.
+  - Mapa inválido, mapas sobrepostos ou mapa salvo que não existe mais: a partida trava no painel "PARTIDA
+    PROTEGIDA". Nunca se gera um mapa vazio no lugar.
+  - As imagens dos quatro mapas ficam na memória de propósito (medições em `docs/0108_MEDICOES.md`).
 - Documentos por versão em `docs/` e `CHANGELOG_*.md`. Histórico completo no `CHANGELOG.md`.
 
 ---
@@ -232,6 +237,14 @@ coisa com o Claude, ela faz com o Codex; quando não consegue com o Codex, faz c
   - As fases avulsas (salão de 24 cômodos, viagem com a casa, registros antigos) e as medições estão em
     `docs/0107_STREAMING_TESTES.md`.
   - Rode quando mexer em construção, bancada, chunks ou save.
+- **Mapas e viagens da 0.10.8:** `python3 tests/run_maps_0108.py <pasta_nova>`.
+  - Precisa de `GODOT` definido, do projeto importado duas vezes e de uma pasta nova fora do repositório.
+  - Com `--base <clone de uma versão anterior>`, a partida inicial vem dessa versão. O clone da base precisa dos
+    `tests/map_*0108.gd` e do `tests/measure_maps_0108.py` copiados. Sem `--base`, a própria versão gera a partida.
+  - As linhas "ERROR: ... Partida preservada." das fases `reject` são de propósito.
+  - O resto da bateria (validador do mundo, casa, imagens, medições e o roteiro para o Android) está em
+    `docs/0108_TESTES.md`.
+  - Rode quando mexer em mapas, viagens, abertura da partida ou posição salva.
 - Problemas conhecidos dos testes (oscilações e corridas de tempo) ficam em `equipe/PENDENCIAS.md`.
 
 ---
