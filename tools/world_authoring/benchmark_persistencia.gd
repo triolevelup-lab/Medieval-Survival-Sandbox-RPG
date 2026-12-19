@@ -226,7 +226,10 @@ func _door() -> void:
 	save_all()
 	await seconds(1.0)
 	var stats: Dictionary = ws().get("stats")
-	var res: Dictionary = {"pieces": (b.get("pieces") as Dictionary).size()}
+	# Desde o streaming das construções (0.10.7), b.pieces só tem as cenas montadas perto do jogador. "pieces" conta
+	# as peças registradas na grade, como o bp_measure; "resident" conta as cenas montadas.
+	var res: Dictionary = {"pieces": b.grid.floors.size() + b.grid.roofs.size() + b.grid.edges.size() + b.grid.vertices.size(),
+			"resident": (b.get("pieces") as Dictionary).size()}
 	var c0: int = int(stats.get("commits", 0))
 	var u0: int = int(stats.get("commit_us", 0))
 	var m0: int = int(stats.get("master_writes", 0))
