@@ -3,12 +3,16 @@ extends "res://tests/map_route_0108.gd"
 func _run() -> void:
 	await start_game()
 	await frames(24)
-	if phase=="debug":
+	if phase in ["debug","toggle"]:
 		var overlay: Node = world.debug_overlay
 		var stages_list := []
-		for active in [false,true,false,true,false]:
+		var states := [false,true,false,true,false]
+		if phase=="toggle":
+			for i in 18:
+				states.append_array([true,false])
+		for active in states:
 			overlay.set_enabled(active)
-			await frames(12)
+			await frames(4 if phase=="toggle" else 12)
 			await RenderingServer.frame_post_draw
 			var tex: Texture2D = overlay._minimap.texture
 			stages_list.append([active,rss(),OS.get_static_memory_usage(),Performance.get_monitor(Performance.RENDER_TEXTURE_MEM_USED),tex!=null])
