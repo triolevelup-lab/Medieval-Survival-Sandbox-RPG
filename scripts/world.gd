@@ -541,14 +541,14 @@ func _travel(map_id: String, pos: Vector2, extra: Dictionary) -> void:
 			and dest.valid_layers() and not dest.is_tile_blocked(_world_to_cell(pos))):
 		_world_state.call("set_player_location", map_id, pos, _cell_to_feet(dest.spawn_tile_world()), extra, 0.0)
 		saved = bool(_world_state.call("commit_action", "travel"))
+		if not saved:
+			_save_player_location(true)
 	else:
 		Game.notice.emit("Viagem cancelada. Destino indisponível.", "warning")
 	if saved:
 		_travel_count += 1
 		_player_extra = extra
 		_enter_map(map_id, pos)
-	elif Game.session == session:
-		_save_player_location(true)
 	player.process_mode = Node.PROCESS_MODE_INHERIT
 	var restoring := Time.get_ticks_usec()
 	var tw2 := create_tween()

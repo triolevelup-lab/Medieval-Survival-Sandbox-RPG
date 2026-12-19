@@ -58,7 +58,9 @@ func pixel_bytes() -> int:
 
 
 func _valid_layer(layer: Dictionary, scale: int) -> bool:
-	if scale < 1 or layer.is_empty():
+	if scale < 1 or not layer.has_all(["w", "h", "bpp", "data"]):
+		return false
+	if not layer.data is PackedByteArray or layer.bpp not in [1, 3, 4]:
 		return false
 	var expected := Vector2i(ceili(float(bounds_tiles.size.x)/scale), ceili(float(bounds_tiles.size.y)/scale))
 	return Vector2i(layer.w, layer.h) == expected and layer.data.size() >= layer.w * layer.h * layer.bpp
@@ -106,7 +108,8 @@ func setup(map_def: MapDefinition, terrain_list: Array, biome_list: Array) -> bo
 	_t = _image_info(def.terrain_image)
 	_b = _image_info(def.biome_image)
 	_d = _image_info(def.density_image)
-	if _t.is_empty() or not terrain_index.has(def.default_terrain_id) or not biome_index.has(def.default_biome_id):
+	if (_t.is_empty() or not terrain_index.has(def.default_terrain_id)
+			or not terrain_index.has(def.outside_terrain_id) or not biome_index.has(def.default_biome_id)):
 		return false
 	bounds_tiles = Rect2i(def.world_offset - def.origin_pixel, Vector2i(_t.w, _t.h))
 	if not valid_layers() or not contains_tile(spawn_tile_world()):
