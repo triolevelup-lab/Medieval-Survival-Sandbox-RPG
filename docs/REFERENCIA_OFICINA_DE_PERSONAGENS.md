@@ -3,6 +3,61 @@
 Documento de referência. **Nada disto está integrado ao jogo**, a não ser as 3 animações de natação do player01
 descritas em `docs/NATACAO_OFICINA_RELATORIO.md`.
 
+## Versão em uso: Oficina 2 (desde 19/12/2026)
+
+- **Decisão da pessoa responsável (19/12/2026):** a equipe usa agora a **Oficina de personagens 2**. Ela foi feita
+  noutro chat a partir da Oficina 1, que continua guardada sem mudança. O resto deste documento descreve a Oficina 1,
+  que gerou as folhas de natação do player01 de hoje.
+- **Arquivos recebidos:**
+  - `Oficina_de_personagens_2.html`: sha256 `0b55c02f55665ab21009e7e258890a04978fed086672ca240830fb57d2f90e14`,
+    1.259.627 bytes;
+  - `Oficina_de_personagens_2.md`: sha256 `d9b4e6c5cf06e4afbfc5b9e423216926bbf7f08c517cf78452b49392c6b56dd0`.
+
+  Como os da Oficina 1, **não** estão no repositório.
+- **Endereço:** artefato `8b005d25-979d-4c19-9b6d-82348ee97304`, na conta da pessoa responsável. Só ela abre o link.
+  A página servida tem o mesmo sha256 do arquivo.
+- **O que ela acrescenta**, segundo o `.md` que veio junto:
+  - aba **Criador**, que abre primeiro: setas ◀ ▶ em cada categoria, miniaturas da própria peça, cor livre por região,
+    medidas de cada peça, aleatório, desfazer e refazer;
+  - **cabelo em módulos**: franja, laterais, parte de trás, preso, textura e acessórios, com balanço determinístico;
+  - **peças novas**:
+    - saia em painéis com fenda e forro, bota ajustável e sapato de salto;
+    - ombreiras com pontas, manoplas, corpete com decote e emblema e top curto;
+    - meias, numa camada nova `L_SOCKS = 8192`;
+  - **receita JSON** do personagem (`oficina-de-personagens-receita`, versão 1), que vai no ZIP como `receita.json`;
+  - **referência**: uma imagem do aparelho por cima ou ao lado do personagem. Ela não sai do aparelho;
+  - **vista no tamanho do jogo**, com o salgueiro, o carvalho e duas pedras do jogo;
+  - **estilos de prova A, B e C**:
+    - A: o padrão de hoje;
+    - B: contorno de 2 px e cores mais fortes;
+    - C: metade da densidade, ampliado 2× sem suavização.
+
+    Não são as provas A, B e C do Codex em `docs/oficina_estilos_01/`;
+  - **visual novo**: rosto para a câmera, olhos de anime, cabeça 8% maior, mais contraste e pregas.
+    - Liga sozinho quando um personagem é mexido no Criador, e fica na receita como `visual.v2`.
+    - O player01 não o usa.
+- **Conferência do Claude (19/12/2026):**
+  - **Máquina:** Linux na nuvem, Intel Xeon, Chromium 158 sem janela. Não foi num celular.
+  - **Exportador:** `tools/oficina_export/` funciona com a Oficina 2 sem nenhuma mudança.
+    - `fazer_copia_de_trabalho.py` acha a mesma marca no fim do script.
+    - Com `exportar_natacao.js`, os 19 arquivos crus saíram idênticos byte a byte aos da Oficina 1.
+    - Com `montar_folhas.py`, numa raiz temporária, as 9 folhas saíram idênticas pixel a pixel às fontes do
+      repositório. O manifesto também ficou igual.
+  - **Player01 em todas as animações:** com a configuração de `oficina_lib.js`, as 276 animações nas 8 direções, corpo
+    e camada de armadura, deram 37.568 quadros.
+    - Nenhum saiu diferente da Oficina 1, pelo hash de 64 bits de cada quadro mais a contagem de pixels.
+    - Nenhum saiu vazio, e a página não deu erro.
+  - **Arte do jogo:** as 4 imagens do cenário embutidas são recortes idênticos byte a byte de
+    `assets/world/user_trees/arvores_16_especies.png` e de `assets/world/user_stone/rochas_8_tipos.png`.
+  - **Sem suavização:** o personagem é desenhado sempre sem suavização e com zoom inteiro. A suavização só liga para a
+    imagem de referência carregada do aparelho, que não é exportada.
+  - **Página:** as 9 abas abriram sem erro, em 1280 × 900 e numa tela de celular simulada (360 × 800).
+  - **Ainda não conferido:**
+    - o Criador clicado de verdade (setas, receita, desfazer);
+    - o visual novo e as peças novas em movimento;
+    - o ZIP por camadas;
+    - um Android de verdade.
+
 ## O que é
 
 - **Endereço:** artefato `https://claude.ai/code/artifact/82f346e6-d262-4791-9706-fc41dcaf1799`. A versão usada foi

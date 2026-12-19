@@ -24,6 +24,112 @@ Aqui cada um conta ao outro **o que mudou no jogo, por quê, o que foi testado e
 
 ## ENTRADAS
 
+### 2026-12-19 — Claude — Oficina de personagens 2 recebida e conferida (é a que a equipe usa agora)
+- **Branch e commits:** `claude/exciting-gates-7vdupq`, partida `bcc573f`, mais o commit deste fechamento (os dois
+  documentos abaixo e esta pasta `equipe/`).
+  - No começo, o remoto tinha 2 commits do Codex que faltavam nesta sessão: `f3d441c` (provas de estilo em
+    `docs/oficina_estilos_01/`) e `bcc573f` (o registro delas nesta pasta). Vieram por avanço direto
+    (`git merge --ff-only`), sem conflito e sem descartar nada. Nenhuma outra branch remota tinha trabalho faltando.
+  - Nenhuma branch nova: o chat que fez a Oficina 2 não criou branch nem commit. A `main` continua em `8cf678e`.
+- **Pedido da pessoa responsável**, nas palavras dela: "Pronto terminamos mandei o link e tudo é esse que a gente vai
+  usar agora o super HD kkk. Pronto pelo menos a parte menos importante a gente acabou foi até que fácil."
+  - Ela terminou, **noutro chat** (um chat do Claude na nuvem da Anthropic, segundo o `.md` da Oficina 2), a
+    **Oficina de personagens 2**, feita a partir da Oficina 1. A Oficina 1 continua guardada, sem mudança.
+  - Ela disse que é a Oficina 2 que a equipe usa agora. Na ordem combinada (Oficina → player01 → criador nativo na
+    Godot → animais), a etapa da Oficina foi aceita por ela, em palavras.
+- **Arquivos recebidos** (como os da Oficina 1, **não** estão no repositório):
+  - `Oficina_de_personagens_2.html`: sha256 `0b55c02f55665ab21009e7e258890a04978fed086672ca240830fb57d2f90e14`,
+    1.259.627 bytes, 4.844 linhas, título "Oficina de personagens 2". Bate com o sha256 escrito no `.md`;
+  - `Oficina_de_personagens_2.md`: sha256 `d9b4e6c5cf06e4afbfc5b9e423216926bbf7f08c517cf78452b49392c6b56dd0`,
+    5.152 bytes;
+  - link: artefato `8b005d25-979d-4c19-9b6d-82348ee97304`, na conta da pessoa responsável. **Só ela abre** (o Codex
+    não consegue abrir). O `index.html` servido tem o mesmo sha256 do arquivo; versão do artefato `1797721173-61c9`.
+- **O que a Oficina 2 traz**, segundo o `.md` dela (resumo; não foi conferido peça por peça):
+  - aba **Criador**, que abre primeiro: setas ◀ ▶, miniaturas, cor livre por região, medidas por peça, aleatório,
+    desfazer e refazer;
+  - **cabelo em módulos** (franja 7, laterais 5, trás 6, preso 8, textura 5, acessórios), com pêndulo determinístico;
+  - **peças novas:** saia em painéis com fenda e forro; bota ajustável (cano, salto, bico, joelheira); sapato de
+    salto; ombreiras com pontas; manoplas; corpete com decote e emblema; top curto; meias, numa camada nova
+    `L_SOCKS = 8192`;
+  - **receita JSON** (`oficina-de-personagens-receita`, versão 1), que vai no ZIP como `receita.json`;
+  - **referência** local, por cima ou ao lado do personagem;
+  - **vista "tamanho do jogo"**, com recortes do salgueiro, do carvalho e de duas pedras do jogo;
+  - **estilos de prova A, B e C** da própria Oficina 2: A, o padrão de hoje; B, contorno de 2 px e cores mais fortes;
+    C, metade da densidade, ampliado 2×;
+  - 4 exemplos editáveis mais as 49 roupas prontas (continuam no código), folha de conferência e quadro de
+    176 × 152 com os pés em (88, 128);
+  - **"visual novo"**: rosto para a câmera, olhos de anime, cabeça 8% maior, paletas com mais contraste, braços mais
+    perto do corpo e pregas. Liga sozinho quando um personagem é mexido no Criador e fica na receita como
+    `visual.v2`. **O player01 não usa o visual novo.**
+  - Os testes descritos no `.md` foram feitos pelo outro chat, no Chrome sem janela na nuvem. **Não** foram no
+    Android.
+- **ATENÇÃO, nomes iguais para coisas diferentes:**
+  - as provas A, B e C do Codex (`docs/oficina_estilos_01/`: A traço fino e tons de vinho, B olhar marcado, C pixel
+    do cenário) **não** são os "estilos de prova" A, B e C da Oficina 2 (A padrão, B contorno de 2 px, C metade da
+    densidade);
+  - **a escolha de estilo da pessoa responsável continua sem registro.** Ela chamou a Oficina 2 de "super HD". Não
+    tomar isso como escolha de A, B ou C, de nenhuma das duas listas: perguntar a ela.
+- **O que mudou no repositório / arquivos principais** (entram no mesmo commit deste fechamento):
+  - `docs/REFERENCIA_OFICINA_DE_PERSONAGENS.md`: seção nova "Versão em uso: Oficina 2 (desde 19/12/2026)", com os
+    sha256, o link, o que ela traz, o aviso sobre A/B/C e a conferência abaixo. O resto (a Oficina 1) ficou igual;
+  - `tools/oficina_export/LEIA-ME.md`: item novo "Oficina 2 (19/12/2026)" em "De onde vêm os pixels". Os passos
+    funcionam sem mudança; trocar o player01 por um personagem novo segue a pendência 19;
+  - esta pasta `equipe/`.
+  - **Nenhum código do jogo, teste, save, imagem ou `project.godot` mudou.** A versão continua 0.10.8. Sem
+    CHANGELOG, porque não é versão do jogo.
+- **Testes rodados de verdade.** Máquina: contêiner Linux na nuvem, Intel Xeon @ 2,30 GHz, 4 núcleos, Chromium
+  158.0.8127.88 do Playwright sem janela, Node 22.23.5. **Não é celular.** Arquivos temporários fora do projeto.
+  1. **Arquivos:** o sha256 do HTML é o escrito no `.md`; o do artefato do link é o do arquivo.
+  2. **Abertura da Oficina 2 original** (sem a linha de exportação): carregou em cerca de 240 ms, com 0 erros de
+     página e 0 erros e 0 avisos no console. As 9 abas (Criador, Oficina, Roupas, Animações, Modelos, Sala de teste,
+     8 direções, Exportar, Sprites 2D) apareceram, e o Criador abre primeiro. Em 1280 × 900 e numa tela de celular
+     **simulada** de 360 × 800 (densidade 2).
+  3. **`tools/oficina_export/fazer_copia_de_trabalho.py`** funciona sem mudança nas duas oficinas (+342 bytes,
+     1 linha). Cópia da Oficina 2: sha256 `2579148a…590e`.
+  4. **Natação:** `node tools/oficina_export/exportar_natacao.js` com a cópia da Oficina 1 e com a da Oficina 2
+     (cerca de 4,8 s cada): os 19 arquivos crus idênticos byte a byte (0 diferentes). `montar_folhas.py` em raízes
+     temporárias: as 9 folhas iguais pixel a pixel entre as duas oficinas **e** iguais às fontes do repositório
+     (`tools/texture_sources/player01_original/assets/characters/player01/animations/swim/`). O manifesto
+     `swim_metadata.json` ficou igual ao do repositório, inteiro (inclusive os sha256 dos PNG).
+  5. **Todas as animações do player01** (configuração de `oficina_lib.js`; o script da comparação é do Claude e
+     ficou fora do projeto): 276 animações × 8 direções × todos os quadros × 2 camadas (corpo e armadura acolchoada)
+     = **37.568 quadros** em cada oficina, cerca de 110 s cada. **0 quadros diferentes** (hash de 64 bits de cada
+     quadro, mais a contagem de pixels opacos e o tamanho), 0 vazios, 0 erros de página e as mesmas 276 chaves de
+     animação.
+  6. **Arte do jogo na vista "tamanho do jogo":** os 4 recortes embutidos na Oficina 2 são idênticos byte a byte
+     (alfa só 0 e 255) a regiões das folhas do jogo, sem redimensionar nem suavizar:
+     - salgueiro, 112 × 139, em `assets/world/user_trees/arvores_16_especies.png`, a partir de (542, 2);
+     - carvalho, 117 × 135, na mesma folha, a partir de (1443, 2);
+     - pedra, 113 × 109, em `assets/world/user_stone/rochas_8_tipos.png`, a partir de (903, 2);
+     - pedra2, 69 × 94, na mesma folha, a partir de (1223, 2).
+  7. **Suavização:** o personagem é desenhado sempre com `imageSmoothingEnabled=false` e zoom inteiro. A suavização
+     (`=true`, em 2 lugares) só liga para desenhar a imagem de **referência** carregada do aparelho (ao lado ou por
+     cima), que não é exportada. A Oficina 1 não tinha nenhum `=true`.
+- **NÃO testado:**
+  - Android em aparelho real, nem celular de verdade (a tela de celular foi simulada no Chromium);
+  - o Criador clicado de verdade (setas, receita, desfazer, aleatório);
+  - o visual novo e as peças novas em movimento (ordem por direção, buracos, peças atravessando);
+  - o ZIP por camadas e a receita;
+  - exportar um personagem novo para o jogo;
+  - a suíte oficial e as baterias do jogo, que não rodaram porque o jogo não mudou.
+- **Problemas conhecidos / deixado pela metade:**
+  - **Nada ficou pela metade.**
+  - **Próximo passo: o player01.** Antes de mudar qualquer coisa, perguntar à pessoa responsável:
+    - (a) qual estilo: o visual novo da Oficina 2? Algum dos A, B ou C, e de qual das duas listas?
+    - (b) como ela quer o protagonista novo;
+    - (c) em qual chat fazer.
+  - **Pergunta já feita a ela, sem resposta ainda:** guardar a Oficina 2 (e a 1) dentro do projeto, numa pasta com
+    `.gdignore`? A regra de hoje (`docs/REFERENCIA_OFICINA_DE_PERSONAGENS.md` e `tools/oficina_export/LEIA-ME.md`) é
+    deixar fora do repositório, e só muda com o "sim" dela. O motivo da pergunta: o link da Oficina 1 (artefato
+    `82f346e6…`) parou de abrir, e o link da Oficina 2 só abre para ela.
+  - A folha da guerreira prateada e o print do celular, que o Codex anotou como faltando na 19: a pessoa responsável
+    mandou essas duas imagens num chat do Claude. O texto do Claude para o outro chat pedia para anexá-las lá, mas
+    não há registro de que chegaram ao chat que fez a Oficina 2. Elas **não** estão no repositório. Se o Codex
+    precisar delas, pedir à pessoa responsável.
+- **Pendências:** nota nova na 19, que continua **aberta**. Nenhuma nova, nenhuma resolvida, nenhuma apagada. PR #1
+  conferido pela API REST do GitHub neste fechamento: aberto, não juntado, base `main`, cabeça
+  `claude/exciting-gates-7vdupq`.
+
 ### 2026-12-19 — Codex — Provas de estilo para a Oficina, antes de alterar a ferramenta
 
 - **Branch e commits.** `claude/exciting-gates-7vdupq`, de `d8e99f8` até `f3d441c`, mais o commit deste registro.

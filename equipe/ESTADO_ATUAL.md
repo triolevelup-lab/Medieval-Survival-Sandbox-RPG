@@ -2,8 +2,10 @@
 
 *Esta página é **reescrita** a cada tarefa. O histórico fica no `DIARIO.md`.*
 
-**Atualizado em 2026-12-19 pelo Codex.** A pessoa responsável colocou a Oficina e o personagem antes dos animais.
-O estudo visual está pronto para escolha. O jogo continua na 0.10.8.
+**Atualizado em 2026-12-19 pelo Claude.** A pessoa responsável terminou, noutro chat, a **Oficina de personagens 2**
+e disse que é ela que a equipe usa agora. O Claude conferiu os arquivos, o exportador e a arte do jogo embutida nela.
+O jogo continua na 0.10.8: nenhum código do jogo mudou. O próximo passo é o player01, depois de perguntas à pessoa
+responsável (seção "Em andamento").
 
 ## Versão
 - **0.10.8**: `config/version` em `project.godot`. O número foi trocado pelo Codex em `68e2e2b` e não mudou depois.
@@ -12,30 +14,40 @@ O estudo visual está pronto para escolha. O jogo continua na 0.10.8.
 - **Android: nunca testado em aparelho real.** Celular: nada medido (pendências 5, 6 e 18).
 - **A próxima versão do jogo é a 0.10.9.** A pessoa responsável definiu a ordem de trabalho em 2026-12-19.
   Primeiro a Oficina externa e, depois da aprovação, o player01. O criador nativo na Godot virá quando ela decidir.
-  Os animais ficam para depois, sem versão definida. Este estudo não abre uma versão do jogo.
+  Os animais ficam para depois, sem versão definida.
+  - **A etapa da Oficina foi aceita por ela em 2026-12-19, em palavras:** a equipe usa a Oficina 2. A próxima etapa é
+    o player01, com as perguntas de "Em andamento" antes. A Oficina 2 e as provas de estilo não abriram uma versão
+    do jogo.
 
 ## Onde está a versão completa
 - **Na branch `claude/exciting-gates-7vdupq`**, como diz o `AGENTS.md`, seção 2. Ela voltou a ser a versão completa em
-  2026-12-19, depois da 0.10.8.
+  2026-12-19, depois da 0.10.8, e continua sendo.
 - Ela tem tudo de `codex/world-data-streaming-0.10.8` (ponta `754ddd2`: 8 commits do Codex em cima de `df06a00`),
   trazido por avanço direto, sem conflito e sem descartar nada, mais:
   - `7b4328b`: `AGENTS.md` com o mapa da validação dos mapas (seção 7) e a bateria de mapas e viagens (seção 8);
   - `0b1c705`: a conferência numa segunda máquina em `docs/0108_EVIDENCIAS.md` e uma linha no `CHANGELOG_0108.md`;
-  - `d8e99f8` com o fechamento da 0.10.8 pelo Claude na pasta `equipe/`.
-- Depois vieram `f3d441c` com as [provas da Oficina](../docs/oficina_estilos_01/LEIA-ME.md)
-  e o commit deste registro em `equipe/`. Só mudaram documentos e imagens de estudo fora da importação.
+  - `d8e99f8`: o fechamento da 0.10.8 pelo Claude na pasta `equipe/`;
+  - `f3d441c` (Codex): as [provas de estilo da Oficina](../docs/oficina_estilos_01/LEIA-ME.md), documentos e imagens
+    de estudo numa pasta com `.gdignore` (fora da importação da Godot);
+  - `bcc573f` (Codex): o registro dessas provas em `equipe/`;
+  - o commit deste fechamento (Claude): a seção "Versão em uso: Oficina 2" em
+    `docs/REFERENCIA_OFICINA_DE_PERSONAGENS.md`, um item novo em `tools/oficina_export/LEIA-ME.md` e esta pasta
+    `equipe/`.
+- O Codex enviou `f3d441c` e `bcc573f` direto nesta branch. A sessão do Claude os trouxe por avanço direto
+  (`git merge --ff-only`) antes de mudar qualquer coisa, sem conflito.
 - Também tem, inteiras, `codex/dynamic-building-streaming-0.10.7` (`b6393af`), `codex/world-streaming-0.10.6`
-  (`9a9ec34`) e `codex/save-integrity-0.10.5` (`1d40eda`). Neste fechamento, nenhuma branch remota tinha trabalho
-  faltando nela.
-- Último commit de código do jogo: `65b01fe` (Codex). Depois dele só mudaram testes, medições e documentos.
+  (`9a9ec34`) e `codex/save-integrity-0.10.5` (`1d40eda`). Neste fechamento, depois de `git fetch origin`, nenhuma
+  branch remota tinha trabalho faltando nela.
+- Último commit de código do jogo: `65b01fe` (Codex). Depois dele só mudaram testes, medições, documentos, imagens de
+  estudo fora da importação e o número da versão (`68e2e2b`).
 - A `codex/world-data-streaming-0.10.8` fica como está: **não apagar**. O `ESTADO_ATUAL.md` dentro dela diz que ela é a
   versão completa, porque é a foto de `754ddd2`. Vale esta página.
 - Os commits do Codex aparecem no git com o autor configurado na máquina da pessoa responsável, não "Codex". Para achar
   o trabalho dele, use o diário e os hashes.
 - **`main`:** parada no commit inicial (`8cf678e`), por decisão da pessoa responsável (2026-12-18): ela só recebe o jogo
   quando ele estiver 100% concluído (`AGENTS.md`, seção 2; pendência 12). O **PR #1** (`claude/exciting-gates-7vdupq` →
-  `main`) fica aberto e **não** é juntado. Conferido pela API REST do GitHub neste fechamento: aberto, não juntado, base
-  `main`. **Não propor juntar.**
+  `main`) fica aberto e **não** é juntado. Conferido pela API REST do GitHub neste fechamento (2026-12-19, Claude):
+  aberto, não juntado, base `main`, cabeça `claude/exciting-gates-7vdupq`. **Não propor juntar.**
 - Toda tarefa nova, de qualquer uma das IAs, parte desta branch. Comece com `git fetch origin` e confira se alguma
   outra branch tem trabalho faltando aqui (`git log --oneline HEAD..origin/<branch>`). Se a ferramenta obrigar outro
   nome (`claude/...` ou `codex/...`), a branch de trabalho tem que nascer daqui (`AGENTS.md`, seção 2).
@@ -121,6 +133,29 @@ sendo o projeto da Godot de sempre. Esta cópia não é plataforma do jogo e nã
 
 **Android: nunca testado em aparelho real.** Celular: nada medido. Nenhum dos testes abaixo é de celular.
 
+### Oficina 2 · conferência (2026-12-19, Claude)
+
+- **Máquina:** contêiner Linux na nuvem, Intel Xeon @ 2,30 GHz, 4 núcleos, Chromium 158.0.8127.88 do Playwright sem
+  janela, Node 22.23.5. **Não é celular.** Arquivos temporários fora do projeto. Detalhes no diário.
+- **Arquivos:** o sha256 do HTML é o escrito no `.md` dele; o do artefato do link é o do arquivo.
+- **Abertura** da Oficina 2 original: cerca de 240 ms, 0 erros de página, 0 erros e 0 avisos no console, as 9 abas
+  visíveis e o Criador primeiro. Em 1280 × 900 e numa tela de celular **simulada** (360 × 800, densidade 2).
+- **Exportador** (`tools/oficina_export/`), sem nenhuma mudança:
+  - `fazer_copia_de_trabalho.py` funcionou nas duas oficinas (+342 bytes, 1 linha);
+  - natação: os 19 arquivos crus de `exportar_natacao.js` saíram idênticos byte a byte entre a Oficina 1 e a 2. As
+    9 folhas de `montar_folhas.py` saíram iguais pixel a pixel entre as duas e às fontes do repositório, e o
+    `swim_metadata.json` ficou igual ao do repositório, inteiro.
+- **Player01 em todas as animações:** 276 animações × 8 direções × todos os quadros × 2 camadas (corpo e armadura
+  acolchoada) = 37.568 quadros em cada oficina. **0 diferentes**, 0 vazios, 0 erros de página.
+- **Arte do jogo embutida:** os 4 recortes (salgueiro, carvalho e duas pedras) são idênticos byte a byte a regiões de
+  `assets/world/user_trees/arvores_16_especies.png` e `assets/world/user_stone/rochas_8_tipos.png`, sem redimensionar
+  nem suavizar.
+- **Suavização:** só na imagem de referência carregada do aparelho, que não é exportada. O personagem é desenhado
+  sempre sem suavização e com zoom inteiro.
+- **Não testado:** Android real; o Criador clicado de verdade; o visual novo e as peças novas em movimento; o ZIP por
+  camadas e a receita; exportar um personagem novo para o jogo. O jogo não mudou: a suíte oficial e as baterias não
+  rodaram.
+
 ### Oficina · provas estáticas (2026-12-19, Codex)
 
 - Linux na nuvem, AMD EPYC 9V74, Mesa llvmpipe, Godot 4.3 oficial e Chrome for Testing 151.0.7922.34.
@@ -178,11 +213,33 @@ Os testes das versões anteriores (0.10.7 e antes) estão no diário.
 
 ## Em andamento
 
-- **Oficina de personagens, pendência 19.** Aguardar a escolha de A, B, C ou combinação a partir das
-  [provas de estilo](../docs/oficina_estilos_01/LEIA-ME.md). A guerreira foi desenhada pela descrição.
-  Ainda faltam a folha específica da guerreira prateada e o print da Oficina no celular.
-- **Próximo passo após a escolha.** Melhorar uma cópia da Oficina, em arquivo novo, preservando o esqueleto e as
-  276 animações. Só depois da aprovação da ferramenta, perguntar como a pessoa responsável quer o novo protagonista.
+- **Oficina de personagens: a equipe usa agora a Oficina 2** (pendência 19, aberta).
+  - Decisão da pessoa responsável (2026-12-19), nas palavras dela: "Pronto terminamos mandei o link e tudo é esse que
+    a gente vai usar agora o super HD kkk."
+  - Ela foi feita noutro chat a partir da Oficina 1, que continua guardada sem mudança. A cópia nova da Oficina, que o
+    Codex propunha como próximo passo da 19, é esta.
+  - `Oficina_de_personagens_2.html`: sha256 `0b55c02f55665ab21009e7e258890a04978fed086672ca240830fb57d2f90e14`,
+    1.259.627 bytes. O `.md` que veio junto: sha256 `d9b4e6c5…6dd0`. **Os dois ficam fora do repositório**, como os
+    da Oficina 1. O que ela traz e a conferência estão em `docs/REFERENCIA_OFICINA_DE_PERSONAGENS.md`.
+  - Link: artefato `8b005d25-979d-4c19-9b6d-82348ee97304`, na conta da pessoa responsável. **Só ela abre** (o Codex
+    não abre). O link da Oficina 1 (artefato `82f346e6…`) parou de abrir.
+  - O exportador `tools/oficina_export/` funciona com ela sem mudança, e o player01 sai idêntico ao da Oficina 1.
+  - **Nomes iguais para coisas diferentes:** os "estilos de prova" A, B e C da Oficina 2 (A padrão, B contorno de
+    2 px, C metade da densidade) **não** são as [provas A, B e C do Codex](../docs/oficina_estilos_01/LEIA-ME.md)
+    (A traço fino, B olhar marcado, C pixel do cenário).
+  - **A escolha de estilo da pessoa responsável não está registrada.** "Super HD" não é escolha de A, B ou C.
+  - A folha da guerreira prateada e o print do celular, que a 19 dava como faltando: a pessoa responsável mandou as
+    duas num chat do Claude. O texto do Claude para o outro chat pedia para anexá-las lá, mas não há registro de que
+    chegaram ao chat que fez a Oficina 2. **Não estão no repositório.** Se precisar, pedir a ela.
+- **Próximo passo: o player01.** Antes de mudar qualquer coisa, perguntar à pessoa responsável:
+  - (a) qual estilo: o visual novo da Oficina 2? Algum dos A, B ou C, e de qual das duas listas?
+  - (b) como ela quer o protagonista novo;
+  - (c) em qual chat fazer.
+  - **Pergunta já feita, sem resposta:** guardar a Oficina 2 (e a 1) dentro do projeto, numa pasta com `.gdignore`?
+    Hoje a regra é deixar fora do repositório; só muda com o "sim" dela.
+  - Na troca do player01 valem as regras da 19: o visual novo e as peças novas validados em movimento; aprovação das
+    capturas no cenário antes da troca; fontes antigas e saída da água preservadas. Se mudarem as expectativas de
+    `swimanim`, `compat0101` ou `atlas_optimization`: avisar antes, separar o commit e explicar cada troca no diário.
 - **Abertas mais importantes:**
   - **18 (junto das 5 e 6, no aparelho):** conferir a abertura e o minimapa num aparelho real. No Intel do Claude, a
     abertura mais lenta não se repetiu; o RSS cerca de 5 MB maior depois de reabrir o minimapa se repetiu, uma vez só.
@@ -201,7 +258,8 @@ Os testes das versões anteriores (0.10.7 e antes) estão no diário.
   densas num aparelho real, junto com o custo das gravações; dividir os registros em disco (pendência 15) só com
   orçamento, migração e recuperação transacional próprios. Mapas sob demanda, texturas, animais e rede ficaram fora da
   0.10.7 e não são pendências.
-- **Esperando decisão da pessoa responsável:** 9 (`ignore_save_on_start`) e 16. **Não fazer a 16 sem um "sim" dela.**
+- **Esperando decisão da pessoa responsável:** 9 (`ignore_save_on_start`) e 16, além das perguntas do player01 acima.
+  **Não fazer a 16 sem um "sim" dela.**
 - **Pendência 13: não é próximo passo do jogo.** É só da cópia de teste no navegador (decisão da pessoa responsável,
   2026-12-18). Não mexer no código do jogo por causa dela.
 - **Pendência 14: opcional**, só se a pessoa responsável quiser abrir a cópia num aparelho de verdade. Não é teste do

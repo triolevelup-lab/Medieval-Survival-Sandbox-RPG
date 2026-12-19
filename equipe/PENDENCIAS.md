@@ -330,3 +330,45 @@ Bugs conhecidos, ajustes combinados e decisões em aberto. **Qualquer um da equi
   antes da troca, preservar as fontes antigas e a saída da água. Se mudar expectativas de `swimanim`,
   `compat0101` ou `atlas_optimization`, avisar antes, separar o commit e explicar cada troca no diário.
   Nenhuma mudança de contrato foi feita neste estudo.
+- **Observação (2026-12-19, Claude, Oficina 2):** a pessoa responsável terminou, noutro chat, a **Oficina de
+  personagens 2** e disse, nas palavras dela: "Pronto terminamos mandei o link e tudo é esse que a gente vai usar
+  agora o super HD kkk." A ferramenta foi aceita por ela, em palavras. Os arquivos ficam fora do repositório; sha256,
+  link (só ela abre) e o que ela traz estão em `docs/REFERENCIA_OFICINA_DE_PERSONAGENS.md`. A Oficina 1 continua
+  guardada, sem mudança.
+  - **O que a Oficina 2 já cobre dos critérios desta pendência, segundo o `.md` dela** (não conferido clicando):
+    cópia com nome novo, preservando a Oficina 1; setas ◀ ▶; cabelo e roupa em módulos; cores por região; desfazer e
+    refazer; receita JSON (`oficina-de-personagens-receita`, versão 1, `receita.json` no ZIP); referência local; saia
+    com fenda; bota ajustável; balanço (pêndulo) determinístico; folha de conferência; quadro de 176 × 152 com os pés
+    em (88, 128); as 49 roupas prontas continuam no código.
+  - **O que o Claude conferiu** (contêiner Linux na nuvem, Intel Xeon @ 2,30 GHz, 4 núcleos, Chromium 158.0.8127.88
+    do Playwright sem janela, Node 22.23.5; **não é celular**):
+    - o sha256 do HTML é o escrito no `.md`, e o do artefato do link é o do arquivo;
+    - as 9 abas abriram com 0 erros, em 1280 × 900 e numa tela de celular simulada (360 × 800);
+    - o exportador `tools/oficina_export/` funciona sem mudança. A natação do player01 saiu idêntica byte a byte à da
+      Oficina 1 (19 arquivos crus) e igual às fontes do repositório (9 folhas, pixel a pixel, e o
+      `swim_metadata.json` inteiro);
+    - o player01 em 276 animações × 8 direções × 2 camadas (corpo e armadura acolchoada): 37.568 quadros em cada
+      oficina, 0 diferentes, 0 vazios, as mesmas 276 chaves de animação;
+    - os 4 recortes do cenário embutidos são idênticos byte a byte às folhas do jogo
+      (`assets/world/user_trees/arvores_16_especies.png` e `assets/world/user_stone/rochas_8_tipos.png`). A
+      suavização só liga na imagem de referência do aparelho, que não é exportada.
+  - **O que ainda falta para resolver esta pendência:**
+    - a escolha de estilo da pessoa responsável, registrada;
+    - validar as peças novas e o visual novo em movimento (fenda, botas, rosto, laço e cabelo; ordem por direção,
+      buracos, peças atravessando);
+    - testar o ZIP por camadas e a receita;
+    - aprovar as capturas no cenário antes da troca do player01;
+    - se mudarem as expectativas de `swimanim`, `compat0101` ou `atlas_optimization`: avisar antes, separar o commit
+      e explicar cada troca no diário.
+  - **Nomes iguais para coisas diferentes:** os "estilos de prova" A, B e C da Oficina 2 (A padrão, B contorno de 2 px
+    e cores mais fortes, C metade da densidade, ampliado 2×) **não** são as provas A, B e C do Codex desta pendência
+    (A traço fino, B olhar marcado, C pixel do cenário). "Super HD" não é escolha de A, B ou C.
+  - **As duas imagens que faltavam** (a folha da guerreira prateada e o print do celular): a pessoa responsável mandou
+    as duas num chat do Claude. O texto do Claude para o outro chat pedia para anexá-las lá, mas não há registro de
+    que chegaram ao chat que fez a Oficina 2. **Não estão no repositório.** Se o Codex precisar delas, pedir à pessoa
+    responsável.
+  - **Pergunta feita, sem resposta:** guardar a Oficina 2 (e a 1) dentro do projeto, numa pasta com `.gdignore`? Hoje,
+    fora do repositório; só muda com o "sim" dela. Motivo: o link da Oficina 1 parou de abrir, e o da Oficina 2 só
+    abre para ela.
+  - **Próximo passo:** perguntar à pessoa responsável (a) qual estilo, (b) como ela quer o protagonista novo e (c) em
+    qual chat fazer. **Continua aberta.**

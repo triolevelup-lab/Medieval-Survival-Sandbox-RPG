@@ -16,6 +16,13 @@ nada é redesenhado: só se escolhem parâmetros, animações e direções e se 
 
 - **Original preservado.** O HTML recebido (sha256 `1ec59bf6…7d7c`) e o Markdown (sha256 `aded1bea…4376`) não são
   alterados e não estão no repositório.
+- **Oficina 2 (19/12/2026).** A equipe usa agora a `Oficina_de_personagens_2.html` (sha256 `0b55c02f…0e14`; ver
+  `docs/REFERENCIA_OFICINA_DE_PERSONAGENS.md`), que também não está no repositório.
+  - Os passos abaixo funcionam com ela sem nenhuma mudança.
+  - Com a configuração do player01, a natação sai idêntica byte a byte à da Oficina 1 e às fontes do repositório.
+    As 276 animações nas 8 direções também saem iguais.
+  - Um personagem novo, com o "visual novo" ou com peças novas, é outra arte. Trocar o player01 por ele segue a
+    pendência 19 de `equipe/PENDENCIAS.md`: aprovação, aviso antes e commit separado.
 - **Cópia de trabalho.** `fazer_copia_de_trabalho.py` copia o HTML e acrescenta **uma linha** no fim do bloco de
   script. Ela expõe o motor em `window.__oficina` (o script da oficina fica dentro de um bloco `{ 'use strict'; … }`
   e, sem essa linha, o renderizador não é alcançável de fora). Nenhuma função, modelo ou animação é mudada.
