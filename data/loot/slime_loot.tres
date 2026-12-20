@@ -1,4 +1,4 @@
-[gd_resource type="Resource" load_steps=5 format=3]
+[gd_resource type="Resource" load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/loot_table.gd" id="1_table"]
 [ext_resource type="Script" path="res://scripts/data/loot_entry.gd" id="2_entry"]
@@ -17,7 +17,14 @@ drop_chance = 25.0
 min_amount = 1
 max_amount = 1
 
+[sub_resource type="Resource" id="Resource_meat"]
+script = ExtResource("2_entry")
+item_id = "meat_green_slime"
+drop_chance = 100.0
+min_amount = 1
+max_amount = 1
+
 [resource]
 script = ExtResource("1_table")
 table_id = "slime"
-entries = [SubResource("Resource_gel"), SubResource("Resource_crystal")]
+entries = [SubResource("Resource_gel"), SubResource("Resource_crystal"), SubResource("Resource_meat")]

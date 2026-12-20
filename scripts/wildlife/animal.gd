@@ -35,7 +35,7 @@ var sockets := {}
 var _pose := -1
 var _clip := ""
 var _pages := {}
-var _step := 0
+var _saddle: Texture2D
 
 
 func setup(owner_node, key: String, data: Dictionary, spec: Dictionary) -> void:
@@ -191,8 +191,39 @@ func _draw() -> void:
 		draw_set_transform(Vector2.ZERO)
 	draw_texture_rect_region(page,Rect2(origin,region.size*.5),region)
 	if row.saddle:
-		draw_texture_rect(load("res://assets/items/horse_saddle.png"),Rect2(sockets.saddle-Vector2(8,5),Vector2(16,14)),false)
+		if _saddle == null:
+			_saddle = load("res://assets/items/horse_saddle.png")
+		draw_texture_rect(_saddle,Rect2(sockets.saddle-Vector2(8,5),Vector2(16,14)),false)
+	if row.reins:
+		draw_line(sockets.mouth,sockets.rope,Color("653720"),1.5)
+		draw_line(sockets.rope,sockets.saddle-Vector2(0,6),Color("9e653b"),1.25)
+	if row.mounted:
+		_rider()
 	if selected or health < max_health:
 		var y := origin.y-5.0
 		draw_rect(Rect2(-12,y,24,3),Color("38232e"))
 		draw_rect(Rect2(-11,y+1,22.0*health/max_health,1),Color("ec9259"))
+
+# Recorte superior da pose real, preservando o encaixe da armadura e o balanço da sela.
+func _rider() -> void:
+	var p = manager.world.player
+	var seat: Vector2 = sockets.rider.round()
+	var side := absf(facing.x)>.4
+	for sign_x in [-1,1]:
+		if side and sign_x*facing.x<0:
+			continue
+		var knee := seat+Vector2(sign_x*7,6)
+		var boot := seat+Vector2(sign_x*(5 if side else 8),14)
+		draw_line(seat,knee,Color("352b30"),6)
+		draw_line(seat,knee,Color("796049"),4)
+		draw_line(knee,boot,Color("412b24"),5)
+		draw_rect(Rect2(boot-Vector2(2,2),Vector2(6,4)),Color("563823"))
+	for layer in [p.sprite,p.sprite.get_node("ArmorLayer")]:
+		if layer.sprite_frames==null or (layer!=p.sprite and not layer.visible):
+			continue
+		if not layer.sprite_frames.has_animation(layer.animation):
+			continue
+		var tex: Texture2D = layer.sprite_frames.get_frame_texture(layer.animation,layer.frame)
+		if tex != null:
+			var crop := Rect2(0,0,176,90)
+			draw_texture_rect_region(tex,Rect2(seat-Vector2(44,44),crop.size*.5),crop)

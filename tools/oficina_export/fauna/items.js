@@ -121,7 +121,8 @@ max_stack = ${weapon?1:99}
 equip_slot = ${weapon?1:0}
 stat_bonuses = ${weapon?'{"attack_damage": '+(id==='wooden_club'?2:5)+'}':'{}'}
 `
-  fs.writeFileSync('data/items/'+id+'.tres',text)
+  const withLayer = text.replace("load_steps=3","load_steps=4").replace("\n[resource]",'[ext_resource type="SpriteFrames" path="res://assets/equipment/player01/'+id+'_frames.tres" id="3"]\n\n[resource]')+'visual_layer = 2\nvisual_frames = ExtResource("3")\n'
+  fs.writeFileSync('data/items/'+id+'.tres',weapon?withLayer:text)
   save(id)
 }
 Object.values(db).forEach((s,i)=>{

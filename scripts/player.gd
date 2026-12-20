@@ -288,7 +288,7 @@ func _physics_process(delta: float) -> void:
 		dir = Vector2.ZERO   # durante o golpe de coleta ou a martelada o personagem fica parado
 	if wildlife != null:
 		if wildlife.mount != "":
-			wildlife.drive(self,dir,delta)
+			wildlife.drive(self, dir.normalized()*minf(1.0,_read_input().length()), delta)
 			return
 		var animal = wildlife.live.get(wildlife.lead)
 		if animal != null:

@@ -1,7 +1,8 @@
-[gd_resource type="Resource" load_steps=3 format=3]
+[gd_resource type="Resource" load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/item_data.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/items/stone_club.png" id="2"]
+[ext_resource type="SpriteFrames" path="res://assets/equipment/player01/stone_club_frames.tres" id="3"]
 
 [resource]
 script = ExtResource("1")
@@ -14,3 +15,5 @@ stackable = false
 max_stack = 1
 equip_slot = 1
 stat_bonuses = {"attack_damage": 5}
+visual_layer = 2
+visual_frames = ExtResource("3")

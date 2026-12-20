@@ -39,6 +39,7 @@ func setup(scene) -> void:
 			if not _habitats.has(biome):
 				_habitats[biome] = [[],[]]
 			_habitats[biome][int(spec.category=="monster")].append(spec)
+	world.player.died.connect(_lost_control)
 	world.chunks.chunk_loaded.connect(_queue)
 	world.chunks.chunk_unloaded.connect(_leave)
 	# Um único candidato de origem, independente da ordem em que se visita o mapa.
@@ -105,7 +106,7 @@ func remember(a) -> void:
 
 func snapshot() -> void:
 	for a in live.values():
-		if a.protected() or a.row.ko > 0 or a.health < a.max_health or a.row.trust > 0 or a.row.parent != "" or records.has(a.uid):
+		if world.chunks.chunk_of_pos(a.global_position) != world.chunks.chunk_of_pos(a.home) or a.protected() or a.row.ko > 0 or a.health < a.max_health or a.row.trust > 0 or a.row.parent != "" or records.has(a.uid):
 			remember(a)
 
 
@@ -185,7 +186,9 @@ func populate(chunk: Vector2i) -> void:
 			var pos := Vector2(tile)*32+Vector2(16,16)
 			var habitat := biome_at(src,tile)
 			if plant:
-				if habitat not in ["plains","temperate_forest","tropical_forest","pink_blossom_grove","colorful_grove"] or src.terrain_def(src.terrain_at(tile)).terrain_id not in ["grass","dark_grass","pink_grass","dirt"]:
+				if habitat not in ["plains","temperate_forest","dense_forest","tropical_forest","pink_blossom_grove","colorful_grove"] or src.terrain_def(src.terrain_at(tile)).terrain_id not in ["grass","dark_grass","pink_grass","dirt"]:
+					continue
+				if habitat == "dense_forest" and src.density_at(tile) > .86:
 					continue
 				if viable(pos,9) and not grass.has(uid):
 					plant_at(uid,pos,posmod(uid.hash(),3))
@@ -263,6 +266,8 @@ func _physics_process(delta: float) -> void:
 	_snapshot += delta
 	if _snapshot >= 1:
 		_snapshot = 0
+		if lead!="" and live.has(lead) and (world.player.dead or live[lead].global_position.distance_to(world.player.global_position)>LENGTH+16):
+			release(live[lead])
 		snapshot()
 		check_anchors()
 	bins.clear()
@@ -272,6 +277,7 @@ func _physics_process(delta: float) -> void:
 		if not bins.has(key):
 			bins[key] = []
 		bins[key].append(a)
+	stats.nav_us = 0
 	var t := Time.get_ticks_usec()
 	for i in actors.size():
 		_cursor = (_cursor+1)%actors.size()
@@ -556,6 +562,18 @@ func check_anchors() -> void:
 				release(a)
 
 
+# A montaria e os arreios ficam no local da queda. Nunca puxar o animal até o ponto de renascimento.
+func _lost_control() -> void:
+	var a = live.get(mount)
+	if a != null:
+		a.row.mounted = false
+		remember(a)
+		_unseat(a)
+	var tied = live.get(lead)
+	if tied != null:
+		release(tied)
+
+
 func ride(a) -> void:
 	mount = a.uid
 	var p = world.player
@@ -565,6 +583,8 @@ func ride(a) -> void:
 	p.collision_layer = 0
 	p.global_position = a.global_position
 	p.get_node("GroundShadow").hide()
+	p.sprite.hide()
+	a.queue_redraw()
 	a.intention = Vector2.ZERO
 	a.switch("idle")
 	game.notice.emit("Montado. Desmonte para lutar, trabalhar, nadar ou viajar.","info")
@@ -580,12 +600,12 @@ func drive(p,direction: Vector2,delta: float) -> void:
 	else:
 		var run: bool = direction.length() > .95
 		a.switch("gallop" if run else ("trot" if direction.length()>.72 else "walk"))
-		a.walk(direction*speed*(1.8 if run else (1.5 if a.mode=="trot" else 1.15)),delta)
+		a.walk(direction.normalized()*speed*(1.8 if run else (1.5 if a.mode=="trot" else 1.15)),delta)
 		p._set_facing_from(direction)
 	p.global_position = a.global_position
 	p.velocity = Vector2.ZERO
 	p._play("idle_"+p.facing)
-	p.sprite.position = a.sockets.rider + Vector2(0,-2)
+	a.queue_redraw()
 	a.pose()
 
 
@@ -605,11 +625,7 @@ func dismount(a) -> bool:
 		if not commit(a,"dismount",{"mounted":false}):
 			p.global_position = a.global_position
 			return false
-		mount = ""
-		p.collision_mask = 5
-		p.collision_layer = 2
-		p.get_node("GroundShadow").show()
-		p.sprite.position = p.SPRITE_REST_POSITION
+		_unseat(a)
 		return true
 	game.notice.emit("Sem espaço para desmontar.","warning")
 	return false
@@ -626,5 +642,18 @@ func diagnostics() -> String:
 	var target = world.player.target
 	var note := ""
 	if is_instance_valid(target) and target is Animal:
-		note = "  %s %s HP %d %s"%[target.uid,target.mode,target.health,target.row.tie]
+		note = "  %s %s %s HP %d %s confiança %d %s"%[target.enemy_name,target.uid,target.mode,target.health,target.row.tie,target.row.trust,world.chunks.chunk_of_pos(target.global_position)]
+	note += "  %s • %d montado • nav %d µs • entradas/saídas %d/%d"%[map,int(mount!=""),stats.nav_us,stats.loads,stats.unloads]
 	return "Fauna %d · monstros %d · registros %d · cordas %d · páginas %d · IA %d µs%s"%[live.size()-monsters,monsters,records.size(),ropes,pages.size(),stats.ai_us,note]
+
+
+
+func _unseat(a) -> void:
+	var p = world.player
+	mount = ""
+	p.collision_mask = 5
+	p.collision_layer = 2
+	p.get_node("GroundShadow").show()
+	p.sprite.show()
+	a.queue_redraw()
+	p.sprite.position = p.SPRITE_REST_POSITION
