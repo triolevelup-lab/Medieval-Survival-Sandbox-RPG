@@ -13,6 +13,7 @@ var chosen := ""
 func setup(scene) -> void:
 	main = scene
 	sim = main.world.wildlife
+	sim.world.chunks.chunk_unloaded.connect(_chunk_gone)
 	panel = VBoxContainer.new()
 	main.hud.get_node("Root").add_child(panel)
 	panel.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
@@ -30,6 +31,13 @@ func setup(scene) -> void:
 		main.hud.ui_touch.register(b,act.bind(i))
 		buttons.append(b)
 	panel.hide()
+
+
+func _chunk_gone(_chunk: Vector2i) -> void:
+	if not sim.grass.has(patch):
+		patch = ""
+	if not is_instance_valid(post) or post.is_queued_for_deletion():
+		post = null
 
 
 func select(point: Vector2) -> bool:

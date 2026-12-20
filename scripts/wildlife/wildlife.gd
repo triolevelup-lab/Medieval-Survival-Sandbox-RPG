@@ -131,7 +131,7 @@ func despawn(a) -> void:
 	cancel(a)
 	if live.has(a.held_by):
 		cancel(live[a.held_by])
-	if a.protected() or a.health != a.max_health or a.row.ko > 0 or a.row.trust > 0 or records.has(a.uid) or a.home.distance_to(a.global_position) > .5:
+	if a.row.young or a.protected() or a.health != a.max_health or a.row.ko > 0 or a.row.trust > 0 or records.has(a.uid) or a.home.distance_to(a.global_position) > .5:
 		remember(a)
 	live.erase(a.uid)
 	a.queue_free()
@@ -476,6 +476,8 @@ func collect(uid: String) -> bool:
 	if not grass.has(uid) or records.has(uid) or world.is_traveling():
 		return false
 	var node: Sprite2D = grass[uid]
+	if world.player.dead or world.player.input_locked or mount!="" or world.player.is_in_water() or world.player.working or world.player.harvesting:
+		return false
 	if world.player.global_position.distance_to(node.global_position)>57 or not visible_to(node,world.player.global_position):
 		game.notice.emit("Aproxime-se do capim.","warning")
 		return false
@@ -640,6 +642,7 @@ func dismount(a) -> bool:
 		p.global_position = spot
 		if not commit(a,"dismount",{"mounted":false}):
 			p.global_position = a.global_position
+			world._save_player_location(true)
 			return false
 		_unseat(a)
 		return true

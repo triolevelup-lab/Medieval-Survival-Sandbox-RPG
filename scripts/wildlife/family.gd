@@ -17,6 +17,7 @@ static func mature(sim,a) -> bool:
 	if not sim.commit(a,"grow",{"young":false,"parent":"","hp":hp}):
 		return false
 	a.max_health=int(a.profile.health)
+	a.enemy_name=a.profile.display_name
 	a.radius=size
 	a.get_child(0).shape.radius=size
 	a.atlas=load("res://assets/wildlife/"+a.row.type+".tres")

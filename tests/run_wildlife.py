@@ -58,6 +58,7 @@ else:
     for phase in ("prepare","reopen","final"):
         run("life",phase)
     run("food","hunt")
+    run("recipes","recipes")
     for phase in ("giant","trees","caves","migration","family"):
         run(phase,phase,"tests/wildlife_field.gd")
     for phase in ("pen","pen_back"):

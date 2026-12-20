@@ -24,6 +24,8 @@ func _run() -> void:
 		check("não renasce a presa",sim.records.get("doe",{}).get("hp",-1)==0 and not sim.live.has("doe"))
 		check("carne em uma única cópia",inv.get_count("meat_rabbit_field")==1)
 		check("desmontou sem duplicar",sim.mount=="" and sim.live.has("pony") and sim.records.pony.trust==3)
+	elif phase=="recipes":
+		_recipes()
 	elif phase=="hunt":
 		_hunt()
 	else:
@@ -161,3 +163,36 @@ func _hunt() -> void:
 	check("impacto único",hp<b.max_health and b.health==hp)
 	sim.damage(b,1000,a)
 	check("predação sem pagamento ao jogador",b.is_dead and a.mode=="eat" and inv.get_count("meat_rabbit_field")==prior)
+
+func _recipes() -> void:
+	var Grid=load("res://scripts/crafting/crafting_grid.gd")
+	var costs={"rope":{"plant_fiber":12},"wooden_club":{"wood":12},"stone_club":{"stone":20},
+		"horse_saddle":{"raw_hide":6,"rope":2,"wood":4},"horse_reins":{"raw_hide":2,"rope":1}}
+	var i=10
+	for id in costs:
+		var r=load("res://data/recipes/r%d_%s.tres"%[i,id])
+		i+=1
+		var grid=Grid.new()
+		grid.setup(3,3)
+		for y in r.grid_height:
+			for x in r.grid_width:
+				grid.set_cell(3*y+x,r.cell_item(x,y))
+		check(id+" custo exato",r.get_requirements()==costs[id])
+		var before={}
+		for item in costs[id]:
+			before[item]=inv.get_count(item)
+			inv.add_item(item,costs[id][item])
+		check(id+" sem bancada é recusada",not game.craft_recipe(id,0).ok)
+		var preview=game.crafting.preview(grid)
+		if not check(id+" desenho reconhecido",preview.output_id==id,str(preview)):
+			continue
+		var total=inv.get_count(id)
+		game.session.fault="commit"
+		check(id+" falha sem produto",not game.craft_from_grid(grid) and inv.get_count(id)==total)
+		game.session.fault=""
+		check(id+" grade produz um",game.craft_from_grid(grid) and inv.get_count(id)==total+1)
+		for item in costs[id]:
+			check(id+" consumo "+item,inv.get_count(item)==before[item])
+		if id.ends_with("_club"):
+			var layer=game.items.get_item(id).visual_frames
+			check("camada "+id,layer.has_animation("attack_down") and layer.has_animation("walk_left") and layer.has_animation("idle_up"))
