@@ -19,6 +19,7 @@ var intention := Vector2.ZERO
 var mode := "idle"
 var phase := 0.0
 var rethink := 0.0
+var family_time := 0
 var hunger := 0.0
 var courage := 1.0
 var cooldown := 0.0

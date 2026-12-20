@@ -47,5 +47,7 @@ else:
     for phase in ("prepare","reopen","final"):
         run("life",phase)
     run("food","hunt")
-    for phase in ("giant","trees","caves","migration"):
+    for phase in ("giant","trees","caves","migration","family"):
         run(phase,phase,"tests/wildlife_field.gd")
+    for phase in ("pen","pen_back"):
+        run("pens",phase,"tests/wildlife_field.gd")

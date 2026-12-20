@@ -18,6 +18,8 @@ func _run() -> void:
 		"giant": await _giant()
 		"trees": await _trees()
 		"caves": await _caves()
+		"pen","pen_back": await _pen(phase=="pen_back")
+		"family": await _family()
 		_: check("fase",false)
 	await finish()
 
@@ -171,3 +173,83 @@ func _gallery() -> void:
 	giant.tick(.79)
 	giant.tick(.11)
 	await shot("gigante")
+
+func _pen(reopening):
+	var data=game.building_pieces.get_piece("wood_fence")
+	var builder=world.building
+	if reopening:
+		if not check("reabre a cerca e o morador",ws().structure_count()==12 and sim.records.has("demo1")):
+			return
+		var row=sim.records.demo1
+		world._enter_map("overworld",Vector2(row.x,row.y))
+		sim.populate(cm().chunk_of_pos(Vector2(row.x,row.y)))
+		check("ovelha no curral",sim.live.has("demo1") and sim.live.demo1.row.tie=="fence")
+		var sid=sim.live.demo1.row.anchor
+		check("poste carregado",builder.pieces.has(sid))
+		var n=inv.get_count("rope")
+		check("demolição real",builder.demolish(sid).ok)
+		sim.check_anchors()
+		sim.check_anchors()
+		check("queda da âncora devolve uma só vez",inv.get_count("rope")==n+1 and sim.live.demo1.row.tie=="")
+		return
+	var cell=_house_spot(Vector2i((base/32).floor()),[])
+	var recs=_house_records(cell,"pen")
+	for key in recs:
+		var r=recs[key]
+		if r.piece_id!="wood_wall_log":
+			continue
+		r.piece_id="wood_fence_gate" if key=="bp_test_pen_21" else "wood_fence"
+		var hits=game.building_pieces.get_piece(r.piece_id).construction_hits_required
+		r.construction_progress=hits
+		r.construction_hits_required=hits
+		check("peça "+key,ws().add_structure(key,r))
+	builder.restore_from_world_state()
+	var center=Vector2(cell)*32+Vector2(48,48)
+	world._enter_map("overworld",center)
+	await frames(5)
+	var sheep=specimen("sheep",center)
+	check("as doze peças",builder.pieces.size()==12)
+	var near_fence=builder.pieces.bp_test_pen_22
+	var step=center.direction_to(near_fence.position)
+	for i in 60:
+		await physics_frame
+		sheep.walk(step*65,1./60)
+	check("cerca bloqueia andar",center.distance_to(sheep.position)<48)
+	inv.add_item("rope",1)
+	sheep.row.ko=10
+	check("captura no curral",sim.interact(sheep,"AMARRAR"))
+	check("prende em parede da cerca",sim.interact(sheep,"PRENDER AQUI",near_fence))
+	world._enter_map("overworld",base+Vector2(5000,0))
+	check("sem presença física",not sim.live.has(sheep.uid) and not builder.pieces.has(near_fence.structure_id))
+	check("grava antes de sair",ws().save_now())
+
+func _family() -> void:
+	var a=specimen("horse",base)
+	var b=specimen("horse",base+Vector2(37,0))
+	a.hunger=0
+	b.hunger=0
+	player.global_position=base+Vector2(480,0)
+	check("sem ninhada no habitat errado",not sim.Family.birth(sim,a,b))
+	var kind="deer"
+	if not Catalog.allowed(Catalog.all()[kind],"dense_forest"):
+		for s in Catalog.all().values():
+			if s.category=="animal" and s.radius<12 and Catalog.allowed(s,"dense_forest"):
+				kind=s.species_id
+				break
+	sim.despawn(a)
+	sim.despawn(b)
+	await frames(3)
+	a=specimen(kind,base)
+	b=specimen(kind,base+Vector2(32,0))
+	a.hunger=0
+	b.hunger=0
+	game.session.fault="commit"
+	check("nascimento revertido",not sim.Family.birth(sim,a,b) and not a.row.has("bred") and not b.row.has("bred") and not sim.live.has("born_"+a.uid))
+	game.session.fault=""
+	if not check("nascimento local",sim.Family.birth(sim,a,b)):
+		return
+	var young=sim.live["born_"+a.uid]
+	check("filiação",young.row.young and young.row.parent==a.uid and not sim.Family.birth(sim,a,b))
+	var radius=young.radius
+	young.row.age=1800
+	check("cresce com mesmo identificador",sim.Family.mature(sim,young) and young.radius>radius and not sim.records[young.uid].young)

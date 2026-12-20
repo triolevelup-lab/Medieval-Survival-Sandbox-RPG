@@ -2,6 +2,7 @@ extends Node
 ## Somente entidades próximas têm corpo. As mudanças acompanham a geração do mundo.
 const Catalog = preload("res://scripts/wildlife/catalog.gd")
 const Animal = preload("res://scripts/wildlife/animal.gd")
+const Family = preload("res://scripts/wildlife/family.gd")
 const Behavior = preload("res://scripts/wildlife/behavior.gd")
 const LENGTH := 128.0
 const STEP := 240.0
@@ -23,6 +24,7 @@ var mount := ""
 var clock := 0.0
 var stats := {"loads":0, "unloads":0, "ai_us":0, "nav_us":0, "decisions":0}
 var _cursor := 0
+var _family_seconds := 0.0
 var _snapshot := 0.0
 var _ancestor := Vector2i.ZERO
 var _habitats := {}
@@ -56,6 +58,8 @@ func setup(scene) -> void:
 
 func enter() -> void:
 	map = world.current_map_id()
+	_family_seconds = 0.0
+	bins.clear()
 	records = ws.get_map_data(map).get(FIELD,{})
 	index.clear()
 	pending.clear()
@@ -283,6 +287,10 @@ func _physics_process(delta: float) -> void:
 		if not bins.has(key):
 			bins[key] = []
 		bins[key].append(a)
+	_family_seconds += delta
+	if _family_seconds >= 30:
+		_family_seconds -= 30
+		Family.step(self,30)
 	stats.nav_us = 0
 	var t := Time.get_ticks_usec()
 	for i in actors.size():

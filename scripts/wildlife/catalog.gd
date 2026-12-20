@@ -42,6 +42,12 @@ static func valid(rows: Variant) -> bool:
 			return false
 		if row.hp < 0 or row.hp > profile.health or row.ko < 0 or row.trust < 0 or row.trust > 3:
 			return false
+		if row.has("age") and (not (row.age is float or row.age is int) or not is_finite(row.age) or row.age<0):
+			return false
+		if row.has("bred") and not row.bred is bool:
+			return false
+		if row.trust!=floor(row.trust) or row.hp!=floor(row.hp) or (row.young and row.hp>maxi(1,int(profile.health*.5))):
+			return false
 		if row.young and profile.category != "animal":
 			return false
 		if (uid == "ancestor") != (row.type == "ancient_devourer"):
