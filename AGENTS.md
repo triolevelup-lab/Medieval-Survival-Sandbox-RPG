@@ -183,6 +183,14 @@ coisa com o Claude, ela faz com o Codex; quando não consegue com o Codex, faz c
 
 ---
 
+## Revisão da arte dos bichos
+
+Nas tarefas de criação ou melhoria artística da fauna, acione os quatro agentes de acordo com
+[equipe/ARTE_DA_FAUNA.md](equipe/ARTE_DA_FAUNA.md). Felipe modela, André confere contra a imagem original.
+Só após a aprovação de André, Mariana anima e Periquito confere a fluidez no cenário. Cada devolução
+volta ao respectivo criador e a nova revisão passa pelo avaliador até ser aprovada. O coordenador
+cuida da sequência. Os especialistas convocados não devem iniciar outra equipe.
+
 ## 7. Mapa rápido do jogo (para quem chega)
 
 - Godot **4.3 stable**, 2D.
