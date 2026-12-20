@@ -1,0 +1,6827 @@
+[
+  {
+    "name": "rabbit_field",
+    "pages": [
+      {
+        "path": "assets/wildlife/rabbit_field_0.png",
+        "width": 439,
+        "height": 505
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ],
+      "down": [
+        448,
+        8,
+        9,
+        -1
+      ],
+      "recover": [
+        512,
+        8,
+        9,
+        -1
+      ]
+    },
+    "logical": [
+      13,
+      21,
+      27,
+      27
+    ],
+    "frames": 576,
+    "unique": 501,
+    "raw": 1679616,
+    "bytes": 886780
+  },
+  {
+    "name": "rabbit_field_young",
+    "pages": [
+      {
+        "path": "assets/wildlife/rabbit_field_young_0.png",
+        "width": 299,
+        "height": 330
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ],
+      "down": [
+        448,
+        8,
+        9,
+        -1
+      ],
+      "recover": [
+        512,
+        8,
+        9,
+        -1
+      ]
+    },
+    "logical": [
+      8,
+      13,
+      17,
+      17
+    ],
+    "frames": 576,
+    "unique": 487,
+    "raw": 665856,
+    "bytes": 394680
+  },
+  {
+    "name": "sheep",
+    "pages": [
+      {
+        "path": "assets/wildlife/sheep_0.png",
+        "width": 986,
+        "height": 1115
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ],
+      "down": [
+        448,
+        8,
+        9,
+        -1
+      ],
+      "recover": [
+        512,
+        8,
+        9,
+        -1
+      ]
+    },
+    "logical": [
+      38,
+      40,
+      77,
+      59
+    ],
+    "frames": 576,
+    "unique": 492,
+    "raw": 10467072,
+    "bytes": 4397560
+  },
+  {
+    "name": "sheep_young",
+    "pages": [
+      {
+        "path": "assets/wildlife/sheep_young_0.png",
+        "width": 626,
+        "height": 703
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ],
+      "down": [
+        448,
+        8,
+        9,
+        -1
+      ],
+      "recover": [
+        512,
+        8,
+        9,
+        -1
+      ]
+    },
+    "logical": [
+      23,
+      24,
+      47,
+      36
+    ],
+    "frames": 576,
+    "unique": 494,
+    "raw": 3898368,
+    "bytes": 1760312
+  },
+  {
+    "name": "horse",
+    "pages": [
+      {
+        "path": "assets/wildlife/horse_0.png",
+        "width": 2033,
+        "height": 1968
+      },
+      {
+        "path": "assets/wildlife/horse_1.png",
+        "width": 2040,
+        "height": 1626
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ],
+      "down": [
+        448,
+        8,
+        9,
+        -1
+      ],
+      "recover": [
+        512,
+        8,
+        9,
+        -1
+      ],
+      "trot": [
+        576,
+        8,
+        12,
+        -1
+      ],
+      "gallop": [
+        640,
+        8,
+        16,
+        -1
+      ]
+    },
+    "logical": [
+      101,
+      128,
+      203,
+      176
+    ],
+    "frames": 704,
+    "unique": 566,
+    "raw": 100610048,
+    "bytes": 29271936
+  },
+  {
+    "name": "horse_young",
+    "pages": [
+      {
+        "path": "assets/wildlife/horse_young_0.png",
+        "width": 1525,
+        "height": 1764
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ],
+      "down": [
+        448,
+        8,
+        9,
+        -1
+      ],
+      "recover": [
+        512,
+        8,
+        9,
+        -1
+      ]
+    },
+    "logical": [
+      62,
+      83,
+      125,
+      113
+    ],
+    "frames": 576,
+    "unique": 504,
+    "raw": 32544000,
+    "bytes": 10760400
+  },
+  {
+    "name": "cattle",
+    "pages": [
+      {
+        "path": "assets/wildlife/cattle_0.png",
+        "width": 1787,
+        "height": 2025
+      },
+      {
+        "path": "assets/wildlife/cattle_1.png",
+        "width": 750,
+        "height": 57
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ],
+      "attack": [
+        448,
+        8,
+        10,
+        4
+      ],
+      "down": [
+        512,
+        8,
+        9,
+        -1
+      ],
+      "recover": [
+        576,
+        8,
+        9,
+        -1
+      ]
+    },
+    "logical": [
+      72,
+      71,
+      145,
+      105
+    ],
+    "frames": 640,
+    "unique": 551,
+    "raw": 38976000,
+    "bytes": 14645700
+  },
+  {
+    "name": "cattle_young",
+    "pages": [
+      {
+        "path": "assets/wildlife/cattle_young_0.png",
+        "width": 1041,
+        "height": 1213
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ],
+      "down": [
+        448,
+        8,
+        9,
+        -1
+      ],
+      "recover": [
+        512,
+        8,
+        9,
+        -1
+      ]
+    },
+    "logical": [
+      42,
+      42,
+      85,
+      62
+    ],
+    "frames": 576,
+    "unique": 502,
+    "raw": 12142080,
+    "bytes": 5050932
+  },
+  {
+    "name": "deer",
+    "pages": [
+      {
+        "path": "assets/wildlife/deer_0.png",
+        "width": 1588,
+        "height": 1868
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ],
+      "down": [
+        448,
+        8,
+        9,
+        -1
+      ],
+      "recover": [
+        512,
+        8,
+        9,
+        -1
+      ]
+    },
+    "logical": [
+      59,
+      98,
+      119,
+      124
+    ],
+    "frames": 576,
+    "unique": 504,
+    "raw": 33997824,
+    "bytes": 11865536
+  },
+  {
+    "name": "deer_young",
+    "pages": [
+      {
+        "path": "assets/wildlife/deer_young_0.png",
+        "width": 1092,
+        "height": 1289
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ],
+      "down": [
+        448,
+        8,
+        9,
+        -1
+      ],
+      "recover": [
+        512,
+        8,
+        9,
+        -1
+      ]
+    },
+    "logical": [
+      41,
+      59,
+      83,
+      80
+    ],
+    "frames": 576,
+    "unique": 504,
+    "raw": 15298560,
+    "bytes": 5630352
+  },
+  {
+    "name": "red_fox",
+    "pages": [
+      {
+        "path": "assets/wildlife/red_fox_0.png",
+        "width": 991,
+        "height": 1213
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ],
+      "attack": [
+        448,
+        8,
+        10,
+        4
+      ]
+    },
+    "logical": [
+      42,
+      38,
+      85,
+      56
+    ],
+    "frames": 512,
+    "unique": 496,
+    "raw": 9748480,
+    "bytes": 4808332
+  },
+  {
+    "name": "red_fox_young",
+    "pages": [
+      {
+        "path": "assets/wildlife/red_fox_young_0.png",
+        "width": 554,
+        "height": 649
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ]
+    },
+    "logical": [
+      22,
+      21,
+      45,
+      32
+    ],
+    "frames": 448,
+    "unique": 440,
+    "raw": 2580480,
+    "bytes": 1438184
+  },
+  {
+    "name": "wild_boar",
+    "pages": [
+      {
+        "path": "assets/wildlife/wild_boar_0.png",
+        "width": 1112,
+        "height": 1304
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ],
+      "attack": [
+        448,
+        8,
+        10,
+        4
+      ]
+    },
+    "logical": [
+      48,
+      45,
+      97,
+      66
+    ],
+    "frames": 512,
+    "unique": 496,
+    "raw": 13111296,
+    "bytes": 5800192
+  },
+  {
+    "name": "wild_boar_young",
+    "pages": [
+      {
+        "path": "assets/wildlife/wild_boar_young_0.png",
+        "width": 659,
+        "height": 770
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ]
+    },
+    "logical": [
+      29,
+      27,
+      59,
+      40
+    ],
+    "frames": 448,
+    "unique": 435,
+    "raw": 4229120,
+    "bytes": 2029720
+  },
+  {
+    "name": "squirrel",
+    "pages": [
+      {
+        "path": "assets/wildlife/squirrel_0.png",
+        "width": 276,
+        "height": 312
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ]
+    },
+    "logical": [
+      8,
+      12,
+      17,
+      16
+    ],
+    "frames": 448,
+    "unique": 439,
+    "raw": 487424,
+    "bytes": 344448
+  },
+  {
+    "name": "squirrel_young",
+    "pages": [
+      {
+        "path": "assets/wildlife/squirrel_young_0.png",
+        "width": 256,
+        "height": 173
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ]
+    },
+    "logical": [
+      5,
+      7,
+      11,
+      10
+    ],
+    "frames": 448,
+    "unique": 426,
+    "raw": 197120,
+    "bytes": 177152
+  },
+  {
+    "name": "gray_wolf",
+    "pages": [
+      {
+        "path": "assets/wildlife/gray_wolf_0.png",
+        "width": 1322,
+        "height": 1563
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ],
+      "attack": [
+        448,
+        8,
+        10,
+        4
+      ]
+    },
+    "logical": [
+      54,
+      53,
+      109,
+      76
+    ],
+    "frames": 512,
+    "unique": 496,
+    "raw": 16965632,
+    "bytes": 8265144
+  },
+  {
+    "name": "gray_wolf_young",
+    "pages": [
+      {
+        "path": "assets/wildlife/gray_wolf_young_0.png",
+        "width": 745,
+        "height": 858
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ]
+    },
+    "logical": [
+      31,
+      30,
+      63,
+      44
+    ],
+    "frames": 448,
+    "unique": 440,
+    "raw": 4967424,
+    "bytes": 2556840
+  },
+  {
+    "name": "brown_bear",
+    "pages": [
+      {
+        "path": "assets/wildlife/brown_bear_0.png",
+        "width": 2024,
+        "height": 2034
+      },
+      {
+        "path": "assets/wildlife/brown_bear_1.png",
+        "width": 2023,
+        "height": 357
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ],
+      "attack": [
+        448,
+        8,
+        10,
+        4
+      ]
+    },
+    "logical": [
+      83,
+      84,
+      167,
+      115
+    ],
+    "frames": 512,
+    "unique": 489,
+    "raw": 39331840,
+    "bytes": 19356108
+  },
+  {
+    "name": "brown_bear_young",
+    "pages": [
+      {
+        "path": "assets/wildlife/brown_bear_young_0.png",
+        "width": 1190,
+        "height": 1368
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ]
+    },
+    "logical": [
+      50,
+      51,
+      101,
+      70
+    ],
+    "frames": 448,
+    "unique": 432,
+    "raw": 12669440,
+    "bytes": 6511680
+  },
+  {
+    "name": "moose",
+    "pages": [
+      {
+        "path": "assets/wildlife/moose_0.png",
+        "width": 2046,
+        "height": 1972
+      },
+      {
+        "path": "assets/wildlife/moose_1.png",
+        "width": 2049,
+        "height": 608
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ],
+      "attack": [
+        448,
+        8,
+        10,
+        4
+      ]
+    },
+    "logical": [
+      80,
+      134,
+      161,
+      167
+    ],
+    "frames": 512,
+    "unique": 496,
+    "raw": 55064576,
+    "bytes": 21122016
+  },
+  {
+    "name": "moose_young",
+    "pages": [
+      {
+        "path": "assets/wildlife/moose_young_0.png",
+        "width": 1305,
+        "height": 1500
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ]
+    },
+    "logical": [
+      53,
+      81,
+      107,
+      107
+    ],
+    "frames": 448,
+    "unique": 440,
+    "raw": 20516608,
+    "bytes": 7830000
+  },
+  {
+    "name": "badger",
+    "pages": [
+      {
+        "path": "assets/wildlife/badger_0.png",
+        "width": 744,
+        "height": 876
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ],
+      "attack": [
+        448,
+        8,
+        10,
+        4
+      ]
+    },
+    "logical": [
+      34,
+      26,
+      69,
+      42
+    ],
+    "frames": 512,
+    "unique": 495,
+    "raw": 5935104,
+    "bytes": 2606976
+  },
+  {
+    "name": "badger_young",
+    "pages": [
+      {
+        "path": "assets/wildlife/badger_young_0.png",
+        "width": 446,
+        "height": 506
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ]
+    },
+    "logical": [
+      20,
+      16,
+      41,
+      26
+    ],
+    "frames": 448,
+    "unique": 439,
+    "raw": 1910272,
+    "bytes": 902704
+  },
+  {
+    "name": "jaguar",
+    "pages": [
+      {
+        "path": "assets/wildlife/jaguar_0.png",
+        "width": 1389,
+        "height": 1651
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ],
+      "attack": [
+        448,
+        8,
+        10,
+        4
+      ]
+    },
+    "logical": [
+      56,
+      55,
+      113,
+      79
+    ],
+    "frames": 512,
+    "unique": 496,
+    "raw": 18282496,
+    "bytes": 9172956
+  },
+  {
+    "name": "jaguar_young",
+    "pages": [
+      {
+        "path": "assets/wildlife/jaguar_young_0.png",
+        "width": 758,
+        "height": 867
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ]
+    },
+    "logical": [
+      32,
+      31,
+      65,
+      45
+    ],
+    "frames": 448,
+    "unique": 440,
+    "raw": 5241600,
+    "bytes": 2628744
+  },
+  {
+    "name": "jungle_monkey",
+    "pages": [
+      {
+        "path": "assets/wildlife/jungle_monkey_0.png",
+        "width": 734,
+        "height": 841
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ]
+    },
+    "logical": [
+      27,
+      33,
+      55,
+      44
+    ],
+    "frames": 448,
+    "unique": 440,
+    "raw": 4336640,
+    "bytes": 2469176
+  },
+  {
+    "name": "jungle_monkey_young",
+    "pages": [
+      {
+        "path": "assets/wildlife/jungle_monkey_young_0.png",
+        "width": 447,
+        "height": 514
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ]
+    },
+    "logical": [
+      15,
+      19,
+      31,
+      26
+    ],
+    "frames": 448,
+    "unique": 440,
+    "raw": 1444352,
+    "bytes": 919032
+  },
+  {
+    "name": "tapir",
+    "pages": [
+      {
+        "path": "assets/wildlife/tapir_0.png",
+        "width": 1378,
+        "height": 1566
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ]
+    },
+    "logical": [
+      64,
+      57,
+      129,
+      85
+    ],
+    "frames": 448,
+    "unique": 437,
+    "raw": 19649280,
+    "bytes": 8631792
+  },
+  {
+    "name": "tapir_young",
+    "pages": [
+      {
+        "path": "assets/wildlife/tapir_young_0.png",
+        "width": 855,
+        "height": 947
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ]
+    },
+    "logical": [
+      38,
+      35,
+      77,
+      51
+    ],
+    "frames": 448,
+    "unique": 432,
+    "raw": 7037184,
+    "bytes": 3238740
+  },
+  {
+    "name": "tropical_snake",
+    "pages": [
+      {
+        "path": "assets/wildlife/tropical_snake_0.png",
+        "width": 904,
+        "height": 1225
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ],
+      "attack": [
+        448,
+        8,
+        10,
+        4
+      ]
+    },
+    "logical": [
+      43,
+      46,
+      87,
+      67
+    ],
+    "frames": 512,
+    "unique": 360,
+    "raw": 11937792,
+    "bytes": 4429600
+  },
+  {
+    "name": "tropical_snake_young",
+    "pages": [
+      {
+        "path": "assets/wildlife/tropical_snake_young_0.png",
+        "width": 529,
+        "height": 678
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ]
+    },
+    "logical": [
+      26,
+      27,
+      53,
+      40
+    ],
+    "frames": 448,
+    "unique": 312,
+    "raw": 3799040,
+    "bytes": 1434648
+  },
+  {
+    "name": "lynx",
+    "pages": [
+      {
+        "path": "assets/wildlife/lynx_0.png",
+        "width": 1055,
+        "height": 1252
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ],
+      "attack": [
+        448,
+        8,
+        10,
+        4
+      ]
+    },
+    "logical": [
+      44,
+      47,
+      89,
+      66
+    ],
+    "frames": 512,
+    "unique": 496,
+    "raw": 12029952,
+    "bytes": 5283440
+  },
+  {
+    "name": "lynx_young",
+    "pages": [
+      {
+        "path": "assets/wildlife/lynx_young_0.png",
+        "width": 608,
+        "height": 692
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ]
+    },
+    "logical": [
+      25,
+      26,
+      51,
+      38
+    ],
+    "frames": 448,
+    "unique": 439,
+    "raw": 3472896,
+    "bytes": 1682944
+  },
+  {
+    "name": "caribou",
+    "pages": [
+      {
+        "path": "assets/wildlife/caribou_0.png",
+        "width": 1619,
+        "height": 1811
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ]
+    },
+    "logical": [
+      61,
+      107,
+      123,
+      134
+    ],
+    "frames": 448,
+    "unique": 440,
+    "raw": 29535744,
+    "bytes": 11728036
+  },
+  {
+    "name": "caribou_young",
+    "pages": [
+      {
+        "path": "assets/wildlife/caribou_young_0.png",
+        "width": 1125,
+        "height": 1308
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ]
+    },
+    "logical": [
+      46,
+      66,
+      93,
+      89
+    ],
+    "frames": 448,
+    "unique": 440,
+    "raw": 14832384,
+    "bytes": 5886000
+  },
+  {
+    "name": "forest_hare",
+    "pages": [
+      {
+        "path": "assets/wildlife/forest_hare_0.png",
+        "width": 471,
+        "height": 532
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ]
+    },
+    "logical": [
+      15,
+      26,
+      31,
+      33
+    ],
+    "frames": 448,
+    "unique": 437,
+    "raw": 1833216,
+    "bytes": 1002288
+  },
+  {
+    "name": "forest_hare_young",
+    "pages": [
+      {
+        "path": "assets/wildlife/forest_hare_young_0.png",
+        "width": 321,
+        "height": 353
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ]
+    },
+    "logical": [
+      10,
+      15,
+      21,
+      20
+    ],
+    "frames": 448,
+    "unique": 431,
+    "raw": 752640,
+    "bytes": 453252
+  },
+  {
+    "name": "arctic_fox",
+    "pages": [
+      {
+        "path": "assets/wildlife/arctic_fox_0.png",
+        "width": 1023,
+        "height": 1251
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ],
+      "attack": [
+        448,
+        8,
+        10,
+        4
+      ]
+    },
+    "logical": [
+      44,
+      39,
+      89,
+      57
+    ],
+    "frames": 512,
+    "unique": 496,
+    "raw": 10389504,
+    "bytes": 5119092
+  },
+  {
+    "name": "arctic_fox_young",
+    "pages": [
+      {
+        "path": "assets/wildlife/arctic_fox_young_0.png",
+        "width": 567,
+        "height": 662
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ]
+    },
+    "logical": [
+      23,
+      22,
+      47,
+      33
+    ],
+    "frames": 448,
+    "unique": 440,
+    "raw": 2779392,
+    "bytes": 1501416
+  },
+  {
+    "name": "polar_bear",
+    "pages": [
+      {
+        "path": "assets/wildlife/polar_bear_0.png",
+        "width": 2048,
+        "height": 2045
+      },
+      {
+        "path": "assets/wildlife/polar_bear_1.png",
+        "width": 2045,
+        "height": 1084
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ],
+      "attack": [
+        448,
+        8,
+        10,
+        4
+      ]
+    },
+    "logical": [
+      99,
+      109,
+      199,
+      146
+    ],
+    "frames": 512,
+    "unique": 489,
+    "raw": 59502592,
+    "bytes": 25619760
+  },
+  {
+    "name": "polar_bear_young",
+    "pages": [
+      {
+        "path": "assets/wildlife/polar_bear_young_0.png",
+        "width": 1356,
+        "height": 1559
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ]
+    },
+    "logical": [
+      58,
+      65,
+      117,
+      86
+    ],
+    "frames": 448,
+    "unique": 432,
+    "raw": 18031104,
+    "bytes": 8456016
+  },
+  {
+    "name": "arctic_hare",
+    "pages": [
+      {
+        "path": "assets/wildlife/arctic_hare_0.png",
+        "width": 517,
+        "height": 590
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ]
+    },
+    "logical": [
+      17,
+      27,
+      35,
+      35
+    ],
+    "frames": 448,
+    "unique": 439,
+    "raw": 2195200,
+    "bytes": 1220120
+  },
+  {
+    "name": "arctic_hare_young",
+    "pages": [
+      {
+        "path": "assets/wildlife/arctic_hare_young_0.png",
+        "width": 346,
+        "height": 384
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ]
+    },
+    "logical": [
+      11,
+      16,
+      23,
+      21
+    ],
+    "frames": 448,
+    "unique": 435,
+    "raw": 865536,
+    "bytes": 531456
+  },
+  {
+    "name": "coyote",
+    "pages": [
+      {
+        "path": "assets/wildlife/coyote_0.png",
+        "width": 1233,
+        "height": 1506
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ],
+      "attack": [
+        448,
+        8,
+        10,
+        4
+      ]
+    },
+    "logical": [
+      51,
+      50,
+      103,
+      72
+    ],
+    "frames": 512,
+    "unique": 496,
+    "raw": 15187968,
+    "bytes": 7427592
+  },
+  {
+    "name": "coyote_young",
+    "pages": [
+      {
+        "path": "assets/wildlife/coyote_young_0.png",
+        "width": 684,
+        "height": 803
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ]
+    },
+    "logical": [
+      29,
+      28,
+      59,
+      41
+    ],
+    "frames": 448,
+    "unique": 440,
+    "raw": 4334848,
+    "bytes": 2197008
+  },
+  {
+    "name": "armadillo",
+    "pages": [
+      {
+        "path": "assets/wildlife/armadillo_0.png",
+        "width": 620,
+        "height": 693
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ]
+    },
+    "logical": [
+      26,
+      20,
+      53,
+      32
+    ],
+    "frames": 448,
+    "unique": 418,
+    "raw": 3039232,
+    "bytes": 1718640
+  },
+  {
+    "name": "armadillo_young",
+    "pages": [
+      {
+        "path": "assets/wildlife/armadillo_young_0.png",
+        "width": 416,
+        "height": 460
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ]
+    },
+    "logical": [
+      16,
+      14,
+      33,
+      21
+    ],
+    "frames": 448,
+    "unique": 426,
+    "raw": 1241856,
+    "bytes": 765440
+  },
+  {
+    "name": "sun_lizard",
+    "pages": [
+      {
+        "path": "assets/wildlife/sun_lizard_0.png",
+        "width": 510,
+        "height": 623
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ]
+    },
+    "logical": [
+      23,
+      16,
+      47,
+      26
+    ],
+    "frames": 448,
+    "unique": 433,
+    "raw": 2189824,
+    "bytes": 1270920
+  },
+  {
+    "name": "sun_lizard_young",
+    "pages": [
+      {
+        "path": "assets/wildlife/sun_lizard_young_0.png",
+        "width": 321,
+        "height": 380
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ]
+    },
+    "logical": [
+      12,
+      9,
+      25,
+      15
+    ],
+    "frames": 448,
+    "unique": 438,
+    "raw": 672000,
+    "bytes": 487920
+  },
+  {
+    "name": "mountain_goat",
+    "pages": [
+      {
+        "path": "assets/wildlife/mountain_goat_0.png",
+        "width": 983,
+        "height": 1110
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ],
+      "down": [
+        448,
+        8,
+        9,
+        -1
+      ],
+      "recover": [
+        512,
+        8,
+        9,
+        -1
+      ]
+    },
+    "logical": [
+      37,
+      49,
+      75,
+      72
+    ],
+    "frames": 576,
+    "unique": 503,
+    "raw": 12441600,
+    "bytes": 4364520
+  },
+  {
+    "name": "mountain_goat_young",
+    "pages": [
+      {
+        "path": "assets/wildlife/mountain_goat_young_0.png",
+        "width": 680,
+        "height": 789
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ],
+      "down": [
+        448,
+        8,
+        9,
+        -1
+      ],
+      "recover": [
+        512,
+        8,
+        9,
+        -1
+      ]
+    },
+    "logical": [
+      27,
+      30,
+      55,
+      45
+    ],
+    "frames": 576,
+    "unique": 503,
+    "raw": 5702400,
+    "bytes": 2146080
+  },
+  {
+    "name": "mountain_eagle",
+    "pages": [
+      {
+        "path": "assets/wildlife/mountain_eagle_0.png",
+        "width": 1067,
+        "height": 1263
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ],
+      "attack": [
+        448,
+        8,
+        10,
+        4
+      ]
+    },
+    "logical": [
+      62,
+      95,
+      125,
+      122
+    ],
+    "frames": 512,
+    "unique": 337,
+    "raw": 31232000,
+    "bytes": 5390484
+  },
+  {
+    "name": "mountain_eagle_young",
+    "pages": [
+      {
+        "path": "assets/wildlife/mountain_eagle_young_0.png",
+        "width": 610,
+        "height": 698
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ]
+    },
+    "logical": [
+      37,
+      56,
+      75,
+      73
+    ],
+    "frames": 448,
+    "unique": 314,
+    "raw": 9811200,
+    "bytes": 1703120
+  },
+  {
+    "name": "wild_ram",
+    "pages": [
+      {
+        "path": "assets/wildlife/wild_ram_0.png",
+        "width": 1250,
+        "height": 1499
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ],
+      "attack": [
+        448,
+        8,
+        10,
+        4
+      ],
+      "down": [
+        512,
+        8,
+        9,
+        -1
+      ],
+      "recover": [
+        576,
+        8,
+        9,
+        -1
+      ]
+    },
+    "logical": [
+      46,
+      61,
+      93,
+      85
+    ],
+    "frames": 640,
+    "unique": 552,
+    "raw": 20236800,
+    "bytes": 7495000
+  },
+  {
+    "name": "wild_ram_young",
+    "pages": [
+      {
+        "path": "assets/wildlife/wild_ram_young_0.png",
+        "width": 772,
+        "height": 896
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ],
+      "down": [
+        448,
+        8,
+        9,
+        -1
+      ],
+      "recover": [
+        512,
+        8,
+        9,
+        -1
+      ]
+    },
+    "logical": [
+      31,
+      35,
+      63,
+      52
+    ],
+    "frames": 576,
+    "unique": 504,
+    "raw": 7547904,
+    "bytes": 2766848
+  },
+  {
+    "name": "marmot",
+    "pages": [
+      {
+        "path": "assets/wildlife/marmot_0.png",
+        "width": 621,
+        "height": 711
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ]
+    },
+    "logical": [
+      27,
+      26,
+      55,
+      38
+    ],
+    "frames": 448,
+    "unique": 437,
+    "raw": 3745280,
+    "bytes": 1766124
+  },
+  {
+    "name": "marmot_young",
+    "pages": [
+      {
+        "path": "assets/wildlife/marmot_young_0.png",
+        "width": 402,
+        "height": 445
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ]
+    },
+    "logical": [
+      16,
+      15,
+      33,
+      22
+    ],
+    "frames": 448,
+    "unique": 430,
+    "raw": 1300992,
+    "bytes": 715560
+  },
+  {
+    "name": "rock_scorpion",
+    "pages": [
+      {
+        "path": "assets/wildlife/rock_scorpion_0.png",
+        "width": 347,
+        "height": 383
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ],
+      "attack": [
+        448,
+        8,
+        10,
+        4
+      ]
+    },
+    "logical": [
+      12,
+      12,
+      25,
+      21
+    ],
+    "frames": 512,
+    "unique": 320,
+    "raw": 1075200,
+    "bytes": 531604
+  },
+  {
+    "name": "rock_scorpion_young",
+    "pages": [
+      {
+        "path": "assets/wildlife/rock_scorpion_young_0.png",
+        "width": 256,
+        "height": 187
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ]
+    },
+    "logical": [
+      7,
+      8,
+      15,
+      14
+    ],
+    "frames": 448,
+    "unique": 234,
+    "raw": 376320,
+    "bytes": 191488
+  },
+  {
+    "name": "peacock",
+    "pages": [
+      {
+        "path": "assets/wildlife/peacock_0.png",
+        "width": 1111,
+        "height": 1250
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ]
+    },
+    "logical": [
+      47,
+      53,
+      95,
+      81
+    ],
+    "frames": 448,
+    "unique": 434,
+    "raw": 13789440,
+    "bytes": 5555000
+  },
+  {
+    "name": "peacock_young",
+    "pages": [
+      {
+        "path": "assets/wildlife/peacock_young_0.png",
+        "width": 628,
+        "height": 686
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ]
+    },
+    "logical": [
+      29,
+      31,
+      59,
+      45
+    ],
+    "frames": 448,
+    "unique": 336,
+    "raw": 4757760,
+    "bytes": 1723232
+  },
+  {
+    "name": "golden_deer",
+    "pages": [
+      {
+        "path": "assets/wildlife/golden_deer_0.png",
+        "width": 1570,
+        "height": 1814
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ]
+    },
+    "logical": [
+      62,
+      104,
+      125,
+      131
+    ],
+    "frames": 448,
+    "unique": 440,
+    "raw": 29344000,
+    "bytes": 11391920
+  },
+  {
+    "name": "golden_deer_young",
+    "pages": [
+      {
+        "path": "assets/wildlife/golden_deer_young_0.png",
+        "width": 1071,
+        "height": 1250
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ]
+    },
+    "logical": [
+      44,
+      63,
+      89,
+      85
+    ],
+    "frames": 448,
+    "unique": 440,
+    "raw": 13556480,
+    "bytes": 5355000
+  },
+  {
+    "name": "raccoon",
+    "pages": [
+      {
+        "path": "assets/wildlife/raccoon_0.png",
+        "width": 872,
+        "height": 1062
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ]
+    },
+    "logical": [
+      44,
+      33,
+      89,
+      50
+    ],
+    "frames": 448,
+    "unique": 439,
+    "raw": 7974400,
+    "bytes": 3704256
+  },
+  {
+    "name": "raccoon_young",
+    "pages": [
+      {
+        "path": "assets/wildlife/raccoon_young_0.png",
+        "width": 529,
+        "height": 639
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ]
+    },
+    "logical": [
+      22,
+      19,
+      45,
+      29
+    ],
+    "frames": 448,
+    "unique": 440,
+    "raw": 2338560,
+    "bytes": 1352124
+  },
+  {
+    "name": "pheasant",
+    "pages": [
+      {
+        "path": "assets/wildlife/pheasant_0.png",
+        "width": 790,
+        "height": 903
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ]
+    },
+    "logical": [
+      34,
+      41,
+      69,
+      58
+    ],
+    "frames": 448,
+    "unique": 335,
+    "raw": 7171584,
+    "bytes": 2853480
+  },
+  {
+    "name": "pheasant_young",
+    "pages": [
+      {
+        "path": "assets/wildlife/pheasant_young_0.png",
+        "width": 468,
+        "height": 509
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ]
+    },
+    "logical": [
+      21,
+      22,
+      43,
+      33
+    ],
+    "frames": 448,
+    "unique": 336,
+    "raw": 2542848,
+    "bytes": 952848
+  },
+  {
+    "name": "cave_bat",
+    "pages": [
+      {
+        "path": "assets/wildlife/cave_bat_0.png",
+        "width": 537,
+        "height": 620
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ]
+    },
+    "logical": [
+      33,
+      50,
+      67,
+      65
+    ],
+    "frames": 448,
+    "unique": 308,
+    "raw": 7804160,
+    "bytes": 1331760
+  },
+  {
+    "name": "cave_bat_young",
+    "pages": [
+      {
+        "path": "assets/wildlife/cave_bat_young_0.png",
+        "width": 354,
+        "height": 408
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ]
+    },
+    "logical": [
+      20,
+      30,
+      41,
+      40
+    ],
+    "frames": 448,
+    "unique": 310,
+    "raw": 2938880,
+    "bytes": 577728
+  },
+  {
+    "name": "blind_salamander",
+    "pages": [
+      {
+        "path": "assets/wildlife/blind_salamander_0.png",
+        "width": 593,
+        "height": 714
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ]
+    },
+    "logical": [
+      28,
+      20,
+      57,
+      32
+    ],
+    "frames": 448,
+    "unique": 433,
+    "raw": 3268608,
+    "bytes": 1693608
+  },
+  {
+    "name": "blind_salamander_young",
+    "pages": [
+      {
+        "path": "assets/wildlife/blind_salamander_young_0.png",
+        "width": 364,
+        "height": 427
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ]
+    },
+    "logical": [
+      14,
+      11,
+      29,
+      18
+    ],
+    "frames": 448,
+    "unique": 437,
+    "raw": 935424,
+    "bytes": 621712
+  },
+  {
+    "name": "green_slime",
+    "pages": [
+      {
+        "path": "assets/wildlife/green_slime_0.png",
+        "width": 634,
+        "height": 715
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ],
+      "attack": [
+        448,
+        8,
+        10,
+        4
+      ]
+    },
+    "logical": [
+      34,
+      50,
+      69,
+      68
+    ],
+    "frames": 512,
+    "unique": 232,
+    "raw": 9609216,
+    "bytes": 1813240
+  },
+  {
+    "name": "field_maw",
+    "pages": [
+      {
+        "path": "assets/wildlife/field_maw_0.png",
+        "width": 1639,
+        "height": 1838
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ],
+      "attack": [
+        448,
+        8,
+        10,
+        4
+      ]
+    },
+    "logical": [
+      67,
+      54,
+      135,
+      83
+    ],
+    "frames": 512,
+    "unique": 483,
+    "raw": 22947840,
+    "bytes": 12049928
+  },
+  {
+    "name": "thorn_walker",
+    "pages": [
+      {
+        "path": "assets/wildlife/thorn_walker_0.png",
+        "width": 1483,
+        "height": 1683
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ],
+      "attack": [
+        448,
+        8,
+        10,
+        4
+      ]
+    },
+    "logical": [
+      66,
+      108,
+      133,
+      129
+    ],
+    "frames": 512,
+    "unique": 336,
+    "raw": 35137536,
+    "bytes": 9983556
+  },
+  {
+    "name": "ancient_devourer",
+    "pages": [
+      {
+        "path": "assets/wildlife/ancient_devourer_0.png",
+        "width": 1936,
+        "height": 1812
+      },
+      {
+        "path": "assets/wildlife/ancient_devourer_1.png",
+        "width": 2039,
+        "height": 1870
+      },
+      {
+        "path": "assets/wildlife/ancient_devourer_2.png",
+        "width": 1967,
+        "height": 1863
+      },
+      {
+        "path": "assets/wildlife/ancient_devourer_3.png",
+        "width": 2026,
+        "height": 1854
+      },
+      {
+        "path": "assets/wildlife/ancient_devourer_4.png",
+        "width": 1954,
+        "height": 1855
+      },
+      {
+        "path": "assets/wildlife/ancient_devourer_5.png",
+        "width": 1954,
+        "height": 1874
+      },
+      {
+        "path": "assets/wildlife/ancient_devourer_6.png",
+        "width": 2015,
+        "height": 1860
+      },
+      {
+        "path": "assets/wildlife/ancient_devourer_7.png",
+        "width": 2045,
+        "height": 1851
+      },
+      {
+        "path": "assets/wildlife/ancient_devourer_8.png",
+        "width": 1999,
+        "height": 1855
+      },
+      {
+        "path": "assets/wildlife/ancient_devourer_9.png",
+        "width": 1999,
+        "height": 1870
+      },
+      {
+        "path": "assets/wildlife/ancient_devourer_10.png",
+        "width": 1830,
+        "height": 588
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ],
+      "attack": [
+        448,
+        8,
+        10,
+        4
+      ],
+      "grab": [
+        512,
+        16,
+        10,
+        6
+      ]
+    },
+    "logical": [
+      233,
+      309,
+      467,
+      416
+    ],
+    "frames": 640,
+    "unique": 456,
+    "raw": 497336320,
+    "bytes": 152334652
+  },
+  {
+    "name": "moss_eater",
+    "pages": [
+      {
+        "path": "assets/wildlife/moss_eater_0.png",
+        "width": 1428,
+        "height": 1607
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ],
+      "attack": [
+        448,
+        8,
+        10,
+        4
+      ]
+    },
+    "logical": [
+      59,
+      47,
+      119,
+      72
+    ],
+    "frames": 512,
+    "unique": 482,
+    "raw": 17547264,
+    "bytes": 9179184
+  },
+  {
+    "name": "jungle_jaws",
+    "pages": [
+      {
+        "path": "assets/wildlife/jungle_jaws_0.png",
+        "width": 2047,
+        "height": 1999
+      },
+      {
+        "path": "assets/wildlife/jungle_jaws_1.png",
+        "width": 2045,
+        "height": 545
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ],
+      "attack": [
+        448,
+        8,
+        10,
+        4
+      ]
+    },
+    "logical": [
+      96,
+      67,
+      193,
+      105
+    ],
+    "frames": 512,
+    "unique": 496,
+    "raw": 41502720,
+    "bytes": 20825912
+  },
+  {
+    "name": "living_vine",
+    "pages": [
+      {
+        "path": "assets/wildlife/living_vine_0.png",
+        "width": 2046,
+        "height": 2033
+      },
+      {
+        "path": "assets/wildlife/living_vine_1.png",
+        "width": 2046,
+        "height": 756
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ],
+      "attack": [
+        448,
+        8,
+        10,
+        4
+      ]
+    },
+    "logical": [
+      96,
+      117,
+      193,
+      168
+    ],
+    "frames": 512,
+    "unique": 360,
+    "raw": 66404352,
+    "bytes": 22825176
+  },
+  {
+    "name": "pine_watcher",
+    "pages": [
+      {
+        "path": "assets/wildlife/pine_watcher_0.png",
+        "width": 1913,
+        "height": 1920
+      },
+      {
+        "path": "assets/wildlife/pine_watcher_1.png",
+        "width": 1871,
+        "height": 272
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ],
+      "attack": [
+        448,
+        8,
+        10,
+        4
+      ]
+    },
+    "logical": [
+      87,
+      141,
+      175,
+      167
+    ],
+    "frames": 512,
+    "unique": 336,
+    "raw": 59852800,
+    "bytes": 16727488
+  },
+  {
+    "name": "ice_slime",
+    "pages": [
+      {
+        "path": "assets/wildlife/ice_slime_0.png",
+        "width": 646,
+        "height": 728
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ],
+      "attack": [
+        448,
+        8,
+        10,
+        4
+      ]
+    },
+    "logical": [
+      32,
+      55,
+      65,
+      72
+    ],
+    "frames": 512,
+    "unique": 232,
+    "raw": 9584640,
+    "bytes": 1881152
+  },
+  {
+    "name": "ice_colossus",
+    "pages": [
+      {
+        "path": "assets/wildlife/ice_colossus_0.png",
+        "width": 2047,
+        "height": 2020
+      },
+      {
+        "path": "assets/wildlife/ice_colossus_1.png",
+        "width": 2048,
+        "height": 2023
+      },
+      {
+        "path": "assets/wildlife/ice_colossus_2.png",
+        "width": 2013,
+        "height": 2039
+      },
+      {
+        "path": "assets/wildlife/ice_colossus_3.png",
+        "width": 1985,
+        "height": 1292
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ],
+      "attack": [
+        448,
+        8,
+        10,
+        4
+      ]
+    },
+    "logical": [
+      152,
+      240,
+      305,
+      316
+    ],
+    "frames": 512,
+    "unique": 336,
+    "raw": 197386240,
+    "bytes": 59788684
+  },
+  {
+    "name": "crimson_burrower",
+    "pages": [
+      {
+        "path": "assets/wildlife/crimson_burrower_0.png",
+        "width": 1374,
+        "height": 1537
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ],
+      "attack": [
+        448,
+        8,
+        10,
+        4
+      ]
+    },
+    "logical": [
+      57,
+      44,
+      115,
+      68
+    ],
+    "frames": 512,
+    "unique": 483,
+    "raw": 16015360,
+    "bytes": 8447352
+  },
+  {
+    "name": "granite_golem",
+    "pages": [
+      {
+        "path": "assets/wildlife/granite_golem_0.png",
+        "width": 2047,
+        "height": 2029
+      },
+      {
+        "path": "assets/wildlife/granite_golem_1.png",
+        "width": 2046,
+        "height": 2041
+      },
+      {
+        "path": "assets/wildlife/granite_golem_2.png",
+        "width": 2048,
+        "height": 743
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ],
+      "attack": [
+        448,
+        8,
+        10,
+        4
+      ]
+    },
+    "logical": [
+      124,
+      176,
+      249,
+      241
+    ],
+    "frames": 512,
+    "unique": 336,
+    "raw": 122898432,
+    "bytes": 39403652
+  },
+  {
+    "name": "rock_breaker",
+    "pages": [
+      {
+        "path": "assets/wildlife/rock_breaker_0.png",
+        "width": 1888,
+        "height": 2038
+      },
+      {
+        "path": "assets/wildlife/rock_breaker_1.png",
+        "width": 1536,
+        "height": 67
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ],
+      "attack": [
+        448,
+        8,
+        10,
+        4
+      ]
+    },
+    "logical": [
+      79,
+      61,
+      159,
+      94
+    ],
+    "frames": 512,
+    "unique": 486,
+    "raw": 30609408,
+    "bytes": 15802624
+  },
+  {
+    "name": "prism_guardian",
+    "pages": [
+      {
+        "path": "assets/wildlife/prism_guardian_0.png",
+        "width": 2039,
+        "height": 2028
+      },
+      {
+        "path": "assets/wildlife/prism_guardian_1.png",
+        "width": 2027,
+        "height": 1281
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ],
+      "attack": [
+        448,
+        8,
+        10,
+        4
+      ]
+    },
+    "logical": [
+      89,
+      149,
+      179,
+      188
+    ],
+    "frames": 512,
+    "unique": 496,
+    "raw": 68919296,
+    "bytes": 26926716
+  },
+  {
+    "name": "petal_spirit",
+    "pages": [
+      {
+        "path": "assets/wildlife/petal_spirit_0.png",
+        "width": 1464,
+        "height": 1721
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ],
+      "attack": [
+        448,
+        8,
+        10,
+        4
+      ]
+    },
+    "logical": [
+      52,
+      85,
+      105,
+      109
+    ],
+    "frames": 512,
+    "unique": 424,
+    "raw": 23439360,
+    "bytes": 10078176
+  },
+  {
+    "name": "abyss_slime",
+    "pages": [
+      {
+        "path": "assets/wildlife/abyss_slime_0.png",
+        "width": 726,
+        "height": 827
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ],
+      "attack": [
+        448,
+        8,
+        10,
+        4
+      ]
+    },
+    "logical": [
+      41,
+      60,
+      83,
+      82
+    ],
+    "frames": 512,
+    "unique": 232,
+    "raw": 13938688,
+    "bytes": 2401608
+  },
+  {
+    "name": "deep_spider",
+    "pages": [
+      {
+        "path": "assets/wildlife/deep_spider_0.png",
+        "width": 1177,
+        "height": 1335
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ],
+      "attack": [
+        448,
+        8,
+        10,
+        4
+      ]
+    },
+    "logical": [
+      47,
+      49,
+      95,
+      83
+    ],
+    "frames": 512,
+    "unique": 330,
+    "raw": 16148480,
+    "bytes": 6285180
+  },
+  {
+    "name": "cave_devourer",
+    "pages": [
+      {
+        "path": "assets/wildlife/cave_devourer_0.png",
+        "width": 2044,
+        "height": 2032
+      },
+      {
+        "path": "assets/wildlife/cave_devourer_1.png",
+        "width": 2047,
+        "height": 2038
+      },
+      {
+        "path": "assets/wildlife/cave_devourer_2.png",
+        "width": 2032,
+        "height": 565
+      }
+    ],
+    "animations": {
+      "idle": [
+        0,
+        6,
+        6,
+        -1
+      ],
+      "walk": [
+        48,
+        8,
+        10,
+        -1
+      ],
+      "run": [
+        112,
+        8,
+        14,
+        -1
+      ],
+      "alert": [
+        176,
+        6,
+        6,
+        -1
+      ],
+      "eat": [
+        224,
+        8,
+        6,
+        -1
+      ],
+      "rest": [
+        288,
+        6,
+        6,
+        -1
+      ],
+      "hurt": [
+        336,
+        6,
+        12,
+        -1
+      ],
+      "death": [
+        384,
+        8,
+        6,
+        -1
+      ],
+      "attack": [
+        448,
+        8,
+        10,
+        4
+      ]
+    },
+    "logical": [
+      136,
+      94,
+      273,
+      147
+    ],
+    "frames": 512,
+    "unique": 496,
+    "raw": 82188288,
+    "bytes": 37893096
+  }
+]
