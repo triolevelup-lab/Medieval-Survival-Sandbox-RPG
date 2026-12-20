@@ -24,6 +24,7 @@ extends "res://tests/world_tests_0101.gd"
 const SWIM_ROOT := "res://tools/texture_sources/player01_original/assets/characters/player01/"
 const SWIM_DIR := "res://tools/texture_sources/player01_original/assets/characters/player01/animations/swim/"
 const SWIM_MANIFEST := "res://tools/texture_sources/player01_original/assets/characters/player01/animations/swim/metadata/swim_metadata.json"
+const CLUB_MANIFEST := "res://tools/texture_sources/wildlife/layers.json"
 const ATLAS_MANIFEST := "res://tools/texture_sources/player01_original/geracao/atlas_manifest.json"
 const SWIM_DIRS4 := ["down", "up", "left", "right"]
 ## grupo -> [quadros, fps, repete, afundar (pixels locais), animação da oficina]
@@ -99,6 +100,11 @@ func _src_of(at: AtlasTexture) -> Dictionary:
 	if _atlas_idx.is_empty():
 		for q in (read_json(ATLAS_MANIFEST).get("quadros", []) as Array):
 			_atlas_idx["res://%s::%s" % [q["spriteframes"], q["sub"]]] = q
+		# As duas camadas de porrete têm fontes próprias. Nunca substituem chaves históricas.
+		for q in read_json(CLUB_MANIFEST).get("quadros", []):
+			var key := "res://%s::%s" % [q["spriteframes"], q["sub"]]
+			if not _atlas_idx.has(key) and str(q["spriteframes"]).ends_with("_club_frames.tres"):
+				_atlas_idx[key] = q
 	var q: Dictionary = _atlas_idx.get(at.resource_path, {})
 	if q.is_empty():
 		return {}

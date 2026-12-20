@@ -187,7 +187,7 @@ func _test_atlas_a(man: Dictionary) -> void:
 			bad.append(p.get_file())
 	check("A as 41 folhas originais guardadas sem mudança em tools/texture_sources/player01_original/ (mesmo caminho relativo da 0.10.2, SHA-256 do manifesto) %s" % cats,
 			src_ok and (man["fontes"] as Array).size() == 41, ", ".join(bad))
-	# o jogo usa exatamente os 8 SpriteFrames
+	# O conjunto dos 8 SpriteFrames originais e exatamente as duas novas armas.
 	var used: Array = [String((player.get_node("Sprite") as AnimatedSprite2D).sprite_frames.resource_path)]
 	for id in game.items.get_all_ids():
 		var vf: Variant = game.items.get_item(id).get("visual_frames")
@@ -195,8 +195,28 @@ func _test_atlas_a(man: Dictionary) -> void:
 			used.append((vf as SpriteFrames).resource_path)
 	used.sort()
 	var want: Array = RUNTIME_FRAMES.keys()
+	var clubs := ["res://assets/equipment/player01/wooden_club_frames.tres", "res://assets/equipment/player01/stone_club_frames.tres"]
+	want.append_array(clubs)
 	want.sort()
-	check("A o jogo (player.tscn + visual_frames dos itens) usa exatamente os 8 SpriteFrames do manifesto", used == want, str(used))
+	check("A o jogo usa os 8 SpriteFrames históricos e os dois porretes", used == want and want.size()==10, str(used))
+	var layer_data := read_json(CLUB_MANIFEST)
+	var hashes: Dictionary = layer_data.get("sha256", {})
+	var hashes_ok := hashes.size()==4
+	for file in hashes:
+		hashes_ok = hashes_ok and FileAccess.get_sha256("res://"+str(file)) == hashes[file]
+	check("A fontes e páginas dos porretes íntegras", hashes_ok)
+	for path in clubs:
+		var sf: SpriteFrames = load(path)
+		var frames_checked := 0
+		var distinct := {}
+		for anim in sf.get_animation_names():
+			for i in sf.get_frame_count(anim):
+				var tex := sf.get_frame_texture(anim,i) as AtlasTexture
+				var data := _src_of(tex)
+				if not data.is_empty() and not str(anim).begins_with("swim"):
+					distinct[tex.resource_path] = true
+					frames_checked += 1
+		check("A %s 84 quadros de terra mapeados" % path.get_file(),frames_checked==84 and distinct.size()==84)
 	# todos os quadros mapeados e nenhuma animação esquecida
 	var mapped: int = 0
 	var missing := PackedStringArray()
