@@ -14,8 +14,10 @@ descritas em `docs/NATACAO_OFICINA_RELATORIO.md`.
   - `Oficina_de_personagens_2.md`: sha256 `d9b4e6c5cf06e4afbfc5b9e423216926bbf7f08c517cf78452b49392c6b56dd0`.
 
   Como os da Oficina 1, **não** estão no repositório.
-- **Endereço:** artefato `8b005d25-979d-4c19-9b6d-82348ee97304`, na conta da pessoa responsável. Só ela abre o link.
-  A página servida tem o mesmo sha256 do arquivo.
+- [**Abrir a Oficina de personagens 2**](https://claude.ai/code/artifact/8b005d25-979d-4c19-9b6d-82348ee97304)
+  na conta da pessoa responsável. Só ela abre o link. O Claude conferiu que a página tem o mesmo SHA-256 do HTML.
+- **Para o próximo player01, usar somente esta Oficina.** A, B e C são os estilos disponíveis nela.
+  A pessoa responsável escolheu a ferramenta e ainda vai escolher o estilo.
 - **O que ela acrescenta**, segundo o `.md` que veio junto:
   - aba **Criador**, que abre primeiro: setas ◀ ▶ em cada categoria, miniaturas da própria peça, cor livre por região,
     medidas de cada peça, aleatório, desfazer e refazer;
@@ -31,8 +33,6 @@ descritas em `docs/NATACAO_OFICINA_RELATORIO.md`.
     - A: o padrão de hoje;
     - B: contorno de 2 px e cores mais fortes;
     - C: metade da densidade, ampliado 2× sem suavização.
-
-    Não são as provas A, B e C do Codex em `docs/oficina_estilos_01/`;
   - **visual novo**: rosto para a câmera, olhos de anime, cabeça 8% maior, mais contraste e pregas.
     - Liga sozinho quando um personagem é mexido no Criador, e fica na receita como `visual.v2`.
     - O player01 não o usa.
@@ -58,7 +58,7 @@ descritas em `docs/NATACAO_OFICINA_RELATORIO.md`.
     - o ZIP por camadas;
     - um Android de verdade.
 
-## O que é
+## Histórico da Oficina 1 e origem das animações de natação
 
 - **Endereço:** artefato `https://claude.ai/code/artifact/82f346e6-d262-4791-9706-fc41dcaf1799`. A versão usada foi
   recebida como `Oficina_de_personagens_1.html` (sha256 `1ec59bf66bc87a8c187baa229343b6189451e21e93b5ff30f05cc8385f4e7d7c`)
