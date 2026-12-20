@@ -167,7 +167,13 @@ func populate(chunk: Vector2i) -> void:
 		if not live.has(uid):
 			spawn(uid,records[uid].duplicate(true))
 	if map == "overworld" and _ancestor != Vector2i.ZERO and cm.chunk_of_tile(_ancestor)==chunk:
-		create("ancestor","ancient_devourer",Vector2(_ancestor)*32+Vector2(16,16))
+		# O terreno livre não basta. Árvores e paredes já montadas podem fechar o primeiro ponto.
+		if not records.has("ancestor") and not live.has("ancestor"):
+			var interior: Rect2i = cm.chunk_rect_tiles(chunk).grow(-2)
+			for i in interior.get_area():
+				var cell := interior.position + Vector2i(i%interior.size.x, floori(float(i)/interior.size.x))
+				if biome_at(world.current_map,cell)=="dense_forest" and create("ancestor","ancient_devourer",Vector2(cell)*32+Vector2(16,16)):
+					break
 	var src = world.current_map
 	var rect: Rect2i = cm.chunk_rect_tiles(chunk)
 	for i in 8:
@@ -248,7 +254,7 @@ func plant_at(uid: String,pos: Vector2,size: int) -> void:
 	var cut := records.has(uid)
 	patch.texture = load("res://assets/items/fibrous_grass_%d%s.png"%[size,"_cut" if cut else ""])
 	patch.offset = Vector2(0,-13)
-	patch.scale = Vector2.ONE*(.65+size*.12)
+	patch.scale = Vector2.ONE*(.49+size*.105)
 	patch.position = pos
 	patch.set_meta("size",size)
 	world.entities.add_child(patch)
@@ -347,10 +353,11 @@ func hit(a) -> void:
 	if b != world.player and (b.is_dead or b.protected() or b.held_by!="" or b.row.type not in a.profile.prey):
 		return
 	if a.mode=="grab":
-		if b != world.player and b.radius <= 12:
+		if b != world.player and b.radius <= 12 and b.row.ko<=0:
 			b.held_by = a.uid
 			b.intention = Vector2.ZERO
 			b.collision_layer = 0
+			b.z_index = 1
 			b.switch("down")
 			b.phase = 1
 			b.pose()
@@ -375,6 +382,7 @@ func cancel(a) -> void:
 	if b != null and b.held_by == a.uid:
 		b.held_by = ""
 		b.collision_layer = 16
+		b.z_index = 0
 		b._pose = -1
 		b.switch("idle")
 		b.pose()
