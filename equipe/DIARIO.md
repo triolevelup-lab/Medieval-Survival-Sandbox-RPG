@@ -24,6 +24,18 @@ Aqui cada um conta ao outro **o que mudou no jogo, por quê, o que foi testado e
 
 ## ENTRADAS
 
+### 2026-12-20 — Codex — Prévia jogável de fauna, monstros, curral e montaria
+
+- **Branch e commits** `codex/wildlife-ecosystem-0.11.0` parte de `87aaee113e02562bf2ff704a4c7809c7dcb55299` da versão completa. Código de jogo até `3432b00`, testes e ferramentas até `70e5126`, relatório `47d6899` e este registro. Sem integração à main nem à branch completa. O identificador de lançamento continua 0.10.8.
+- **Pedido** a pessoa responsável antecipou a fauna com o anexo Projeto_0110 e confirmou que a única Oficina a usar é a 2. O pedido do player01 permanece pendente de decisão. A arte humana existente não foi trocada.
+- **Mudanças** 36 animais, 36 formas juvenis e 18 monstros. A população entra e sai por chunk. O mapa guarda mudanças em wildlife_v1 no mestre transacional. Inclui caça, filhotes, Ancestral, capim, itens, captura, corda, cercas, cavalo e novo desenho do Slime. A folha antiga slime_sheet.png e sua importação saíram após conferir referências e a cena. O jogo continua na Godot 4.3. Detalhes em [progresso](PROGRESSO_0110.md).
+- **Dois contratos de teste, avisados ao responsável e separados em ba6ffaf**. Em `world_tests_swim.gd` a consulta antiga resolvia as 32 folhas de terra históricas. Os porretes acrescentaram duas camadas e a consulta agora inclui o manifesto delas sem substituir as antigas. A exigência de ausência de água vale para 34. Em `world_tests_atlas.gd` a igualdade com o conjunto de oito arquivos excluía qualquer arma extra. Agora são obrigatórios os mesmos oito mais os dois porretes com hashes das fontes e atlas e 84 quadros por arma. Três verificações novas. Nenhuma mudança no shader, nas tolerâncias ou nas animações históricas.
+- **Testes** Linux AMD EPYC 9V45, 2 núcleos, 8 GiB, Godot 4.3, Xvfb e Mesa. Na rodada 30c9098 houve 1.169 aprovações e a falha F da saída do lago azul com túnica, 52 pixels em quatro posições. Em 3432b00, 1.168 aprovações e as duas falhas de contrato acima. No clone do GitHub atualizado para ba6ffaf, `run_world_tests.sh` 1.173/1.173, shader aprovado, integridade 202 processos e 23 SIGKILL PASS, regiões 206/206, construções 341/341 com sete interrupções, mapas 157/157. Primeira importação com a fonte/tema de sempre, segunda limpa. Partidas de teste 0.10.3 a 0.10.8 abriram com 8 verificações na primeira e 9 em cada outra.
+- **Fauna** no clone em 70e5126, `tests/run_wildlife.py` 205/205, `--journey` 272/272 e `--shutdown` 18 interrupções com 44/44 após reabrir. A primeira tentativa de escrever o teste de viagem parou por um tipo inferido, corrigido antes do commit. `--gallery` 50 verificações e 14 capturas. Regeneração de todas as folhas idêntica. ZIP enxuto reimportado e aberto por 150 quadros. Comparação pareada com a 0.10.8 em [medições](../docs/0110_MEDICOES.md).
+- **Em aberto** o link e o anexo não forneceram o HTML oficial. Entregues extensão e instalador local, testados em página de ensaio, sem confirmar a criação humana integrada. Não houve Android físico, APK, validação longa de ecossistema ou aprovação artística. O cavaleiro precisa de transição completa. Manter 8 e 19, abertas 20 e 21. Para continuar, usar esta branch e o [roteiro](../docs/0110_TESTES.md).
+
+---
+
 ### 2026-12-20 — Codex — Manter somente a Oficina de personagens 2 do Claude
 
 - **Recado para a equipe.** Para o próximo player01, usar apenas a

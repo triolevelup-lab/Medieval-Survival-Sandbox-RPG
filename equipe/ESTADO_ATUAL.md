@@ -12,11 +12,7 @@ O personagem atual e o jogo permanecem na 0.10.8.
 - Nome do projeto (não muda nunca): `Medieval MMORPG - Prototipo 0.3`. Mundo: `demo_world`.
 - Formatos dos arquivos de save (não mudaram na 0.10.8): personagem v2, mundo v4, região v1, índice 1.
 - **Android: nunca testado em aparelho real.** Celular: nada medido (pendências 5, 6 e 18).
-- **A próxima versão do jogo é a 0.10.9.** A pessoa responsável definiu a ordem de trabalho em 2026-12-19.
-  Primeiro a Oficina externa e, depois da aprovação, o player01. O criador nativo na Godot virá quando ela decidir.
-  Os animais ficam para depois, sem versão definida.
-  - **A etapa da Oficina foi aceita por ela em 2026-12-19, em palavras:** a equipe usa a Oficina 2. A próxima etapa é
-    o player01, com as perguntas de "Em andamento" antes. A escolha da ferramenta não muda a versão do jogo.
+- **Prévia 0.11.0 em desenvolvimento.** A pessoa responsável antecipou os animais e reafirmou a Oficina 2. Para prosseguir com a fauna, usar `codex/wildlife-ecosystem-0.11.0` a partir de `87aaee1` e ler [o progresso](PROGRESSO_0110.md). A branch completa da 0.10.8 permanece como recuperação, sem receber automaticamente a prévia. O player01 novo continua aguardando a decisão da pendência 19.
 
 ## Onde está a versão completa
 - **Na branch `claude/exciting-gates-7vdupq`**, como diz o `AGENTS.md`, seção 2. Ela voltou a ser a versão completa em
@@ -30,9 +26,9 @@ O personagem atual e o jogo permanecem na 0.10.8.
   - `93eb59a` (Codex) retirou os estudos de `f3d441c` da versão completa. Este fechamento atualiza as
     orientações de `bcc573f` na pasta `equipe/`. O histórico continua no diário.
 - Também tem, inteiras, `codex/dynamic-building-streaming-0.10.7` (`b6393af`), `codex/world-streaming-0.10.6`
-  (`9a9ec34`) e `codex/save-integrity-0.10.5` (`1d40eda`). Neste fechamento, depois de `git fetch origin`, nenhuma
+  (`9a9ec34`) e `codex/save-integrity-0.10.5` (`1d40eda`). No fechamento da 0.10.8, depois de `git fetch origin`, nenhuma
   branch remota tinha trabalho faltando nela.
-- Último commit de código do jogo: `65b01fe` (Codex). Depois dele só mudaram testes, medições, documentos, imagens de
+- Último commit de código do jogo na versão de referência 0.10.8, antes da fauna, `65b01fe` (Codex). Depois dele só mudaram testes, medições, documentos, imagens de
   estudo fora da importação e o número da versão (`68e2e2b`).
 - A `codex/world-data-streaming-0.10.8` fica como está: **não apagar**. O `ESTADO_ATUAL.md` dentro dela diz que ela é a
   versão completa, porque é a foto de `754ddd2`. Vale esta página.
@@ -127,6 +123,12 @@ sendo o projeto da Godot de sempre. Esta cópia não é plataforma do jogo e nã
 
 **Android: nunca testado em aparelho real.** Celular: nada medido. Nenhum dos testes abaixo é de celular.
 
+### Prévia da fauna · 2026-12-20, Codex
+
+- Clone do GitHub, Godot 4.3 em Linux. Oficial 1.173/1.173 em ba6ffaf, shader aprovado, integridade PASS, regiões 206/206, construções 341/341 e mapas 157/157. A falha intermitente da pendência 8 ocorreu em rodada anterior.
+- Em 70e5126, fauna 205/205, viagem com casa e curral 272/272, 18 interrupções com 44/44 na reabertura. [Resultados](../docs/0110_TESTES.md) e [custos](../docs/0110_MEDICOES.md).
+- Pendências 20 e 21. Obter o HTML original da Oficina 2, verificar a cópia com humanos, revisar acabamento e medir em Android. Não testar sobre a única cópia de uma partida.
+
 ### Oficina 2 · conferência (2026-12-19, Claude)
 
 - **Máquina:** contêiner Linux na nuvem, Intel Xeon @ 2,30 GHz, 4 núcleos, Chromium 158.0.8127.88 do Playwright sem
@@ -213,7 +215,7 @@ Os testes das versões anteriores (0.10.7 e antes) estão no diário.
   - A folha da guerreira prateada e o print do celular, que a 19 dava como faltando: a pessoa responsável mandou as
     duas num chat do Claude. O texto do Claude para o outro chat pedia para anexá-las lá, mas não há registro de que
     chegaram ao chat que fez a Oficina 2. **Não estão no repositório.** Se precisar, pedir a ela.
-- **Próximo passo: o player01.** Antes de mudar qualquer coisa, perguntar à pessoa responsável:
+- **Quando for a vez do player01.** Antes de mudar qualquer coisa, perguntar à pessoa responsável:
   - (a) qual visual e qual estilo da Oficina 2 usar no player01;
   - (b) como ela quer o protagonista novo;
   - (c) em qual chat fazer.

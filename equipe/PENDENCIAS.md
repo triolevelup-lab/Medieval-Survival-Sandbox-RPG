@@ -369,3 +369,15 @@ Bugs conhecidos, ajustes combinados e decisões em aberto. **Qualquer um da equi
     abre para ela.
   - **Próximo passo:** perguntar à pessoa responsável (a) qual estilo, (b) como ela quer o protagonista novo e (c) em
     qual chat fazer. **Continua aberta.**
+
+### 20. Unir o painel de fauna à Oficina de Personagens 2 oficial
+- **Estado** aberta, registrada por Codex em 2026-12-20 na branch da fauna.
+- **Onde** `tools/oficina_export/fauna/install.js` e [guia](../docs/0110_OFICINA.md).
+- A pessoa responsável confirmou que vale somente a 2. É necessário o arquivo `Oficina_de_personagens_2.html` original ou ZIP com ele. O anexo contém o projeto escrito. O link privado e o histórico consultado não deram acesso ao HTML.
+- O painel trabalha em memória isolada e o instalador local confere o SHA-256 documentado. Quando o arquivo chegar, criar uma cópia, testar criação e exportação humana antes/depois, os controles de fauna e ambos os fluxos no celular. Não substituir o original nem recuperar a Oficina 1. A 19 permanece separada.
+
+### 21. Validar custo, arte e comportamento da fauna antes de fechar 0.11.0
+- **Estado** aberta, registrada por Codex em 2026-12-20.
+- **Onde** [Medições](../docs/0110_MEDICOES.md), [roteiro](../docs/0110_TESTES.md) e `scripts/wildlife`.
+- A prévia mediu +43,47 MB de RSS e +396,30 ms na abertura frente à 0.10.8, em Linux. Confirmar no Android, acompanhar os picos de troca de folhas, gravações com muitos registros e sessões longas. Conferir os toques e a leitura dos botões.
+- Revisar proporções, transições montado, subida e descida, vista do Slime, perseguição natural, recuperação populacional e atrito da corda contra obstáculos antes de aprovar. Não há APK nem validação em aparelho. Manter a pendência 8 e a cobertura antiga.
