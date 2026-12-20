@@ -40,19 +40,23 @@ const Fauna = (() => {
     }
     function point(name,x,y,z){sockets[name]=project(x,y,z).map(round)}
     // Projected ellipsoids with a per-pixel depth buffer, no canvas filtering.
-    function ball(x,y,z,rx,ry,rz,color){
+    function ball(x,y,z,rx,ry,rz,color,axis=null){
       const [u,v,d]=project(x,y,z)
       const rw=Math.hypot(sn*rx,cs*ry)*scale, rd=Math.hypot(cs*rx,sn*ry)*scale
       const rh=Math.hypot(rd*.48,rz*scale*.877)
-      bodies.push([u,v,d,max(.56,rw),max(.56,rh),max(.5,rd),color])
+      bodies.push([u,v,d,max(.56,rw),max(.56,rh),max(.5,rd),color,axis])
     }
     function limb(A,B,start,end,col){
       const [x,y,z]=A, [i,j,k]=B
       const n=max(1,Math.ceil(Math.hypot(i-x,j-y,k-z)/max(1.4,(start+end)*.34)))
-      bones.push([project(...A),project(...B)])
+      const v0=project(...A),v1=project(...B)
+      bones.push([v0,v1])
+      // Componente axial da normal no trecho cilíndrico. As duas pontas continuam arredondadas.
+      const d=v1.map((x,i)=>x-v0[i]),length=Math.hypot(...d)||1
+      const axis=d.map(x=>x/length)
       for(let h=0;h<=n;h++){
         const f=h/n,r=start+(end-start)*f
-        ball(x+(i-x)*f,y+(j-y)*f,z+(k-z)*f,r,r,r,col)
+        ball(x+(i-x)*f,y+(j-y)*f,z+(k-z)*f,r,r,r,col,h===0||h===n?null:axis)
       }
     }
     function chain(points,widths,col){
@@ -321,7 +325,7 @@ const Fauna = (() => {
     const ox=3-Math.floor(x0),oy=3-Math.floor(y0)
     const width=ox+Math.ceil(x1)+4,height=oy+Math.ceil(y1)+4
     const pixels=new Uint32Array(width*height),depth=new Float32Array(width*height).fill(-Infinity)
-    for(const [x,y,d,w,h,r,col] of parts){
+    for(const [x,y,d,w,h,r,col,axis] of parts){
       const u=x+ox,v=y+oy
       for(let j=Math.ceil(v-h);j<=v+h;j++){
         const b=(j-v)/h,q=1-b*b
@@ -331,7 +335,11 @@ const Fauna = (() => {
           const m=sqrt(q-l*l),z=d+m*r,k=j*width+i
           if(z<=depth[k])continue
           depth[k]=z
-          const light=.48*m-.44*l-.74*b
+          let light=.48*m-.44*l-.74*b
+          if(axis){
+            const along=l*axis[0]+b*axis[1]+m*axis[2]
+            light=(light-along*(.48*axis[2]-.44*axis[0]-.74*axis[1]))/sqrt(max(.2,1-along*along))
+          }
           pixels[k]=shade(col,hurt?4:light<-.18?1:light<.19?2:light<.59?3:light<.91?4:5)
         }
       }

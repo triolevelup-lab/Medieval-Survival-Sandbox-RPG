@@ -33,7 +33,8 @@ function pack(model,frames){
     unique.sort((a,b)=>a.anim-b.anim||b.h-a.h)
   const routes=new Map(),pages=[]
   let x=1,y=1,h=0,w=0,queue=[]
-  const limit=Math.min(2048,Math.max(256,Math.ceil(Math.sqrt(unique.reduce((n,f)=>n+(f.w+2)*(f.h+2),0)))))
+  const edge=model==="green_slime"?2048:768
+  const limit=Math.min(edge,Math.max(256,Math.ceil(Math.sqrt(unique.reduce((n,f)=>n+(f.w+2)*(f.h+2),0)))))
   function flush(){
     const height=y+h+1,width=w
     const page=new Uint32Array(height*width)
@@ -48,7 +49,8 @@ function pack(model,frames){
   }
   for(const f of unique){
     if(x+f.w+1>limit){x=1;y+=h+2;h=0}
-    if(y+f.h+1>2048)flush()
+    if(f.h+2>edge||f.w+2>edge)throw Error(model+" excede a página")
+    if(y+f.h+1>edge)flush()
     routes.set(f.key,[pages.length,x,y,f.w,f.h])
     x+=f.w+2;w=Math.max(x,w);h=Math.max(h,f.h);queue.push(f)
   }
