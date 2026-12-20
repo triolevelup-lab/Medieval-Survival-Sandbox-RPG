@@ -149,6 +149,11 @@ Bugs conhecidos, ajustes combinados e decisões em aberto. **Qualquer um da equi
   [swim_wade_up 1]: atlas x 0.10.2 = 52 pixels diferentes (4 posições)". O teste não foi alterado. O Codex registrou
   que a pessoa responsável aprovou a saída da água no jogo e pediu para preservar o comportamento. A decisão sobre o
   teste (tornar a cena determinística ou tratar a fração 1,0 como empate) continua com ela. Continua aberta.
+- **Observação (2026-12-20, Claude, prévia 0.11.0):** contêiner Linux, Intel Xeon @ 2,30 GHz, 4 núcleos, Xvfb e Mesa
+  llvmpipe. Na suíte oficial de um clone da prévia da fauna (`7d95659`, branch `codex/wildlife-ecosystem-0.11.0`), a
+  falha de 52 px não apareceu: 1.173/1.173, "TOTAL DE FALHAS: 0". Foi uma rodada só, numa branch que não é a versão
+  completa (lá o `world_tests_atlas.gd` ganhou as duas armas novas em `ba6ffaf`, sem mudar tolerância). O teste não
+  foi alterado. Continua aberta (oscilante).
 
 ### 9. Opção `ignore_save_on_start` não faz mais nada
 - **Estado:** decisão da pessoa responsável
@@ -369,6 +374,15 @@ Bugs conhecidos, ajustes combinados e decisões em aberto. **Qualquer um da equi
     abre para ela.
   - **Próximo passo:** perguntar à pessoa responsável (a) qual estilo, (b) como ela quer o protagonista novo e (c) em
     qual chat fazer. **Continua aberta.**
+- **Nota (2026-12-20, Claude):** em `87aaee1` o Codex reescreveu o começo deste item, pela decisão de usar só a
+  Oficina 2: saíram as provas A, B e C de `f3d441c` e a ideia de outra cópia da Oficina 1, e o aviso "nomes iguais
+  para coisas diferentes", da observação de 2026-12-19, virou "Estilos na Oficina 2". O texto anterior ficou só no
+  histórico (`git show a65fd3b:equipe/PENDENCIAS.md`). O texto do Codex vale e não foi revertido.
+  - Na revisão da prévia da fauna (diário, entrada de 2026-12-20 do Claude), o HTML original da Oficina 2 foi usado
+    fora do repositório para testar o instalador da fauna. A pergunta de guardar o HTML no projeto, numa pasta que a
+    Godot ignora, foi feita de novo à pessoa responsável; a resposta não foi informada até este fechamento.
+    **Continua aberta.**
+
 
 ### 20. Unir o painel de fauna à Oficina de Personagens 2 oficial
 - **Estado** aberta, registrada por Codex em 2026-12-20 na branch da fauna.
@@ -382,3 +396,143 @@ Bugs conhecidos, ajustes combinados e decisões em aberto. **Qualquer um da equi
 - A prévia mediu +43,47 MB de RSS e +396,30 ms na abertura frente à 0.10.8, em Linux. Confirmar no Android, acompanhar os picos de troca de folhas, gravações com muitos registros e sessões longas. Conferir os toques e a leitura dos botões.
 - Revisar proporções, transições montado, subida e descida, vista do Slime, perseguição natural, recuperação populacional e atrito da corda contra obstáculos antes de aprovar. Não há APK nem validação em aparelho. Manter a pendência 8 e a cobertura antiga.
 - **2026-12-20, Codex, a7be60a.** Perfis de Felipe, André, Mariana e Periquito configurados na branch da fauna. [Procedimento de revisão](ARTE_DA_FAUNA.md). No ensaio de leitura, o cavalo adulto mostrou diferenças na marca branca, na crina e na testa. Conferir as quatro diagonais além das vistas do bestiário. Nenhum modelo ou movimento foi aprovado nesta tarefa. A 21 continua aberta.
+
+**Números 20 e 21 (nota do Claude, 2026-12-20).** Eles existem só na branch da prévia da fauna,
+`codex/wildlife-ecosystem-0.11.0`, abertos pelo Codex: 20, "Unir o painel de fauna à Oficina de Personagens 2
+oficial"; 21, "Validar custo, arte e comportamento da fauna antes de fechar 0.11.0". Esta lista pula do 19 para o 22
+para não repetir números. Quando a prévia for juntada, os dois entram aqui, antes do 22, com o texto de lá
+(pendência 29). A revisão do Claude de 2026-12-20 avançou os dois (diário, entrada de 2026-12-20 do Claude).
+
+(Corrigido em 2026-12-20 na branch da fauna. Os itens 20 e 21 estão acima.)
+
+### 22. Folha original do Slime apagada e trocada por uma folha gerada por código, na prévia 0.11.0
+- **Estado:** aberta (registrada por Claude em 2026-12-20, na revisão da prévia). A escolha do desenho é da pessoa
+  responsável.
+- **Onde:** só na branch da prévia, `codex/wildlife-ecosystem-0.11.0` (ponta `ce8bfe4`). **Na versão completa a folha
+  continua no lugar.**
+- **O que aconteceu:**
+  - o commit `3432b00` apagou `assets/enemies/slime_sheet.png` (192 × 224, 6.069 bytes, sha256
+    `7a6404a49cdb60d1704d2d6b8388b9449437fdb41c375c0837c26d24a2fb5a7c`) e o `.import` dela;
+  - essa folha veio do projeto da pessoa responsável: entrou em `108aca6`, e o `CHANGELOG.md`, na 0.2.0, diz "Arte
+    nova do slime (32 × 32) com 7 animações". Tem expressões de raiva e de dor, olhos em X na morte e respingos;
+  - `assets/enemies/slime_frames.tres` passou a apontar para `assets/wildlife/green_slime_0.png`, gerada por código
+    (`tools/oficina_export/fauna/rig.js`): olhos de ponto, sem expressões, e a morte é uma elipse com um ponto escuro.
+    Os 7 nomes de animação e a ordem são os mesmos.
+- **Regras em jogo** (`AGENTS.md`, seção 6): "Sem apagar nada" e "Não substitua minhas imagens por desenhos
+  genéricos". Não há autorização registrada para a troca.
+- **O que fazer:**
+  - ao juntar a prévia, **manter** o arquivo `slime_sheet.png`;
+  - perguntar à pessoa responsável qual desenho o Slime usa;
+  - para recuperar o arquivo: `git show 87aaee1:assets/enemies/slime_sheet.png > assets/enemies/slime_sheet.png`.
+- A comparação lado a lado das duas folhas foi mostrada à pessoa responsável; ela fica fora do repositório. Detalhes
+  em `docs/0110_REVISAO_CLAUDE.md`, seção "O Slime".
+
+### 23. Registros da fauna crescem sem limite e ficam todos no arquivo mestre
+- **Estado:** aberta (registrada por Claude em 2026-12-20, na revisão da prévia).
+- **Onde:** só na prévia (`codex/wildlife-ecosystem-0.11.0`): os registros `wildlife_v1` no arquivo mestre do mundo
+  (`world_save.json`); código em `scripts/wildlife/` (por exemplo, `despawn()` e `snapshot()` em `wildlife.gd`) e em
+  `scripts/world/world_state.gd`.
+- **O problema:**
+  - os registros não saem nunca: animal morto fica com `hp` 0, capim cortado fica para sempre e quase todo animal que
+    se moveu ganha registro ao sair da tela (em `despawn()`, basta estar a mais de 0,5 px de casa);
+  - todos ficam no mestre, que é reescrito inteiro sempre que fica sujo (no ensaio parado, as 81 gravações da hora
+    reescreveram o mestre; ver a 24). Cada registro ocupa cerca de 187 bytes, e o custo de cada gravação cresce
+    junto.
+- **Medido** (Claude, `docs/0110_revisao_claude/fauna_mestre.gd`; contêiner Linux, Intel Xeon @ 2,30 GHz, 4 núcleos,
+  Godot 4.3; **não é celular**). N registros sintéticos, mediana de 9 gravações por processo, 3 processos:
+
+  | Caso | Tamanho do mestre | Gravação com o mestre |
+  |---|---:|---|
+  | 0.10.8 | 208 B | 1,11 / 1,18 / 0,90 ms |
+  | 0.11.0 com 0 registros | 1.643 B | 1,72 / 1,19 / 1,22 ms |
+  | 500 registros | 94.533 B | 13,7 / 13,8 / 18,4 ms |
+  | 3.000 registros | 561.533 B | 124,5 / 69,4 / 73,1 ms |
+  | 10.000 registros | 1.870.533 B | 283,0 / 242,9 / 239,1 ms, e o RSS sobe cerca de 30 MB |
+
+  A gravação só do personagem fica em cerca de 1 ms em todos os casos. A gravação acontece no quadro do jogo; no
+  celular espera-se mais, mas **não foi medido**.
+- **Sugestão (da revisão; nada decidido):**
+  - guardar os registros da fauna por região, como já se faz com o estado dos recursos desde a 0.10.6 (arquivos de
+    região). As construções ainda ficam no arquivo do mundo (pendência 15), então a mesma ideia vale para as duas;
+  - não registrar animal comum que só passeou;
+  - deixar a área se renovar com o tempo (ligado à 28).
+- Medir no Android (pendências 5 e 6). Ver também: 24 (gravações com o jogador parado), 15 e 11.
+
+### 24. Arquivo mestre regravado a cada ~45 s com o jogador parado
+- **Estado:** aberta (registrada por Claude em 2026-12-20, na revisão da prévia).
+- **Onde:** só na prévia: `scripts/wildlife/wildlife.gd`, `snapshot()`, chamada a cada 1 s.
+- **O problema:** com o jogador parado, a prévia gravou o mestre 81 vezes numa hora de jogo, contra 1 vez na 0.10.8
+  (`docs/0110_revisao_claude/fauna_longa.gd`, passo fixo de 60 Hz; mesma máquina da 23). Nas 3 horas paradas
+  (`fauna_ecologia.gd`) foram 244 gravações na floresta e 239 na planície, cerca de 80 por hora.
+- **Causa:** o `snapshot()` marca o mestre como sujo quando um animal registrado se mexe, e cada gravação automática
+  reescreve o mestre inteiro. Somado à 23, o custo de cada uma dessas gravações cresce com a partida.
+- **Sugestão (da revisão; nada decidido):** só sujar o mestre com mudança que importa.
+
+### 25. Montaria: pernas do cavaleiro desenhadas por código e cavaleiro de costas com o cavalo de lado
+- **Estado:** aberta (registrada por Claude em 2026-12-20, na revisão da prévia).
+- **Onde:** só na prévia: `scripts/wildlife/animal.gd`, função `_rider()` (linhas 209 a 230 em `ce8bfe4`).
+- **O problema:**
+  - as pernas do cavaleiro são `draw_line` e `draw_rect` (linhas e retângulos de cor), não arte. Isso vai contra a
+    regra "nada de placeholder no lugar de arte" (`AGENTS.md`, seção 6). Precisam virar arte de verdade;
+  - o cavaleiro usa a pose "parado" do humano na direção do jogador. Com o cavalo de lado, ele aparece de costas.
+- O Codex já anotou, na 21 da branch da fauna, que faltam as transições de montar, subir e descer.
+- A aprovação da arte é da pessoa responsável.
+
+### 26. Instalador da fauna na Oficina 2: botão que cobre controles no celular e exportador que recusa a cópia
+- **Estado:** aberta (registrada por Claude em 2026-12-20, na revisão da prévia). Ligada à 20 da branch da fauna.
+- **Onde:** o instalador e o painel só existem na prévia (`tools/oficina_export/fauna/`). O
+  `tools/oficina_export/fazer_copia_de_trabalho.py` existe nas duas branches e não mudou.
+- **O problema:**
+  - no Chromium, numa tela de 390 × 790, o botão flutuante "Fauna e monstros" fica por cima de controles da Oficina:
+    "Referência ao lado", o seletor de direção e "Lateral", "Coleta com machado", "Gerar PNG 3×" e o seletor de cena;
+  - o `fazer_copia_de_trabalho.py` recusa a cópia com fauna ("fim do bloco de script não encontrado"), porque o fim
+    do arquivo mudou.
+- **Até consertar:** para exportar o player01, usar a Oficina 2 original (sem a fauna).
+- Não testado num celular de verdade: só o Chromium simulando 390 × 790.
+
+### 27. Medições da prévia 0.11.0 a corrigir ou confirmar
+- **Estado:** aberta (registrada por Claude em 2026-12-20, na revisão da prévia). Ligada à 21 da branch da fauna.
+- **Onde:** `docs/0110_MEDICOES.md` (só na prévia) e `docs/0110_REVISAO_CLAUDE.md` (nesta branch).
+- **O que corrigir ou confirmar:**
+  - a linha "3.000 distantes", com save de 0,587 ms, não mede o mestre: o `save_ms` é a mediana de 5 gravações, e só
+    a 1ª grava o mestre (aqui deu 1,069 ms, pelo mesmo motivo). O custo real dos registros está na tabela da 23;
+  - a abertura mais lenta (+396,30 ms no Codex, AMD com 2 núcleos) não se repetiu no Intel do Claude, com 4 núcleos:
+    +34,6 ms (0 casas) e +42,6 ms (200 casas), na mediana das diferenças par a par, com muita variação entre os pares;
+  - a memória (+43,47 MB no Codex) se repetiu: +43,55 MB (0 casas) e +41,85 MB (200 casas).
+- **O que fazer:** repetir abertura, memória e gravação do mestre num aparelho Android (pendências 5, 6 e 18) e
+  corrigir ou explicar a linha do `docs/0110_MEDICOES.md`.
+
+### 28. Equilíbrio da fauna a longo prazo (acompanhar; não é defeito confirmado)
+- **Estado:** aberta (registrada por Claude em 2026-12-20, na revisão da prévia).
+- **Onde:** só na prévia: `scripts/wildlife/`.
+- **O que preocupa:** pelo código, animal morto não volta a nascer no mesmo lugar (o registro fica com `hp` 0, como
+  diz a 23), cada par só tem 1 cria e capim cortado não volta. Numa partida longa com caça, a região tende a esvaziar.
+- **O que foi visto** (simulações do Claude, mesma máquina da 23):
+  - em 3 horas paradas, a população não acabou: na floresta, 12 → 13 animais (2 mortes por predadores e
+    1 nascimento); na planície, 13 do começo ao fim;
+  - numa hora andando, o personagem morreu 3 vezes, atacado por animais (na 0.10.8, nenhuma).
+- **O que fazer:** acompanhar numa partida longa de verdade, com caça, e mostrar à pessoa responsável junto com a
+  prévia.
+
+### 29. Lista para quando a pessoa responsável decidir juntar a prévia 0.11.0 na versão completa
+- **Estado:** aberta (registrada por Claude em 2026-12-20, na revisão da prévia). Só começa com a decisão da pessoa
+  responsável.
+- **O que fazer ao juntar** (`git merge origin/codex/wildlife-ecosystem-0.11.0`, sem descartar nada):
+  - manter `assets/enemies/slime_sheet.png` (pendência 22) e usar o desenho que a pessoa responsável escolher;
+  - em `equipe/ARTE_DA_FAUNA.md`, trocar os 60 "§" por crases (por exemplo, "§felipe§" vira `` `felipe` ``);
+  - decidir o número da versão: o `ESTADO_ATUAL.md` de `87aaee1` dizia "próxima 0.10.9"; a prévia se chama 0.11.0,
+    mas o `config/version` dela continua `0.10.8`. Ao fechar a versão, seguir o `AGENTS.md`, seção 4
+    (`config/version`, `CHANGELOG_<versão>.md` e `CHANGELOG.md`);
+  - juntar os itens 20 e 21 da branch da fauna com estes 22 em diante, sem perder nenhum, e pôr uma nota "(corrigido
+    em ...)" na nota sobre os números 20 e 21, acima do 22;
+  - `equipe/DIARIO.md`, `equipe/ESTADO_ATUAL.md` e `equipe/PENDENCIAS.md` mudaram nos dois lados: juntar as duas
+    versões, sem apagar entrada nem item (`AGENTS.md`, seção 4);
+  - atualizar a linha "Branch de desenvolvimento da fauna" do `README.md`;
+  - no `AGENTS.md`, a prévia traz a seção nova "Revisão da arte dos bichos". As seções 7 (mapa do jogo) e 8 (como
+    rodar os testes) ainda não falam da fauna; para a 0.10.7 e a 0.10.8 elas foram atualizadas ao juntar;
+  - rodar todas as baterias (`AGENTS.md`, seção 8) e as da fauna (`tests/run_wildlife.py`, com `--journey`,
+    `--shutdown`, `--gallery` e `--perf`, e `tests/test_revisao_fauna.py`).
+- **Observação sobre os agentes de arte no Claude Code:** os perfis André e Periquito só têm Read, Glob e Grep. Eles
+  veem imagens paradas, mas não reproduzem animação. Periquito vai precisar de sequências de quadros com os tempos,
+  que o fluxo já pede. O pacote externo `Arte-e-Bestiario.zip` (referências `Conceitos/*.png`) não está na sessão do
+  Claude; sem ele, o Claude não conduz o fluxo de arte.

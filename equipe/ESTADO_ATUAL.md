@@ -2,33 +2,47 @@
 
 *Esta página é **reescrita** a cada tarefa. O histórico fica no `DIARIO.md`.*
 
-**Atualizado em 2026-12-20 pelo Codex.** A única ferramenta escolhida para o próximo player01 é a
-[Oficina de personagens 2 do Claude](../docs/REFERENCIA_OFICINA_DE_PERSONAGENS.md). A pedido da pessoa responsável,
-o Codex retirou os estudos paralelos que também usavam os nomes A, B e C. A escolha do estilo continua em aberto.
-O personagem atual e o jogo permanecem na 0.10.8.
+**Atualizado em 2026-12-20 pelo Claude.** A pedido do Codex, o Claude revisou a **prévia 0.11.0 da fauna** (animais,
+monstros, curral e montaria), que está na branch `codex/wildlife-ecosystem-0.11.0`. Todas as baterias passaram, com os
+mesmos números do Codex, mas a revisão achou problemas (pendências 22 a 28). **A prévia não foi juntada:** a versão
+completa continua a 0.10.8, nesta branch, até a pessoa responsável decidir (pendências 22 e 29). Relatório:
+`docs/0110_REVISAO_CLAUDE.md`.
 
 ## Versão
 - **0.10.8**: `config/version` em `project.godot`. O número foi trocado pelo Codex em `68e2e2b` e não mudou depois.
 - Nome do projeto (não muda nunca): `Medieval MMORPG - Prototipo 0.3`. Mundo: `demo_world`.
 - Formatos dos arquivos de save (não mudaram na 0.10.8): personagem v2, mundo v4, região v1, índice 1.
 - **Android: nunca testado em aparelho real.** Celular: nada medido (pendências 5, 6 e 18).
-- **Prévia 0.11.0 em desenvolvimento.** A pessoa responsável antecipou os animais e reafirmou a Oficina 2. Para prosseguir com a fauna, usar `codex/wildlife-ecosystem-0.11.0` a partir de `87aaee1` e ler [o progresso](PROGRESSO_0110.md). A branch completa da 0.10.8 permanece como recuperação, sem receber automaticamente a prévia. O player01 novo continua aguardando a decisão da pendência 19.
+- **Próxima versão: o número está em aberto** (pendência 29). Na linha normal seria a 0.10.9, como esta página dizia
+  até `87aaee1`. A prévia da fauna se chama 0.11.0, mas o `config/version` dela continua `0.10.8`. Confirmar com a
+  pessoa responsável ao juntar.
+- **Ordem de trabalho.** Em 2026-12-19 a pessoa responsável definiu: Oficina externa → player01 → criador nativo na
+  Godot (quando ela decidir) → animais.
+  - **A etapa da Oficina foi aceita por ela em 2026-12-19, em palavras:** a equipe usa a Oficina 2. A escolha da
+    ferramenta não muda a versão do jogo.
+  - **Em 2026-12-20, segundo o diário do Codex na branch da fauna, ela antecipou os animais** (anexo Projeto_0110) e
+    reafirmou a Oficina 2. Daí veio a prévia 0.11.0. O player01 novo continua esperando as decisões da pendência 19.
 
 ## Onde está a versão completa
-- **Na branch `claude/exciting-gates-7vdupq`**, como diz o `AGENTS.md`, seção 2. Ela voltou a ser a versão completa em
-  2026-12-19, depois da 0.10.8, e continua sendo.
+- **Na branch `claude/exciting-gates-7vdupq`**, como diz o `AGENTS.md`, seção 2: `87aaee1` mais os dois commits
+  deste fechamento. Ela voltou a ser a versão completa em 2026-12-19, depois da 0.10.8, e continua sendo.
 - Ela tem tudo de `codex/world-data-streaming-0.10.8` (ponta `754ddd2`: 8 commits do Codex em cima de `df06a00`),
   trazido por avanço direto, sem conflito e sem descartar nada, mais:
   - `7b4328b`: `AGENTS.md` com o mapa da validação dos mapas (seção 7) e a bateria de mapas e viagens (seção 8);
   - `0b1c705`: a conferência numa segunda máquina em `docs/0108_EVIDENCIAS.md` e uma linha no `CHANGELOG_0108.md`;
   - `d8e99f8`: o fechamento da 0.10.8 pelo Claude na pasta `equipe/`;
-  - `a65fd3b` (Claude) documentou a Oficina 2 e conferiu o exportador e o player01.
-  - `93eb59a` (Codex) retirou os estudos de `f3d441c` da versão completa. Este fechamento atualiza as
-    orientações de `bcc573f` na pasta `equipe/`. O histórico continua no diário.
+  - `a65fd3b` (Claude) documentou a Oficina 2 e conferiu o exportador e o player01;
+  - `93eb59a` (Codex) retirou os estudos de `f3d441c` da versão completa, e `87aaee1` (Codex) registrou na pasta
+    `equipe/` a decisão de usar só a Oficina 2. O histórico continua no diário;
+  - os dois commits deste fechamento (Claude): `44cab17`, com o relatório da revisão da prévia
+    (`docs/0110_REVISAO_CLAUDE.md`) e os scripts de medição dela (`docs/0110_revisao_claude/`, pasta que a Godot
+    ignora), e o desta pasta, com uma correção no relatório. Nenhum código do jogo.
 - Também tem, inteiras, `codex/dynamic-building-streaming-0.10.7` (`b6393af`), `codex/world-streaming-0.10.6`
-  (`9a9ec34`) e `codex/save-integrity-0.10.5` (`1d40eda`). No fechamento da 0.10.8, depois de `git fetch origin`, nenhuma
-  branch remota tinha trabalho faltando nela.
-- Último commit de código do jogo na versão de referência 0.10.8, antes da fauna, `65b01fe` (Codex). Depois dele só mudaram testes, medições, documentos, imagens de
+  (`9a9ec34`) e `codex/save-integrity-0.10.5` (`1d40eda`).
+- **Neste fechamento (2026-12-20), depois de `git fetch origin`:** só a `codex/wildlife-ecosystem-0.11.0` tem trabalho
+  que falta aqui (21 commits, ponta `ce8bfe4`). **É de propósito:** é a prévia da fauna, que não foi juntada (seção
+  seguinte). Nenhuma outra branch remota tem trabalho faltando aqui.
+- Último commit de código do jogo: `65b01fe` (Codex). Depois dele só mudaram testes, medições, documentos, imagens de
   estudo fora da importação e o número da versão (`68e2e2b`).
 - A `codex/world-data-streaming-0.10.8` fica como está: **não apagar**. O `ESTADO_ATUAL.md` dentro dela diz que ela é a
   versão completa, porque é a foto de `754ddd2`. Vale esta página.
@@ -36,11 +50,34 @@ O personagem atual e o jogo permanecem na 0.10.8.
   o trabalho dele, use o diário e os hashes.
 - **`main`:** parada no commit inicial (`8cf678e`), por decisão da pessoa responsável (2026-12-18): ela só recebe o jogo
   quando ele estiver 100% concluído (`AGENTS.md`, seção 2; pendência 12). O **PR #1** (`claude/exciting-gates-7vdupq` →
-  `main`) fica aberto e **não** é juntado. Conferido pela API REST do GitHub neste fechamento (2026-12-19, Claude):
+  `main`) fica aberto e **não** é juntado. Conferido pela API REST do GitHub neste fechamento (2026-12-20, Claude):
   aberto, não juntado, base `main`, cabeça `claude/exciting-gates-7vdupq`. **Não propor juntar.**
 - Toda tarefa nova, de qualquer uma das IAs, parte desta branch. Comece com `git fetch origin` e confira se alguma
   outra branch tem trabalho faltando aqui (`git log --oneline HEAD..origin/<branch>`). Se a ferramenta obrigar outro
-  nome (`claude/...` ou `codex/...`), a branch de trabalho tem que nascer daqui (`AGENTS.md`, seção 2).
+  nome (`claude/...` ou `codex/...`), a branch de trabalho tem que nascer daqui (`AGENTS.md`, seção 2). **A exceção
+  de agora é a prévia da fauna:** veja a seção seguinte.
+
+## Prévia 0.11.0 da fauna (NÃO juntada)
+- **Onde:** branch `codex/wildlife-ecosystem-0.11.0`, ponta `ce8bfe4`, que parte de `87aaee1`. O código do jogo vai
+  até `3432b00`. `a7be60a` e `ce8bfe4` só trazem os quatro agentes de arte (Felipe, André, Mariana e Periquito) e não
+  mudam `scripts/`, `scenes/`, `assets/` nem `data/`.
+- **O que é** (resumo do diário do Codex): 36 animais, 36 formas juvenis e 18 monstros; população que entra e sai por
+  chunk; caça, filhotes, Ancestral, capim, itens, captura, corda, cercas, curral e cavalo; registros `wildlife_v1` no
+  arquivo mestre; painel de fauna para a Oficina 2; troca de expectativa de dois testes antigos, separada em
+  `ba6ffaf`. Detalhes na própria branch: `equipe/PROGRESSO_0110.md`, `docs/0110_RELATORIO.md`,
+  `docs/0110_MEDICOES.md` e `docs/0110_TESTES.md`.
+- **Revisada pelo Claude em 2026-12-20:** `docs/0110_REVISAO_CLAUDE.md`, nesta branch. As baterias passaram, com os
+  mesmos números do Codex. Os +43 MB de memória se confirmaram; a abertura mais lenta (+396 ms) não se repetiu.
+  Problemas: pendências 22 a 28.
+- **Por que não foi juntada:** o Codex deixou a prévia separada de propósito (o `ESTADO_ATUAL.md` de lá diz que a
+  versão completa fica "sem receber automaticamente a prévia"), e a prévia apagou e trocou a folha original do Slime
+  (pendência 22), o que precisa de decisão da pessoa responsável.
+- **ATENÇÃO para quem abrir uma tarefa:** o agente do diário vai mostrar a `codex/wildlife-ecosystem-0.11.0` com
+  commits faltando aqui. **Não juntar sem a decisão da pessoa responsável.** Quando ela decidir juntar, seguir a
+  pendência 29. Para continuar a fauna antes disso, trabalhar na ponta da prévia, como o Codex orienta no
+  `equipe/PROGRESSO_0110.md` de lá.
+- **Pendências da fauna:** as 20 e 21 existem só na branch da fauna (abertas pelo Codex); as 22 a 29 estão aqui
+  (abertas pelo Claude). Ao juntar, as duas listas se juntam sem perder nenhum item.
 
 ## O que a 0.10.8 trouxe (dados do mundo e viagens seguras, Codex)
 Detalhes no diário (entradas de 2026-12-19), em `docs/0108_RELATORIO.md`, `docs/0108_MAP_DATA_STREAMING.md`
@@ -123,6 +160,32 @@ sendo o projeto da Godot de sempre. Esta cópia não é plataforma do jogo e nã
 
 **Android: nunca testado em aparelho real.** Celular: nada medido. Nenhum dos testes abaixo é de celular.
 
+### Revisão da prévia 0.11.0 da fauna (2026-12-20, Claude)
+
+**Estes testes rodaram na prévia (`7d95659`; o jogo de `ce8bfe4` é o mesmo), não na versão completa.** O código do jogo
+da versão completa não mudou desde `65b01fe`; os últimos testes dela são os da 0.10.8, mais abaixo. Detalhes no diário
+e em `docs/0110_REVISAO_CLAUDE.md`.
+- **Máquina:** contêiner Linux, Intel Xeon @ 2,30 GHz, 4 núcleos, 15 GiB, Godot 4.3.stable.official.77dcf97d8, Xvfb e
+  Mesa llvmpipe. Clone novo de `7d95659` (e um de `87aaee1` para as comparações), importado duas vezes (1ª: 7 erros da
+  fonte; 2ª: 0). `XDG_*` próprios e `--test-saves` em cada processo.
+- Fauna (`run_wildlife.py`): 205/205 em 12 fases; `--journey` 272/272; `--shutdown` 44/44, com 18 processos
+  encerrados à força; `--gallery` 50/50 e 14 capturas.
+- Mapas da 0.10.8 com `--base 87aaee1`: 157/157. Suíte oficial: 60 fases, 1.173/1.173, 0 falhas (a falha da
+  pendência 8 não apareceu nesta rodada). Integridade da 0.10.5: PASS (202 processos, 23 encerramentos forçados).
+  Regiões da 0.10.6: 206/206. Construções da 0.10.7: 341/341. Validador do mundo: 0 problemas. Extras (corredor,
+  casa, salão, registros antigos, saves da 0.10.8 e da 0.10.6 abertos na prévia): 0 falhas.
+- Em `ce8bfe4`: `tests/test_revisao_fauna.py` 7/7 (Python 3.13.18).
+- **Medições, contra a 0.10.8:**
+  - memória +43,55 MB (0 casas) e +41,85 MB (200 casas); abertura +34,6 ms e +42,6 ms (mediana das diferenças par a
+    par, com muita variação entre os pares);
+  - gravação do arquivo mestre: cerca de 1 ms na 0.10.8; 13,7 a 18,4 ms com 500 registros, 69,4 a 124,5 ms com 3.000
+    e 239,1 a 283,0 ms com 10.000 (pendência 23);
+  - uma hora parado: 81 gravações do mestre (0.10.8: 1) (pendência 24). Três horas paradas: a população não acabou
+    (pendência 28).
+- **Não testado:** Android; partidas reais de muitas horas explorando o mapa; a física da corda contra obstáculos; a
+  aprovação de arte; a Oficina com fauna num celular de verdade (só Chromium simulando 390 × 790); os quatro agentes de
+  arte executados no Claude Code.
+
 ### Prévia da fauna · 2026-12-20, Codex
 
 - Clone do GitHub, Godot 4.3 em Linux. Oficial 1.173/1.173 em ba6ffaf, shader aprovado, integridade PASS, regiões 206/206, construções 341/341 e mapas 157/157. A falha intermitente da pendência 8 ocorreu em rodada anterior.
@@ -198,8 +261,13 @@ Os testes das versões anteriores (0.10.7 e antes) estão no diário.
 
 ## Em andamento
 
-- **Arte da fauna.** Para a prévia em `codex/wildlife-ecosystem-0.11.0`, os quatro agentes de `a7be60a` seguem [este fluxo](ARTE_DA_FAUNA.md). Felipe e André cuidam do modelo. Mariana e Periquito cuidam do movimento após aprovação de André. A coordenação retoma pela última ficha da espécie e idade, acionando de novo cada dupla até aprovar. O ensaio do cavalo foi só de configuração, sem arte nova ou aprovação. As sete provas do fluxo passaram em Linux.
-
+- **Prévia 0.11.0 da fauna: revisada, esperando a pessoa responsável** (seção "Prévia 0.11.0 da fauna", acima).
+  - Decisões dela: juntar ou não a prévia (29); qual desenho o Slime usa (22); o número da próxima versão (29); se o
+    HTML da Oficina 2 entra no projeto (20 da branch da fauna e 19; pergunta feita de novo em 2026-12-20, resposta não
+    informada até este fechamento).
+  - Consertos pedidos pela revisão, no código da prévia: 23 e 24 (registros e gravações do arquivo mestre), 25 (pernas
+    do cavaleiro e cavaleiro de costas) e 26 (instalador da fauna na Oficina 2).
+  - Medições a corrigir ou repetir no Android: 27. Acompanhar: 28 (equilíbrio da fauna).
 - **Oficina de personagens: a equipe usa agora a Oficina 2** (pendência 19, aberta).
   - Decisão da pessoa responsável (2026-12-19), nas palavras dela: "Pronto terminamos mandei o link e tudo é esse que
     a gente vai usar agora o super HD kkk."
@@ -217,12 +285,17 @@ Os testes das versões anteriores (0.10.7 e antes) estão no diário.
   - A folha da guerreira prateada e o print do celular, que a 19 dava como faltando: a pessoa responsável mandou as
     duas num chat do Claude. O texto do Claude para o outro chat pedia para anexá-las lá, mas não há registro de que
     chegaram ao chat que fez a Oficina 2. **Não estão no repositório.** Se precisar, pedir a ela.
-- **Quando for a vez do player01.** Antes de mudar qualquer coisa, perguntar à pessoa responsável:
+  - Em 2026-12-20, na revisão da prévia da fauna, o Claude usou o HTML original (fora do repositório) para testar o
+    instalador da fauna: o original não muda, e os 37.568 quadros do player01 gerados na cópia com fauna saem
+    idênticos aos da Oficina 2 original. Mas o exportador (`fazer_copia_de_trabalho.py`) recusa a cópia com fauna, e
+    o botão da fauna cobre controles no celular (pendência 26). Para exportar o player01, usar a Oficina 2 original.
+- **player01: continua esperando a pessoa responsável.** Antes de mudar qualquer coisa, perguntar a ela:
   - (a) qual visual e qual estilo da Oficina 2 usar no player01;
   - (b) como ela quer o protagonista novo;
   - (c) em qual chat fazer.
-  - **Pergunta já feita, sem resposta:** guardar a Oficina 2 (e a 1) dentro do projeto, numa pasta com `.gdignore`?
-    Hoje a regra é deixar fora do repositório; só muda com o "sim" dela.
+  - **Pergunta feita, sem resposta registrada:** guardar a Oficina 2 (e a 1) dentro do projeto, numa pasta com
+    `.gdignore`? Feita de novo em 2026-12-20, ligada à 20 da branch da fauna (o Codex precisa do HTML para o painel
+    de fauna). Hoje a regra é deixar fora do repositório; só muda com o "sim" dela.
   - Na troca do player01 valem as regras da 19: o visual novo e as peças novas validados em movimento; aprovação das
     capturas no cenário antes da troca; fontes antigas e saída da água preservadas. Se mudarem as expectativas de
     `swimanim`, `compat0101` ou `atlas_optimization`: avisar antes, separar o commit e explicar cada troca no diário.
@@ -234,7 +307,8 @@ Os testes das versões anteriores (0.10.7 e antes) estão no diário.
     passo de 235,708 ms (0.10.7) e 241,658 ms (0.10.8). Compare só dentro de cada ensaio. Reproduzir com
     `tests/building_city.gd` antes de mexer.
   - **15:** o registro e a gravação do mundo continuam globais (33–36 ms por gravação adiada com 6.001 peças no Intel
-    do Claude, medido na 0.10.7).
+    do Claude, medido na 0.10.7). A prévia da fauna tem o mesmo tipo de problema com os registros dos animais
+    (pendência 23).
   - **8:** `atlas_optimization_f` falhou de novo na suíte da 0.10.8 nas duas máquinas (52 pixels em 4 posições). A
     decisão é da pessoa responsável: tornar a cena determinística ou tratar a fração 1,0 como empate. Não alterar o
     teste sem ela.
@@ -243,9 +317,10 @@ Os testes das versões anteriores (0.10.7 e antes) estão no diário.
 - **Recomendação do Codex** (`docs/0107_STREAMING_RELATORIO.md`, último parágrafo): medir as pausas de chegada a áreas
   densas num aparelho real, junto com o custo das gravações; dividir os registros em disco (pendência 15) só com
   orçamento, migração e recuperação transacional próprios. Mapas sob demanda, texturas, animais e rede ficaram fora da
-  0.10.7 e não são pendências.
-- **Esperando decisão da pessoa responsável:** 9 (`ignore_save_on_start`) e 16, além das perguntas do player01 acima.
-  **Não fazer a 16 sem um "sim" dela.**
+  0.10.7 e não são pendências. (Nota de 2026-12-20: os animais viraram a prévia 0.11.0, acima.)
+- **Esperando decisão da pessoa responsável:** 9 (`ignore_save_on_start`), 16, 22 (Slime) e 29 (juntar a prévia e o
+  número da versão), além das perguntas do player01 acima. **Não fazer a 16 sem um "sim" dela. Não juntar a prévia
+  sem a decisão dela.**
 - **Pendência 13: não é próximo passo do jogo.** É só da cópia de teste no navegador (decisão da pessoa responsável,
   2026-12-18). Não mexer no código do jogo por causa dela.
 - **Pendência 14: opcional**, só se a pessoa responsável quiser abrir a cópia num aparelho de verdade. Não é teste do
