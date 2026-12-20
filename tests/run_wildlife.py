@@ -8,6 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser()
 parser.add_argument("dir", type=Path)
+parser.add_argument("--journey",action="store_true")
 parser.add_argument("--shutdown",action="store_true")
 parser.add_argument("--gallery", action="store_true")
 parser.add_argument("--perf", type=int, default=0, help="rodadas de medição completas")
@@ -39,7 +40,12 @@ def run(group, phase, script="tests/wildlife_tests.gd", *extra):
             results.append(json.loads(line.split(" ",1)[1]))
             (out/"metrics.json").write_text(json.dumps(results,indent=2)+"\n")
 
-if opts.shutdown:
+if opts.journey:
+    run("farm","persist0104","tests/world_tests_0104.gd")
+    run("farm","extend","tests/building_journey.gd")
+    for phase in ("fence","tour","return"):
+        run("farm",phase,"tests/wildlife_journey.gd")
+elif opts.shutdown:
     for op in ["tie","untie","kill","trust","gear","mount","move"]:
         for cut in ["published","committed"]:
             group=op+"-"+cut
