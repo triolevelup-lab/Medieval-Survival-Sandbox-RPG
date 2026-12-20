@@ -140,21 +140,23 @@ func clear() -> void:
 func get_reservations() -> Dictionary:
 	if grid == null:
 		return {}
-	return grid.get_requirements()
+	var recipe = Game.crafting.recipes.find_match(grid.to_ids(), grid.width, grid.height)
+	return grid.get_requirements() if recipe == null else recipe.get_requirements()
 
 
 ## Quantas unidades do item a grade reserva (o inventário mostra o restante como "livre").
 func reserved(item_id: String) -> int:
-	return grid.reserved(item_id)
+	return int(get_reservations().get(item_id, 0))
 
 
 func free_count(item_id: String) -> int:
-	return Game.inventory.get_count(item_id) - grid.reserved(item_id)
+	return Game.inventory.get_count(item_id) - reserved(item_id)
 
 
 func refresh() -> void:
 	if grid == null:
 		return
+	var recipe = Game.crafting.recipes.find_match(grid.to_ids(), grid.width, grid.height)
 	for i in _cells.size():
 		var node: Control = _cells[i]
 		var id: String = grid.get_cell(i)
@@ -164,7 +166,7 @@ func refresh() -> void:
 		if def == null:
 			node.show_empty()
 		else:
-			node.show_item(def, 1)
+			node.show_item(def, int(recipe.units.get(id, 1)) if recipe != null else 1)
 		node.set_selected(false)
 	_last_preview = Game.crafting.preview(grid)
 	var status: int = int(_last_preview["status"])

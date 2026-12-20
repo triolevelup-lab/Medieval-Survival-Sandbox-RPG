@@ -1,0 +1,17 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/crafting_recipe.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+recipe_id = "horse_reins"
+display_name = "Rédeas"
+station_type = 1
+grid_width = 3
+grid_height = 1
+pattern = PackedStringArray("HRH")
+ingredients = {"H": "raw_hide", "R": "rope"}
+units = {"raw_hide": 1, "rope": 1}
+output_item_id = "horse_reins"
+output_amount = 1
+category = "materiais"

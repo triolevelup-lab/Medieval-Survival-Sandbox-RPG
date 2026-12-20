@@ -1,0 +1,17 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/crafting_recipe.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+recipe_id = "wooden_club"
+display_name = "Porrete de Madeira"
+station_type = 1
+grid_width = 1
+grid_height = 3
+pattern = PackedStringArray("W", "W", "W")
+ingredients = {"W": "wood"}
+units = {"wood": 4}
+output_item_id = "wooden_club"
+output_amount = 1
+category = "materiais"

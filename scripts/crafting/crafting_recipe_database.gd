@@ -63,6 +63,9 @@ func validate(recipe: CraftingRecipe, items: ItemDatabase) -> PackedStringArray:
 		if recipe.output_amount > limit:
 			p.append("output_amount maior que a pilha do item (%d)" % limit)
 	var station: Vector2i = CraftingRecipe.station_size(recipe.station_type)
+	for id in recipe.units:
+		if recipe.shapeless or id not in recipe.ingredients.values() or not recipe.units[id] is int or recipe.units[id] < 1 or recipe.units[id] > 99:
+			p.append("quantidade por célula inválida")
 	if recipe.shapeless:
 		if recipe.shapeless_items.is_empty():
 			p.append("receita sem formato sem itens")

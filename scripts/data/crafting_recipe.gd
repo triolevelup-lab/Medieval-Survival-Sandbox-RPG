@@ -28,6 +28,8 @@ const EMPTY_CHARS := [" ", "."]
 @export var pattern: PackedStringArray = PackedStringArray()
 ## Letra -> ID do item. Ex.: {"P": "wood_plank"}
 @export var ingredients: Dictionary = {}
+## Unidades por célula preenchida, por ID. Receitas históricas usam uma.
+@export var units: Dictionary = {}
 @export var output_item_id: String = ""
 @export var output_amount: int = 1
 @export var allow_mirror: bool = false
@@ -78,5 +80,5 @@ func get_requirements() -> Dictionary:
 		for x in pattern[y].length():
 			var id: String = cell_item(x, y)
 			if id != "":
-				req[id] = int(req.get(id, 0)) + 1
+				req[id] = int(req.get(id, 0)) + int(units.get(id, 1))
 	return req

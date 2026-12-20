@@ -14,7 +14,7 @@ static func free_counts(inventory, panel) -> Array:
 		result.append(0 if data == null else int(data["count"]))
 	if panel == null or panel.get("grid") == null:
 		return result
-	var left: Dictionary = panel.grid.get_requirements()
+	var left: Dictionary = panel.get_reservations()
 	var i2: int = count - 1
 	while i2 >= 0:
 		var data2: Variant = inventory.get_slot(i2)

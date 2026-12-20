@@ -1,0 +1,16 @@
+[gd_resource type="Resource" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/items/stone_club.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+item_id = "stone_club"
+display_name = "Porrete de Pedra"
+description = "Arma de captura pesada, de recuperação lenta."
+icon = ExtResource("2")
+item_type = 1
+stackable = false
+max_stack = 1
+equip_slot = 1
+stat_bonuses = {"attack_damage": 5}

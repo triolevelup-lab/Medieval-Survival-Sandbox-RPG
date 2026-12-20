@@ -1,0 +1,16 @@
+[gd_resource type="Resource" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/items/wooden_club.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+item_id = "wooden_club"
+display_name = "Porrete de Madeira"
+description = "Arma de captura. Pode desmaiar animais compatíveis."
+icon = ExtResource("2")
+item_type = 1
+stackable = false
+max_stack = 1
+equip_slot = 1
+stat_bonuses = {"attack_damage": 2}

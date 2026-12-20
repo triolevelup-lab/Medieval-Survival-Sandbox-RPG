@@ -50,7 +50,7 @@ func preview(grid: CraftingGrid) -> Dictionary:
 	result["recipe"] = recipe
 	result["output_id"] = recipe.output_item_id
 	result["amount"] = recipe.output_amount
-	var missing: Dictionary = missing_for(grid.get_requirements())
+	var missing: Dictionary = missing_for(recipe.get_requirements())
 	result["missing"] = missing
 	if not missing.is_empty():
 		result["status"] = Status.MISSING_MATERIALS
@@ -71,7 +71,7 @@ func missing_for(requirements: Dictionary, reserved: Dictionary = {}) -> Diction
 	return missing
 
 
-## Cria UMA vez o resultado da grade. Consome 1 unidade de cada célula preenchida.
+## Cria UMA vez o resultado da grade. Consome as quantidades da receita, como no livro.
 ## Tudo ou nada: se faltar material ou espaço, o inventário não muda.
 ## Retorna o mesmo dicionário de preview() com o status final.
 func craft(grid: CraftingGrid) -> Dictionary:
@@ -79,7 +79,7 @@ func craft(grid: CraftingGrid) -> Dictionary:
 	if int(result["status"]) != Status.OK:
 		return result
 	var recipe: CraftingRecipe = result["recipe"]
-	var outcome: int = _inventory.exchange(grid.get_requirements(), [{"id": recipe.output_item_id, "amount": recipe.output_amount}])
+	var outcome: int = _inventory.exchange(recipe.get_requirements(), [{"id": recipe.output_item_id, "amount": recipe.output_amount}])
 	if outcome == Inventory.Exchange.MISSING:
 		result["status"] = Status.MISSING_MATERIALS
 	elif outcome == Inventory.Exchange.FULL:

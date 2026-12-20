@@ -1,0 +1,16 @@
+[gd_resource type="Resource" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/items/meat_ice_colossus.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+item_id = "meat_ice_colossus"
+display_name = "Carne do Colosso de Gelo"
+description = "Obtido de Colosso de Gelo. Material bruto, sem uso alimentar nesta versão."
+icon = ExtResource("2")
+item_type = 0
+stackable = true
+max_stack = 99
+equip_slot = 0
+stat_bonuses = {}

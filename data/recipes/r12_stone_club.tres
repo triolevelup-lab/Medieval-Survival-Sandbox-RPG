@@ -1,0 +1,17 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/crafting_recipe.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+recipe_id = "stone_club"
+display_name = "Porrete de Pedra"
+station_type = 1
+grid_width = 2
+grid_height = 2
+pattern = PackedStringArray("SS", "SS")
+ingredients = {"S": "stone"}
+units = {"stone": 5}
+output_item_id = "stone_club"
+output_amount = 1
+category = "materiais"
