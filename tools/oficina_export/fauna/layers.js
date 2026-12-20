@@ -26,8 +26,12 @@ for(const m of reference.matchAll(/region = Rect2\((.*?)\)\nmargin = Rect2\((.*?
   origin.push([u,v,a-u,b-v])
 }
 if(origin.length!==84) throw Error('Camada humana de referência divergente')
+const manifest={quadros:[],sha256:{}}
+const dir='tools/texture_sources/wildlife/'
+fs.mkdirSync(dir,{recursive:true})
 for(const id of ['wooden_club','stone_club']){
   const stone=id==='stone_club',width=12*80,height=7*80,pixels=new Uint32Array(width*height)
+  const logical=new Uint32Array(176*12*152*7)
   let i=0
   const text=reference.replace('player01_weapons_atlas_0',id)
     .replace(/region = Rect2\((.*?)\)\nmargin = Rect2\((.*?)\)/g,()=>{
@@ -46,11 +50,25 @@ for(const id of ['wooden_club','stone_club']){
         if(stone&&head<=1&&Math.abs(h-.55)<.056)c=0xa06439
         if(c)pixels[(y+j)*width+x+k]=0xff000000|((c&255)<<16)|(c&0xff00)|(c>>16)
       }
+      const a=(i-1)%12*176,b=Math.floor((i-1)/12)*152
+      for(let row=0;row<80;row++)for(let col=0;col<80;col++){
+        const pix=pixels[(y+row)*width+x+col]
+        if(!pix)continue
+        if(col+l<0||col+l>=176||row+t<0||row+t>=152)throw Error('Fora do quadro '+id+' '+i)
+        logical[(b+t+row)*176*12+a+l+col]=pix
+      }
+      manifest.quadros.push({spriteframes:base+id+'_frames.tres',sub:'AtlasTexture_'+(i-1),
+        pagina:'res://'+base+'atlas/'+id+'.png',fonte:dir+id+'.png',fonte_regiao:[a,b,176,152],
+        regiao_atlas:[x,y,80,80],regiao_tres:[x,y,80,80],margem:[l,t,96,72]})
       return 'region = Rect2('+[x,y,80,80]+')\nmargin = Rect2('+[l,t,96,72]+')'
     })
   png(base+'atlas/'+id+'.png',width,height,pixels)
+  png(dir+id+'.png',176*12,152*7,logical)
+  for(const file of [dir+id+'.png',base+'atlas/'+id+'.png'])
+    manifest.sha256[file]=require('crypto').createHash('sha256').update(fs.readFileSync(file)).digest('hex')
   fs.writeFileSync(base+id+'_frames.tres',text)
 }
+fs.writeFileSync(dir+'layers.json',JSON.stringify(manifest)+'\n')
 console.log(origin.filter(Boolean).length,'poses visíveis de',origin.length)
 // Mantém a duração de cada estágio controlado pelo script original do slime.
 const atlas=fs.readFileSync('assets/wildlife/green_slime.tres','utf8')
