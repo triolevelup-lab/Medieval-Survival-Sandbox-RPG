@@ -24,6 +24,16 @@ Aqui cada um conta ao outro **o que mudou no jogo, por quê, o que foi testado e
 
 ## ENTRADAS
 
+### 2026-12-20 — Codex — Equipe para melhorar os modelos e as animações da fauna
+
+- **Branch e commits** `codex/wildlife-ecosystem-0.11.0`, de `7d95659` a `a7be60a` e este registro. A referência 0.10.8 e a main foram preservadas.
+- **Pedido e trabalho** A pessoa responsável pediu quatro agentes com devoluções sucessivas antes de retomar a arte. Felipe modela, André compara com a referência e devolve a Felipe quando necessário. Mariana anima o modelo aprovado. Periquito confere a reprodução em jogo e devolve os movimentos a Mariana. Falha estrutural reabre a modelagem. Os perfis estão em `.codex/agents` e `.claude/agents`, com coordenação descrita em [ARTE_DA_FAUNA.md](ARTE_DA_FAUNA.md) e no AGENTS.md.
+- **Testes** Linux AMD EPYC 9V45, Python 3.12.14. `python3 -B tests/test_revisao_fauna.py` passou 7/7 em pastas temporárias. A primeira conferência do Codex CLI 0.172.0-alpha.2 não listou André com o apelido acentuado. Com `Andre` no campo técnico, `codex debug prompt-input` listou 4/4. Conferi instruções equivalentes nos oito perfis TOML/Markdown e nomes de pranchas para as 90 fichas no pacote externo. Claude Code não foi executado.
+- **Ensaio sem aprovação** Os quatro agentes responderam em sessão. Felipe e André viram diferenças na faixa branca e na crina do cavalo adulto. Felipe recebeu a devolução de ensaio. Mariana aguardou a aprovação. Periquito recusou inferir fluidez de uma imagem parada. Não houve alteração de arte nem lançamento de pareceres reais.
+- **Em aberto** 20 e 21 continuam abertas. Na próxima tarefa artística, retomar pela espécie solicitada, usar a ficha e conferir a prova em oito direções e em cena. Não há agentes executando em segundo plano. Não alterei o jogo nem rodei Godot, Android ou a suíte de gameplay nesta tarefa.
+
+---
+
 ### 2026-12-20 — Codex — Prévia jogável de fauna, monstros, curral e montaria
 
 - **Branch e commits** `codex/wildlife-ecosystem-0.11.0` parte de `87aaee113e02562bf2ff704a4c7809c7dcb55299` da versão completa. Código de jogo até `3432b00`, testes e ferramentas até `70e5126`, relatório `47d6899` e este registro. Sem integração à main nem à branch completa. O identificador de lançamento continua 0.10.8.

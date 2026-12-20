@@ -198,6 +198,8 @@ Os testes das versões anteriores (0.10.7 e antes) estão no diário.
 
 ## Em andamento
 
+- **Arte da fauna.** Para a prévia em `codex/wildlife-ecosystem-0.11.0`, os quatro agentes de `a7be60a` seguem [este fluxo](ARTE_DA_FAUNA.md). Felipe e André cuidam do modelo. Mariana e Periquito cuidam do movimento após aprovação de André. A coordenação retoma pela última ficha da espécie e idade, acionando de novo cada dupla até aprovar. O ensaio do cavalo foi só de configuração, sem arte nova ou aprovação. As sete provas do fluxo passaram em Linux.
+
 - **Oficina de personagens: a equipe usa agora a Oficina 2** (pendência 19, aberta).
   - Decisão da pessoa responsável (2026-12-19), nas palavras dela: "Pronto terminamos mandei o link e tudo é esse que
     a gente vai usar agora o super HD kkk."

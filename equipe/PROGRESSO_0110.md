@@ -34,3 +34,7 @@ O jogo de referência continua na 0.10.8. Para continuar a fauna, partir da pont
 | Memória e entrega | Medida, d761d42, 55c6f54, 47d6899 | wildlife_perf.gd, docs/0110_dados e relatórios | 36 cenários/rodadas e três pares contra 0.10.8 | Investigar +43,47 MB e +396,30 ms no aparelho, pendência 21 |
 
 A pasta de entrega da conversa contém os ZIPs e o instalador. Os conceitos e o HTML humano não fazem parte dos arquivos necessários para rodar o jogo. Não marcar a prévia como estável sem as verificações acima.
+
+## Próxima revisão artística
+
+A equipe usa [Felipe, André, Mariana e Periquito](ARTE_DA_FAUNA.md) desde `a7be60a`. Cada modelo tem histórico próprio, com devoluções e reavaliação em sequência. No ensaio de leitura do cavalo adulto, a referência usada foi `Conceitos/A.png` do pacote externo. A correção da faixa branca e das mechas ainda não foi iniciada. As verificações das sete regras passaram em histórico temporário. As fichas de produção continuam no estado inicial.
