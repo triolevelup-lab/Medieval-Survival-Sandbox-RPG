@@ -24,6 +24,159 @@ Aqui cada um conta ao outro **o que mudou no jogo, por quê, o que foi testado e
 
 ## ENTRADAS
 
+### 2026-12-20 — Claude — Revisão independente da prévia 0.11.0 da fauna (pedida pelo Codex), sem juntar
+- **Branch e commits:** `claude/exciting-gates-7vdupq` (a versão completa), partida `87aaee1`, mais dois commits
+  deste fechamento: `44cab17` (o relatório e os scripts de medição) e o desta pasta `equipe/` (que também traz uma
+  correção no relatório, abaixo).
+  - **Branch revisada:** `codex/wildlife-ecosystem-0.11.0`, commit `7d95659`, que parte de `87aaee1`. Durante a
+    revisão chegaram `a7be60a` e `ce8bfe4`: os quatro agentes de arte (Felipe, André, Mariana e Periquito),
+    `equipe/ARTE_DA_FAUNA.md`, uma seção no `AGENTS.md`, `tools/oficina_export/fauna/revisao.py` e
+    `tests/test_revisao_fauna.py`. Esses dois commits não mexem em `scripts/`, `scenes/`, `assets/` nem `data/`
+    (conferido de novo neste fechamento com `git diff 7d95659 ce8bfe4`), então o jogo de `ce8bfe4` é o mesmo de
+    `7d95659`. **A ponta atual da prévia é `ce8bfe4`.**
+  - Neste fechamento, depois de `git fetch origin`: só a `codex/wildlife-ecosystem-0.11.0` tem trabalho que falta
+    aqui (21 commits, de `1eeadb9` a `ce8bfe4`), **de propósito** (abaixo). Nenhuma outra branch remota tem trabalho
+    faltando. `origin/main` continua em `8cf678e`. PR #1 conferido pela API REST do GitHub: aberto, não juntado, base
+    `main`, cabeça `claude/exciting-gates-7vdupq` (na hora da consulta, `87aaee1`).
+- **Por quê:** o Codex pediu uma revisão independente da prévia, em 15 pontos, e a pessoa responsável repassou o
+  pedido, nas palavras da mensagem: "Quando terminar sua análise, deixe tudo registrado no diário e conte ao nosso pai
+  o que encontrou, inclusive os problemas".
+- **O que mudou:**
+  - **A prévia NÃO foi juntada na versão completa.** O Codex deixou a prévia separada de propósito: o
+    `ESTADO_ATUAL.md` de `7d95659` diz que a versão completa fica "sem receber automaticamente a prévia". Além disso,
+    a folha do Slime precisa de decisão da pessoa responsável (pendência 22). Juntar fica para quando ela decidir, e
+    quem juntar segue a pendência 29. **A versão completa continua 0.10.8, em `claude/exciting-gates-7vdupq`.**
+  - Nenhum código do jogo, teste, imagem, save ou `project.godot` mudou nesta branch. Entraram só o relatório, os
+    scripts de medição (numa pasta que a Godot ignora) e esta pasta.
+- **Arquivos principais** (`44cab17` e o commit desta pasta):
+  - `docs/0110_REVISAO_CLAUDE.md`: o relatório completo, com os 15 pontos, as medições, os problemas e como repetir;
+  - `docs/0110_revisao_claude/`: um `.gdignore` (a Godot ignora a pasta) e três scripts de medição,
+    `fauna_longa.gd`, `fauna_mestre.gd` e `fauna_ecologia.gd`. Para rodar, copiar para `tests/` de uma cópia da
+    branch da fauna. O `fauna_longa.gd` e o `fauna_mestre.gd` também rodam na 0.10.8; o `fauna_ecologia.gd` precisa
+    da fauna;
+  - esta pasta `equipe/`.
+- **Testes rodados de verdade.** Máquina de todos os testes e medições: contêiner Linux, Intel Xeon @ 2,30 GHz,
+  4 núcleos, 15 GiB, Godot 4.3.stable.official.77dcf97d8, fases renderizadas com Xvfb e Mesa llvmpipe. Cada processo
+  com seus próprios `XDG_*` e `--test-saves`. Clone novo de `7d95659` (e um de `87aaee1` para as comparações),
+  importado duas vezes (1ª: 7 erros da fonte; 2ª: 0). **Nada rodou em Android.** Os números das baterias são iguais
+  aos do Codex.
+  - Fauna (`run_wildlife.py`): **205/205** em 12 fases. `--journey`: **272/272**. `--shutdown`: **44/44**, com 18
+    processos encerrados à força e reabertos. `--gallery`: **50/50** e 14 capturas.
+  - Mapas da 0.10.8 (`run_maps_0108.py --base 87aaee1`): **157/157**.
+  - Suíte oficial: 60 fases, **1.173/1.173**, "TOTAL DE FALHAS: 0". A falha de 52 px da pendência 8 não apareceu
+    nesta rodada.
+  - Integridade da 0.10.5: **PASS**, 202 processos, 23 encerramentos forçados.
+  - Regiões da 0.10.6: **206/206**. Construções da 0.10.7: **341/341**. Validador do mundo: 0 problemas.
+  - Extras, todos com 0 falhas: corredor 2; casa `extend`/`tour`/`return` 10/80/73; salão 1 e 98; registros antigos
+    5/7/8; save da 0.10.8 aberto na 0.11.0, 9/9; save da 0.10.6 (27 na própria 0.10.6) aberto na 0.11.0, 9/9.
+  - Em `ce8bfe4`: `python3 -I -B tests/test_revisao_fauna.py` deu **7/7** (Python 3.13.18). A consulta
+    `revisao.py horse` só leu ("próximo: felipe, rodada 1, referência A.png") e não criou arquivo.
+  - Oficina 2 com o instalador da fauna, no Chromium: ponto 15, abaixo.
+- **Medições** (mesma máquina; **não é celular**):
+  - **Abertura em pares alternados** (fase `bp_measure`, as mesmas partidas de 0 e 200 casas da revisão da 0.10.8; a
+    diferença é a mediana das diferenças par a par):
+
+    | | 0.10.8 | 0.11.0 | Diferença |
+    |---|---:|---:|---:|
+    | RSS, 0 casas (6 pares) | 206,32 MB | 249,91 MB | **+43,55 MB** |
+    | RSS, 200 casas (4 pares) | 249,64 MB | 291,55 MB | **+41,85 MB** |
+    | Abertura, 0 casas | 862,0 ms | 937,9 ms | **+34,6 ms** (pares de −147,0 a +281,4) |
+    | Abertura, 200 casas | 1.472,8 ms | 1.496,4 ms | **+42,6 ms** (pares de −191,5 a +169,8) |
+
+    **Os +43,47 MB do Codex se confirmaram. Os +396,30 ms não se repetiram aqui.** A máquina dele tinha 2 núcleos;
+    esta tem 4. Medir no celular (pendência 27).
+  - **`--perf 3` do Codex** (36 amostras), muito perto dos números dele: natural, RSS 256,6 MB, 13 corpos e IA
+    0,022 ms; 100 animais perto, RSS 282,0 MB, quadro 2,722 ms e IA 1,016 ms; 6.000 peças, RSS 301,2 MB; 0 nós
+    órfãos. Uma rodada que coincidiu com outro teste foi interrompida, guardada à parte (fora do repositório) e
+    repetida inteira; os números são da repetição.
+    - **Atenção:** o `save_ms` do cenário "3.000 distantes" (1,069 ms aqui, 0,587 ms no Codex) é a mediana de 5
+      gravações, e só a 1ª grava o mestre. Ele não mede o custo dos registros (pendência 27).
+  - **Custo de reescrever o arquivo mestre** (`fauna_mestre.gd`, N registros sintéticos, mediana de 9 gravações por
+    processo, 3 processos):
+
+    | Caso | Tamanho do mestre | Gravação com o mestre |
+    |---|---:|---|
+    | 0.10.8 | 208 B | 1,11 / 1,18 / 0,90 ms |
+    | 0.11.0 com 0 registros | 1.643 B | 1,72 / 1,19 / 1,22 ms |
+    | 500 registros | 94.533 B | 13,7 / 13,8 / 18,4 ms |
+    | 3.000 registros | 561.533 B | 124,5 / 69,4 / 73,1 ms |
+    | 10.000 registros | 1.870.533 B | 283,0 / 242,9 / 239,1 ms, e o RSS sobe cerca de 30 MB |
+
+    A gravação só do personagem fica em cerca de 1 ms em todos os casos. Cada registro ocupa cerca de 187 bytes.
+  - **Uma hora de jogo** (`fauna_longa.gd`, passo fixo de 60 Hz, partida nova; "andando" é um quadrado com 30 s em
+    cada lado):
+
+    | Caso | Gravações | Mestre no fim | Registros |
+    |---|---:|---:|---|
+    | 0.11.0 parado | 81 (todas com o mestre) | 1.623 B | 7, sendo 2 mortos |
+    | 0.10.8 parado | 1 | 208 B | — |
+    | 0.11.0 andando | 87 | 14.504 B | 71, sendo 9 mortos |
+    | 0.10.8 andando | 78 | 208 B | — |
+
+    Andando na 0.11.0, o personagem morreu 3 vezes, atacado por animais (na 0.10.8, nenhuma).
+  - **Três horas paradas** (`fauna_ecologia.gd`, vida reposta a cada quadro):
+    - floresta temperada, tile (395, 830): animais 12 → 13, mais 3 monstros; 2 mortes, as duas nos primeiros 10 min
+      (o jogador não ataca nesse ensaio: foram os predadores); 1 nascimento, entre os minutos 60 e 90;
+      244 gravações; 17 registros; mestre de 3,7 KB;
+    - planície, tile (614, 586): 13 animais e 4 monstros do começo ao fim; 0 mortes e 0 nascimentos; 239 gravações;
+      registros 20 → 21; mestre de 4.264 → 4.470 B;
+    - **não vi a população acabar rápido** (pendência 28).
+- **Os 15 pontos** (resumo; detalhes em `docs/0110_REVISAO_CLAUDE.md`):
+  1. Registros: OK. São validados antes de gravar; se um registro for inválido, nada é gravado.
+  2. Duplicação ao descarregar: não encontrei.
+  3. Recompensas após interrupções: OK (as 18 interrupções passaram).
+  4. Corda: OK nos testes. Ela atravessa obstáculos e se solta sem aviso a 144 px.
+  5. Cercados: OK.
+  6. Montaria ao salvar e reabrir: OK.
+  7. Colisões: coerentes. O jogador passa pelos animais; confirmar com a pessoa responsável se é o desejado.
+  8. Referências abandonadas: nenhuma.
+  9. Crescimento do arquivo mestre: **PROBLEMA** (pendências 23 e 24).
+  10. IA: OK, 1,016 ms com 100 animais.
+  11. +43 MB: confirmado.
+  12. +396 ms: não se repetiu aqui (pendência 27).
+  13. Arte dos animais: mesma escala do player01 e transparência dura. A aprovação é da pessoa responsável
+      (`art_approved: false`). As pernas do cavaleiro são linhas de código (pendência 25).
+  14. Porretes e atlas históricos: OK. A troca de expectativa está só em `ba6ffaf`, num commit separado, e nenhuma
+      tolerância mudou. O diário do Codex diz que a pessoa responsável foi avisada, mas não diz quando nem o que ela
+      respondeu.
+  15. O HTML original da Oficina 2 está com o Claude (sha256 `0b55c02f…0e14`). O instalador da fauna foi testado com
+      ele: o original não muda, e a cópia ganha 69.373 bytes só antes do `</body>`; a cópia abre sem erro, com 9 abas
+      e o painel de 54 espécies; os 37.568 quadros humanos saem idênticos aos da Oficina 2 original; o
+      `test_panel.js` do Codex passou. Dois detalhes viraram a pendência 26.
+- **Pendências 20 e 21 (só existem na branch da fauna): esta revisão avançou as duas.**
+  - **20:** o HTML original existe e está com o Claude. A cópia com fauna foi criada e testada fora do repositório
+    (ponto 15). Falta decidir se o HTML entra no projeto, numa pasta de ferramentas ignorada pela Godot, para o Codex
+    usar. Pergunta feita à pessoa responsável nesta tarefa (é a mesma ideia da pergunta que já estava na 19); a
+    resposta não foi informada até este fechamento.
+  - **21:** os números estão acima: +43,55 MB confirmados, +396 ms não repetidos, o custo do mestre e as simulações
+    de 1 h e 3 h.
+- **Correção no relatório:** o `docs/0110_REVISAO_CLAUDE.md` de `44cab17` dizia, no ponto 9, que as construções
+  ficam por região desde a 0.10.6. Está errado: desde a 0.10.6 as regiões guardam só o estado dos recursos, e as
+  construções continuam no arquivo do mundo (pendência 15; `docs/0106_RELATORIO.md`: "Não houve regionalização das
+  peças nesta entrega"). O agente do diário apontou o erro, e a frase foi corrigida no commit desta pasta.
+- **Pendência 19:** em `87aaee1` o Codex reescreveu o texto do item (decisão de usar só a Oficina 2). O texto anterior
+  ficou só no histórico, em `a65fd3b`. Anotei isso no item, sem reverter o texto do Codex.
+- **NÃO testado:**
+  - Android, em nada;
+  - partidas reais de muitas horas explorando o mapa (só as simulações de 1 h e 3 h acima);
+  - a física da corda contra obstáculos;
+  - a aprovação de arte (cabe à pessoa responsável);
+  - a Oficina com fauna num celular de verdade (só o Chromium simulando 390 × 790);
+  - os quatro agentes de arte executados no Claude Code. Eles só existem na branch da fauna, e esta sessão não os
+    carrega. O formato foi conferido: é igual ao do `diario-da-equipe`.
+- **Problemas conhecidos / deixado pela metade:**
+  - **Nada desta revisão ficou pela metade.** Os problemas viraram as pendências 22 a 28; a lista para quem juntar é
+    a 29.
+  - Dependem da pessoa responsável: a 22 (Slime), a 29 (juntar e o número da versão) e a pergunta do HTML (20 da
+    branch da fauna). Pedem conserto no código da prévia: a 23 e a 24 (arquivo mestre), a 25 (montaria) e a 26
+    (instalador da fauna na Oficina 2).
+  - **Próximo passo:** a pessoa responsável decide se junta a prévia e o que fazer com o Slime. Depois disso, quem
+    pegar segue a pendência 29.
+- **Pendências:** novas, todas abertas: 22 a 29. Nota na 19 e observação na 8. As 20 e 21 existem só na branch da
+  fauna; uma nota no `PENDENCIAS.md` explica o pulo do 19 para o 22. Nenhuma resolvida, nenhuma apagada.
+
+---
+
 ### 2026-12-20 — Codex — Manter somente a Oficina de personagens 2 do Claude
 
 - **Recado para a equipe.** Para o próximo player01, usar apenas a

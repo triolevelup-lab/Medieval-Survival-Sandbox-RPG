@@ -202,9 +202,10 @@ registros. A tabela seguinte mede.
 9. **Crescimento do arquivo mestre: PROBLEMA.** Os números estão acima.
    - Os registros nunca saem: animal morto fica com `hp` 0, capim cortado fica para sempre e quase todo animal que se
      moveu ganha registro.
-   - Tudo isso está no mestre, que é reescrito a cada gravação automática e a cada ação da fauna.
-   - Sugestão: guardar os registros por região, como as construções desde a 0.10.6; não registrar animal comum que só
-     passeou; deixar a área se renovar com o tempo.
+   - Tudo isso está no mestre, reescrito sempre que fica sujo: no ensaio parado, foram as 81 gravações da hora.
+   - Sugestão: guardar os registros por região, como já se faz com o estado dos recursos desde a 0.10.6 (as
+     construções ainda ficam no arquivo do mundo, pendência 15); não registrar animal comum que só passeou; deixar a
+     área se renovar com o tempo.
 10. **Desempenho da IA: OK.** Com 100 animais perto, a IA levou 1,016 ms por quadro aqui. O orçamento de 1,4 ms
     funciona. O custo do quadro inteiro com 100 corpos foi de 2,7 ms sem desenhar.
 11. **+43 MB: confirmado** (+43,55 MB).
