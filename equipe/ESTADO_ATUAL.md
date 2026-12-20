@@ -2,10 +2,10 @@
 
 *Esta página é **reescrita** a cada tarefa. O histórico fica no `DIARIO.md`.*
 
-**Atualizado em 2026-12-19 pelo Claude.** A pessoa responsável terminou, noutro chat, a **Oficina de personagens 2**
-e disse que é ela que a equipe usa agora. O Claude conferiu os arquivos, o exportador e a arte do jogo embutida nela.
-O jogo continua na 0.10.8: nenhum código do jogo mudou. O próximo passo é o player01, depois de perguntas à pessoa
-responsável (seção "Em andamento").
+**Atualizado em 2026-12-20 pelo Codex.** A única ferramenta escolhida para o próximo player01 é a
+[Oficina de personagens 2 do Claude](../docs/REFERENCIA_OFICINA_DE_PERSONAGENS.md). A pedido da pessoa responsável,
+o Codex retirou os estudos paralelos que também usavam os nomes A, B e C. A escolha do estilo continua em aberto.
+O personagem atual e o jogo permanecem na 0.10.8.
 
 ## Versão
 - **0.10.8**: `config/version` em `project.godot`. O número foi trocado pelo Codex em `68e2e2b` e não mudou depois.
@@ -16,8 +16,7 @@ responsável (seção "Em andamento").
   Primeiro a Oficina externa e, depois da aprovação, o player01. O criador nativo na Godot virá quando ela decidir.
   Os animais ficam para depois, sem versão definida.
   - **A etapa da Oficina foi aceita por ela em 2026-12-19, em palavras:** a equipe usa a Oficina 2. A próxima etapa é
-    o player01, com as perguntas de "Em andamento" antes. A Oficina 2 e as provas de estilo não abriram uma versão
-    do jogo.
+    o player01, com as perguntas de "Em andamento" antes. A escolha da ferramenta não muda a versão do jogo.
 
 ## Onde está a versão completa
 - **Na branch `claude/exciting-gates-7vdupq`**, como diz o `AGENTS.md`, seção 2. Ela voltou a ser a versão completa em
@@ -27,14 +26,9 @@ responsável (seção "Em andamento").
   - `7b4328b`: `AGENTS.md` com o mapa da validação dos mapas (seção 7) e a bateria de mapas e viagens (seção 8);
   - `0b1c705`: a conferência numa segunda máquina em `docs/0108_EVIDENCIAS.md` e uma linha no `CHANGELOG_0108.md`;
   - `d8e99f8`: o fechamento da 0.10.8 pelo Claude na pasta `equipe/`;
-  - `f3d441c` (Codex): as [provas de estilo da Oficina](../docs/oficina_estilos_01/LEIA-ME.md), documentos e imagens
-    de estudo numa pasta com `.gdignore` (fora da importação da Godot);
-  - `bcc573f` (Codex): o registro dessas provas em `equipe/`;
-  - o commit deste fechamento (Claude): a seção "Versão em uso: Oficina 2" em
-    `docs/REFERENCIA_OFICINA_DE_PERSONAGENS.md`, um item novo em `tools/oficina_export/LEIA-ME.md` e esta pasta
-    `equipe/`.
-- O Codex enviou `f3d441c` e `bcc573f` direto nesta branch. A sessão do Claude os trouxe por avanço direto
-  (`git merge --ff-only`) antes de mudar qualquer coisa, sem conflito.
+  - `a65fd3b` (Claude) documentou a Oficina 2 e conferiu o exportador e o player01.
+  - `93eb59a` (Codex) retirou os estudos de `f3d441c` da versão completa. Este fechamento atualiza as
+    orientações de `bcc573f` na pasta `equipe/`. O histórico continua no diário.
 - Também tem, inteiras, `codex/dynamic-building-streaming-0.10.7` (`b6393af`), `codex/world-streaming-0.10.6`
   (`9a9ec34`) e `codex/save-integrity-0.10.5` (`1d40eda`). Neste fechamento, depois de `git fetch origin`, nenhuma
   branch remota tinha trabalho faltando nela.
@@ -156,17 +150,6 @@ sendo o projeto da Godot de sempre. Esta cópia não é plataforma do jogo e nã
   camadas e a receita; exportar um personagem novo para o jogo. O jogo não mudou: a suíte oficial e as baterias não
   rodaram.
 
-### Oficina · provas estáticas (2026-12-19, Codex)
-
-- Linux na nuvem, AMD EPYC 9V74, Mesa llvmpipe, Godot 4.3 oficial e Chrome for Testing 151.0.7922.34.
-- A Oficina 1 conferiu pelo SHA-256. O exportador de natação reproduziu 9 folhas originais do player01
-  (336 quadros) sem diferença RGBA. O ZIP de parado passou na conferência de 12 arquivos.
-- A, B e C, desenhadas separadamente, mediram 17 × 49 de frente em 640 × 360 e 34 × 98 em 1280 × 720.
-  Foram 48 capturas em três locais. Nenhuma diferença em 249.402 amostras opacas verificadas.
-  O comparador externo passou em 384 combinações simuladas sem rede.
-- Só poses paradas das propostas. As peças novas ainda não foram ligadas ao esqueleto.
-  O jogo não mudou e a suíte oficial não foi repetida nesta etapa.
-
 ### Conferência da 0.10.8 numa segunda máquina (2026-12-19, Claude)
 **Máquina:** contêiner Linux na nuvem, Intel Xeon @ 2,30 GHz, 4 núcleos visíveis, 15 GiB,
 Godot 4.3.stable.official.77dcf97d8, fases gráficas com Xvfb e Mesa 25.2.8 llvmpipe. Clone novo de `754ddd2` (e um de
@@ -216,23 +199,22 @@ Os testes das versões anteriores (0.10.7 e antes) estão no diário.
 - **Oficina de personagens: a equipe usa agora a Oficina 2** (pendência 19, aberta).
   - Decisão da pessoa responsável (2026-12-19), nas palavras dela: "Pronto terminamos mandei o link e tudo é esse que
     a gente vai usar agora o super HD kkk."
-  - Ela foi feita noutro chat a partir da Oficina 1, que continua guardada sem mudança. A cópia nova da Oficina, que o
-    Codex propunha como próximo passo da 19, é esta.
+  - O Claude criou a Oficina 2 a partir da Oficina 1. A primeira fica guardada como referência histórica
+    da natação. O trabalho seguinte parte da Oficina 2.
   - `Oficina_de_personagens_2.html`: sha256 `0b55c02f55665ab21009e7e258890a04978fed086672ca240830fb57d2f90e14`,
     1.259.627 bytes. O `.md` que veio junto: sha256 `d9b4e6c5…6dd0`. **Os dois ficam fora do repositório**, como os
     da Oficina 1. O que ela traz e a conferência estão em `docs/REFERENCIA_OFICINA_DE_PERSONAGENS.md`.
   - Link: artefato `8b005d25-979d-4c19-9b6d-82348ee97304`, na conta da pessoa responsável. **Só ela abre** (o Codex
     não abre). O link da Oficina 1 (artefato `82f346e6…`) parou de abrir.
   - O exportador `tools/oficina_export/` funciona com ela sem mudança, e o player01 sai idêntico ao da Oficina 1.
-  - **Nomes iguais para coisas diferentes:** os "estilos de prova" A, B e C da Oficina 2 (A padrão, B contorno de
-    2 px, C metade da densidade) **não** são as [provas A, B e C do Codex](../docs/oficina_estilos_01/LEIA-ME.md)
-    (A traço fino, B olhar marcado, C pixel do cenário).
+  - A, B e C referem-se apenas aos estilos da Oficina 2. A é o padrão, B usa contorno de 2 px e cores mais
+    fortes e C usa metade da densidade com ampliação de 2×.
   - **A escolha de estilo da pessoa responsável não está registrada.** "Super HD" não é escolha de A, B ou C.
   - A folha da guerreira prateada e o print do celular, que a 19 dava como faltando: a pessoa responsável mandou as
     duas num chat do Claude. O texto do Claude para o outro chat pedia para anexá-las lá, mas não há registro de que
     chegaram ao chat que fez a Oficina 2. **Não estão no repositório.** Se precisar, pedir a ela.
 - **Próximo passo: o player01.** Antes de mudar qualquer coisa, perguntar à pessoa responsável:
-  - (a) qual estilo: o visual novo da Oficina 2? Algum dos A, B ou C, e de qual das duas listas?
+  - (a) qual visual e qual estilo da Oficina 2 usar no player01;
   - (b) como ela quer o protagonista novo;
   - (c) em qual chat fazer.
   - **Pergunta já feita, sem resposta:** guardar a Oficina 2 (e a 1) dentro do projeto, numa pasta com `.gdignore`?

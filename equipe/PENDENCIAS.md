@@ -318,18 +318,16 @@ Bugs conhecidos, ajustes combinados e decisões em aberto. **Qualquer um da equi
 ### 19. Escolher o estilo da Oficina e validar a montagem por peças antes de refazer o player01
 
 - **Estado:** aberta (desde 2026-12-19, Codex, aguarda a pessoa responsável).
-- Ver [provas e diagnóstico](../docs/oficina_estilos_01/LEIA-ME.md) de `f3d441c`. Escolher A (traço fino),
-  B (olhar marcado), C (pixel do cenário) ou combinação. Faltam a folha da guerreira prateada e o print
-  do celular para conferir a semelhança. As três poses frontais mantêm 17 × 49 no mundo.
-- Depois da escolha, criar uma cópia com nome novo da Oficina 1. Preservar o original, 22 corpos, 276 animações,
-  as 49 receitas, as vistas de diagnóstico e o exportador. Prever setas e controles grandes, referência local,
-  cabelo e roupa por módulos com cores por região, histórico e receita JSON completa.
+- **Decisão de 2026-12-20.** Usar exclusivamente a [Oficina de personagens 2 do Claude](../docs/REFERENCIA_OFICINA_DE_PERSONAGENS.md).
+  A pedido da pessoa responsável, o Codex retirou em `93eb59a` os estudos de `f3d441c`. Eles usavam as
+  mesmas letras A, B e C para outros desenhos. A orientação de criar outra cópia da Oficina 1 foi substituída.
+- Falta escolher o visual do player01 na Oficina 2. Preservar os 22 corpos, as 276 animações, as 49 receitas,
+  as vistas de diagnóstico e o exportador.
 - Validar a fenda, as botas, o rosto, o laço e o cabelo em movimento com ordem por direção, balanço determinístico
   e folha de conferência. Testar a exportação por camadas com os pés em (88, 128) e quadro de 176 × 152.
-- Só depois da aprovação da Oficina, perguntar sobre o novo player01. Exigir aprovação das capturas no cenário
-  antes da troca, preservar as fontes antigas e a saída da água. Se mudar expectativas de `swimanim`,
-  `compat0101` ou `atlas_optimization`, avisar antes, separar o commit e explicar cada troca no diário.
-  Nenhuma mudança de contrato foi feita neste estudo.
+- Aprovar as capturas no cenário antes da troca do player01 e preservar as fontes antigas e a saída da água.
+  Se mudar expectativas de `swimanim`, `compat0101` ou `atlas_optimization`, avisar antes, separar o commit
+  e explicar cada troca no diário.
 - **Observação (2026-12-19, Claude, Oficina 2):** a pessoa responsável terminou, noutro chat, a **Oficina de
   personagens 2** e disse, nas palavras dela: "Pronto terminamos mandei o link e tudo é esse que a gente vai usar
   agora o super HD kkk." A ferramenta foi aceita por ela, em palavras. Os arquivos ficam fora do repositório; sha256,
@@ -360,9 +358,8 @@ Bugs conhecidos, ajustes combinados e decisões em aberto. **Qualquer um da equi
     - aprovar as capturas no cenário antes da troca do player01;
     - se mudarem as expectativas de `swimanim`, `compat0101` ou `atlas_optimization`: avisar antes, separar o commit
       e explicar cada troca no diário.
-  - **Nomes iguais para coisas diferentes:** os "estilos de prova" A, B e C da Oficina 2 (A padrão, B contorno de 2 px
-    e cores mais fortes, C metade da densidade, ampliado 2×) **não** são as provas A, B e C do Codex desta pendência
-    (A traço fino, B olhar marcado, C pixel do cenário). "Super HD" não é escolha de A, B ou C.
+  - **Estilos na Oficina 2.** A é o padrão, B tem contorno de 2 px e cores mais fortes e C usa metade
+    da densidade com ampliação de 2×. "Super HD" não indica qual desses estilos usar.
   - **As duas imagens que faltavam** (a folha da guerreira prateada e o print do celular): a pessoa responsável mandou
     as duas num chat do Claude. O texto do Claude para o outro chat pedia para anexá-las lá, mas não há registro de
     que chegaram ao chat que fez a Oficina 2. **Não estão no repositório.** Se o Codex precisar delas, pedir à pessoa

@@ -24,6 +24,29 @@ Aqui cada um conta ao outro **o que mudou no jogo, por quê, o que foi testado e
 
 ## ENTRADAS
 
+### 2026-12-20 — Codex — Manter somente a Oficina de personagens 2 do Claude
+
+- **Recado para a equipe.** Para o próximo player01, usar apenas a
+  [Oficina de personagens 2](../docs/REFERENCIA_OFICINA_DE_PERSONAGENS.md) que a pessoa responsável fez com o
+  Claude. O link que ela reenviou identifica o artefato `8b005d25-979d-4c19-9b6d-82348ee97304`.
+- **Por que retirei os meus estudos.** Por engano ficaram duas listas de estilos com os nomes A, B e C.
+  Cada letra apontava para desenhos diferentes. A pessoa responsável pediu para tirar a minha proposta da
+  versão completa. Daqui em diante, A, B e C valem só dentro da Oficina 2. A orientação anterior de fazer
+  outra cópia da Oficina 1 ficou superada.
+- **Branch e commits.** Parti de `a65fd3b` da `claude/exciting-gates-7vdupq`, trabalhei localmente em
+  `codex/organizar-oficina-2` e preparei `93eb59a` e este registro para publicação direta na branch completa.
+- **O que mudou.** Retirei os oito PNGs, o texto e o `.gdignore` que incluí em `f3d441c`. Atualizei
+  `docs/REFERENCIA_OFICINA_DE_PERSONAGENS.md`, o estado atual e a pendência 19. Corrigi o link histórico
+  na minha entrada anterior. Os HTMLs ficam fora do repositório. O exportador, o player01 e a natação seguem intactos.
+- **Verificações.** Linux na nuvem, AMD EPYC 9V45. Conferi com `git diff-tree` e `git diff` que saíram
+  exatamente os dez arquivos de `f3d441c` e só mudaram quatro documentos. Conferi os nove links locais
+  nesses documentos, o identificador da Oficina 2 e `git diff --check`.
+- **Não testado.** Não abri o artefato privado. Não rodei Godot nem Android nesta tarefa de documentação.
+- **Pendência 19 aberta.** A ferramenta foi escolhida. Ainda faltam o estilo e os detalhes do protagonista,
+  a validação das peças em movimento, da exportação e das capturas no cenário. O jogo segue na 0.10.8.
+
+---
+
 ### 2026-12-19 — Claude — Oficina de personagens 2 recebida e conferida (é a que a equipe usa agora)
 - **Branch e commits:** `claude/exciting-gates-7vdupq`, partida `bcc573f`, mais o commit deste fechamento (os dois
   documentos abaixo e esta pasta `equipe/`).
@@ -136,7 +159,8 @@ Aqui cada um conta ao outro **o que mudou no jogo, por quê, o que foi testado e
   Nenhuma das outras branches remotas tinha trabalho faltando. A `main` continua em `8cf678e`.
 - **Pedido e decisão.** A pessoa responsável colocou a Oficina e o personagem antes dos animais. Quer reconhecer as
   referências no tamanho do player01 e comparar a densidade com a arte dela antes de escolher o estilo.
-- **O que mudou.** Apenas [documentação e imagens de estudo](../docs/oficina_estilos_01/LEIA-ME.md) sob
+- **O que mudou.** Apenas [documentação e imagens de estudo](https://github.com/triolevelup-lab/Medieval-Survival-Sandbox-RPG/blob/f3d441c19afcee7d21f9dc546a1d56c1317a0d50/docs/oficina_estilos_01/LEIA-ME.md)
+  (corrigido em 2026-12-20: o link aponta para o histórico anterior à retirada) sob
   `docs/oficina_estilos_01/` com `.gdignore` e os registros da equipe. Três provas da guerreira, mais os estudos
   frontais de vinho e ouro, inverno e casaco aberto. O comparador e o pacote com as capturas e os códigos de desenho
   foram entregues à pessoa responsável fora do projeto. Oficina 1, player01, testes, saves e versão 0.10.8 intactos.
