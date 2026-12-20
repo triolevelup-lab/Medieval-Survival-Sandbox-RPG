@@ -68,6 +68,9 @@ func _trees() -> void:
 	check("condução",sim.interact(a,"AMARRAR"))
 	check("âncora árvore",sim.interact(a,"PRENDER AQUI",tree))
 	check("mesmo recurso no registro",sim.records.lamb.anchor==tree.node_id)
+	if DisplayServer.get_name()!="headless":
+		a.queue_redraw()
+		await shot("ancora_arvore")
 	var home=a.position
 	world._enter_map("overworld",base+Vector2(8200,0))
 	await frames(4)
@@ -157,6 +160,10 @@ func _gallery() -> void:
 	horse.switch("idle")
 	horse.pose()
 	await shot("corda")
+	horse.position+=Vector2(61,0)
+	horse.queue_redraw()
+	await shot("corda_tensa")
+	horse.position-=Vector2(61,0)
 	horse.row.merge({"tie":"","trust":3,"saddle":true,"reins":true,"mounted":true},true)
 	sim.ride(horse)
 	horse.facing=Vector2.RIGHT
@@ -173,6 +180,56 @@ func _gallery() -> void:
 	giant.tick(.79)
 	giant.tick(.11)
 	await shot("gigante")
+	sim.cancel(giant)
+	sim.despawn(giant)
+	await frames(60)
+	for item in ["padded_tunic","wooden_club","wooden_chestplate","stone_club"]:
+		var index=inv.find_empty_slot()
+		inv.add_item(item,1)
+		check("equipar "+item,game.equip_item(index))
+		if item.ends_with("club"):
+			player._set_facing_from(Vector2.LEFT)
+			player._play_attack_animation()
+			await frames(7)
+			check("camada de arma acoplada",player.sprite.get_node("WeaponLayer").sprite_frames==game.items.get_item(item).visual_frames)
+			await shot(item)
+			await frames(50)
+	for kind in ["horse","rabbit_field","sheep","wild_boar","gray_wolf","deer","green_slime","ancient_devourer"]:
+		inv.add_item(Catalog.all()[kind].meat_item_id,1)
+	main.hud._toggle_inventory()
+	await shot("inventario")
+	main.hud._toggle_inventory()
+	world._enter_map("overworld",base)
+	await frames(4)
+	var wolf=specimen("gray_wolf",base+Vector2(-62,19))
+	var deer=specimen("deer",base+Vector2(46,26))
+	wolf.hunger=1
+	wolf.facing=Vector2.RIGHT
+	wolf.home=wolf.position
+	player.global_position=base+Vector2(0,-82)
+	for i in 16:
+		await physics_frame
+		sim.bins[Vector2i((wolf.position/sim.STEP).floor())]=[wolf,deer]
+		if i==0:
+			sim.Behavior.think(sim,wolf,.2)
+			sim.Behavior.think(sim,deer,.2)
+		wolf.tick(1./60)
+		deer.tick(1./60)
+	await shot("predador")
+	world._enter_map("overworld",world._cell_to_feet(Vector2i(-39,199)))
+	await frames(4)
+	var snow=player.global_position
+	specimen("arctic_fox",snow+Vector2(48,9))
+	specimen("arctic_hare",snow-Vector2(42,3))
+	specimen("polar_bear",snow+Vector2(94,-16))
+	await shot("neve")
+	var cave=world.get_map_source("cave_large")
+	world._enter_map("cave_large",world._cell_to_feet(cave.spawn_tile_world()))
+	await frames(4)
+	specimen("blind_salamander",player.position+Vector2(-37,10))
+	specimen("cave_bat",player.position+Vector2(-62,-28))
+	specimen("deep_spider",player.position+Vector2(55,10))
+	await shot("caverna")
 
 func _pen(reopening):
 	var data=game.building_pieces.get_piece("wood_fence")
@@ -219,6 +276,9 @@ func _pen(reopening):
 	sheep.row.ko=10
 	check("captura no curral",sim.interact(sheep,"AMARRAR"))
 	check("prende em parede da cerca",sim.interact(sheep,"PRENDER AQUI",near_fence))
+	if DisplayServer.get_name()!="headless":
+		sheep.queue_redraw()
+		await shot("cercado")
 	world._enter_map("overworld",base+Vector2(5000,0))
 	check("sem presença física",not sim.live.has(sheep.uid) and not builder.pieces.has(near_fence.structure_id))
 	check("grava antes de sair",ws().save_now())

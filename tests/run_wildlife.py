@@ -46,7 +46,9 @@ if opts.shutdown:
             for phase in ["stop","verify"]:
                 run(group,phase,"tests/wildlife_shutdown.gd","--fixture="+group)
 elif opts.gallery:
-    run("shots","gallery","tests/wildlife_field.gd")
+    opts.render=True
+    for shot in ["gallery","trees","pen"]:
+        run("shots_"+shot,shot,"tests/wildlife_field.gd")
 elif opts.perf:
     for i in range(opts.perf):
         for phase in ["natural","0","10","25","50","100","far500","far3000","flock","ties","gallop","houses"]:

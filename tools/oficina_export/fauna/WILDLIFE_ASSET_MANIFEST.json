@@ -1,0 +1,3696 @@
+[
+  {
+    "species_id": "rabbit_field",
+    "display_name": "Coelho-do-Campo",
+    "category": "animal",
+    "primary_biome": "plains",
+    "secondary_biomes": [
+      "temperate_forest",
+      "pine_forest",
+      "dry"
+    ],
+    "rig_family": "hare",
+    "visual_scale": 0.18,
+    "palette": [
+      "b87a4f",
+      "ffe6bc"
+    ],
+    "radius": 3,
+    "health": 14,
+    "speed": 26,
+    "run_speed": 124,
+    "attack": 0,
+    "xp": 2,
+    "temperament": "shy",
+    "diet": "grazer",
+    "prey": [],
+    "capturable": true,
+    "tameable": false,
+    "mountable": false,
+    "can_fly": false,
+    "meat_item_id": "meat_rabbit_field",
+    "meat_name": "Carne de Coelho",
+    "additional_drops": [],
+    "animation_set": [
+      "idle",
+      "walk",
+      "run",
+      "alert",
+      "eat",
+      "rest",
+      "hurt",
+      "death",
+      "down",
+      "recover"
+    ],
+    "required_sockets": [
+      "ground",
+      "mouth",
+      "rope"
+    ],
+    "predators": [
+      "red_fox",
+      "gray_wolf",
+      "brown_bear",
+      "tropical_snake",
+      "lynx",
+      "coyote",
+      "mountain_eagle",
+      "field_maw",
+      "thorn_walker",
+      "ancient_devourer"
+    ],
+    "size_class": "pequeno",
+    "adult_reference": "A.png",
+    "juvenile_reference": "A.png",
+    "production_status": "INTEGRATED",
+    "art_approved": false,
+    "models": [
+      {
+        "id": "rabbit_field",
+        "frames": 576,
+        "distinct": 501,
+        "pages": 1,
+        "bytes_rgba": 886780
+      },
+      {
+        "id": "rabbit_field_young",
+        "frames": 576,
+        "distinct": 487,
+        "pages": 1,
+        "bytes_rgba": 393360
+      }
+    ]
+  },
+  {
+    "species_id": "sheep",
+    "display_name": "Ovelha",
+    "category": "animal",
+    "primary_biome": "plains",
+    "secondary_biomes": [
+      "dense_forest"
+    ],
+    "rig_family": "wool",
+    "visual_scale": 0.43,
+    "palette": [
+      "eee3c9",
+      "58413c"
+    ],
+    "radius": 6,
+    "health": 42,
+    "speed": 28,
+    "run_speed": 85,
+    "attack": 0,
+    "xp": 4,
+    "temperament": "herd",
+    "diet": "grazer",
+    "prey": [],
+    "capturable": true,
+    "tameable": false,
+    "mountable": false,
+    "can_fly": false,
+    "meat_item_id": "meat_sheep",
+    "meat_name": "Carne de Ovelha",
+    "additional_drops": [
+      "raw_hide"
+    ],
+    "animation_set": [
+      "idle",
+      "walk",
+      "run",
+      "alert",
+      "eat",
+      "rest",
+      "hurt",
+      "death",
+      "down",
+      "recover"
+    ],
+    "required_sockets": [
+      "ground",
+      "mouth",
+      "rope"
+    ],
+    "predators": [
+      "gray_wolf",
+      "brown_bear",
+      "field_maw",
+      "ancient_devourer"
+    ],
+    "size_class": "médio",
+    "adult_reference": "A.png",
+    "juvenile_reference": "A.png",
+    "production_status": "INTEGRATED",
+    "art_approved": false,
+    "models": [
+      {
+        "id": "sheep",
+        "frames": 576,
+        "distinct": 492,
+        "pages": 2,
+        "bytes_rgba": 4197800
+      },
+      {
+        "id": "sheep_young",
+        "frames": 576,
+        "distinct": 494,
+        "pages": 1,
+        "bytes_rgba": 1760312
+      }
+    ]
+  },
+  {
+    "species_id": "horse",
+    "display_name": "Cavalo",
+    "category": "animal",
+    "primary_biome": "plains",
+    "secondary_biomes": [],
+    "rig_family": "equine",
+    "visual_scale": 1,
+    "palette": [
+      "a74f2e",
+      "30212a"
+    ],
+    "radius": 14,
+    "health": 110,
+    "speed": 72,
+    "run_speed": 190,
+    "attack": 0,
+    "xp": 8,
+    "temperament": "herd",
+    "diet": "grazer",
+    "prey": [],
+    "capturable": true,
+    "tameable": true,
+    "mountable": true,
+    "can_fly": false,
+    "meat_item_id": "meat_horse",
+    "meat_name": "Carne de Cavalo",
+    "additional_drops": [
+      "raw_hide"
+    ],
+    "animation_set": [
+      "idle",
+      "walk",
+      "run",
+      "alert",
+      "eat",
+      "rest",
+      "hurt",
+      "death",
+      "down",
+      "recover",
+      "trot",
+      "gallop"
+    ],
+    "required_sockets": [
+      "ground",
+      "mouth",
+      "rope",
+      "saddle",
+      "rider"
+    ],
+    "predators": [],
+    "size_class": "grande",
+    "adult_reference": "A.png",
+    "juvenile_reference": "A.png",
+    "production_status": "INTEGRATED",
+    "art_approved": false,
+    "models": [
+      {
+        "id": "horse",
+        "frames": 704,
+        "distinct": 560,
+        "pages": 13,
+        "bytes_rgba": 27424796
+      },
+      {
+        "id": "horse_young",
+        "frames": 576,
+        "distinct": 504,
+        "pages": 5,
+        "bytes_rgba": 10528512
+      }
+    ]
+  },
+  {
+    "species_id": "cattle",
+    "display_name": "Vaca",
+    "category": "animal",
+    "primary_biome": "plains",
+    "secondary_biomes": [],
+    "rig_family": "bovine",
+    "visual_scale": 0.75,
+    "palette": [
+      "a95332",
+      "fff0cd"
+    ],
+    "radius": 11,
+    "health": 115,
+    "speed": 30,
+    "run_speed": 83,
+    "attack": 9,
+    "xp": 9,
+    "temperament": "herd",
+    "diet": "grazer",
+    "prey": [],
+    "capturable": true,
+    "tameable": false,
+    "mountable": false,
+    "can_fly": false,
+    "meat_item_id": "meat_cattle",
+    "meat_name": "Carne Bovina",
+    "additional_drops": [
+      "raw_hide"
+    ],
+    "animation_set": [
+      "idle",
+      "walk",
+      "run",
+      "alert",
+      "eat",
+      "rest",
+      "hurt",
+      "death",
+      "attack",
+      "down",
+      "recover"
+    ],
+    "required_sockets": [
+      "ground",
+      "mouth",
+      "rope"
+    ],
+    "predators": [],
+    "size_class": "médio",
+    "adult_reference": "A.png",
+    "juvenile_reference": "A.png",
+    "production_status": "INTEGRATED",
+    "art_approved": false,
+    "models": [
+      {
+        "id": "cattle",
+        "frames": 640,
+        "distinct": 551,
+        "pages": 7,
+        "bytes_rgba": 13809256
+      },
+      {
+        "id": "cattle_young",
+        "frames": 576,
+        "distinct": 502,
+        "pages": 3,
+        "bytes_rgba": 4855408
+      }
+    ]
+  },
+  {
+    "species_id": "deer",
+    "display_name": "Cervo",
+    "category": "animal",
+    "primary_biome": "temperate_forest",
+    "secondary_biomes": [
+      "dense_forest",
+      "tropical_forest"
+    ],
+    "rig_family": "stag",
+    "visual_scale": 0.85,
+    "palette": [
+      "b27242",
+      "f2d8a3"
+    ],
+    "radius": 12,
+    "health": 60,
+    "speed": 55,
+    "run_speed": 155,
+    "attack": 0,
+    "xp": 8,
+    "temperament": "herd",
+    "diet": "grazer",
+    "prey": [],
+    "capturable": true,
+    "tameable": false,
+    "mountable": false,
+    "can_fly": false,
+    "meat_item_id": "meat_deer",
+    "meat_name": "Carne de Cervo",
+    "additional_drops": [
+      "raw_hide"
+    ],
+    "animation_set": [
+      "idle",
+      "walk",
+      "run",
+      "alert",
+      "eat",
+      "rest",
+      "hurt",
+      "death",
+      "down",
+      "recover"
+    ],
+    "required_sockets": [
+      "ground",
+      "mouth",
+      "rope"
+    ],
+    "predators": [
+      "gray_wolf",
+      "brown_bear",
+      "jaguar",
+      "ancient_devourer"
+    ],
+    "size_class": "médio",
+    "adult_reference": "B.png",
+    "juvenile_reference": "B.png",
+    "production_status": "INTEGRATED",
+    "art_approved": false,
+    "models": [
+      {
+        "id": "deer",
+        "frames": 576,
+        "distinct": 504,
+        "pages": 5,
+        "bytes_rgba": 11235068
+      },
+      {
+        "id": "deer_young",
+        "frames": 576,
+        "distinct": 504,
+        "pages": 3,
+        "bytes_rgba": 5456920
+      }
+    ]
+  },
+  {
+    "species_id": "red_fox",
+    "display_name": "Raposa-Vermelha",
+    "category": "animal",
+    "primary_biome": "temperate_forest",
+    "secondary_biomes": [],
+    "rig_family": "fox",
+    "visual_scale": 0.32,
+    "palette": [
+      "cb5e24",
+      "ffe6c0"
+    ],
+    "radius": 4,
+    "health": 32,
+    "speed": 44,
+    "run_speed": 134,
+    "attack": 9,
+    "xp": 9,
+    "temperament": "curious",
+    "diet": "predator",
+    "prey": [
+      "rabbit_field",
+      "squirrel",
+      "forest_hare",
+      "marmot",
+      "pheasant"
+    ],
+    "capturable": false,
+    "tameable": false,
+    "mountable": false,
+    "can_fly": false,
+    "meat_item_id": "meat_red_fox",
+    "meat_name": "Carne de Raposa",
+    "additional_drops": [],
+    "animation_set": [
+      "idle",
+      "walk",
+      "run",
+      "alert",
+      "eat",
+      "rest",
+      "hurt",
+      "death",
+      "attack"
+    ],
+    "required_sockets": [
+      "ground",
+      "mouth",
+      "rope"
+    ],
+    "predators": [],
+    "size_class": "médio",
+    "adult_reference": "B.png",
+    "juvenile_reference": "B.png",
+    "production_status": "INTEGRATED",
+    "art_approved": false,
+    "models": [
+      {
+        "id": "red_fox",
+        "frames": 512,
+        "distinct": 496,
+        "pages": 3,
+        "bytes_rgba": 4675392
+      },
+      {
+        "id": "red_fox_young",
+        "frames": 448,
+        "distinct": 440,
+        "pages": 1,
+        "bytes_rgba": 1438184
+      }
+    ]
+  },
+  {
+    "species_id": "wild_boar",
+    "display_name": "Javali",
+    "category": "animal",
+    "primary_biome": "temperate_forest",
+    "secondary_biomes": [
+      "dense_forest",
+      "tropical_forest"
+    ],
+    "rig_family": "boar",
+    "visual_scale": 0.5,
+    "palette": [
+      "71503f",
+      "d9ae75"
+    ],
+    "radius": 7,
+    "health": 82,
+    "speed": 42,
+    "run_speed": 119,
+    "attack": 14,
+    "xp": 15,
+    "temperament": "territorial",
+    "diet": "grazer",
+    "prey": [],
+    "capturable": false,
+    "tameable": false,
+    "mountable": false,
+    "can_fly": false,
+    "meat_item_id": "meat_wild_boar",
+    "meat_name": "Carne de Javali",
+    "additional_drops": [
+      "raw_hide"
+    ],
+    "animation_set": [
+      "idle",
+      "walk",
+      "run",
+      "alert",
+      "eat",
+      "rest",
+      "hurt",
+      "death",
+      "attack"
+    ],
+    "required_sockets": [
+      "ground",
+      "mouth",
+      "rope"
+    ],
+    "predators": [
+      "gray_wolf",
+      "brown_bear",
+      "jaguar"
+    ],
+    "size_class": "médio",
+    "adult_reference": "B.png",
+    "juvenile_reference": "B.png",
+    "production_status": "INTEGRATED",
+    "art_approved": false,
+    "models": [
+      {
+        "id": "wild_boar",
+        "frames": 512,
+        "distinct": 496,
+        "pages": 3,
+        "bytes_rgba": 5617860
+      },
+      {
+        "id": "wild_boar_young",
+        "frames": 448,
+        "distinct": 435,
+        "pages": 2,
+        "bytes_rgba": 1985792
+      }
+    ]
+  },
+  {
+    "species_id": "squirrel",
+    "display_name": "Esquilo",
+    "category": "animal",
+    "primary_biome": "temperate_forest",
+    "secondary_biomes": [
+      "dense_forest",
+      "pine_forest"
+    ],
+    "rig_family": "squirrel",
+    "visual_scale": 0.12,
+    "palette": [
+      "a65129",
+      "eab772"
+    ],
+    "radius": 3,
+    "health": 10,
+    "speed": 28,
+    "run_speed": 113,
+    "attack": 0,
+    "xp": 2,
+    "temperament": "shy",
+    "diet": "grazer",
+    "prey": [],
+    "capturable": false,
+    "tameable": false,
+    "mountable": false,
+    "can_fly": false,
+    "meat_item_id": "meat_squirrel",
+    "meat_name": "Carne de Esquilo",
+    "additional_drops": [],
+    "animation_set": [
+      "idle",
+      "walk",
+      "run",
+      "alert",
+      "eat",
+      "rest",
+      "hurt",
+      "death"
+    ],
+    "required_sockets": [
+      "ground",
+      "mouth",
+      "rope"
+    ],
+    "predators": [
+      "red_fox",
+      "badger",
+      "tropical_snake",
+      "lynx",
+      "mountain_eagle",
+      "thorn_walker",
+      "ancient_devourer"
+    ],
+    "size_class": "pequeno",
+    "adult_reference": "B.png",
+    "juvenile_reference": "B.png",
+    "production_status": "INTEGRATED",
+    "art_approved": false,
+    "models": [
+      {
+        "id": "squirrel",
+        "frames": 448,
+        "distinct": 439,
+        "pages": 1,
+        "bytes_rgba": 344448
+      },
+      {
+        "id": "squirrel_young",
+        "frames": 448,
+        "distinct": 427,
+        "pages": 1,
+        "bytes_rgba": 178176
+      }
+    ]
+  },
+  {
+    "species_id": "gray_wolf",
+    "display_name": "Lobo-Cinzento",
+    "category": "animal",
+    "primary_biome": "dense_forest",
+    "secondary_biomes": [],
+    "rig_family": "wolf",
+    "visual_scale": 0.48,
+    "palette": [
+      "626577",
+      "c6c5ba"
+    ],
+    "radius": 7,
+    "health": 75,
+    "speed": 59,
+    "run_speed": 148,
+    "attack": 16,
+    "xp": 20,
+    "temperament": "hunter",
+    "diet": "predator",
+    "prey": [
+      "rabbit_field",
+      "sheep",
+      "deer",
+      "wild_boar",
+      "forest_hare",
+      "caribou"
+    ],
+    "capturable": false,
+    "tameable": false,
+    "mountable": false,
+    "can_fly": false,
+    "meat_item_id": "meat_gray_wolf",
+    "meat_name": "Carne de Lobo",
+    "additional_drops": [],
+    "animation_set": [
+      "idle",
+      "walk",
+      "run",
+      "alert",
+      "eat",
+      "rest",
+      "hurt",
+      "death",
+      "attack"
+    ],
+    "required_sockets": [
+      "ground",
+      "mouth",
+      "rope"
+    ],
+    "predators": [],
+    "size_class": "médio",
+    "adult_reference": "C.png",
+    "juvenile_reference": "C.png",
+    "production_status": "INTEGRATED",
+    "art_approved": false,
+    "models": [
+      {
+        "id": "gray_wolf",
+        "frames": 512,
+        "distinct": 496,
+        "pages": 4,
+        "bytes_rgba": 8095504
+      },
+      {
+        "id": "gray_wolf_young",
+        "frames": 448,
+        "distinct": 440,
+        "pages": 2,
+        "bytes_rgba": 2560944
+      }
+    ]
+  },
+  {
+    "species_id": "brown_bear",
+    "display_name": "Urso-Pardo",
+    "category": "animal",
+    "primary_biome": "dense_forest",
+    "secondary_biomes": [],
+    "rig_family": "bear",
+    "visual_scale": 0.9,
+    "palette": [
+      "684236",
+      "b48352"
+    ],
+    "radius": 13,
+    "health": 190,
+    "speed": 40,
+    "run_speed": 106,
+    "attack": 32,
+    "xp": 45,
+    "temperament": "territorial",
+    "diet": "predator",
+    "prey": [
+      "rabbit_field",
+      "sheep",
+      "deer",
+      "wild_boar",
+      "marmot"
+    ],
+    "capturable": false,
+    "tameable": false,
+    "mountable": false,
+    "can_fly": false,
+    "meat_item_id": "meat_brown_bear",
+    "meat_name": "Carne de Urso-Pardo",
+    "additional_drops": [
+      "raw_hide"
+    ],
+    "animation_set": [
+      "idle",
+      "walk",
+      "run",
+      "alert",
+      "eat",
+      "rest",
+      "hurt",
+      "death",
+      "attack"
+    ],
+    "required_sockets": [
+      "ground",
+      "mouth",
+      "rope"
+    ],
+    "predators": [],
+    "size_class": "médio",
+    "adult_reference": "C.png",
+    "juvenile_reference": "C.png",
+    "production_status": "INTEGRATED",
+    "art_approved": false,
+    "models": [
+      {
+        "id": "brown_bear",
+        "frames": 512,
+        "distinct": 489,
+        "pages": 9,
+        "bytes_rgba": 18321156
+      },
+      {
+        "id": "brown_bear_young",
+        "frames": 448,
+        "distinct": 432,
+        "pages": 3,
+        "bytes_rgba": 6378500
+      }
+    ]
+  },
+  {
+    "species_id": "moose",
+    "display_name": "Alce",
+    "category": "animal",
+    "primary_biome": "dense_forest",
+    "secondary_biomes": [],
+    "rig_family": "stag",
+    "visual_scale": 1.1500000000000001,
+    "palette": [
+      "674136",
+      "c09b72"
+    ],
+    "radius": 16,
+    "health": 150,
+    "speed": 45,
+    "run_speed": 130,
+    "attack": 19,
+    "xp": 22,
+    "temperament": "territorial",
+    "diet": "grazer",
+    "prey": [],
+    "capturable": false,
+    "tameable": false,
+    "mountable": false,
+    "can_fly": false,
+    "meat_item_id": "meat_moose",
+    "meat_name": "Carne de Alce",
+    "additional_drops": [
+      "raw_hide"
+    ],
+    "animation_set": [
+      "idle",
+      "walk",
+      "run",
+      "alert",
+      "eat",
+      "rest",
+      "hurt",
+      "death",
+      "attack"
+    ],
+    "required_sockets": [
+      "ground",
+      "mouth",
+      "rope"
+    ],
+    "predators": [],
+    "size_class": "grande",
+    "adult_reference": "C.png",
+    "juvenile_reference": "C.png",
+    "production_status": "INTEGRATED",
+    "art_approved": false,
+    "models": [
+      {
+        "id": "moose",
+        "frames": 512,
+        "distinct": 496,
+        "pages": 9,
+        "bytes_rgba": 18961096
+      },
+      {
+        "id": "moose_young",
+        "frames": 448,
+        "distinct": 440,
+        "pages": 4,
+        "bytes_rgba": 7636300
+      }
+    ]
+  },
+  {
+    "species_id": "badger",
+    "display_name": "Texugo",
+    "category": "animal",
+    "primary_biome": "dense_forest",
+    "secondary_biomes": [],
+    "rig_family": "badger",
+    "visual_scale": 0.28,
+    "palette": [
+      "4a4751",
+      "e9dfce"
+    ],
+    "radius": 4,
+    "health": 30,
+    "speed": 22,
+    "run_speed": 77,
+    "attack": 7,
+    "xp": 6,
+    "temperament": "territorial",
+    "diet": "predator",
+    "prey": [
+      "squirrel"
+    ],
+    "capturable": false,
+    "tameable": false,
+    "mountable": false,
+    "can_fly": false,
+    "meat_item_id": "meat_badger",
+    "meat_name": "Carne de Texugo",
+    "additional_drops": [],
+    "animation_set": [
+      "idle",
+      "walk",
+      "run",
+      "alert",
+      "eat",
+      "rest",
+      "hurt",
+      "death",
+      "attack"
+    ],
+    "required_sockets": [
+      "ground",
+      "mouth",
+      "rope"
+    ],
+    "predators": [
+      "ancient_devourer"
+    ],
+    "size_class": "pequeno",
+    "adult_reference": "C.png",
+    "juvenile_reference": "C.png",
+    "production_status": "INTEGRATED",
+    "art_approved": false,
+    "models": [
+      {
+        "id": "badger",
+        "frames": 512,
+        "distinct": 495,
+        "pages": 2,
+        "bytes_rgba": 2611984
+      },
+      {
+        "id": "badger_young",
+        "frames": 448,
+        "distinct": 439,
+        "pages": 1,
+        "bytes_rgba": 902704
+      }
+    ]
+  },
+  {
+    "species_id": "jaguar",
+    "display_name": "Onça-Pintada",
+    "category": "animal",
+    "primary_biome": "tropical_forest",
+    "secondary_biomes": [],
+    "rig_family": "cat",
+    "visual_scale": 0.55,
+    "palette": [
+      "d9973a",
+      "392422"
+    ],
+    "radius": 8,
+    "health": 125,
+    "speed": 48,
+    "run_speed": 167,
+    "attack": 22,
+    "xp": 35,
+    "temperament": "hunter",
+    "diet": "predator",
+    "prey": [
+      "deer",
+      "wild_boar",
+      "jungle_monkey",
+      "tapir"
+    ],
+    "capturable": false,
+    "tameable": false,
+    "mountable": false,
+    "can_fly": false,
+    "meat_item_id": "meat_jaguar",
+    "meat_name": "Carne de Onça",
+    "additional_drops": [],
+    "animation_set": [
+      "idle",
+      "walk",
+      "run",
+      "alert",
+      "eat",
+      "rest",
+      "hurt",
+      "death",
+      "attack"
+    ],
+    "required_sockets": [
+      "ground",
+      "mouth",
+      "rope"
+    ],
+    "predators": [],
+    "size_class": "médio",
+    "adult_reference": "D.png",
+    "juvenile_reference": "D.png",
+    "production_status": "INTEGRATED",
+    "art_approved": false,
+    "models": [
+      {
+        "id": "jaguar",
+        "frames": 512,
+        "distinct": 496,
+        "pages": 4,
+        "bytes_rgba": 8923980
+      },
+      {
+        "id": "jaguar_young",
+        "frames": 448,
+        "distinct": 440,
+        "pages": 2,
+        "bytes_rgba": 2694456
+      }
+    ]
+  },
+  {
+    "species_id": "jungle_monkey",
+    "display_name": "Macaco",
+    "category": "animal",
+    "primary_biome": "tropical_forest",
+    "secondary_biomes": [],
+    "rig_family": "monkey",
+    "visual_scale": 0.35000000000000003,
+    "palette": [
+      "74412f",
+      "e5ad79"
+    ],
+    "radius": 5,
+    "health": 28,
+    "speed": 50,
+    "run_speed": 120,
+    "attack": 0,
+    "xp": 5,
+    "temperament": "herd",
+    "diet": "grazer",
+    "prey": [],
+    "capturable": false,
+    "tameable": false,
+    "mountable": false,
+    "can_fly": false,
+    "meat_item_id": "meat_jungle_monkey",
+    "meat_name": "Carne de Macaco",
+    "additional_drops": [],
+    "animation_set": [
+      "idle",
+      "walk",
+      "run",
+      "alert",
+      "eat",
+      "rest",
+      "hurt",
+      "death"
+    ],
+    "required_sockets": [
+      "ground",
+      "mouth",
+      "rope"
+    ],
+    "predators": [
+      "jaguar",
+      "jungle_jaws",
+      "living_vine"
+    ],
+    "size_class": "médio",
+    "adult_reference": "D.png",
+    "juvenile_reference": "D.png",
+    "production_status": "INTEGRATED",
+    "art_approved": false,
+    "models": [
+      {
+        "id": "jungle_monkey",
+        "frames": 448,
+        "distinct": 440,
+        "pages": 2,
+        "bytes_rgba": 2475048
+      },
+      {
+        "id": "jungle_monkey_young",
+        "frames": 448,
+        "distinct": 440,
+        "pages": 1,
+        "bytes_rgba": 919032
+      }
+    ]
+  },
+  {
+    "species_id": "tapir",
+    "display_name": "Anta",
+    "category": "animal",
+    "primary_biome": "tropical_forest",
+    "secondary_biomes": [],
+    "rig_family": "tapir",
+    "visual_scale": 0.63,
+    "palette": [
+      "554441",
+      "b7977c"
+    ],
+    "radius": 9,
+    "health": 80,
+    "speed": 39,
+    "run_speed": 92,
+    "attack": 0,
+    "xp": 10,
+    "temperament": "shy",
+    "diet": "grazer",
+    "prey": [],
+    "capturable": false,
+    "tameable": false,
+    "mountable": false,
+    "can_fly": false,
+    "meat_item_id": "meat_tapir",
+    "meat_name": "Carne de Anta",
+    "additional_drops": [],
+    "animation_set": [
+      "idle",
+      "walk",
+      "run",
+      "alert",
+      "eat",
+      "rest",
+      "hurt",
+      "death"
+    ],
+    "required_sockets": [
+      "ground",
+      "mouth",
+      "rope"
+    ],
+    "predators": [
+      "jaguar",
+      "jungle_jaws"
+    ],
+    "size_class": "médio",
+    "adult_reference": "D.png",
+    "juvenile_reference": "D.png",
+    "production_status": "INTEGRATED",
+    "art_approved": false,
+    "models": [
+      {
+        "id": "tapir",
+        "frames": 448,
+        "distinct": 437,
+        "pages": 4,
+        "bytes_rgba": 8355340
+      },
+      {
+        "id": "tapir_young",
+        "frames": 448,
+        "distinct": 432,
+        "pages": 2,
+        "bytes_rgba": 3291964
+      }
+    ]
+  },
+  {
+    "species_id": "tropical_snake",
+    "display_name": "Serpente Tropical",
+    "category": "animal",
+    "primary_biome": "tropical_forest",
+    "secondary_biomes": [],
+    "rig_family": "snake",
+    "visual_scale": 0.21,
+    "palette": [
+      "468257",
+      "f3bf47"
+    ],
+    "radius": 3,
+    "health": 27,
+    "speed": 22,
+    "run_speed": 88,
+    "attack": 11,
+    "xp": 10,
+    "temperament": "territorial",
+    "diet": "predator",
+    "prey": [
+      "rabbit_field",
+      "squirrel",
+      "sun_lizard"
+    ],
+    "capturable": false,
+    "tameable": false,
+    "mountable": false,
+    "can_fly": false,
+    "meat_item_id": "meat_tropical_snake",
+    "meat_name": "Carne de Serpente",
+    "additional_drops": [],
+    "animation_set": [
+      "idle",
+      "walk",
+      "run",
+      "alert",
+      "eat",
+      "rest",
+      "hurt",
+      "death",
+      "attack"
+    ],
+    "required_sockets": [
+      "ground",
+      "mouth",
+      "rope"
+    ],
+    "predators": [
+      "jungle_jaws"
+    ],
+    "size_class": "pequeno",
+    "adult_reference": "D.png",
+    "juvenile_reference": "D.png",
+    "production_status": "INTEGRATED",
+    "art_approved": false,
+    "models": [
+      {
+        "id": "tropical_snake",
+        "frames": 512,
+        "distinct": 360,
+        "pages": 2,
+        "bytes_rgba": 4000208
+      },
+      {
+        "id": "tropical_snake_young",
+        "frames": 448,
+        "distinct": 312,
+        "pages": 1,
+        "bytes_rgba": 1434648
+      }
+    ]
+  },
+  {
+    "species_id": "lynx",
+    "display_name": "Lince",
+    "category": "animal",
+    "primary_biome": "pine_forest",
+    "secondary_biomes": [],
+    "rig_family": "cat",
+    "visual_scale": 0.44,
+    "palette": [
+      "b67b48",
+      "593631"
+    ],
+    "radius": 6,
+    "health": 53,
+    "speed": 40,
+    "run_speed": 140,
+    "attack": 13,
+    "xp": 17,
+    "temperament": "hunter",
+    "diet": "predator",
+    "prey": [
+      "rabbit_field",
+      "squirrel",
+      "forest_hare"
+    ],
+    "capturable": false,
+    "tameable": false,
+    "mountable": false,
+    "can_fly": false,
+    "meat_item_id": "meat_lynx",
+    "meat_name": "Carne de Lince",
+    "additional_drops": [],
+    "animation_set": [
+      "idle",
+      "walk",
+      "run",
+      "alert",
+      "eat",
+      "rest",
+      "hurt",
+      "death",
+      "attack"
+    ],
+    "required_sockets": [
+      "ground",
+      "mouth",
+      "rope"
+    ],
+    "predators": [],
+    "size_class": "médio",
+    "adult_reference": "E1.png",
+    "juvenile_reference": "E1.png",
+    "production_status": "INTEGRATED",
+    "art_approved": false,
+    "models": [
+      {
+        "id": "lynx",
+        "frames": 512,
+        "distinct": 496,
+        "pages": 3,
+        "bytes_rgba": 5012812
+      },
+      {
+        "id": "lynx_young",
+        "frames": 448,
+        "distinct": 439,
+        "pages": 1,
+        "bytes_rgba": 1682944
+      }
+    ]
+  },
+  {
+    "species_id": "caribou",
+    "display_name": "Caribu",
+    "category": "animal",
+    "primary_biome": "pine_forest",
+    "secondary_biomes": [],
+    "rig_family": "stag",
+    "visual_scale": 0.9500000000000001,
+    "palette": [
+      "887161",
+      "e4d2ac"
+    ],
+    "radius": 13,
+    "health": 90,
+    "speed": 52,
+    "run_speed": 140,
+    "attack": 0,
+    "xp": 12,
+    "temperament": "herd",
+    "diet": "grazer",
+    "prey": [],
+    "capturable": false,
+    "tameable": false,
+    "mountable": false,
+    "can_fly": false,
+    "meat_item_id": "meat_caribou",
+    "meat_name": "Carne de Caribu",
+    "additional_drops": [
+      "raw_hide"
+    ],
+    "animation_set": [
+      "idle",
+      "walk",
+      "run",
+      "alert",
+      "eat",
+      "rest",
+      "hurt",
+      "death"
+    ],
+    "required_sockets": [
+      "ground",
+      "mouth",
+      "rope"
+    ],
+    "predators": [
+      "gray_wolf"
+    ],
+    "size_class": "grande",
+    "adult_reference": "E1.png",
+    "juvenile_reference": "E1.png",
+    "production_status": "INTEGRATED",
+    "art_approved": false,
+    "models": [
+      {
+        "id": "caribou",
+        "frames": 448,
+        "distinct": 440,
+        "pages": 6,
+        "bytes_rgba": 11578956
+      },
+      {
+        "id": "caribou_young",
+        "frames": 448,
+        "distinct": 440,
+        "pages": 3,
+        "bytes_rgba": 5750480
+      }
+    ]
+  },
+  {
+    "species_id": "forest_hare",
+    "display_name": "Lebre-da-Floresta",
+    "category": "animal",
+    "primary_biome": "pine_forest",
+    "secondary_biomes": [],
+    "rig_family": "hare",
+    "visual_scale": 0.22,
+    "palette": [
+      "916c58",
+      "f6dcbf"
+    ],
+    "radius": 3,
+    "health": 17,
+    "speed": 35,
+    "run_speed": 137,
+    "attack": 0,
+    "xp": 3,
+    "temperament": "shy",
+    "diet": "grazer",
+    "prey": [],
+    "capturable": false,
+    "tameable": false,
+    "mountable": false,
+    "can_fly": false,
+    "meat_item_id": "meat_forest_hare",
+    "meat_name": "Carne de Lebre",
+    "additional_drops": [],
+    "animation_set": [
+      "idle",
+      "walk",
+      "run",
+      "alert",
+      "eat",
+      "rest",
+      "hurt",
+      "death"
+    ],
+    "required_sockets": [
+      "ground",
+      "mouth",
+      "rope"
+    ],
+    "predators": [
+      "red_fox",
+      "gray_wolf",
+      "lynx",
+      "ancient_devourer",
+      "pine_watcher"
+    ],
+    "size_class": "pequeno",
+    "adult_reference": "E1.png",
+    "juvenile_reference": "E1.png",
+    "production_status": "INTEGRATED",
+    "art_approved": false,
+    "models": [
+      {
+        "id": "forest_hare",
+        "frames": 448,
+        "distinct": 437,
+        "pages": 1,
+        "bytes_rgba": 1002288
+      },
+      {
+        "id": "forest_hare_young",
+        "frames": 448,
+        "distinct": 431,
+        "pages": 1,
+        "bytes_rgba": 453252
+      }
+    ]
+  },
+  {
+    "species_id": "arctic_fox",
+    "display_name": "Raposa-Ártica",
+    "category": "animal",
+    "primary_biome": "cold",
+    "secondary_biomes": [],
+    "rig_family": "fox",
+    "visual_scale": 0.33,
+    "palette": [
+      "e5edf4",
+      "8790ae"
+    ],
+    "radius": 5,
+    "health": 30,
+    "speed": 41,
+    "run_speed": 139,
+    "attack": 8,
+    "xp": 9,
+    "temperament": "curious",
+    "diet": "predator",
+    "prey": [
+      "arctic_hare"
+    ],
+    "capturable": false,
+    "tameable": false,
+    "mountable": false,
+    "can_fly": false,
+    "meat_item_id": "meat_arctic_fox",
+    "meat_name": "Carne de Raposa-Ártica",
+    "additional_drops": [],
+    "animation_set": [
+      "idle",
+      "walk",
+      "run",
+      "alert",
+      "eat",
+      "rest",
+      "hurt",
+      "death",
+      "attack"
+    ],
+    "required_sockets": [
+      "ground",
+      "mouth",
+      "rope"
+    ],
+    "predators": [
+      "polar_bear"
+    ],
+    "size_class": "médio",
+    "adult_reference": "E2.png",
+    "juvenile_reference": "E2.png",
+    "production_status": "INTEGRATED",
+    "art_approved": false,
+    "models": [
+      {
+        "id": "arctic_fox",
+        "frames": 512,
+        "distinct": 496,
+        "pages": 3,
+        "bytes_rgba": 4996988
+      },
+      {
+        "id": "arctic_fox_young",
+        "frames": 448,
+        "distinct": 440,
+        "pages": 1,
+        "bytes_rgba": 1501416
+      }
+    ]
+  },
+  {
+    "species_id": "polar_bear",
+    "display_name": "Urso-Polar",
+    "category": "animal",
+    "primary_biome": "cold",
+    "secondary_biomes": [],
+    "rig_family": "bear",
+    "visual_scale": 0.98,
+    "palette": [
+      "e8e9de",
+      "94a6bd"
+    ],
+    "radius": 14,
+    "health": 230,
+    "speed": 45,
+    "run_speed": 112,
+    "attack": 38,
+    "xp": 55,
+    "temperament": "territorial",
+    "diet": "predator",
+    "prey": [
+      "arctic_fox",
+      "arctic_hare"
+    ],
+    "capturable": false,
+    "tameable": false,
+    "mountable": false,
+    "can_fly": false,
+    "meat_item_id": "meat_polar_bear",
+    "meat_name": "Carne de Urso-Polar",
+    "additional_drops": [
+      "raw_hide"
+    ],
+    "animation_set": [
+      "idle",
+      "walk",
+      "run",
+      "alert",
+      "eat",
+      "rest",
+      "hurt",
+      "death",
+      "attack"
+    ],
+    "required_sockets": [
+      "ground",
+      "mouth",
+      "rope"
+    ],
+    "predators": [],
+    "size_class": "grande",
+    "adult_reference": "E2.png",
+    "juvenile_reference": "E2.png",
+    "production_status": "INTEGRATED",
+    "art_approved": false,
+    "models": [
+      {
+        "id": "polar_bear",
+        "frames": 512,
+        "distinct": 489,
+        "pages": 12,
+        "bytes_rgba": 24678012
+      },
+      {
+        "id": "polar_bear_young",
+        "frames": 448,
+        "distinct": 432,
+        "pages": 4,
+        "bytes_rgba": 8229792
+      }
+    ]
+  },
+  {
+    "species_id": "arctic_hare",
+    "display_name": "Lebre-Ártica",
+    "category": "animal",
+    "primary_biome": "cold",
+    "secondary_biomes": [],
+    "rig_family": "hare",
+    "visual_scale": 0.23,
+    "palette": [
+      "e1edf5",
+      "667088"
+    ],
+    "radius": 3,
+    "health": 18,
+    "speed": 30,
+    "run_speed": 130,
+    "attack": 0,
+    "xp": 3,
+    "temperament": "shy",
+    "diet": "grazer",
+    "prey": [],
+    "capturable": false,
+    "tameable": false,
+    "mountable": false,
+    "can_fly": false,
+    "meat_item_id": "meat_arctic_hare",
+    "meat_name": "Carne de Lebre-Ártica",
+    "additional_drops": [],
+    "animation_set": [
+      "idle",
+      "walk",
+      "run",
+      "alert",
+      "eat",
+      "rest",
+      "hurt",
+      "death"
+    ],
+    "required_sockets": [
+      "ground",
+      "mouth",
+      "rope"
+    ],
+    "predators": [
+      "arctic_fox",
+      "polar_bear"
+    ],
+    "size_class": "pequeno",
+    "adult_reference": "E2.png",
+    "juvenile_reference": "E2.png",
+    "production_status": "INTEGRATED",
+    "art_approved": false,
+    "models": [
+      {
+        "id": "arctic_hare",
+        "frames": 448,
+        "distinct": 439,
+        "pages": 1,
+        "bytes_rgba": 1220120
+      },
+      {
+        "id": "arctic_hare_young",
+        "frames": 448,
+        "distinct": 435,
+        "pages": 1,
+        "bytes_rgba": 531456
+      }
+    ]
+  },
+  {
+    "species_id": "coyote",
+    "display_name": "Coiote",
+    "category": "animal",
+    "primary_biome": "dry",
+    "secondary_biomes": [],
+    "rig_family": "wolf",
+    "visual_scale": 0.42,
+    "palette": [
+      "ac835f",
+      "e7d4a7"
+    ],
+    "radius": 6,
+    "health": 55,
+    "speed": 52,
+    "run_speed": 137,
+    "attack": 13,
+    "xp": 15,
+    "temperament": "hunter",
+    "diet": "predator",
+    "prey": [
+      "rabbit_field",
+      "armadillo",
+      "sun_lizard"
+    ],
+    "capturable": false,
+    "tameable": false,
+    "mountable": false,
+    "can_fly": false,
+    "meat_item_id": "meat_coyote",
+    "meat_name": "Carne de Coiote",
+    "additional_drops": [],
+    "animation_set": [
+      "idle",
+      "walk",
+      "run",
+      "alert",
+      "eat",
+      "rest",
+      "hurt",
+      "death",
+      "attack"
+    ],
+    "required_sockets": [
+      "ground",
+      "mouth",
+      "rope"
+    ],
+    "predators": [],
+    "size_class": "médio",
+    "adult_reference": "F.png",
+    "juvenile_reference": "F.png",
+    "production_status": "INTEGRATED",
+    "art_approved": false,
+    "models": [
+      {
+        "id": "coyote",
+        "frames": 512,
+        "distinct": 496,
+        "pages": 4,
+        "bytes_rgba": 7112340
+      },
+      {
+        "id": "coyote_young",
+        "frames": 448,
+        "distinct": 440,
+        "pages": 2,
+        "bytes_rgba": 2200324
+      }
+    ]
+  },
+  {
+    "species_id": "armadillo",
+    "display_name": "Tatu",
+    "category": "animal",
+    "primary_biome": "dry",
+    "secondary_biomes": [],
+    "rig_family": "shell",
+    "visual_scale": 0.25,
+    "palette": [
+      "a57866",
+      "584456"
+    ],
+    "radius": 4,
+    "health": 40,
+    "speed": 20,
+    "run_speed": 60,
+    "attack": 0,
+    "xp": 5,
+    "temperament": "shy",
+    "diet": "grazer",
+    "prey": [],
+    "capturable": false,
+    "tameable": false,
+    "mountable": false,
+    "can_fly": false,
+    "meat_item_id": "meat_armadillo",
+    "meat_name": "Carne de Tatu",
+    "additional_drops": [],
+    "animation_set": [
+      "idle",
+      "walk",
+      "run",
+      "alert",
+      "eat",
+      "rest",
+      "hurt",
+      "death"
+    ],
+    "required_sockets": [
+      "ground",
+      "mouth",
+      "rope"
+    ],
+    "predators": [
+      "coyote",
+      "crimson_burrower"
+    ],
+    "size_class": "pequeno",
+    "adult_reference": "F.png",
+    "juvenile_reference": "F.png",
+    "production_status": "INTEGRATED",
+    "art_approved": false,
+    "models": [
+      {
+        "id": "armadillo",
+        "frames": 448,
+        "distinct": 418,
+        "pages": 1,
+        "bytes_rgba": 1718640
+      },
+      {
+        "id": "armadillo_young",
+        "frames": 448,
+        "distinct": 426,
+        "pages": 1,
+        "bytes_rgba": 765440
+      }
+    ]
+  },
+  {
+    "species_id": "sun_lizard",
+    "display_name": "Lagarto-do-Sol",
+    "category": "animal",
+    "primary_biome": "dry",
+    "secondary_biomes": [
+      "rocky_highlands"
+    ],
+    "rig_family": "lizard",
+    "visual_scale": 0.15,
+    "palette": [
+      "cf8131",
+      "fcdc56"
+    ],
+    "radius": 3,
+    "health": 13,
+    "speed": 25,
+    "run_speed": 105,
+    "attack": 0,
+    "xp": 3,
+    "temperament": "shy",
+    "diet": "grazer",
+    "prey": [],
+    "capturable": false,
+    "tameable": false,
+    "mountable": false,
+    "can_fly": false,
+    "meat_item_id": "meat_sun_lizard",
+    "meat_name": "Carne de Lagarto",
+    "additional_drops": [],
+    "animation_set": [
+      "idle",
+      "walk",
+      "run",
+      "alert",
+      "eat",
+      "rest",
+      "hurt",
+      "death"
+    ],
+    "required_sockets": [
+      "ground",
+      "mouth",
+      "rope"
+    ],
+    "predators": [
+      "tropical_snake",
+      "coyote",
+      "mountain_eagle",
+      "rock_scorpion",
+      "crimson_burrower"
+    ],
+    "size_class": "pequeno",
+    "adult_reference": "F.png",
+    "juvenile_reference": "F.png",
+    "production_status": "INTEGRATED",
+    "art_approved": false,
+    "models": [
+      {
+        "id": "sun_lizard",
+        "frames": 448,
+        "distinct": 433,
+        "pages": 1,
+        "bytes_rgba": 1270920
+      },
+      {
+        "id": "sun_lizard_young",
+        "frames": 448,
+        "distinct": 438,
+        "pages": 1,
+        "bytes_rgba": 487920
+      }
+    ]
+  },
+  {
+    "species_id": "mountain_goat",
+    "display_name": "Cabra-Montês",
+    "category": "animal",
+    "primary_biome": "mountains",
+    "secondary_biomes": [],
+    "rig_family": "goat",
+    "visual_scale": 0.45,
+    "palette": [
+      "e1d3b9",
+      "705449"
+    ],
+    "radius": 6,
+    "health": 49,
+    "speed": 44,
+    "run_speed": 109,
+    "attack": 0,
+    "xp": 7,
+    "temperament": "herd",
+    "diet": "grazer",
+    "prey": [],
+    "capturable": true,
+    "tameable": false,
+    "mountable": false,
+    "can_fly": false,
+    "meat_item_id": "meat_mountain_goat",
+    "meat_name": "Carne de Cabra",
+    "additional_drops": [
+      "raw_hide"
+    ],
+    "animation_set": [
+      "idle",
+      "walk",
+      "run",
+      "alert",
+      "eat",
+      "rest",
+      "hurt",
+      "death",
+      "down",
+      "recover"
+    ],
+    "required_sockets": [
+      "ground",
+      "mouth",
+      "rope"
+    ],
+    "predators": [],
+    "size_class": "médio",
+    "adult_reference": "G.png",
+    "juvenile_reference": "G.png",
+    "production_status": "INTEGRATED",
+    "art_approved": false,
+    "models": [
+      {
+        "id": "mountain_goat",
+        "frames": 576,
+        "distinct": 503,
+        "pages": 2,
+        "bytes_rgba": 4356100
+      },
+      {
+        "id": "mountain_goat_young",
+        "frames": 576,
+        "distinct": 503,
+        "pages": 2,
+        "bytes_rgba": 2148100
+      }
+    ]
+  },
+  {
+    "species_id": "mountain_eagle",
+    "display_name": "Águia",
+    "category": "animal",
+    "primary_biome": "mountains",
+    "secondary_biomes": [],
+    "rig_family": "bird",
+    "visual_scale": 0.38,
+    "palette": [
+      "754430",
+      "fce6a8"
+    ],
+    "radius": 5,
+    "health": 34,
+    "speed": 32,
+    "run_speed": 178,
+    "attack": 10,
+    "xp": 12,
+    "temperament": "hunter",
+    "diet": "predator",
+    "prey": [
+      "rabbit_field",
+      "squirrel",
+      "marmot",
+      "sun_lizard"
+    ],
+    "capturable": false,
+    "tameable": false,
+    "mountable": false,
+    "can_fly": true,
+    "meat_item_id": "meat_mountain_eagle",
+    "meat_name": "Carne de Águia",
+    "additional_drops": [],
+    "animation_set": [
+      "idle",
+      "walk",
+      "run",
+      "alert",
+      "eat",
+      "rest",
+      "hurt",
+      "death",
+      "attack"
+    ],
+    "required_sockets": [
+      "ground",
+      "mouth",
+      "rope"
+    ],
+    "predators": [],
+    "size_class": "médio",
+    "adult_reference": "G.png",
+    "juvenile_reference": "G.png",
+    "production_status": "INTEGRATED",
+    "art_approved": false,
+    "models": [
+      {
+        "id": "mountain_eagle",
+        "frames": 512,
+        "distinct": 337,
+        "pages": 3,
+        "bytes_rgba": 5320532
+      },
+      {
+        "id": "mountain_eagle_young",
+        "frames": 448,
+        "distinct": 310,
+        "pages": 1,
+        "bytes_rgba": 1689180
+      }
+    ]
+  },
+  {
+    "species_id": "wild_ram",
+    "display_name": "Carneiro-Selvagem",
+    "category": "animal",
+    "primary_biome": "mountains",
+    "secondary_biomes": [],
+    "rig_family": "goat",
+    "visual_scale": 0.52,
+    "palette": [
+      "a58266",
+      "e0bd83"
+    ],
+    "radius": 7,
+    "health": 70,
+    "speed": 40,
+    "run_speed": 110,
+    "attack": 12,
+    "xp": 14,
+    "temperament": "territorial",
+    "diet": "grazer",
+    "prey": [],
+    "capturable": true,
+    "tameable": false,
+    "mountable": false,
+    "can_fly": false,
+    "meat_item_id": "meat_wild_ram",
+    "meat_name": "Carne de Carneiro",
+    "additional_drops": [
+      "raw_hide"
+    ],
+    "animation_set": [
+      "idle",
+      "walk",
+      "run",
+      "alert",
+      "eat",
+      "rest",
+      "hurt",
+      "death",
+      "attack",
+      "down",
+      "recover"
+    ],
+    "required_sockets": [
+      "ground",
+      "mouth",
+      "rope"
+    ],
+    "predators": [],
+    "size_class": "médio",
+    "adult_reference": "G.png",
+    "juvenile_reference": "G.png",
+    "production_status": "INTEGRATED",
+    "art_approved": false,
+    "models": [
+      {
+        "id": "wild_ram",
+        "frames": 640,
+        "distinct": 552,
+        "pages": 4,
+        "bytes_rgba": 7049976
+      },
+      {
+        "id": "wild_ram_young",
+        "frames": 576,
+        "distinct": 504,
+        "pages": 2,
+        "bytes_rgba": 2759228
+      }
+    ]
+  },
+  {
+    "species_id": "marmot",
+    "display_name": "Marmota",
+    "category": "animal",
+    "primary_biome": "rocky_highlands",
+    "secondary_biomes": [
+      "mountains"
+    ],
+    "rig_family": "marmot",
+    "visual_scale": 0.24,
+    "palette": [
+      "966141",
+      "e3bf8d"
+    ],
+    "radius": 3,
+    "health": 25,
+    "speed": 25,
+    "run_speed": 79,
+    "attack": 0,
+    "xp": 4,
+    "temperament": "shy",
+    "diet": "grazer",
+    "prey": [],
+    "capturable": false,
+    "tameable": false,
+    "mountable": false,
+    "can_fly": false,
+    "meat_item_id": "meat_marmot",
+    "meat_name": "Carne de Marmota",
+    "additional_drops": [],
+    "animation_set": [
+      "idle",
+      "walk",
+      "run",
+      "alert",
+      "eat",
+      "rest",
+      "hurt",
+      "death"
+    ],
+    "required_sockets": [
+      "ground",
+      "mouth",
+      "rope"
+    ],
+    "predators": [
+      "red_fox",
+      "brown_bear",
+      "mountain_eagle",
+      "rock_breaker"
+    ],
+    "size_class": "pequeno",
+    "adult_reference": "F.png",
+    "juvenile_reference": "F.png",
+    "production_status": "INTEGRATED",
+    "art_approved": false,
+    "models": [
+      {
+        "id": "marmot",
+        "frames": 448,
+        "distinct": 437,
+        "pages": 1,
+        "bytes_rgba": 1766124
+      },
+      {
+        "id": "marmot_young",
+        "frames": 448,
+        "distinct": 430,
+        "pages": 1,
+        "bytes_rgba": 715560
+      }
+    ]
+  },
+  {
+    "species_id": "rock_scorpion",
+    "display_name": "Escorpião",
+    "category": "animal",
+    "primary_biome": "rocky_highlands",
+    "secondary_biomes": [],
+    "rig_family": "scorpion",
+    "visual_scale": 0.16,
+    "palette": [
+      "764934",
+      "e8993c"
+    ],
+    "radius": 3,
+    "health": 20,
+    "speed": 18,
+    "run_speed": 60,
+    "attack": 8,
+    "xp": 6,
+    "temperament": "territorial",
+    "diet": "predator",
+    "prey": [
+      "sun_lizard"
+    ],
+    "capturable": false,
+    "tameable": false,
+    "mountable": false,
+    "can_fly": false,
+    "meat_item_id": "meat_rock_scorpion",
+    "meat_name": "Carne de Escorpião",
+    "additional_drops": [],
+    "animation_set": [
+      "idle",
+      "walk",
+      "run",
+      "alert",
+      "eat",
+      "rest",
+      "hurt",
+      "death",
+      "attack"
+    ],
+    "required_sockets": [
+      "ground",
+      "mouth",
+      "rope"
+    ],
+    "predators": [],
+    "size_class": "pequeno",
+    "adult_reference": "F.png",
+    "juvenile_reference": "F.png",
+    "production_status": "INTEGRATED",
+    "art_approved": false,
+    "models": [
+      {
+        "id": "rock_scorpion",
+        "frames": 512,
+        "distinct": 312,
+        "pages": 1,
+        "bytes_rgba": 519684
+      },
+      {
+        "id": "rock_scorpion_young",
+        "frames": 448,
+        "distinct": 223,
+        "pages": 1,
+        "bytes_rgba": 177844
+      }
+    ]
+  },
+  {
+    "species_id": "peacock",
+    "display_name": "Pavão",
+    "category": "animal",
+    "primary_biome": "colorful_grove",
+    "secondary_biomes": [],
+    "rig_family": "bird",
+    "visual_scale": 0.48,
+    "palette": [
+      "1d6997",
+      "35a883"
+    ],
+    "radius": 7,
+    "health": 32,
+    "speed": 34,
+    "run_speed": 85,
+    "attack": 0,
+    "xp": 6,
+    "temperament": "shy",
+    "diet": "grazer",
+    "prey": [],
+    "capturable": false,
+    "tameable": false,
+    "mountable": false,
+    "can_fly": false,
+    "meat_item_id": "meat_peacock",
+    "meat_name": "Carne de Pavão",
+    "additional_drops": [],
+    "animation_set": [
+      "idle",
+      "walk",
+      "run",
+      "alert",
+      "eat",
+      "rest",
+      "hurt",
+      "death"
+    ],
+    "required_sockets": [
+      "ground",
+      "mouth",
+      "rope"
+    ],
+    "predators": [],
+    "size_class": "médio",
+    "adult_reference": "H.png",
+    "juvenile_reference": "H.png",
+    "production_status": "INTEGRATED",
+    "art_approved": false,
+    "models": [
+      {
+        "id": "peacock",
+        "frames": 448,
+        "distinct": 434,
+        "pages": 3,
+        "bytes_rgba": 5491984
+      },
+      {
+        "id": "peacock_young",
+        "frames": 448,
+        "distinct": 336,
+        "pages": 1,
+        "bytes_rgba": 1723232
+      }
+    ]
+  },
+  {
+    "species_id": "golden_deer",
+    "display_name": "Cervo-Dourado",
+    "category": "animal",
+    "primary_biome": "colorful_grove",
+    "secondary_biomes": [],
+    "rig_family": "stag",
+    "visual_scale": 0.9,
+    "palette": [
+      "e6a938",
+      "ffe877"
+    ],
+    "radius": 13,
+    "health": 95,
+    "speed": 51,
+    "run_speed": 158,
+    "attack": 0,
+    "xp": 15,
+    "temperament": "shy",
+    "diet": "grazer",
+    "prey": [],
+    "capturable": false,
+    "tameable": false,
+    "mountable": false,
+    "can_fly": false,
+    "meat_item_id": "meat_golden_deer",
+    "meat_name": "Carne de Cervo-Dourado",
+    "additional_drops": [],
+    "animation_set": [
+      "idle",
+      "walk",
+      "run",
+      "alert",
+      "eat",
+      "rest",
+      "hurt",
+      "death"
+    ],
+    "required_sockets": [
+      "ground",
+      "mouth",
+      "rope"
+    ],
+    "predators": [],
+    "size_class": "médio",
+    "adult_reference": "H.png",
+    "juvenile_reference": "H.png",
+    "production_status": "INTEGRATED",
+    "art_approved": false,
+    "models": [
+      {
+        "id": "golden_deer",
+        "frames": 448,
+        "distinct": 440,
+        "pages": 5,
+        "bytes_rgba": 10959680
+      },
+      {
+        "id": "golden_deer_young",
+        "frames": 448,
+        "distinct": 440,
+        "pages": 3,
+        "bytes_rgba": 5247200
+      }
+    ]
+  },
+  {
+    "species_id": "raccoon",
+    "display_name": "Guaxinim",
+    "category": "animal",
+    "primary_biome": "pink_blossom_grove",
+    "secondary_biomes": [],
+    "rig_family": "badger",
+    "visual_scale": 0.3,
+    "palette": [
+      "7f7976",
+      "332f38"
+    ],
+    "radius": 4,
+    "health": 28,
+    "speed": 35,
+    "run_speed": 87,
+    "attack": 0,
+    "xp": 5,
+    "temperament": "curious",
+    "diet": "grazer",
+    "prey": [],
+    "capturable": false,
+    "tameable": false,
+    "mountable": false,
+    "can_fly": false,
+    "meat_item_id": "meat_raccoon",
+    "meat_name": "Carne de Guaxinim",
+    "additional_drops": [],
+    "animation_set": [
+      "idle",
+      "walk",
+      "run",
+      "alert",
+      "eat",
+      "rest",
+      "hurt",
+      "death"
+    ],
+    "required_sockets": [
+      "ground",
+      "mouth",
+      "rope"
+    ],
+    "predators": [],
+    "size_class": "médio",
+    "adult_reference": "H.png",
+    "juvenile_reference": "H.png",
+    "production_status": "INTEGRATED",
+    "art_approved": false,
+    "models": [
+      {
+        "id": "raccoon",
+        "frames": 448,
+        "distinct": 439,
+        "pages": 2,
+        "bytes_rgba": 3623704
+      },
+      {
+        "id": "raccoon_young",
+        "frames": 448,
+        "distinct": 440,
+        "pages": 1,
+        "bytes_rgba": 1352124
+      }
+    ]
+  },
+  {
+    "species_id": "pheasant",
+    "display_name": "Faisão",
+    "category": "animal",
+    "primary_biome": "pink_blossom_grove",
+    "secondary_biomes": [],
+    "rig_family": "bird",
+    "visual_scale": 0.34,
+    "palette": [
+      "b75e34",
+      "1c6256"
+    ],
+    "radius": 5,
+    "health": 23,
+    "speed": 30,
+    "run_speed": 90,
+    "attack": 0,
+    "xp": 4,
+    "temperament": "shy",
+    "diet": "grazer",
+    "prey": [],
+    "capturable": false,
+    "tameable": false,
+    "mountable": false,
+    "can_fly": false,
+    "meat_item_id": "meat_pheasant",
+    "meat_name": "Carne de Faisão",
+    "additional_drops": [],
+    "animation_set": [
+      "idle",
+      "walk",
+      "run",
+      "alert",
+      "eat",
+      "rest",
+      "hurt",
+      "death"
+    ],
+    "required_sockets": [
+      "ground",
+      "mouth",
+      "rope"
+    ],
+    "predators": [
+      "red_fox"
+    ],
+    "size_class": "médio",
+    "adult_reference": "H.png",
+    "juvenile_reference": "H.png",
+    "production_status": "INTEGRATED",
+    "art_approved": false,
+    "models": [
+      {
+        "id": "pheasant",
+        "frames": 448,
+        "distinct": 335,
+        "pages": 2,
+        "bytes_rgba": 2833532
+      },
+      {
+        "id": "pheasant_young",
+        "frames": 448,
+        "distinct": 336,
+        "pages": 1,
+        "bytes_rgba": 952848
+      }
+    ]
+  },
+  {
+    "species_id": "cave_bat",
+    "display_name": "Morcego",
+    "category": "animal",
+    "primary_biome": "cave",
+    "secondary_biomes": [],
+    "rig_family": "bat",
+    "visual_scale": 0.2,
+    "palette": [
+      "453347",
+      "8d5060"
+    ],
+    "radius": 3,
+    "health": 15,
+    "speed": 41,
+    "run_speed": 96,
+    "attack": 0,
+    "xp": 3,
+    "temperament": "shy",
+    "diet": "grazer",
+    "prey": [],
+    "capturable": false,
+    "tameable": false,
+    "mountable": false,
+    "can_fly": true,
+    "meat_item_id": "meat_cave_bat",
+    "meat_name": "Carne de Morcego",
+    "additional_drops": [],
+    "animation_set": [
+      "idle",
+      "walk",
+      "run",
+      "alert",
+      "eat",
+      "rest",
+      "hurt",
+      "death"
+    ],
+    "required_sockets": [
+      "ground",
+      "mouth",
+      "rope"
+    ],
+    "predators": [
+      "deep_spider",
+      "cave_devourer"
+    ],
+    "size_class": "pequeno",
+    "adult_reference": "I.png",
+    "juvenile_reference": "I.png",
+    "production_status": "INTEGRATED",
+    "art_approved": false,
+    "models": [
+      {
+        "id": "cave_bat",
+        "frames": 448,
+        "distinct": 309,
+        "pages": 1,
+        "bytes_rgba": 1346008
+      },
+      {
+        "id": "cave_bat_young",
+        "frames": 448,
+        "distinct": 309,
+        "pages": 1,
+        "bytes_rgba": 570448
+      }
+    ]
+  },
+  {
+    "species_id": "blind_salamander",
+    "display_name": "Salamandra-Cega",
+    "category": "animal",
+    "primary_biome": "cave",
+    "secondary_biomes": [],
+    "rig_family": "lizard",
+    "visual_scale": 0.18,
+    "palette": [
+      "e3b5ac",
+      "c65872"
+    ],
+    "radius": 3,
+    "health": 16,
+    "speed": 19,
+    "run_speed": 60,
+    "attack": 0,
+    "xp": 3,
+    "temperament": "shy",
+    "diet": "grazer",
+    "prey": [],
+    "capturable": false,
+    "tameable": false,
+    "mountable": false,
+    "can_fly": false,
+    "meat_item_id": "meat_blind_salamander",
+    "meat_name": "Carne de Salamandra",
+    "additional_drops": [],
+    "animation_set": [
+      "idle",
+      "walk",
+      "run",
+      "alert",
+      "eat",
+      "rest",
+      "hurt",
+      "death"
+    ],
+    "required_sockets": [
+      "ground",
+      "mouth",
+      "rope"
+    ],
+    "predators": [
+      "deep_spider",
+      "cave_devourer"
+    ],
+    "size_class": "pequeno",
+    "adult_reference": "I.png",
+    "juvenile_reference": "I.png",
+    "production_status": "INTEGRATED",
+    "art_approved": false,
+    "models": [
+      {
+        "id": "blind_salamander",
+        "frames": 448,
+        "distinct": 433,
+        "pages": 1,
+        "bytes_rgba": 1693608
+      },
+      {
+        "id": "blind_salamander_young",
+        "frames": 448,
+        "distinct": 437,
+        "pages": 1,
+        "bytes_rgba": 621712
+      }
+    ]
+  },
+  {
+    "species_id": "green_slime",
+    "display_name": "Slime Verde",
+    "category": "monster",
+    "primary_biome": "plains",
+    "secondary_biomes": [],
+    "rig_family": "gel",
+    "visual_scale": 0.36,
+    "palette": [
+      "64cb43",
+      "b8ff69"
+    ],
+    "radius": 5,
+    "health": 35,
+    "speed": 25,
+    "run_speed": 68,
+    "attack": 6,
+    "xp": 20,
+    "temperament": "hostile",
+    "diet": "ambient",
+    "prey": [],
+    "capturable": false,
+    "tameable": false,
+    "mountable": false,
+    "can_fly": false,
+    "meat_item_id": "meat_green_slime",
+    "meat_name": "Carne Gelatinosa Verde",
+    "additional_drops": [],
+    "animation_set": [
+      "idle",
+      "walk",
+      "run",
+      "alert",
+      "eat",
+      "rest",
+      "hurt",
+      "death",
+      "attack"
+    ],
+    "required_sockets": [
+      "ground",
+      "mouth",
+      "rope"
+    ],
+    "predators": [],
+    "size_class": "médio",
+    "adult_reference": "A.png",
+    "juvenile_reference": null,
+    "production_status": "INTEGRATED",
+    "art_approved": false,
+    "models": [
+      {
+        "id": "green_slime",
+        "frames": 512,
+        "distinct": 232,
+        "pages": 1,
+        "bytes_rgba": 1813240
+      }
+    ]
+  },
+  {
+    "species_id": "field_maw",
+    "display_name": "Devora-Campos",
+    "category": "monster",
+    "primary_biome": "plains",
+    "secondary_biomes": [],
+    "rig_family": "shell",
+    "visual_scale": 0.68,
+    "palette": [
+      "9c6133",
+      "dba445"
+    ],
+    "radius": 10,
+    "health": 98,
+    "speed": 38,
+    "run_speed": 112,
+    "attack": 17,
+    "xp": 26,
+    "temperament": "hostile",
+    "diet": "predator",
+    "prey": [
+      "rabbit_field",
+      "sheep"
+    ],
+    "capturable": false,
+    "tameable": false,
+    "mountable": false,
+    "can_fly": false,
+    "meat_item_id": "meat_field_maw",
+    "meat_name": "Carne de Devora-Campos",
+    "additional_drops": [],
+    "animation_set": [
+      "idle",
+      "walk",
+      "run",
+      "alert",
+      "eat",
+      "rest",
+      "hurt",
+      "death",
+      "attack"
+    ],
+    "required_sockets": [
+      "ground",
+      "mouth",
+      "rope"
+    ],
+    "predators": [],
+    "size_class": "médio",
+    "adult_reference": "A.png",
+    "juvenile_reference": null,
+    "production_status": "INTEGRATED",
+    "art_approved": false,
+    "models": [
+      {
+        "id": "field_maw",
+        "frames": 512,
+        "distinct": 483,
+        "pages": 6,
+        "bytes_rgba": 11739000
+      }
+    ]
+  },
+  {
+    "species_id": "thorn_walker",
+    "display_name": "Espinheiro Errante",
+    "category": "monster",
+    "primary_biome": "temperate_forest",
+    "secondary_biomes": [],
+    "rig_family": "tree",
+    "visual_scale": 1.11,
+    "palette": [
+      "674638",
+      "bfd733"
+    ],
+    "radius": 16,
+    "health": 130,
+    "speed": 27,
+    "run_speed": 68,
+    "attack": 21,
+    "xp": 34,
+    "temperament": "hostile",
+    "diet": "predator",
+    "prey": [
+      "rabbit_field",
+      "squirrel"
+    ],
+    "capturable": false,
+    "tameable": false,
+    "mountable": false,
+    "can_fly": false,
+    "meat_item_id": "meat_thorn_walker",
+    "meat_name": "Polpa de Espinheiro",
+    "additional_drops": [],
+    "animation_set": [
+      "idle",
+      "walk",
+      "run",
+      "alert",
+      "eat",
+      "rest",
+      "hurt",
+      "death",
+      "attack"
+    ],
+    "required_sockets": [
+      "ground",
+      "mouth",
+      "rope"
+    ],
+    "predators": [],
+    "size_class": "grande",
+    "adult_reference": "B.png",
+    "juvenile_reference": null,
+    "production_status": "INTEGRATED",
+    "art_approved": false,
+    "models": [
+      {
+        "id": "thorn_walker",
+        "frames": 512,
+        "distinct": 336,
+        "pages": 5,
+        "bytes_rgba": 9782296
+      }
+    ]
+  },
+  {
+    "species_id": "ancient_devourer",
+    "display_name": "Devorador Ancestral",
+    "category": "monster",
+    "primary_biome": "dense_forest",
+    "secondary_biomes": [],
+    "rig_family": "giant",
+    "visual_scale": 3,
+    "palette": [
+      "665040",
+      "ffa32a"
+    ],
+    "radius": 42,
+    "health": 1250,
+    "speed": 34,
+    "run_speed": 87,
+    "attack": 55,
+    "xp": 350,
+    "temperament": "hostile",
+    "diet": "predator",
+    "prey": [
+      "rabbit_field",
+      "sheep",
+      "deer",
+      "squirrel",
+      "badger",
+      "forest_hare"
+    ],
+    "capturable": false,
+    "tameable": false,
+    "mountable": false,
+    "can_fly": false,
+    "meat_item_id": "meat_ancient_devourer",
+    "meat_name": "Carne Ancestral",
+    "additional_drops": [],
+    "animation_set": [
+      "idle",
+      "walk",
+      "run",
+      "alert",
+      "eat",
+      "rest",
+      "hurt",
+      "death",
+      "attack",
+      "grab"
+    ],
+    "required_sockets": [
+      "ground",
+      "mouth",
+      "rope",
+      "hand"
+    ],
+    "predators": [],
+    "size_class": "gigante",
+    "adult_reference": "K.png",
+    "juvenile_reference": null,
+    "production_status": "INTEGRATED",
+    "art_approved": false,
+    "models": [
+      {
+        "id": "ancient_devourer",
+        "frames": 640,
+        "distinct": 456,
+        "pages": 97,
+        "bytes_rgba": 149481148
+      }
+    ]
+  },
+  {
+    "species_id": "moss_eater",
+    "display_name": "Musgófago",
+    "category": "monster",
+    "primary_biome": "dense_forest",
+    "secondary_biomes": [],
+    "rig_family": "shell",
+    "visual_scale": 0.59,
+    "palette": [
+      "625138",
+      "76933d"
+    ],
+    "radius": 8,
+    "health": 118,
+    "speed": 23,
+    "run_speed": 66,
+    "attack": 16,
+    "xp": 25,
+    "temperament": "territorial",
+    "diet": "ambient",
+    "prey": [],
+    "capturable": false,
+    "tameable": false,
+    "mountable": false,
+    "can_fly": false,
+    "meat_item_id": "meat_moss_eater",
+    "meat_name": "Carne Musgosa",
+    "additional_drops": [],
+    "animation_set": [
+      "idle",
+      "walk",
+      "run",
+      "alert",
+      "eat",
+      "rest",
+      "hurt",
+      "death",
+      "attack"
+    ],
+    "required_sockets": [
+      "ground",
+      "mouth",
+      "rope"
+    ],
+    "predators": [],
+    "size_class": "médio",
+    "adult_reference": "C.png",
+    "juvenile_reference": null,
+    "production_status": "INTEGRATED",
+    "art_approved": false,
+    "models": [
+      {
+        "id": "moss_eater",
+        "frames": 512,
+        "distinct": 482,
+        "pages": 5,
+        "bytes_rgba": 8892016
+      }
+    ]
+  },
+  {
+    "species_id": "jungle_jaws",
+    "display_name": "Mandíbula Selvagem",
+    "category": "monster",
+    "primary_biome": "tropical_forest",
+    "secondary_biomes": [],
+    "rig_family": "lizard",
+    "visual_scale": 0.8,
+    "palette": [
+      "305943",
+      "e46034"
+    ],
+    "radius": 11,
+    "health": 160,
+    "speed": 43,
+    "run_speed": 135,
+    "attack": 23,
+    "xp": 41,
+    "temperament": "hostile",
+    "diet": "predator",
+    "prey": [
+      "jungle_monkey",
+      "tapir",
+      "tropical_snake"
+    ],
+    "capturable": false,
+    "tameable": false,
+    "mountable": false,
+    "can_fly": false,
+    "meat_item_id": "meat_jungle_jaws",
+    "meat_name": "Carne de Mandíbula Selvagem",
+    "additional_drops": [],
+    "animation_set": [
+      "idle",
+      "walk",
+      "run",
+      "alert",
+      "eat",
+      "rest",
+      "hurt",
+      "death",
+      "attack"
+    ],
+    "required_sockets": [
+      "ground",
+      "mouth",
+      "rope"
+    ],
+    "predators": [],
+    "size_class": "médio",
+    "adult_reference": "D.png",
+    "juvenile_reference": null,
+    "production_status": "INTEGRATED",
+    "art_approved": false,
+    "models": [
+      {
+        "id": "jungle_jaws",
+        "frames": 512,
+        "distinct": 496,
+        "pages": 9,
+        "bytes_rgba": 20075668
+      }
+    ]
+  },
+  {
+    "species_id": "living_vine",
+    "display_name": "Cipó Vivo",
+    "category": "monster",
+    "primary_biome": "tropical_forest",
+    "secondary_biomes": [],
+    "rig_family": "snake",
+    "visual_scale": 0.6,
+    "palette": [
+      "337447",
+      "ec5987"
+    ],
+    "radius": 8,
+    "health": 80,
+    "speed": 30,
+    "run_speed": 88,
+    "attack": 14,
+    "xp": 24,
+    "temperament": "hostile",
+    "diet": "predator",
+    "prey": [
+      "jungle_monkey"
+    ],
+    "capturable": false,
+    "tameable": false,
+    "mountable": false,
+    "can_fly": false,
+    "meat_item_id": "meat_living_vine",
+    "meat_name": "Polpa de Cipó Vivo",
+    "additional_drops": [],
+    "animation_set": [
+      "idle",
+      "walk",
+      "run",
+      "alert",
+      "eat",
+      "rest",
+      "hurt",
+      "death",
+      "attack"
+    ],
+    "required_sockets": [
+      "ground",
+      "mouth",
+      "rope"
+    ],
+    "predators": [],
+    "size_class": "médio",
+    "adult_reference": "D.png",
+    "juvenile_reference": null,
+    "production_status": "INTEGRATED",
+    "art_approved": false,
+    "models": [
+      {
+        "id": "living_vine",
+        "frames": 512,
+        "distinct": 360,
+        "pages": 10,
+        "bytes_rgba": 20532212
+      }
+    ]
+  },
+  {
+    "species_id": "pine_watcher",
+    "display_name": "Vigia dos Pinheiros",
+    "category": "monster",
+    "primary_biome": "pine_forest",
+    "secondary_biomes": [],
+    "rig_family": "tree",
+    "visual_scale": 1.45,
+    "palette": [
+      "3f3635",
+      "7af2cf"
+    ],
+    "radius": 20,
+    "health": 151,
+    "speed": 31,
+    "run_speed": 87,
+    "attack": 24,
+    "xp": 47,
+    "temperament": "hostile",
+    "diet": "predator",
+    "prey": [
+      "forest_hare"
+    ],
+    "capturable": false,
+    "tameable": false,
+    "mountable": false,
+    "can_fly": false,
+    "meat_item_id": "meat_pine_watcher",
+    "meat_name": "Carne do Vigia",
+    "additional_drops": [],
+    "animation_set": [
+      "idle",
+      "walk",
+      "run",
+      "alert",
+      "eat",
+      "rest",
+      "hurt",
+      "death",
+      "attack"
+    ],
+    "required_sockets": [
+      "ground",
+      "mouth",
+      "rope"
+    ],
+    "predators": [],
+    "size_class": "grande",
+    "adult_reference": "E1.png",
+    "juvenile_reference": null,
+    "production_status": "INTEGRATED",
+    "art_approved": false,
+    "models": [
+      {
+        "id": "pine_watcher",
+        "frames": 512,
+        "distinct": 336,
+        "pages": 8,
+        "bytes_rgba": 16037148
+      }
+    ]
+  },
+  {
+    "species_id": "ice_slime",
+    "display_name": "Slime Glacial",
+    "category": "monster",
+    "primary_biome": "cold",
+    "secondary_biomes": [],
+    "rig_family": "gel",
+    "visual_scale": 0.43,
+    "palette": [
+      "52bde4",
+      "dffaff"
+    ],
+    "radius": 6,
+    "health": 56,
+    "speed": 18,
+    "run_speed": 56,
+    "attack": 10,
+    "xp": 22,
+    "temperament": "hostile",
+    "diet": "ambient",
+    "prey": [],
+    "capturable": false,
+    "tameable": false,
+    "mountable": false,
+    "can_fly": false,
+    "meat_item_id": "meat_ice_slime",
+    "meat_name": "Carne Gelatinosa Glacial",
+    "additional_drops": [],
+    "animation_set": [
+      "idle",
+      "walk",
+      "run",
+      "alert",
+      "eat",
+      "rest",
+      "hurt",
+      "death",
+      "attack"
+    ],
+    "required_sockets": [
+      "ground",
+      "mouth",
+      "rope"
+    ],
+    "predators": [],
+    "size_class": "médio",
+    "adult_reference": "E2.png",
+    "juvenile_reference": null,
+    "production_status": "INTEGRATED",
+    "art_approved": false,
+    "models": [
+      {
+        "id": "ice_slime",
+        "frames": 512,
+        "distinct": 232,
+        "pages": 1,
+        "bytes_rgba": 1881152
+      }
+    ]
+  },
+  {
+    "species_id": "ice_colossus",
+    "display_name": "Colosso de Gelo",
+    "category": "monster",
+    "primary_biome": "cold",
+    "secondary_biomes": [],
+    "rig_family": "giant",
+    "visual_scale": 2.5,
+    "palette": [
+      "508db7",
+      "a9f6ff"
+    ],
+    "radius": 35,
+    "health": 680,
+    "speed": 24,
+    "run_speed": 63,
+    "attack": 45,
+    "xp": 180,
+    "temperament": "hostile",
+    "diet": "ambient",
+    "prey": [],
+    "capturable": false,
+    "tameable": false,
+    "mountable": false,
+    "can_fly": false,
+    "meat_item_id": "meat_ice_colossus",
+    "meat_name": "Carne do Colosso de Gelo",
+    "additional_drops": [],
+    "animation_set": [
+      "idle",
+      "walk",
+      "run",
+      "alert",
+      "eat",
+      "rest",
+      "hurt",
+      "death",
+      "attack"
+    ],
+    "required_sockets": [
+      "ground",
+      "mouth",
+      "rope"
+    ],
+    "predators": [],
+    "size_class": "gigante",
+    "adult_reference": "E2.png",
+    "juvenile_reference": null,
+    "production_status": "INTEGRATED",
+    "art_approved": false,
+    "models": [
+      {
+        "id": "ice_colossus",
+        "frames": 512,
+        "distinct": 336,
+        "pages": 28,
+        "bytes_rgba": 59405988
+      }
+    ]
+  },
+  {
+    "species_id": "crimson_burrower",
+    "display_name": "Escavador Carmesim",
+    "category": "monster",
+    "primary_biome": "dry",
+    "secondary_biomes": [],
+    "rig_family": "shell",
+    "visual_scale": 0.56,
+    "palette": [
+      "943330",
+      "e76c44"
+    ],
+    "radius": 8,
+    "health": 110,
+    "speed": 34,
+    "run_speed": 108,
+    "attack": 20,
+    "xp": 29,
+    "temperament": "hostile",
+    "diet": "predator",
+    "prey": [
+      "armadillo",
+      "sun_lizard"
+    ],
+    "capturable": false,
+    "tameable": false,
+    "mountable": false,
+    "can_fly": false,
+    "meat_item_id": "meat_crimson_burrower",
+    "meat_name": "Carne Carmesim",
+    "additional_drops": [],
+    "animation_set": [
+      "idle",
+      "walk",
+      "run",
+      "alert",
+      "eat",
+      "rest",
+      "hurt",
+      "death",
+      "attack"
+    ],
+    "required_sockets": [
+      "ground",
+      "mouth",
+      "rope"
+    ],
+    "predators": [],
+    "size_class": "médio",
+    "adult_reference": "F.png",
+    "juvenile_reference": null,
+    "production_status": "INTEGRATED",
+    "art_approved": false,
+    "models": [
+      {
+        "id": "crimson_burrower",
+        "frames": 512,
+        "distinct": 483,
+        "pages": 4,
+        "bytes_rgba": 8291652
+      }
+    ]
+  },
+  {
+    "species_id": "granite_golem",
+    "display_name": "Golem de Granito",
+    "category": "monster",
+    "primary_biome": "mountains",
+    "secondary_biomes": [],
+    "rig_family": "giant",
+    "visual_scale": 1.8,
+    "palette": [
+      "736d78",
+      "f5a24b"
+    ],
+    "radius": 25,
+    "health": 330,
+    "speed": 21,
+    "run_speed": 56,
+    "attack": 35,
+    "xp": 80,
+    "temperament": "hostile",
+    "diet": "ambient",
+    "prey": [],
+    "capturable": false,
+    "tameable": false,
+    "mountable": false,
+    "can_fly": false,
+    "meat_item_id": "meat_granite_golem",
+    "meat_name": "Núcleo Carnoso de Granito",
+    "additional_drops": [],
+    "animation_set": [
+      "idle",
+      "walk",
+      "run",
+      "alert",
+      "eat",
+      "rest",
+      "hurt",
+      "death",
+      "attack"
+    ],
+    "required_sockets": [
+      "ground",
+      "mouth",
+      "rope"
+    ],
+    "predators": [],
+    "size_class": "gigante",
+    "adult_reference": "G.png",
+    "juvenile_reference": null,
+    "production_status": "INTEGRATED",
+    "art_approved": false,
+    "models": [
+      {
+        "id": "granite_golem",
+        "frames": 512,
+        "distinct": 336,
+        "pages": 18,
+        "bytes_rgba": 38407784
+      }
+    ]
+  },
+  {
+    "species_id": "rock_breaker",
+    "display_name": "Quebra-Rochas",
+    "category": "monster",
+    "primary_biome": "rocky_highlands",
+    "secondary_biomes": [],
+    "rig_family": "shell",
+    "visual_scale": 0.78,
+    "palette": [
+      "686272",
+      "ab9493"
+    ],
+    "radius": 11,
+    "health": 160,
+    "speed": 34,
+    "run_speed": 99,
+    "attack": 25,
+    "xp": 49,
+    "temperament": "hostile",
+    "diet": "predator",
+    "prey": [
+      "marmot"
+    ],
+    "capturable": false,
+    "tameable": false,
+    "mountable": false,
+    "can_fly": false,
+    "meat_item_id": "meat_rock_breaker",
+    "meat_name": "Carne Mineralizada",
+    "additional_drops": [],
+    "animation_set": [
+      "idle",
+      "walk",
+      "run",
+      "alert",
+      "eat",
+      "rest",
+      "hurt",
+      "death",
+      "attack"
+    ],
+    "required_sockets": [
+      "ground",
+      "mouth",
+      "rope"
+    ],
+    "predators": [],
+    "size_class": "médio",
+    "adult_reference": "F.png",
+    "juvenile_reference": null,
+    "production_status": "INTEGRATED",
+    "art_approved": false,
+    "models": [
+      {
+        "id": "rock_breaker",
+        "frames": 512,
+        "distinct": 486,
+        "pages": 8,
+        "bytes_rgba": 15586288
+      }
+    ]
+  },
+  {
+    "species_id": "prism_guardian",
+    "display_name": "Guardião Prismático",
+    "category": "monster",
+    "primary_biome": "colorful_grove",
+    "secondary_biomes": [],
+    "rig_family": "stag",
+    "visual_scale": 1.3,
+    "palette": [
+      "6466af",
+      "61ebe4"
+    ],
+    "radius": 18,
+    "health": 240,
+    "speed": 50,
+    "run_speed": 123,
+    "attack": 29,
+    "xp": 68,
+    "temperament": "territorial",
+    "diet": "ambient",
+    "prey": [],
+    "capturable": false,
+    "tameable": false,
+    "mountable": false,
+    "can_fly": false,
+    "meat_item_id": "meat_prism_guardian",
+    "meat_name": "Carne Prismática",
+    "additional_drops": [],
+    "animation_set": [
+      "idle",
+      "walk",
+      "run",
+      "alert",
+      "eat",
+      "rest",
+      "hurt",
+      "death",
+      "attack"
+    ],
+    "required_sockets": [
+      "ground",
+      "mouth",
+      "rope"
+    ],
+    "predators": [],
+    "size_class": "grande",
+    "adult_reference": "H.png",
+    "juvenile_reference": null,
+    "production_status": "INTEGRATED",
+    "art_approved": false,
+    "models": [
+      {
+        "id": "prism_guardian",
+        "frames": 512,
+        "distinct": 496,
+        "pages": 12,
+        "bytes_rgba": 25388000
+      }
+    ]
+  },
+  {
+    "species_id": "petal_spirit",
+    "display_name": "Espírito das Pétalas",
+    "category": "monster",
+    "primary_biome": "pink_blossom_grove",
+    "secondary_biomes": [],
+    "rig_family": "spirit",
+    "visual_scale": 0.78,
+    "palette": [
+      "e16da1",
+      "ffe6e9"
+    ],
+    "radius": 11,
+    "health": 74,
+    "speed": 39,
+    "run_speed": 94,
+    "attack": 13,
+    "xp": 28,
+    "temperament": "territorial",
+    "diet": "ambient",
+    "prey": [],
+    "capturable": false,
+    "tameable": false,
+    "mountable": false,
+    "can_fly": true,
+    "meat_item_id": "meat_petal_spirit",
+    "meat_name": "Essência Carnosa das Pétalas",
+    "additional_drops": [],
+    "animation_set": [
+      "idle",
+      "walk",
+      "run",
+      "alert",
+      "eat",
+      "rest",
+      "hurt",
+      "death",
+      "attack"
+    ],
+    "required_sockets": [
+      "ground",
+      "mouth",
+      "rope"
+    ],
+    "predators": [],
+    "size_class": "médio",
+    "adult_reference": "H.png",
+    "juvenile_reference": null,
+    "production_status": "INTEGRATED",
+    "art_approved": false,
+    "models": [
+      {
+        "id": "petal_spirit",
+        "frames": 512,
+        "distinct": 424,
+        "pages": 5,
+        "bytes_rgba": 9711696
+      }
+    ]
+  },
+  {
+    "species_id": "abyss_slime",
+    "display_name": "Slime Abissal",
+    "category": "monster",
+    "primary_biome": "cave",
+    "secondary_biomes": [],
+    "rig_family": "gel",
+    "visual_scale": 0.42,
+    "palette": [
+      "513175",
+      "cb76ff"
+    ],
+    "radius": 6,
+    "health": 61,
+    "speed": 25,
+    "run_speed": 63,
+    "attack": 11,
+    "xp": 25,
+    "temperament": "hostile",
+    "diet": "ambient",
+    "prey": [],
+    "capturable": false,
+    "tameable": false,
+    "mountable": false,
+    "can_fly": false,
+    "meat_item_id": "meat_abyss_slime",
+    "meat_name": "Carne Gelatinosa Abissal",
+    "additional_drops": [],
+    "animation_set": [
+      "idle",
+      "walk",
+      "run",
+      "alert",
+      "eat",
+      "rest",
+      "hurt",
+      "death",
+      "attack"
+    ],
+    "required_sockets": [
+      "ground",
+      "mouth",
+      "rope"
+    ],
+    "predators": [],
+    "size_class": "médio",
+    "adult_reference": "I.png",
+    "juvenile_reference": null,
+    "production_status": "INTEGRATED",
+    "art_approved": false,
+    "models": [
+      {
+        "id": "abyss_slime",
+        "frames": 512,
+        "distinct": 232,
+        "pages": 2,
+        "bytes_rgba": 2405092
+      }
+    ]
+  },
+  {
+    "species_id": "deep_spider",
+    "display_name": "Aracnídeo das Profundezas",
+    "category": "monster",
+    "primary_biome": "cave",
+    "secondary_biomes": [],
+    "rig_family": "spider",
+    "visual_scale": 0.58,
+    "palette": [
+      "473147",
+      "ef7035"
+    ],
+    "radius": 8,
+    "health": 116,
+    "speed": 39,
+    "run_speed": 116,
+    "attack": 22,
+    "xp": 37,
+    "temperament": "hostile",
+    "diet": "predator",
+    "prey": [
+      "cave_bat",
+      "blind_salamander"
+    ],
+    "capturable": false,
+    "tameable": false,
+    "mountable": false,
+    "can_fly": false,
+    "meat_item_id": "meat_deep_spider",
+    "meat_name": "Carne de Aracnídeo",
+    "additional_drops": [],
+    "animation_set": [
+      "idle",
+      "walk",
+      "run",
+      "alert",
+      "eat",
+      "rest",
+      "hurt",
+      "death",
+      "attack"
+    ],
+    "required_sockets": [
+      "ground",
+      "mouth",
+      "rope"
+    ],
+    "predators": [],
+    "size_class": "médio",
+    "adult_reference": "I.png",
+    "juvenile_reference": null,
+    "production_status": "INTEGRATED",
+    "art_approved": false,
+    "models": [
+      {
+        "id": "deep_spider",
+        "frames": 512,
+        "distinct": 330,
+        "pages": 3,
+        "bytes_rgba": 6222684
+      }
+    ]
+  },
+  {
+    "species_id": "cave_devourer",
+    "display_name": "Devorador das Cavernas",
+    "category": "monster",
+    "primary_biome": "cave",
+    "secondary_biomes": [],
+    "rig_family": "lizard",
+    "visual_scale": 0.9,
+    "palette": [
+      "aa8a90",
+      "f3d9b0"
+    ],
+    "radius": 13,
+    "health": 217,
+    "speed": 44,
+    "run_speed": 137,
+    "attack": 32,
+    "xp": 61,
+    "temperament": "hostile",
+    "diet": "predator",
+    "prey": [
+      "cave_bat",
+      "blind_salamander"
+    ],
+    "capturable": false,
+    "tameable": false,
+    "mountable": false,
+    "can_fly": false,
+    "meat_item_id": "meat_cave_devourer",
+    "meat_name": "Carne do Devorador das Cavernas",
+    "additional_drops": [],
+    "animation_set": [
+      "idle",
+      "walk",
+      "run",
+      "alert",
+      "eat",
+      "rest",
+      "hurt",
+      "death",
+      "attack"
+    ],
+    "required_sockets": [
+      "ground",
+      "mouth",
+      "rope"
+    ],
+    "predators": [],
+    "size_class": "médio",
+    "adult_reference": "I.png",
+    "juvenile_reference": null,
+    "production_status": "INTEGRATED",
+    "art_approved": false,
+    "models": [
+      {
+        "id": "cave_devourer",
+        "frames": 512,
+        "distinct": 496,
+        "pages": 17,
+        "bytes_rgba": 33825532
+      }
+    ]
+  }
+]
