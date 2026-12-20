@@ -10,8 +10,10 @@ func _run() -> void:
 	var op=arg[0]
 	var cut=arg[1]
 	var done=cut=="committed"
+	var uid="ancestor" if op=="giant" else "test_"+op
+	var post="bp_test_anchor_18"
 	if phase=="verify":
-		var row=sim.records.get("test_"+op,{})
+		var row=sim.records.get(uid,{})
 		if not check("registro preservado",not row.is_empty()):
 			await finish()
 			return
@@ -22,6 +24,15 @@ func _run() -> void:
 			"kill":
 				check("vida e carne",(row.hp==0)==done and inv.get_count("meat_rabbit_field")==int(done))
 				check("experiência só após confirmar",game.progression.xp==(Catalog.all().rabbit_field.xp if done else 0))
+			"giant":
+				check("único, vida e carne",(row.hp==0)==done and inv.get_count("meat_ancient_devourer")==2*int(done))
+				check("350 XP ou zero",game.progression.level==(3 if done else 1) and game.progression.xp==(100 if done else 0))
+				check("não recria o ancestral",not sim.create(uid,"ancient_devourer",player.position))
+			"post":
+				check("poste removido só após publicar",ws().has_structure(post)!=done)
+				sim.check_anchors()
+				sim.check_anchors()
+				check("corda após conciliar duas vezes",sim.records[uid].tie==("" if done else "fence") and inv.get_count("rope")==int(done))
 			"trust": check("confiança e vínculo",row.trust==int(done) and row.tie=="player")
 			"gear": check("sela e inventário",row.saddle==done and inv.get_count("horse_saddle")==int(not done))
 			"mount": check("controle e montaria",row.mounted==done and (sim.mount!="")==done)
@@ -29,11 +40,24 @@ func _run() -> void:
 		await finish()
 		return
 	var pos=player.global_position
-	if not check("cria",place("test_"+op,"rabbit_field" if op=="kill" else "horse",pos)):
+	var kind={"kill":"rabbit_field","giant":"ancient_devourer"}.get(op,"horse")
+	if not check("cria",place(uid,kind,pos)):
 		await finish()
 		return
-	var a=sim.live["test_"+op]
+	var a=sim.live[uid]
 	player.global_position=a.position+Vector2(3,0)
+	if op=="post":
+		var cell=Vector2i((pos/32).floor())
+		var r=_house_records(cell,"anchor")[post]
+		r.piece_id="wood_fence"
+		var hits=game.building_pieces.get_piece(r.piece_id).construction_hits_required
+		r.construction_hits_required=hits
+		r.construction_progress=hits
+		check("coloca âncora",ws().add_structure(post,r))
+		world.building.restore_from_world_state()
+		await frames(12)
+		var loc=world.building.pieces[post].position
+		a.row.merge({"anchor":post,"tie":"fence","ax":loc.x,"ay":loc.y},true)
 	if op=="tie":
 		inv.add_item("rope",1)
 		a.row.ko=20
@@ -53,7 +77,8 @@ func _run() -> void:
 	match op:
 		"tie": sim.interact(a,"AMARRAR")
 		"untie": sim.interact(a,"SOLTAR")
-		"kill": sim.damage(a,1000,player)
+		"post": world.building.demolish(post)
+		"kill","giant": sim.damage(a,2000,player)
 		"trust": sim.interact(a,"ACALMAR")
 		"gear": sim.interact(a,"SELA")
 		"mount": sim.interact(a,"MONTAR")

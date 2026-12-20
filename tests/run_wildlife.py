@@ -46,7 +46,7 @@ if opts.journey:
     for phase in ("fence","tour","return"):
         run("farm",phase,"tests/wildlife_journey.gd")
 elif opts.shutdown:
-    for op in ["tie","untie","kill","trust","gear","mount","move"]:
+    for op in ["giant","post","tie","untie","kill","trust","gear","mount","move"]:
         for cut in ["published","committed"]:
             group=op+"-"+cut
             for phase in ["stop","verify"]:
