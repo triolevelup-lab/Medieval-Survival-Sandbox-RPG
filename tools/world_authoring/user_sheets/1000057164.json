@@ -1,0 +1,224 @@
+{
+ "sheet": "res://assets/world/user_trees/arvores_4_especies.png",
+ "layout": "regions",
+ "kind": "tree",
+ "output_dir": "res://data/world/species/user/",
+ "preview": "user://recorte_1000057164.png",
+ "species": [
+  {
+   "id": "carvalho_grande",
+   "name": "Carvalho Grande",
+   "material": "Carvalho",
+   "size": "giant",
+   "biomes": {
+    "temperate_forest": 0.8,
+    "dense_forest": 1.2
+   },
+   "healthy": {
+    "rect": [
+     202,
+     2,
+     199,
+     184
+    ]
+   },
+   "damaged": {
+    "rect": [
+     403,
+     2,
+     204,
+     184
+    ]
+   },
+   "bare": {
+    "rect": [
+     609,
+     2,
+     196,
+     181
+    ]
+   },
+   "fallen": {
+    "rect": [
+     331,
+     189,
+     276,
+     156
+    ],
+    "base": [
+     359,
+     343
+    ]
+   },
+   "stump": {
+    "rect": [
+     1502,
+     189,
+     147,
+     75
+    ]
+   }
+  },
+  {
+   "id": "betula_outono_grande",
+   "name": "Bétula de Outono Grande",
+   "material": "Bétula",
+   "size": "giant",
+   "biomes": {
+    "colorful_grove": 0.4
+   },
+   "healthy": {
+    "rect": [
+     1016,
+     2,
+     165,
+     177
+    ]
+   },
+   "damaged": {
+    "rect": [
+     1385,
+     2,
+     196,
+     175
+    ]
+   },
+   "bare": {
+    "rect": [
+     1583,
+     2,
+     180,
+     174
+    ]
+   },
+   "fallen": {
+    "rect": [
+     609,
+     189,
+     299,
+     137
+    ],
+    "base": [
+     638,
+     324
+    ]
+   },
+   "stump": {
+    "rect": [
+     1651,
+     189,
+     145,
+     70
+    ]
+   }
+  },
+  {
+   "id": "abeto_grande",
+   "name": "Abeto Grande",
+   "material": "Pinho",
+   "size": "giant",
+   "biomes": {
+    "pine_forest": 1,
+    "mountains": 0.5
+   },
+   "healthy": {
+    "rect": [
+     1765,
+     2,
+     160,
+     173
+    ]
+   },
+   "damaged": {
+    "rect": [
+     158,
+     189,
+     171,
+     170
+    ]
+   },
+   "bare": {
+    "rect": [
+     2,
+     189,
+     154,
+     173
+    ]
+   },
+   "fallen": {
+    "rect": [
+     1216,
+     189,
+     284,
+     124
+    ],
+    "base": [
+     1244,
+     311
+    ]
+   },
+   "stump": {
+    "rect": [
+     2,
+     364,
+     144,
+     64
+    ]
+   }
+  },
+  {
+   "id": "salgueiro_grande",
+   "name": "Salgueiro Grande",
+   "material": "Salgueiro",
+   "size": "giant",
+   "biomes": {
+    "temperate_forest": 0.3,
+    "plains": 0.4
+   },
+   "healthy": {
+    "rect": [
+     2,
+     2,
+     198,
+     185
+    ]
+   },
+   "damaged": {
+    "rect": [
+     807,
+     2,
+     207,
+     179
+    ]
+   },
+   "bare": {
+    "rect": [
+     1183,
+     2,
+     200,
+     177
+    ]
+   },
+   "fallen": {
+    "rect": [
+     910,
+     189,
+     304,
+     132
+    ],
+    "base": [
+     940,
+     319
+    ]
+   },
+   "stump": {
+    "rect": [
+     1798,
+     189,
+     147,
+     69
+    ]
+   }
+  }
+ ]
+}

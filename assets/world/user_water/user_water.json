@@ -1,0 +1,421 @@
+{
+ "method": "(nenhuma cor nova, nenhum filtro):\n  1. cada folha tem 4 quadros lado a lado; o miolo de cada quadro (sem os \"calombos\" da borda) é achado pela\n     cobertura das linhas e colunas; os centros dos 4 quadros são ajustados numa reta (espaçamento regular) e o\n     MESMO retângulo em volta de cada centro é recortado (quadros registrados: as linhas não tremem de lugar);\n  2. o recorte é reduzido a 1/5 por medoide (cada pixel novo é um pixel real da imagem). 1/5 porque a rede de\n     linhas da arte (medida por autocorrelação: vetores ~(166,-74) e ~(152,72) px na imagem recebida) se repete a\n     cada ~318 px na horizontal; reduzida a 1/5, ~64 px = 2 tiles. Assim as linhas quase se encontram sozinhas na\n     emenda. Com 1/3 a rede ficava com ~106 px, longe de qualquer múltiplo de 32, e as emendas apareciam;\n  3. os quadros enviados NÃO se repetem sozinhos (as bordas opostas não combinam, medido): cada quadro vira um\n     bloco de 64 x 64 px (2 x 2 tiles) que se repete, com um corte de custo mínimo em cada sentido (como\n     pixel_tools.wrap_both); o corte é de cada quadro (os 4 desenhos são bem diferentes entre si); a sobra do\n     corte e o lugar do bloco no recorte são os mesmos nos 4 quadros, escolhidos pelo menor custo somado.\n     Limite conhecido: a rede da arte se repete a cada ~29 px na vertical (64 não é múltiplo), então a emenda\n     horizontal sempre corta algumas linhas com 2-6 px de desvio; e o fundo escuro tem um degradê de 1-3 níveis\n     que às vezes aparece como um degrau suave na emenda. Testado e descartado (docs/0101_ASSETS.md): corte\n     ponderado pelo gradiente (cria \"ganchos\" de luz), variações sorteadas do miolo (quebra a rede), bloco de\n     64 x 32 (deforma as células);\n  4. cada tile do mapa usa a peça da sua posição (gx mod 2, gy mod 2): a superfície continua entre tiles e chunks,\n     e todos os tiles trocam de quadro juntos (animação do TileSet do Godot, sem script por tile);\n  5. bordas da grade dupla (raso sobre fundo, raso dourado sobre fundo dourado e sobre a estrada rosa): a MESMA\n     peça de posição recortada pela forma de borda da 0.10.0 (generate_placeholders.corner_field), sem o contorno\n     escuro das provisórias (que seria cor nova).",
+ "pattern_size_tiles": 2,
+ "scale": "1/5 por medoide",
+ "overlaps_tried_px": [
+  12,
+  16,
+  24
+ ],
+ "animation_fps": 3.0,
+ "waters": {
+  "shallow_water": {
+   "source": "source/1000057188.png",
+   "source_sha256": "bf7aa6fb307ef1eefd468b040657f7e6ca87f48f93fd3695dfad6bc9ebc2bd1d",
+   "source_size": [
+    2172,
+    724
+   ],
+   "frame_inner_boxes": [
+    [
+     101,
+     152,
+     539,
+     567
+    ],
+    [
+     611,
+     152,
+     1054,
+     567
+    ],
+    [
+     1125,
+     152,
+     1565,
+     567
+    ],
+    [
+     1636,
+     152,
+     2079,
+     567
+    ]
+   ],
+   "frame_spacing_px": 512.5,
+   "center_residuals_px": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "crop_size_px": [
+    435,
+    415
+   ],
+   "crop_origins": [
+    [
+     102,
+     152
+    ],
+    [
+     615,
+     152
+    ],
+    [
+     1128,
+     152
+    ],
+    [
+     1640,
+     152
+    ]
+   ],
+   "reduced_size": [
+    87,
+    83
+   ],
+   "block_origin_in_reduced": [
+    23,
+    19
+   ],
+   "overlap_px": [
+    23,
+    19
+   ],
+   "seam_cost_per_frame": [
+    173002,
+    123381,
+    123545,
+    100176
+   ],
+   "seam_cost": 520104.0,
+   "file": "shallow_water.png",
+   "atlas_size": [
+    512,
+    512
+   ],
+   "vram_bytes_rgba8": 1048576,
+   "edges": true,
+   "frame_offset": [
+    0,
+    4
+   ],
+   "mean_rgb": [
+    13,
+    126,
+    198
+   ],
+   "distinct_colors": 4928
+  },
+  "deep_water": {
+   "source": "source/1000057187.png",
+   "source_sha256": "6a4b58df247e2ebd4a314a1360d28200fa191e01c7342c1b8916ea5f5ce4765f",
+   "source_size": [
+    2172,
+    724
+   ],
+   "frame_inner_boxes": [
+    [
+     102,
+     156,
+     538,
+     561
+    ],
+    [
+     611,
+     156,
+     1052,
+     561
+    ],
+    [
+     1126,
+     156,
+     1561,
+     564
+    ],
+    [
+     1637,
+     156,
+     2081,
+     564
+    ]
+   ],
+   "frame_spacing_px": 512.9,
+   "center_residuals_px": [
+    0.85,
+    -0.55,
+    -1.45,
+    1.15
+   ],
+   "crop_size_px": [
+    435,
+    405
+   ],
+   "crop_origins": [
+    [
+     102,
+     156
+    ],
+    [
+     615,
+     156
+    ],
+    [
+     1126,
+     157
+    ],
+    [
+     1640,
+     157
+    ]
+   ],
+   "reduced_size": [
+    87,
+    81
+   ],
+   "block_origin_in_reduced": [
+    23,
+    17
+   ],
+   "overlap_px": [
+    23,
+    12
+   ],
+   "seam_cost_per_frame": [
+    216530,
+    202972,
+    209360,
+    168772
+   ],
+   "seam_cost": 797634.0,
+   "file": "deep_water.png",
+   "atlas_size": [
+    64,
+    256
+   ],
+   "vram_bytes_rgba8": 65536,
+   "edges": false,
+   "frame_offset": [
+    0,
+    2
+   ],
+   "mean_rgb": [
+    3,
+    53,
+    98
+   ],
+   "distinct_colors": 3232
+  },
+  "golden_shallow_water": {
+   "source": "source/1000057184.png",
+   "source_sha256": "3e5e04458a87b4afe29ae6e65cf3b45f48e3b185a0e209058502cfccb8cdfe01",
+   "source_size": [
+    2172,
+    724
+   ],
+   "frame_inner_boxes": [
+    [
+     104,
+     151,
+     539,
+     570
+    ],
+    [
+     609,
+     150,
+     1052,
+     571
+    ],
+    [
+     1121,
+     152,
+     1562,
+     570
+    ],
+    [
+     1632,
+     151,
+     2070,
+     570
+    ]
+   ],
+   "frame_spacing_px": 509.95,
+   "center_residuals_px": [
+    0.3,
+    -0.65,
+    0.4,
+    -0.05
+   ],
+   "crop_size_px": [
+    435,
+    415
+   ],
+   "crop_origins": [
+    [
+     104,
+     153
+    ],
+    [
+     614,
+     153
+    ],
+    [
+     1124,
+     153
+    ],
+    [
+     1634,
+     153
+    ]
+   ],
+   "reduced_size": [
+    87,
+    83
+   ],
+   "block_origin_in_reduced": [
+    23,
+    19
+   ],
+   "overlap_px": [
+    23,
+    19
+   ],
+   "seam_cost_per_frame": [
+    37874,
+    55764,
+    65315,
+    37596
+   ],
+   "seam_cost": 196549.0,
+   "file": "golden_shallow_water.png",
+   "atlas_size": [
+    512,
+    512
+   ],
+   "vram_bytes_rgba8": 1048576,
+   "edges": true,
+   "frame_offset": [
+    0,
+    4
+   ],
+   "mean_rgb": [
+    235,
+    156,
+    7
+   ],
+   "distinct_colors": 4128
+  },
+  "golden_deep_water": {
+   "source": "source/1000057185.png",
+   "source_sha256": "dd0f528316554fa643260a9d233c6464cd10b183ddc67cc93c0c1112d029a6f9",
+   "source_size": [
+    2172,
+    724
+   ],
+   "frame_inner_boxes": [
+    [
+     97,
+     151,
+     540,
+     568
+    ],
+    [
+     608,
+     151,
+     1055,
+     568
+    ],
+    [
+     1123,
+     151,
+     1567,
+     568
+    ],
+    [
+     1635,
+     151,
+     2078,
+     568
+    ]
+   ],
+   "frame_spacing_px": 512.75,
+   "center_residuals_px": [
+    -0.25,
+    -0.0,
+    0.75,
+    -0.5
+   ],
+   "crop_size_px": [
+    440,
+    415
+   ],
+   "crop_origins": [
+    [
+     99,
+     152
+    ],
+    [
+     612,
+     152
+    ],
+    [
+     1124,
+     152
+    ],
+    [
+     1637,
+     152
+    ]
+   ],
+   "reduced_size": [
+    88,
+    83
+   ],
+   "block_origin_in_reduced": [
+    24,
+    18
+   ],
+   "overlap_px": [
+    24,
+    12
+   ],
+   "seam_cost_per_frame": [
+    213407,
+    146256,
+    204841,
+    130841
+   ],
+   "seam_cost": 695345.0,
+   "file": "golden_deep_water.png",
+   "atlas_size": [
+    64,
+    256
+   ],
+   "vram_bytes_rgba8": 65536,
+   "edges": false,
+   "frame_offset": [
+    0,
+    2
+   ],
+   "mean_rgb": [
+    146,
+    73,
+    3
+   ],
+   "distinct_colors": 4374
+  }
+ },
+ "edges_needed_on_map": {
+  "shallow_water": {
+   "deep_water": 9967,
+   "golden_shallow_water": 11
+  },
+  "deep_water": {},
+  "golden_shallow_water": {
+   "pink_dirt_path": 38,
+   "golden_deep_water": 1367
+  },
+  "golden_deep_water": {}
+ }
+}

@@ -1,0 +1,81 @@
+[gd_resource type="Resource" load_steps=11 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/world/user_trees/arvores_16_especies.png" id="1_cf2ph"]
+[ext_resource type="Resource" path="res://data/world/loot/wood_5.tres" id="2_ssfjr"]
+[ext_resource type="Script" path="res://scripts/data/resource_node_data.gd" id="3_w1l5p"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_361cd"]
+atlas = ExtResource("1_cf2ph")
+region = Rect2(575, 281, 150, 104)
+margin = Rect2(14, 29, 14, 29)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3a28i"]
+atlas = ExtResource("1_cf2ph")
+region = Rect2(1858, 2, 105, 132)
+margin = Rect2(0, 0, 59, 1)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tdkyr"]
+atlas = ExtResource("1_cf2ph")
+region = Rect2(187, 148, 87, 128)
+margin = Rect2(7, 4, 77, 5)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u4oxf"]
+atlas = ExtResource("1_cf2ph")
+region = Rect2(1600, 148, 81, 120)
+margin = Rect2(17, 12, 83, 13)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_thlko"]
+atlas = ExtResource("1_cf2ph")
+region = Rect2(187, 148, 87, 128)
+margin = Rect2(7, 4, 77, 5)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8fkvk"]
+atlas = ExtResource("1_cf2ph")
+region = Rect2(1701, 402, 63, 36)
+margin = Rect2(20, 96, 101, 97)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0hixc"]
+atlas = ExtResource("1_cf2ph")
+region = Rect2(1858, 2, 105, 132)
+margin = Rect2(0, 0, 59, 1)
+filter_clip = true
+
+[resource]
+script = ExtResource("3_w1l5p")
+resource_id = "betula_outono"
+display_name = "Bétula de Outono"
+max_hp = 5
+damaged_below_fraction = 0.67
+required_tool = 1
+min_tool_power = 1
+reward_table = ExtResource("2_ssfjr")
+texture_healthy = SubResource("AtlasTexture_0hixc")
+texture_damaged = SubResource("AtlasTexture_thlko")
+texture_exhausted = SubResource("AtlasTexture_8fkvk")
+sprite_offset = Vector2(-52, -130)
+exhaust_effect = 1
+chip_colors = PackedColorArray(0.160784, 0.184314, 0.0235294, 1, 0.286275, 0.270588, 0.0705882, 1, 0.980392, 0.639216, 0.0117647, 1, 0.560784, 0.290196, 0.0431373, 1)
+hit_fx = "chop"
+exhausted_collision_size = Vector2(0, 0)
+select_rect = Rect2(-52, -130, 105, 132)
+footprint_rect = Rect2(-13, -7, 26, 8)
+category = 0
+size_class = 2
+material_label = "Bétula"
+canopy_fade = true
+placeholder = false
+stage_textures = Array[Texture2D]([SubResource("AtlasTexture_3a28i"), SubResource("AtlasTexture_tdkyr"), SubResource("AtlasTexture_u4oxf")])
+stage_footprints = Array[Rect2]([])
+stage_select_rects = Array[Rect2]([])
+falling_texture = SubResource("AtlasTexture_361cd")
+respawn_enabled = false
+respawn_seconds = 300.0
+allowed_biome_ids = PackedStringArray("colorful_grove")
+allowed_terrain_ids = PackedStringArray("grass", "dark_grass")
+habitat_weight = 1

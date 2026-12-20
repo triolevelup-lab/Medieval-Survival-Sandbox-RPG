@@ -1,0 +1,81 @@
+[gd_resource type="Resource" load_steps=11 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/world/user_trees/arvores_24_especies.png" id="1_uhng7"]
+[ext_resource type="Resource" path="res://data/world/loot/wood_3.tres" id="2_g7ok2"]
+[ext_resource type="Script" path="res://scripts/data/resource_node_data.gd" id="3_eh6ua"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hmy1c"]
+atlas = ExtResource("1_uhng7")
+region = Rect2(353, 374, 113, 57)
+margin = Rect2(44, 41, 44, 41)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j5ldn"]
+atlas = ExtResource("1_uhng7")
+region = Rect2(937, 2, 106, 98)
+margin = Rect2(0, 0, 51, 0)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l822s"]
+atlas = ExtResource("1_uhng7")
+region = Rect2(869, 108, 89, 91)
+margin = Rect2(12, 7, 68, 7)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3c6it"]
+atlas = ExtResource("1_uhng7")
+region = Rect2(696, 206, 65, 82)
+margin = Rect2(25, 16, 92, 16)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nddl8"]
+atlas = ExtResource("1_uhng7")
+region = Rect2(869, 108, 89, 91)
+margin = Rect2(12, 7, 68, 7)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b6k84"]
+atlas = ExtResource("1_uhng7")
+region = Rect2(285, 433, 69, 31)
+margin = Rect2(23, 67, 88, 67)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w04e0"]
+atlas = ExtResource("1_uhng7")
+region = Rect2(937, 2, 106, 98)
+margin = Rect2(0, 0, 51, 0)
+filter_clip = true
+
+[resource]
+script = ExtResource("3_eh6ua")
+resource_id = "ipe_amarelo"
+display_name = "Ipê Amarelo"
+max_hp = 3
+damaged_below_fraction = 0.67
+required_tool = 1
+min_tool_power = 1
+reward_table = ExtResource("2_g7ok2")
+texture_healthy = SubResource("AtlasTexture_w04e0")
+texture_damaged = SubResource("AtlasTexture_nddl8")
+texture_exhausted = SubResource("AtlasTexture_b6k84")
+sprite_offset = Vector2(-55, -96)
+exhaust_effect = 1
+chip_colors = PackedColorArray(0.443137, 0.278431, 0.172549, 1, 0.313726, 0.188235, 0.121569, 1, 0.729412, 0.564706, 0.0156863, 1, 0.396078, 0.203922, 0.117647, 1)
+hit_fx = "chop"
+exhausted_collision_size = Vector2(0, 0)
+select_rect = Rect2(-55, -96, 106, 98)
+footprint_rect = Rect2(-14, -7, 28, 8)
+category = 0
+size_class = 1
+material_label = "Ipê"
+canopy_fade = true
+placeholder = false
+stage_textures = Array[Texture2D]([SubResource("AtlasTexture_j5ldn"), SubResource("AtlasTexture_l822s"), SubResource("AtlasTexture_3c6it")])
+stage_footprints = Array[Rect2]([])
+stage_select_rects = Array[Rect2]([])
+falling_texture = SubResource("AtlasTexture_hmy1c")
+respawn_enabled = false
+respawn_seconds = 300.0
+allowed_biome_ids = PackedStringArray("dry", "colorful_grove")
+allowed_terrain_ids = PackedStringArray("grass", "dark_grass", "dry_dirt")
+habitat_weight = 1

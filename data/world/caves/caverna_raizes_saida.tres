@@ -1,0 +1,15 @@
+[gd_resource type="Resource" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/data/link_visual.gd" id="1_vis"]
+[ext_resource type="Texture2D" path="res://assets/world/user_caves/parts/raizes_iluminada.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_vis")
+visual_id = "caverna_raizes_saida"
+texture = ExtResource("2_tex")
+sprite_offset = Vector2(-118, -160)
+sort_offset = Vector2(0, -100)
+solid_rects = Array[Rect2]([Rect2(-100, -40, 76, 36), Rect2(27, -44, 77, 38)])
+select_rect = Rect2(-34, -100, 68, 104)
+fade_when_behind = true
+placeholder = false

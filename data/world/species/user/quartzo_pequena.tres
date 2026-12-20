@@ -1,0 +1,55 @@
+[gd_resource type="Resource" load_steps=7 format=3]
+
+[ext_resource type="Resource" path="res://data/world/loot/stone_1.tres" id="1_b6lax"]
+[ext_resource type="Script" path="res://scripts/data/resource_node_data.gd" id="2_i8v5x"]
+[ext_resource type="Texture2D" path="res://assets/world/user_stone/rochas_8_tipos.png" id="3_6pcsa"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ejkl4"]
+atlas = ExtResource("3_6pcsa")
+region = Rect2(1857, 2, 62, 66)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gg05b"]
+atlas = ExtResource("3_6pcsa")
+region = Rect2(256, 137, 45, 55)
+margin = Rect2(8, 11, 17, 11)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h2ed4"]
+atlas = ExtResource("3_6pcsa")
+region = Rect2(596, 137, 28, 32)
+margin = Rect2(8, 34, 34, 34)
+filter_clip = true
+
+[resource]
+script = ExtResource("2_i8v5x")
+resource_id = "quartzo_pequena"
+display_name = "Quartzo Branco (pequena)"
+max_hp = 2
+damaged_below_fraction = 0.67
+required_tool = 2
+min_tool_power = 1
+reward_table = ExtResource("1_b6lax")
+texture_healthy = SubResource("AtlasTexture_ejkl4")
+texture_damaged = SubResource("AtlasTexture_gg05b")
+texture_exhausted = SubResource("AtlasTexture_h2ed4")
+sprite_offset = Vector2(-22, -64)
+exhaust_effect = 2
+chip_colors = PackedColorArray(0.898039, 0.909804, 0.984314, 1, 0.807843, 0.815686, 0.898039, 1, 0.815686, 0.823529, 0.905882, 1)
+hit_fx = "spark"
+exhausted_collision_size = Vector2(0, 0)
+select_rect = Rect2(-22, -64, 62, 67)
+footprint_rect = Rect2(-13, -16, 44, 18)
+category = 1
+size_class = 0
+material_label = "Pedra"
+canopy_fade = false
+placeholder = false
+stage_textures = Array[Texture2D]([SubResource("AtlasTexture_ejkl4"), SubResource("AtlasTexture_gg05b")])
+stage_footprints = Array[Rect2]([Rect2(-13, -16, 44, 18), Rect2(-8, -13, 32, 15)])
+stage_select_rects = Array[Rect2]([Rect2(-22, -64, 62, 67), Rect2(-14, -53, 45, 56)])
+respawn_enabled = false
+respawn_seconds = 300.0
+allowed_biome_ids = PackedStringArray("cold", "mountains")
+allowed_terrain_ids = PackedStringArray("snow", "stone_ground")
+habitat_weight = 1

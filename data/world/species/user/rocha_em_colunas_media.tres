@@ -1,0 +1,62 @@
+[gd_resource type="Resource" load_steps=8 format=3]
+
+[ext_resource type="Resource" path="res://data/world/loot/stone_2.tres" id="1_s5qit"]
+[ext_resource type="Script" path="res://scripts/data/resource_node_data.gd" id="2_fxoib"]
+[ext_resource type="Texture2D" path="res://assets/world/user_stone/rochas_cinzentas_a.png" id="3_hugl2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hlfgb"]
+atlas = ExtResource("3_hugl2")
+region = Rect2(1644, 2, 86, 128)
+margin = Rect2(5, 0, 5, 0)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_in7v5"]
+atlas = ExtResource("3_hugl2")
+region = Rect2(976, 189, 71, 98)
+margin = Rect2(12, 30, 20, 30)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j6f15"]
+atlas = ExtResource("3_hugl2")
+region = Rect2(961, 308, 56, 64)
+margin = Rect2(17, 64, 35, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4cm0f"]
+atlas = ExtResource("3_hugl2")
+region = Rect2(2, 390, 78, 36)
+margin = Rect2(0, 92, 13, 92)
+filter_clip = true
+
+[resource]
+script = ExtResource("2_fxoib")
+resource_id = "rocha_em_colunas_media"
+display_name = "Rocha em Colunas (média)"
+max_hp = 4
+damaged_below_fraction = 0.67
+required_tool = 2
+min_tool_power = 1
+reward_table = ExtResource("1_s5qit")
+texture_healthy = SubResource("AtlasTexture_hlfgb")
+texture_damaged = SubResource("AtlasTexture_in7v5")
+texture_exhausted = SubResource("AtlasTexture_4cm0f")
+sprite_offset = Vector2(-44, -126)
+exhaust_effect = 2
+chip_colors = PackedColorArray(0.227451, 0.211765, 0.215686, 1, 0.235294, 0.223529, 0.235294, 1, 0.239216, 0.227451, 0.239216, 1)
+hit_fx = "spark"
+exhausted_collision_size = Vector2(0, 0)
+select_rect = Rect2(-39, -126, 86, 129)
+footprint_rect = Rect2(-27, -34, 62, 36)
+category = 1
+size_class = 1
+material_label = "Pedra"
+canopy_fade = true
+placeholder = false
+stage_textures = Array[Texture2D]([SubResource("AtlasTexture_hlfgb"), SubResource("AtlasTexture_in7v5"), SubResource("AtlasTexture_j6f15")])
+stage_footprints = Array[Rect2]([Rect2(-27, -34, 62, 36), Rect2(-22, -25, 50, 27), Rect2(-19, -16, 40, 18)])
+stage_select_rects = Array[Rect2]([Rect2(-39, -126, 86, 129), Rect2(-32, -96, 71, 99), Rect2(-27, -62, 56, 65)])
+respawn_enabled = false
+respawn_seconds = 300.0
+allowed_biome_ids = PackedStringArray("rocky_highlands")
+allowed_terrain_ids = PackedStringArray("stone_ground", "grass", "dark_grass", "dirt")
+habitat_weight = 1

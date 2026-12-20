@@ -1,0 +1,63 @@
+{
+ "sheet": "res://assets/world/user_trees/carvalho_ancestral.png",
+ "layout": "regions",
+ "kind": "tree",
+ "output_dir": "res://data/world/species/user/",
+ "preview": "user://recorte_1000057163.png",
+ "species": [
+  {
+   "id": "carvalho_ancestral",
+   "name": "Carvalho Ancestral",
+   "material": "Carvalho",
+   "size": "giant",
+   "biomes": {
+    "dense_forest": 0.6,
+    "temperate_forest": 0.3
+   },
+   "healthy": {
+    "rect": [
+     2,
+     2,
+     114,
+     160
+    ]
+   },
+   "damaged": {
+    "rect": [
+     118,
+     2,
+     102,
+     151
+    ]
+   },
+   "bare": {
+    "rect": [
+     222,
+     2,
+     95,
+     140
+    ]
+   },
+   "fallen": {
+    "rect": [
+     319,
+     2,
+     169,
+     108
+    ],
+    "base": [
+     365,
+     108
+    ]
+   },
+   "stump": {
+    "rect": [
+     490,
+     2,
+     69,
+     42
+    ]
+   }
+  }
+ ]
+}

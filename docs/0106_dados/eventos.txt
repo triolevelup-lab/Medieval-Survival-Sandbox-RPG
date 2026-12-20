@@ -1,0 +1,309 @@
+## original/route.log
+ROUTE visits=15 regions=66 dirty=0 chunks=9 unloaded=147
+[TESTE] FASE route: 0 ok, 0 falhas
+
+## initial/recover0104_tmp.log
+[TESTE] FALHOU  troca interrompida: o mundo abriu pelo temporário completo (o mais novo)
+[TESTE] FALHOU  troca interrompida: o personagem abriu pelo temporário completo
+
+## initialformat0104/format0104.log
+[TESTE] FALHOU  formato: depois de trocar, remover e acrescentar, o texto acompanha (sem nada velho)
+[TESTE] FALHOU  formato: a cada gravação o arquivo anterior vira o .bak
+[TESTE] FALHOU  inválidos: o registro bom da região abre e o inválido fica fora
+[TESTE] FALHOU  inválidos: depois de gravar, as 2 estruturas inválidas continuam no arquivo, guardadas em ignored_structures
+[TESTE] FALHOU  inválidos: o registro inválido da região continua no arquivo, guardado em ignored_nodes
+
+## initialworlds0104/worlds0104.log
+[TESTE] FALHOU  10 mundos: o mundo B não recebe nada do A (0 estruturas; o arquivo do A é recusado com aviso)
+[TESTE] FALHOU  10 mundos: os registros do B ficam na pasta do B
+[TESTE] FALHOU  10 mundos: o A reabre com as estruturas dele (da cópia da gravação anterior), sem as do B
+
+integrity105.log   processos=202   SIGKILL=23   comparações=147   pressão=0
+## integrity105.log
+PASS build-kill-before 3 build obtido (0, 2) esperado (0, 2)
+PASS build-kill-committed 3 build obtido (1, 0) esperado (1, 0)
+PASS build-region 3 build obtido (0, 2) esperado (0, 2)
+PASS build-player 3 build obtido (0, 2) esperado (0, 2)
+PASS tree-kill-before 3 tree obtido (3, 0) esperado (3, 0)
+PASS tree-kill-committed 3 tree obtido (0, 3) esperado (0, 3)
+PASS tree-region 3 tree obtido (3, 0) esperado (3, 0)
+PASS integridade 0.10.5
+
+finalintegrity.log   processos=202   SIGKILL=23   comparações=147   pressão=62
+## finalintegrity.log
+PASS build-kill-before 3 build obtido (0, 2) esperado (0, 2)
+PASS build-kill-committed 3 build obtido (1, 0) esperado (1, 0)
+PASS build-region 3 build obtido (0, 2) esperado (0, 2)
+PASS build-player 3 build obtido (0, 2) esperado (0, 2)
+PASS tree-kill-before 3 tree obtido (3, 0) esperado (3, 0)
+PASS tree-kill-committed 3 tree obtido (0, 3) esperado (0, 3)
+PASS tree-region 3 tree obtido (3, 0) esperado (3, 0)
+PASS integridade 0.10.5
+
+## full.log
+[TESTE] FALHOU  H nada com a braçada própria depois de abrir o save da 0.10.1 (swim_up)
+[TESTE] FALHOU  recuperação: o mundo abriu pela cópia da gravação anterior (e57aeb47bebc6fb5b64fb2da53ef8884e63302cf942193fdc5b7b4e6848667cd.data)
+TOTAL DE FALHAS: 2
+
+## same/recover0104.log
+[TESTE] OK      recuperação: origem verificada de world_save.json world_save.bak
+[TESTE] OK      recuperação: bytes confirmados de world_save.json
+[TESTE] OK      recuperação: origem verificada de save_game.json save_game.bak
+[TESTE] OK      recuperação: bytes confirmados de save_game.json
+[TESTE] FASE recover0104: 15 ok, 0 falhas
+
+## divergent/recover0104.log
+[TESTE] OK      recuperação: origem verificada de world_save.json 3f8c3f322a727f677bf9c3c649c16d536547162b79ba01a9dde0433183d32769.data
+[TESTE] OK      recuperação: bytes confirmados de world_save.json
+[TESTE] OK      recuperação: origem verificada de save_game.json 4c76c9d4d3db8b1164507b2586de1c5811fa1818f3c5f67d1fe460322a88d17f.data
+[TESTE] OK      recuperação: bytes confirmados de save_game.json
+[TESTE] FASE recover0104: 15 ok, 0 falhas
+
+## clean/cache/cache.log
+[TESTE] OK      sem dependentes sob aviso de memória
+[TESTE] OK      vazia legítima
+[TESTE] OK      só a menos recente sai
+[TESTE] OK      descarte real sem escrita
+[TESTE] OK      ausência recarregada
+WARNING: Transação cancelada: world
+[TESTE] OK      escrita recusada
+[TESTE] OK      55 sujas protegidas após erro { "resident": 55, "dirty": 55, "protected": 0, "eligible": 0, "records": 566, "empty": 0, "clean": 0, "blocked": false, "hit_rate": 0.58771929824561 }
+WARNING: Transação cancelada: character
+[TESTE] OK      sem repetição ociosa
+[TESTE] OK      nova tentativa confirmada
+[TESTE] OK      retorna ao limite após commit
+[TESTE] OK      20 descartes e releituras com 512 registros [782022, { "region_loads": 576, "region_writes": 55, "master_writes": 1, "migrated": 0, "evictions": 527, "passes": 25, "maintenance_us": 18600, "max_maintenance_us": 5041, "pressure": 1, "dirty_pressure": 1, "hits": 1180, "read_us": 668010, "peak": 119, "commits": 1, "failed": 1, "commit_us": 363329 }]
+[TESTE] OK      hashes das projeções, índices e réplicas preservados
+[TESTE] OK      recuperação tardia
+[TESTE] OK      recuperação idempotente sem repetir alerta
+[TESTE] FASE cache: 14 ok, 0 falhas
+
+## clean/chunks/chunks.log
+[TESTE] OK      ativos sob pressão
+[TESTE] OK      desregistro antes de destruir
+[TESTE] OK      queue_free concluído e índice limpo
+[TESTE] OK      piso matemático e fronteira
+[TESTE] OK      retângulo semiaberto
+[TESTE] OK      regiões intermediárias
+[TESTE] OK      plano ainda sem nós preservado
+[TESTE] OK      cancelamento libera a proteção
+[TESTE] OK      três chunks ainda compartilham a região
+[TESTE] OK      visível protegida (640, 360)
+[TESTE] OK      visível protegida (900, 360)
+[TESTE] OK      visível protegida (1920, 1080)
+[TESTE] OK      sem nós ou referências residuais
+[TESTE] FASE chunks: 13 ok, 0 falhas
+
+## clean/pending/pending.log
+[TESTE] OK      dano agendado
+WARNING: Transação cancelada: character
+WARNING: Transação cancelada: world
+[TESTE] OK      dano preservado sem nó após falha do timer
+WARNING: Transação cancelada: switch
+[TESTE] OK      troca recusada com pendência
+[TESTE] OK      pausa confirma antes do descarte
+[TESTE] OK      HP confirmado recarregado
+[TESTE] OK      outro mundo começa sem esse registro
+[TESTE] OK      mesma chave em B
+[TESTE] OK      duas sessões independentes após descarte
+[TESTE] FASE pending: 8 ok, 0 falhas
+
+## clean/broken/broken.log
+[TESTE] OK      região confirmada
+[TESTE] OK      região saiu da RAM
+[TESTE] OK      isolamento do teste
+ERROR: Não foi possível recuperar a partida. Arquivos preservados.
+[TESTE] OK      sem regeneração quando leitura falha
+[TESTE] FASE broken: 4 ok, 0 falhas
+
+## clean/house/tour.log
+[TESTE] OK      partida anterior completa
+[TESTE] OK      início: casa 3 x 3 longe do início restaurada inteira (30 de 30 peças)
+[TESTE] OK      início: árvores, pedras, borda, peças (porta e janela abertas, parede em construção), bancada e itens iguais
+[TESTE] OK      início: nenhum recurso duplicado
+[TESTE] OK      início: mesmo número de estruturas gravadas (35)
+[TESTE] OK      início: itens do personagem iguais
+[TESTE] OK      início: a pedra da gruta continua com o mesmo dano (registro da caverna)
+[TESTE] OK      15 destinos
+[TESTE] OK      toco realmente descartado
+WARNING: Transação cancelada: travel
+[TESTE] OK      viagem recusada preserva origem
+[TESTE] OK      entrada cave_small
+[TESTE] OK      pedra íntegra cave_small
+[TESTE] OK      dano sem recompensa cave_small { "id": "cave_small:r_820_22", "hp": 1, "x": 26256, "y": 732, "key": "cave_small/r_25_0" }
+[TESTE] OK      saída cave_small
+[TESTE] OK      caverna saiu cave_small
+[TESTE] OK      entrada cave_medium
+[TESTE] OK      pedra íntegra cave_medium
+[TESTE] OK      dano sem recompensa cave_medium { "id": "cave_medium:r_928_38", "hp": 2, "x": 29712, "y": 1244, "key": "cave_medium/r_29_1" }
+[TESTE] OK      saída cave_medium
+[TESTE] OK      caverna saiu cave_medium
+[TESTE] OK      entrada cave_large
+[TESTE] OK      pedra íntegra cave_large
+[TESTE] OK      dano sem recompensa cave_large { "id": "cave_large:r_1038_58", "hp": 1, "x": 33232, "y": 1884, "key": "cave_large/r_32_1" }
+[TESTE] OK      saída cave_large
+[TESTE] OK      caverna saiu cave_large
+[TESTE] OK      retorno: casa 3 x 3 longe do início restaurada inteira (30 de 30 peças)
+[TESTE] OK      retorno: árvores, pedras, borda, peças (porta e janela abertas, parede em construção), bancada e itens iguais
+[TESTE] OK      retorno: nenhum recurso duplicado
+[TESTE] OK      retorno: mesmo número de estruturas gravadas (35)
+[TESTE] OK      retorno: itens do personagem iguais
+[TESTE] OK      retorno: a pedra da gruta continua com o mesmo dano (registro da caverna)
+[TESTE] OK      espécie e ID tree_dmg
+[TESTE] OK      colisão restaurada tree_dmg
+[TESTE] OK      espécie e ID tree_stump
+[TESTE] OK      colisão restaurada tree_stump
+[TESTE] OK      espécie e ID rock_mid
+[TESTE] OK      colisão restaurada rock_mid
+[TESTE] OK      espécie e ID rock_done
+[TESTE] OK      colisão restaurada rock_done
+[TESTE] OK      espécie e ID border
+[TESTE] OK      colisão restaurada border
+[TESTE] OK      commit após retorno
+[TESTE] FASE tour: 72 ok, 0 falhas
+
+## clean/house/return.log
+[TESTE] OK      partida anterior completa
+[TESTE] OK      início: casa 3 x 3 longe do início restaurada inteira (30 de 30 peças)
+[TESTE] OK      início: árvores, pedras, borda, peças (porta e janela abertas, parede em construção), bancada e itens iguais
+[TESTE] OK      início: nenhum recurso duplicado
+[TESTE] OK      início: mesmo número de estruturas gravadas (35)
+[TESTE] OK      início: itens do personagem iguais
+[TESTE] OK      início: a pedra da gruta continua com o mesmo dano (registro da caverna)
+[TESTE] OK      entrada cave_small
+[TESTE] OK      pedra e mapa cave_small
+[TESTE] OK      saída cave_small
+[TESTE] OK      caverna saiu cave_small
+[TESTE] OK      entrada cave_medium
+[TESTE] OK      pedra e mapa cave_medium
+[TESTE] OK      saída cave_medium
+[TESTE] OK      caverna saiu cave_medium
+[TESTE] OK      entrada cave_large
+[TESTE] OK      pedra e mapa cave_large
+[TESTE] OK      saída cave_large
+[TESTE] OK      caverna saiu cave_large
+[TESTE] OK      retorno: casa 3 x 3 longe do início restaurada inteira (30 de 30 peças)
+[TESTE] OK      retorno: árvores, pedras, borda, peças (porta e janela abertas, parede em construção), bancada e itens iguais
+[TESTE] OK      retorno: nenhum recurso duplicado
+[TESTE] OK      retorno: mesmo número de estruturas gravadas (35)
+[TESTE] OK      retorno: itens do personagem iguais
+[TESTE] OK      retorno: a pedra da gruta continua com o mesmo dano (registro da caverna)
+[TESTE] OK      espécie e ID tree_dmg
+[TESTE] OK      colisão restaurada tree_dmg
+[TESTE] OK      espécie e ID tree_stump
+[TESTE] OK      colisão restaurada tree_stump
+[TESTE] OK      espécie e ID rock_mid
+[TESTE] OK      colisão restaurada rock_mid
+[TESTE] OK      espécie e ID rock_done
+[TESTE] OK      colisão restaurada rock_done
+[TESTE] OK      espécie e ID border
+[TESTE] OK      colisão restaurada border
+[TESTE] OK      commit após retorno
+[TESTE] FASE return: 66 ok, 0 falhas
+
+## adopt103/105.log
+[TESTE] OK      600 IDs, tipo, estado, celula e rotacao em 105 600
+[TESTE] OK      gravar em 105
+[TESTE] FASE 105: 2 ok, 0 falhas
+
+## adopt103/again.log
+[TESTE] OK      600 IDs, tipo, estado, celula e rotacao em again 600
+[TESTE] OK      marcador 104 apareceu em 103
+[TESTE] FASE again: 2 ok, 0 falhas
+
+## adopt104/105.log
+[TESTE] OK      600 IDs, tipo, estado, celula e rotacao em 105 600
+[TESTE] OK      gravar em 105
+[TESTE] FASE 105: 2 ok, 0 falhas
+
+## adopt104/again.log
+[TESTE] OK      600 IDs, tipo, estado, celula e rotacao em again 600
+[TESTE] OK      marcador 104 apareceu em 103
+[TESTE] FASE again: 2 ok, 0 falhas
+
+## diag105-0/compat0101.log
+DIAG ms=620 frames=23 dy=-24.19140625 last=swim_up changes=[] loaded=4 stats={ "region_loads": 4, "region_writes": 0, "master_writes": 0, "migrated": 0 }
+[TESTE] FASE compat0101: 7 ok, 0 falhas
+
+## diag105-1/compat0101.log
+DIAG ms=634 frames=32 dy=-34.087890625 last=swim_up changes=[] loaded=4 stats={ "region_loads": 4, "region_writes": 0, "master_writes": 0, "migrated": 0 }
+[TESTE] FASE compat0101: 7 ok, 0 falhas
+
+## diag105-2/compat0101.log
+DIAG ms=615 frames=22 dy=-23.091796875 last=swim_up changes=[] loaded=4 stats={ "region_loads": 4, "region_writes": 0, "master_writes": 0, "migrated": 0 }
+[TESTE] FASE compat0101: 7 ok, 0 falhas
+
+## diag105-3/compat0101.log
+DIAG ms=624 frames=30 dy=-31.888671875 last=swim_up changes=[] loaded=4 stats={ "region_loads": 4, "region_writes": 0, "master_writes": 0, "migrated": 0 }
+[TESTE] FASE compat0101: 7 ok, 0 falhas
+
+## diag106-0/compat0101.log
+DIAG ms=623 frames=36 dy=-38.486328125 last=swim_up changes=[] loaded=4 stats={ "region_loads": 4, "region_writes": 0, "master_writes": 0, "migrated": 0, "evictions": 0, "passes": 0, "maintenance_us": 0, "max_maintenance_us": 0, "pressure": 0, "dirty_pressure": 0, "hits": 109, "read_us": 204, "peak": 4, "commits": 0, "failed": 0, "commit_us": 0 }
+[TESTE] FASE compat0101: 7 ok, 0 falhas
+
+## diag106-1/compat0101.log
+DIAG ms=1003 frames=2 dy=-1.099609375 last=swim_up changes=[] loaded=4 stats={ "region_loads": 4, "region_writes": 0, "master_writes": 0, "migrated": 0, "evictions": 0, "passes": 0, "maintenance_us": 0, "max_maintenance_us": 0, "pressure": 0, "dirty_pressure": 0, "hits": 71, "read_us": 729, "peak": 4, "commits": 0, "failed": 0, "commit_us": 0 }
+[TESTE] FALHOU  H nada com a braçada própria depois de abrir o save da 0.10.1 (swim_up)
+[TESTE] FASE compat0101: 6 ok, 1 falhas
+
+## diag106-2/compat0101.log
+DIAG ms=636 frames=18 dy=-18.693359375 last=swim_up changes=[] loaded=4 stats={ "region_loads": 4, "region_writes": 0, "master_writes": 0, "migrated": 0, "evictions": 0, "passes": 0, "maintenance_us": 0, "max_maintenance_us": 0, "pressure": 0, "dirty_pressure": 0, "hits": 87, "read_us": 1152, "peak": 4, "commits": 0, "failed": 0, "commit_us": 0 }
+[TESTE] FALHOU  H nada com a braçada própria depois de abrir o save da 0.10.1 (swim_up)
+[TESTE] FASE compat0101: 6 ok, 1 falhas
+
+## diag106-3/compat0101.log
+DIAG ms=622 frames=30 dy=-31.888671875 last=swim_up changes=[] loaded=4 stats={ "region_loads": 4, "region_writes": 0, "master_writes": 0, "migrated": 0, "evictions": 0, "passes": 0, "maintenance_us": 0, "max_maintenance_us": 0, "pressure": 0, "dirty_pressure": 0, "hits": 109, "read_us": 236, "peak": 4, "commits": 0, "failed": 0, "commit_us": 0 }
+[TESTE] FASE compat0101: 7 ok, 0 falhas
+
+## cross.log
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+CORRIDOR (73, 585) 28
+CROSS (2384, 18736) (3184.8, 18736) [(4, 36), (5, 36), (6, 36)] gaps=0 pending_peak=3
+[TESTE] FASE cross: 2 ok, 0 falhas
+
+## cross105.log
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+CORRIDOR (73, 585) 28
+CROSS (2384, 18736) (3184.8, 18736) [(4, 36), (5, 36), (6, 36)] gaps=0 pending_peak=3
+[TESTE] FASE cross: 2 ok, 0 falhas
+
+## soak.log
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+[TESTE] OK      ciclo longo com limite e IDs únicos 211
+[TESTE] FASE soak: 1 ok, 0 falhas
+
+## atlas.log
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+[INFO] empates numéricos em andando direita tunica + espada: 6 posições, 0 com diferença (0 pixels)
+[INFO] empates numéricos em nadando lago azul tunica: 6 posições, 1 com diferença (804 pixels)
+[INFO] empates numéricos em saindo lago azul tunica: 6 posições, 1 com diferença (8 pixels)
+[INFO] empates numéricos (registro, não é critério; ver docs/0103_RELATORIO_OTIMIZACAO.md): 18 posições forçadas no empate, 2 com diferença (812 pixels)
+[TESTE] FASE atlas_optimization_f: 34 ok, 0 falhas
+
+## shader.log
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+[Shader] TUDO CERTO
+
+## finalimport1.log
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+ERROR: Cannot open file 'res://.godot/imported/pixel_font.fnt-45693ac31785d367146ec246f6478ff5.fontdata'.
+ERROR: Failed loading resource: res://.godot/imported/pixel_font.fnt-45693ac31785d367146ec246f6478ff5.fontdata. Make sure resources have been imported by opening the project in the editor at least once.
+ERROR: Failed loading resource: res://assets/ui/pixel_font.fnt. Make sure resources have been imported by opening the project in the editor at least once.
+ERROR: res://assets/ui/pixel_theme.tres:6 - Parse Error: [ext_resource] referenced non-existent resource at: res://assets/ui/pixel_font.fnt
+ERROR: res://assets/ui/pixel_theme.tres:6 - Parse Error: [ext_resource] referenced non-existent resource at: res://assets/ui/pixel_font.fnt
+ERROR: Failed loading resource: res://assets/ui/pixel_theme.tres. Make sure resources have been imported by opening the project in the editor at least once.
+ERROR: Error loading custom project theme 'res://assets/ui/pixel_theme.tres'
+
+## finalimport2.log
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+
+## shader.log
+casos com diferenças 0 = 27
+## fullfinal.log
+ERROR: Registro de estrutura inválido: bp_formato_999
+ERROR: Registro de estrutura inválido: bp_formato_998
+ERROR: Registro de estrutura inválido: bp_mundo_a
+ERROR: Registro de estrutura inválido: bp_mundo_b
+TOTAL DE FALHAS: 0

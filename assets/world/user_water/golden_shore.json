@@ -1,0 +1,574 @@
+{
+ "source": "source/1000057186.png",
+ "source_sha256": "2ef1ae277728a960003fc99ebd1d981fd38c7b01416a154f69199361a2627dfd",
+ "source_size": [
+  1774,
+  887
+ ],
+ "background": {
+  "background_rgb": [
+   253,
+   253,
+   253
+  ],
+  "flood_tolerance": 40,
+  "outer_background_px": 633576,
+  "enclosed_holes_removed": 0,
+  "enclosed_hole_px": 0,
+  "hole_rule": "fundo quase puro (tol 12) com >= 24 px, crescido até a tolerância 40",
+  "largest_holes": []
+ },
+ "method": "(nenhuma cor nova, nenhum filtro, nenhum desenho inventado):\n  1. fundo branco retirado pela ligação com a borda da imagem (o mesmo procedimento da árvore rosa);\n  2. cada peça: pixels de flor = rosados/vinho (azul >= verde - 8); o resto é a água desenhada da folha, que NÃO\n     é usada (a água da margem é a água animada do jogo, por baixo);\n  3. redução 1/5 por medoide, a mesma escala da água (as flores ficam com ~10-12 px, a peça com ~64 px = 2 tiles);\n  4. faixas: peça 1 (e 9, variação) = flores em cima da água (N), peça 2 = embaixo (S), 3 = à esquerda (O),\n     4 = à direita (L). Cada faixa tem 64 px de comprimento e a célula usa o pedaço da sua posição (gx mod 2 nas\n     faixas deitadas, gy mod 2 nas de pé): duas células vizinhas mostram pixels vizinhos da mesma faixa, então\n     as flores continuam de uma célula para a outra (e de um chunk para o outro) sem corte e sem repetir;\n  5. cantos: o desenho do canto da peça certa (5 = em cima + esquerda, 6 = em cima + direita, 7 = esquerda +\n     embaixo, 8 = direita + embaixo; 10 = variação dos cantos da direita), posto com o encontro das duas\n     faixas no meio do tile, e emendado em cada braço com o pedaço da faixa reta da posição (o mesmo da célula\n     vizinha) por um corte de custo mínimo entre 4 e 15 px do encontro (o corte evita atravessar uma flor pela\n     metade). O quadrante oposto aos dois braços fica com o desenho do canto; o resto, com o braço mais perto. Os\n     cantos \"para dentro\" (água em 3 dos 4 cantos) não têm peça própria: usam o desenho do canto com o mesmo\n     formato. Os custos das emendas ficam no manifesto (corner_seam_costs);\n  6. a variação (peça 1 ou 9 na faixa de cima, peça 8 ou 10 nos cantos da direita) é sorteada de forma fixa\n     por bloco de 2 células (gx >> 1, gy): dentro do bloco a faixa é a mesma, então nada se corta.",
+ "scale": "1/5 por medoide (a mesma da água)",
+ "band_length_px": 64,
+ "variants": 2,
+ "partners": [
+  "golden_shallow_water",
+  "golden_deep_water"
+ ],
+ "pieces": [
+  {
+   "piece": 1,
+   "role": "N",
+   "description": "flores em cima da água (margem norte)",
+   "box_px": [
+    41,
+    86,
+    363,
+    412
+   ],
+   "flower_px": 18442,
+   "sheet_water_px_not_used": 79595,
+   "reduced_size": [
+    64,
+    65
+   ]
+  },
+  {
+   "piece": 2,
+   "role": "S",
+   "description": "flores embaixo da água (margem sul)",
+   "box_px": [
+    400,
+    91,
+    709,
+    412
+   ],
+   "flower_px": 17934,
+   "sheet_water_px_not_used": 74009,
+   "reduced_size": [
+    61,
+    64
+   ]
+  },
+  {
+   "piece": 3,
+   "role": "O",
+   "description": "flores à esquerda da água (margem oeste)",
+   "box_px": [
+    736,
+    86,
+    1042,
+    412
+   ],
+   "flower_px": 20566,
+   "sheet_water_px_not_used": 70181,
+   "reduced_size": [
+    61,
+    65
+   ]
+  },
+  {
+   "piece": 4,
+   "role": "L",
+   "description": "flores à direita da água (margem leste)",
+   "box_px": [
+    1071,
+    86,
+    1385,
+    412
+   ],
+   "flower_px": 20477,
+   "sheet_water_px_not_used": 72034,
+   "reduced_size": [
+    62,
+    65
+   ]
+  },
+  {
+   "piece": 5,
+   "role": "NO",
+   "description": "canto: em cima + esquerda",
+   "box_px": [
+    1411,
+    86,
+    1732,
+    412
+   ],
+   "flower_px": 33633,
+   "sheet_water_px_not_used": 63605,
+   "reduced_size": [
+    64,
+    65
+   ]
+  },
+  {
+   "piece": 6,
+   "role": "NE",
+   "description": "canto: em cima + direita",
+   "box_px": [
+    41,
+    463,
+    360,
+    786
+   ],
+   "flower_px": 32657,
+   "sheet_water_px_not_used": 62854,
+   "reduced_size": [
+    63,
+    64
+   ]
+  },
+  {
+   "piece": 7,
+   "role": "SO",
+   "description": "canto: esquerda + embaixo",
+   "box_px": [
+    386,
+    463,
+    698,
+    786
+   ],
+   "flower_px": 33197,
+   "sheet_water_px_not_used": 59401,
+   "reduced_size": [
+    62,
+    64
+   ]
+  },
+  {
+   "piece": 8,
+   "role": "SE",
+   "description": "canto: direita + embaixo",
+   "box_px": [
+    732,
+    468,
+    1045,
+    786
+   ],
+   "flower_px": 32405,
+   "sheet_water_px_not_used": 60204,
+   "reduced_size": [
+    62,
+    63
+   ]
+  },
+  {
+   "piece": 9,
+   "role": "N2",
+   "description": "variação da margem norte (cacho mais baixo no meio)",
+   "box_px": [
+    1072,
+    463,
+    1384,
+    784
+   ],
+   "flower_px": 18622,
+   "sheet_water_px_not_used": 74590,
+   "reduced_size": [
+    62,
+    64
+   ]
+  },
+  {
+   "piece": 10,
+   "role": "LE2",
+   "description": "variação dos cantos da direita (direita inteira, dobrando em cima e embaixo)",
+   "box_px": [
+    1415,
+    463,
+    1734,
+    786
+   ],
+   "flower_px": 33750,
+   "sheet_water_px_not_used": 61131,
+   "reduced_size": [
+    63,
+    64
+   ]
+  }
+ ],
+ "bands": {
+  "N": {
+   "piece": 1,
+   "centerline_px": 6.99,
+   "pixels_outside_band": 0
+  },
+  "N2": {
+   "piece": 9,
+   "centerline_px": 7.48,
+   "pixels_outside_band": 0
+  },
+  "S": {
+   "piece": 2,
+   "centerline_px": 56.68,
+   "pixels_outside_band": 0
+  },
+  "O": {
+   "piece": 3,
+   "centerline_px": 7.4,
+   "pixels_outside_band": 6
+  },
+  "L": {
+   "piece": 4,
+   "centerline_px": 54.24,
+   "pixels_outside_band": 5
+  }
+ },
+ "corners": {
+  "right+down": [
+   {
+    "piece": 5,
+    "corner": "tl",
+    "corner_px": [
+     7,
+     7
+    ]
+   },
+   {
+    "piece": 5,
+    "corner": "tl",
+    "corner_px": [
+     7,
+     7
+    ]
+   }
+  ],
+  "left+down": [
+   {
+    "piece": 6,
+    "corner": "tr",
+    "corner_px": [
+     56,
+     6
+    ]
+   },
+   {
+    "piece": 10,
+    "corner": "tr",
+    "corner_px": [
+     51,
+     7
+    ]
+   }
+  ],
+  "right+up": [
+   {
+    "piece": 7,
+    "corner": "bl",
+    "corner_px": [
+     7,
+     57
+    ]
+   },
+   {
+    "piece": 7,
+    "corner": "bl",
+    "corner_px": [
+     7,
+     57
+    ]
+   }
+  ],
+  "left+up": [
+   {
+    "piece": 8,
+    "corner": "br",
+    "corner_px": [
+     55,
+     56
+    ]
+   },
+   {
+    "piece": 10,
+    "corner": "br",
+    "corner_px": [
+     51,
+     57
+    ]
+   }
+  ]
+ },
+ "corner_seam_costs": {
+  "m1_p0_v0": 222610,
+  "m2_p0_v0": 27034,
+  "m4_p0_v0": 223697,
+  "m7_p0_v0": 38442,
+  "m8_p0_v0": 212961,
+  "m11_p0_v0": 52492,
+  "m13_p0_v0": 26847,
+  "m14_p0_v0": 26067,
+  "m1_p1_v0": 16089,
+  "m2_p1_v0": 27286,
+  "m4_p1_v0": 220673,
+  "m7_p1_v0": 11296,
+  "m8_p1_v0": 213847,
+  "m11_p1_v0": 249859,
+  "m13_p1_v0": 25860,
+  "m14_p1_v0": 24783,
+  "m1_p2_v0": 228187,
+  "m2_p2_v0": 219866,
+  "m4_p2_v0": 24491,
+  "m7_p2_v0": 36014,
+  "m8_p2_v0": 39577,
+  "m11_p2_v0": 230758,
+  "m13_p2_v0": 39074,
+  "m14_p2_v0": 227585,
+  "m1_p3_v0": 21666,
+  "m2_p3_v0": 220118,
+  "m4_p3_v0": 21467,
+  "m7_p3_v0": 8868,
+  "m8_p3_v0": 40463,
+  "m11_p3_v0": 428125,
+  "m13_p3_v0": 38087,
+  "m14_p3_v0": 226301,
+  "m1_p0_v1": 451320,
+  "m2_p0_v1": 435524,
+  "m4_p0_v1": 393965,
+  "m7_p0_v1": 27395,
+  "m8_p0_v1": 212961,
+  "m11_p0_v1": 731046,
+  "m13_p0_v1": 26847,
+  "m14_p0_v1": 1404414,
+  "m1_p1_v1": 441131,
+  "m2_p1_v1": 31394,
+  "m4_p1_v1": 398588,
+  "m7_p1_v1": 27680,
+  "m8_p1_v1": 213847,
+  "m11_p1_v1": 735239,
+  "m13_p1_v1": 25860,
+  "m14_p1_v1": 1404509,
+  "m1_p2_v1": 677378,
+  "m2_p2_v1": 628356,
+  "m4_p2_v1": 707888,
+  "m7_p2_v1": 24967,
+  "m8_p2_v1": 39577,
+  "m11_p2_v1": 486081,
+  "m13_p2_v1": 39074,
+  "m14_p2_v1": 682799,
+  "m1_p3_v1": 667189,
+  "m2_p3_v1": 224226,
+  "m4_p3_v1": 712511,
+  "m7_p3_v1": 25252,
+  "m8_p3_v1": 40463,
+  "m11_p3_v1": 490274,
+  "m13_p3_v1": 38087,
+  "m14_p3_v1": 682894
+ },
+ "mask_map": {
+  "1": {
+   "arms": [
+    [
+     "left",
+     "N"
+    ],
+    [
+     "up",
+     "O"
+    ]
+   ],
+   "corner": "left+up"
+  },
+  "2": {
+   "arms": [
+    [
+     "right",
+     "N"
+    ],
+    [
+     "up",
+     "L"
+    ]
+   ],
+   "corner": "right+up"
+  },
+  "3": {
+   "arms": [
+    [
+     "left",
+     "N"
+    ],
+    [
+     "right",
+     "N"
+    ]
+   ],
+   "corner": null
+  },
+  "4": {
+   "arms": [
+    [
+     "left",
+     "S"
+    ],
+    [
+     "down",
+     "O"
+    ]
+   ],
+   "corner": "left+down"
+  },
+  "5": {
+   "arms": [
+    [
+     "up",
+     "O"
+    ],
+    [
+     "down",
+     "O"
+    ]
+   ],
+   "corner": null
+  },
+  "6": {
+   "arms": [
+    [
+     "left",
+     "S"
+    ],
+    [
+     "right",
+     "N"
+    ],
+    [
+     "up",
+     "L"
+    ],
+    [
+     "down",
+     "O"
+    ]
+   ],
+   "corner": null
+  },
+  "7": {
+   "arms": [
+    [
+     "right",
+     "N"
+    ],
+    [
+     "down",
+     "O"
+    ]
+   ],
+   "corner": "right+down"
+  },
+  "8": {
+   "arms": [
+    [
+     "right",
+     "S"
+    ],
+    [
+     "down",
+     "L"
+    ]
+   ],
+   "corner": "right+down"
+  },
+  "9": {
+   "arms": [
+    [
+     "left",
+     "N"
+    ],
+    [
+     "right",
+     "S"
+    ],
+    [
+     "up",
+     "O"
+    ],
+    [
+     "down",
+     "L"
+    ]
+   ],
+   "corner": null
+  },
+  "10": {
+   "arms": [
+    [
+     "up",
+     "L"
+    ],
+    [
+     "down",
+     "L"
+    ]
+   ],
+   "corner": null
+  },
+  "11": {
+   "arms": [
+    [
+     "left",
+     "N"
+    ],
+    [
+     "down",
+     "L"
+    ]
+   ],
+   "corner": "left+down"
+  },
+  "12": {
+   "arms": [
+    [
+     "left",
+     "S"
+    ],
+    [
+     "right",
+     "S"
+    ]
+   ],
+   "corner": null
+  },
+  "13": {
+   "arms": [
+    [
+     "right",
+     "S"
+    ],
+    [
+     "up",
+     "O"
+    ]
+   ],
+   "corner": "right+up"
+  },
+  "14": {
+   "arms": [
+    [
+     "left",
+     "S"
+    ],
+    [
+     "up",
+     "L"
+    ]
+   ],
+   "corner": "left+up"
+  }
+ },
+ "file": "pink_grass_golden_shore.png",
+ "atlas_size": [
+  512,
+  256
+ ],
+ "vram_bytes_rgba8": 524288
+}

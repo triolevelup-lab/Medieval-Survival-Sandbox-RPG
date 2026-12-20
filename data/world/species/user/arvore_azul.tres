@@ -1,0 +1,81 @@
+[gd_resource type="Resource" load_steps=11 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/world/user_trees/arvores_24_especies.png" id="1_22fyh"]
+[ext_resource type="Resource" path="res://data/world/loot/wood_3.tres" id="2_ra5t2"]
+[ext_resource type="Script" path="res://scripts/data/resource_node_data.gd" id="3_4671f"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f5ram"]
+atlas = ExtResource("1_22fyh")
+region = Rect2(1878, 293, 104, 60)
+margin = Rect2(46, 37, 46, 37)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_526ux"]
+atlas = ExtResource("1_22fyh")
+region = Rect2(1472, 2, 112, 97)
+margin = Rect2(0, 0, 38, 0)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vmeee"]
+atlas = ExtResource("1_22fyh")
+region = Rect2(2, 206, 80, 85)
+margin = Rect2(18, 12, 70, 12)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jtmho"]
+atlas = ExtResource("1_22fyh")
+region = Rect2(1982, 206, 58, 79)
+margin = Rect2(29, 18, 92, 18)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1nf2d"]
+atlas = ExtResource("1_22fyh")
+region = Rect2(2, 206, 80, 85)
+margin = Rect2(18, 12, 70, 12)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ghq84"]
+atlas = ExtResource("1_22fyh")
+region = Rect2(1271, 374, 73, 33)
+margin = Rect2(22, 64, 77, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u6i8k"]
+atlas = ExtResource("1_22fyh")
+region = Rect2(1472, 2, 112, 97)
+margin = Rect2(0, 0, 38, 0)
+filter_clip = true
+
+[resource]
+script = ExtResource("3_4671f")
+resource_id = "arvore_azul"
+display_name = "Árvore Azul"
+max_hp = 3
+damaged_below_fraction = 0.67
+required_tool = 1
+min_tool_power = 1
+reward_table = ExtResource("2_ra5t2")
+texture_healthy = SubResource("AtlasTexture_u6i8k")
+texture_damaged = SubResource("AtlasTexture_1nf2d")
+texture_exhausted = SubResource("AtlasTexture_ghq84")
+sprite_offset = Vector2(-57, -95)
+exhaust_effect = 1
+chip_colors = PackedColorArray(0.121569, 0.117647, 0.101961, 1, 0.270588, 0.270588, 0.247059, 1, 0.305882, 0.909804, 0.988235, 1, 0.0823529, 0.203922, 0.223529, 1)
+hit_fx = "chop"
+exhausted_collision_size = Vector2(0, 0)
+select_rect = Rect2(-57, -95, 112, 97)
+footprint_rect = Rect2(-14, -7, 28, 8)
+category = 0
+size_class = 1
+material_label = "Madeira Rara"
+canopy_fade = true
+placeholder = false
+stage_textures = Array[Texture2D]([SubResource("AtlasTexture_526ux"), SubResource("AtlasTexture_vmeee"), SubResource("AtlasTexture_jtmho")])
+stage_footprints = Array[Rect2]([])
+stage_select_rects = Array[Rect2]([])
+falling_texture = SubResource("AtlasTexture_f5ram")
+respawn_enabled = false
+respawn_seconds = 300.0
+allowed_biome_ids = PackedStringArray("colorful_grove")
+allowed_terrain_ids = PackedStringArray("grass", "dark_grass")
+habitat_weight = 1

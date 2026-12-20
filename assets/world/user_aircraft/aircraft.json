@@ -1,0 +1,1412 @@
+{
+ "source": "assets/world/user_aircraft/source/1000057173.png",
+ "source_name": "Destroços de Avião em Pixel Art(1).png",
+ "rules": "transparência binária (alfa >= 128), pixels copiados sem redimensionar, sem filtro, sem cor nova",
+ "reference": {
+  "rect": [
+   31,
+   10,
+   641,
+   421
+  ],
+  "pixels": 162666,
+  "use": "só referência da composição (pedido 8.4); não vai para o jogo"
+ },
+ "loose_pixels_ignored": [],
+ "pieces": {
+  "fuselagem_nariz": {
+   "file": "parts/fuselagem_nariz.png",
+   "source_rect": [
+    708,
+    36,
+    226,
+    171
+   ],
+   "size": [
+    226,
+    171
+   ],
+   "pixels": 28063,
+   "components": 1,
+   "reddish_border_px": 0,
+   "used_by": [
+    "crashed_plane: parte 'fuselagem_nariz' (de pé, com colisão)"
+   ],
+   "unused_reason": ""
+  },
+  "fuselagem_meio_aberta": {
+   "file": "parts/fuselagem_meio_aberta.png",
+   "source_rect": [
+    963,
+    23,
+    215,
+    188
+   ],
+   "size": [
+    215,
+    188
+   ],
+   "pixels": 28598,
+   "components": 1,
+   "reddish_border_px": 0,
+   "used_by": [],
+   "unused_reason": "trecho alternativo da fuselagem: com nariz + cabine aberta + traseira + cauda o avião já tem ~30 tiles; um trecho a mais passaria do tamanho da clareira do local do acidente"
+  },
+  "fuselagem_meio_musgo": {
+   "file": "parts/fuselagem_meio_musgo.png",
+   "source_rect": [
+    1203,
+    27,
+    210,
+    184
+   ],
+   "size": [
+    210,
+    184
+   ],
+   "pixels": 29194,
+   "components": 1,
+   "reddish_border_px": 0,
+   "used_by": [],
+   "unused_reason": "trecho alternativo da fuselagem (mesmo motivo)"
+  },
+  "fuselagem_meio_furos": {
+   "file": "parts/fuselagem_meio_furos.png",
+   "source_rect": [
+    695,
+    222,
+    235,
+    191
+   ],
+   "size": [
+    235,
+    191
+   ],
+   "pixels": 31930,
+   "components": 1,
+   "reddish_border_px": 1,
+   "used_by": [],
+   "unused_reason": "trecho alternativo da fuselagem (mesmo motivo)"
+  },
+  "fuselagem_cabine_aberta": {
+   "file": "parts/fuselagem_cabine_aberta.png",
+   "source_rect": [
+    951,
+    216,
+    239,
+    205
+   ],
+   "size": [
+    239,
+    205
+   ],
+   "pixels": 38401,
+   "components": 1,
+   "reddish_border_px": 0,
+   "used_by": [
+    "crashed_plane: parte 'fuselagem_cabine_aberta' (de pé, com colisão)"
+   ],
+   "unused_reason": ""
+  },
+  "fuselagem_traseira_musgo": {
+   "file": "parts/fuselagem_traseira_musgo.png",
+   "source_rect": [
+    1214,
+    228,
+    211,
+    173
+   ],
+   "size": [
+    211,
+    173
+   ],
+   "pixels": 26534,
+   "components": 1,
+   "reddish_border_px": 0,
+   "used_by": [
+    "crashed_plane: parte 'fuselagem_traseira_musgo' (de pé, com colisão)"
+   ],
+   "unused_reason": ""
+  },
+  "asa_esquerda": {
+   "file": "parts/asa_esquerda.png",
+   "source_rect": [
+    16,
+    453,
+    283,
+    163
+   ],
+   "size": [
+    283,
+    163
+   ],
+   "pixels": 24591,
+   "components": 1,
+   "reddish_border_px": 0,
+   "used_by": [
+    "crashed_plane: parte 'asa_esquerda' (deitada, com colisão)"
+   ],
+   "unused_reason": ""
+  },
+  "asa_pedaco": {
+   "file": "parts/asa_pedaco.png",
+   "source_rect": [
+    316,
+    453,
+    79,
+    147
+   ],
+   "size": [
+    79,
+    147
+   ],
+   "pixels": 8128,
+   "components": 1,
+   "reddish_border_px": 0,
+   "used_by": [
+    "crashed_plane: parte 'asa_pedaco' (de pé, com colisão)"
+   ],
+   "unused_reason": ""
+  },
+  "asa_direita": {
+   "file": "parts/asa_direita.png",
+   "source_rect": [
+    420,
+    456,
+    287,
+    166
+   ],
+   "size": [
+    287,
+    166
+   ],
+   "pixels": 24720,
+   "components": 1,
+   "reddish_border_px": 0,
+   "used_by": [
+    "crashed_plane: parte 'asa_direita' (deitada, com colisão)"
+   ],
+   "unused_reason": ""
+  },
+  "aleta_a": {
+   "file": "parts/aleta_a.png",
+   "source_rect": [
+    655,
+    470,
+    161,
+    65
+   ],
+   "size": [
+    161,
+    65
+   ],
+   "pixels": 6158,
+   "components": 1,
+   "reddish_border_px": 0,
+   "used_by": [
+    "crashed_plane: parte 'aleta_a' (deitada)"
+   ],
+   "unused_reason": ""
+  },
+  "aleta_b": {
+   "file": "parts/aleta_b.png",
+   "source_rect": [
+    861,
+    464,
+    144,
+    78
+   ],
+   "size": [
+    144,
+    78
+   ],
+   "pixels": 6519,
+   "components": 1,
+   "reddish_border_px": 0,
+   "used_by": [
+    "crashed_plane: parte 'aleta_b' (deitada)"
+   ],
+   "unused_reason": ""
+  },
+  "deriva_solta": {
+   "file": "parts/deriva_solta.png",
+   "source_rect": [
+    979,
+    462,
+    183,
+    166
+   ],
+   "size": [
+    183,
+    166
+   ],
+   "pixels": 15693,
+   "components": 1,
+   "reddish_border_px": 0,
+   "used_by": [],
+   "unused_reason": "deriva sozinha: a peça 'cauda' já tem a deriva e os estabilizadores; duas derivas no mesmo avião ficariam erradas"
+  },
+  "cauda": {
+   "file": "parts/cauda.png",
+   "source_rect": [
+    1180,
+    437,
+    240,
+    189
+   ],
+   "size": [
+    240,
+    189
+   ],
+   "pixels": 20719,
+   "components": 1,
+   "reddish_border_px": 0,
+   "used_by": [
+    "crashed_plane: parte 'cauda' (de pé, com colisão)"
+   ],
+   "unused_reason": ""
+  },
+  "painel_a": {
+   "file": "parts/painel_a.png",
+   "source_rect": [
+    738,
+    560,
+    86,
+    58
+   ],
+   "size": [
+    86,
+    58
+   ],
+   "pixels": 2444,
+   "components": 1,
+   "reddish_border_px": 0,
+   "used_by": [
+    "crashed_plane: parte 'painel_a' (deitada)"
+   ],
+   "unused_reason": ""
+  },
+  "painel_b": {
+   "file": "parts/painel_b.png",
+   "source_rect": [
+    839,
+    566,
+    110,
+    55
+   ],
+   "size": [
+    110,
+    55
+   ],
+   "pixels": 3454,
+   "components": 1,
+   "reddish_border_px": 0,
+   "used_by": [
+    "crashed_plane: parte 'painel_b' (deitada)"
+   ],
+   "unused_reason": ""
+  },
+  "motor_inteiro": {
+   "file": "parts/motor_inteiro.png",
+   "source_rect": [
+    30,
+    632,
+    148,
+    127
+   ],
+   "size": [
+    148,
+    127
+   ],
+   "pixels": 14345,
+   "components": 1,
+   "reddish_border_px": 0,
+   "used_by": [
+    "crashed_plane: parte 'motor_inteiro' (de pé, com colisão)"
+   ],
+   "unused_reason": ""
+  },
+  "motor_danificado": {
+   "file": "parts/motor_danificado.png",
+   "source_rect": [
+    209,
+    632,
+    146,
+    122
+   ],
+   "size": [
+    146,
+    122
+   ],
+   "pixels": 13866,
+   "components": 1,
+   "reddish_border_px": 0,
+   "used_by": [
+    "crashed_plane: parte 'motor_danificado' (de pé, com colisão)"
+   ],
+   "unused_reason": ""
+  },
+  "motor_aberto": {
+   "file": "parts/motor_aberto.png",
+   "source_rect": [
+    384,
+    637,
+    148,
+    111
+   ],
+   "size": [
+    148,
+    111
+   ],
+   "pixels": 11735,
+   "components": 1,
+   "reddish_border_px": 0,
+   "used_by": [
+    "crashed_plane: parte 'motor_aberto' (de pé, com colisão)"
+   ],
+   "unused_reason": ""
+  },
+  "motor_destrocado": {
+   "file": "parts/motor_destrocado.png",
+   "source_rect": [
+    569,
+    639,
+    114,
+    106
+   ],
+   "size": [
+    114,
+    106
+   ],
+   "pixels": 6285,
+   "components": 1,
+   "reddish_border_px": 0,
+   "used_by": [
+    "crashed_plane: parte 'motor_destrocado' (de pé, com colisão)"
+   ],
+   "unused_reason": ""
+  },
+  "motor_lasca": {
+   "file": "parts/motor_lasca.png",
+   "source_rect": [
+    554,
+    714,
+    40,
+    29
+   ],
+   "size": [
+    40,
+    29
+   ],
+   "pixels": 713,
+   "components": 1,
+   "reddish_border_px": 0,
+   "used_by": [
+    "crashed_plane: parte 'motor_lasca' (deitada)"
+   ],
+   "unused_reason": ""
+  },
+  "assento_simples": {
+   "file": "parts/assento_simples.png",
+   "source_rect": [
+    719,
+    658,
+    59,
+    92
+   ],
+   "size": [
+    59,
+    92
+   ],
+   "pixels": 4029,
+   "components": 1,
+   "reddish_border_px": 0,
+   "used_by": [
+    "crashed_plane: parte 'assento_simples' (de pé, com colisão)"
+   ],
+   "unused_reason": ""
+  },
+  "assento_duplo": {
+   "file": "parts/assento_duplo.png",
+   "source_rect": [
+    814,
+    662,
+    90,
+    88
+   ],
+   "size": [
+    90,
+    88
+   ],
+   "pixels": 6708,
+   "components": 1,
+   "reddish_border_px": 0,
+   "used_by": [
+    "crashed_plane: parte 'assento_duplo' (de pé, com colisão)"
+   ],
+   "unused_reason": ""
+  },
+  "assento_triplo": {
+   "file": "parts/assento_triplo.png",
+   "source_rect": [
+    932,
+    662,
+    130,
+    93
+   ],
+   "size": [
+    130,
+    93
+   ],
+   "pixels": 10251,
+   "components": 1,
+   "reddish_border_px": 0,
+   "used_by": [
+    "crashed_plane: parte 'assento_triplo' (de pé, com colisão)"
+   ],
+   "unused_reason": ""
+  },
+  "assento_tombado": {
+   "file": "parts/assento_tombado.png",
+   "source_rect": [
+    1085,
+    685,
+    66,
+    51
+   ],
+   "size": [
+    66,
+    51
+   ],
+   "pixels": 2232,
+   "components": 1,
+   "reddish_border_px": 0,
+   "used_by": [
+    "crashed_plane: parte 'assento_tombado' (de pé, com colisão)"
+   ],
+   "unused_reason": ""
+  },
+  "piso_madeira": {
+   "file": "parts/piso_madeira.png",
+   "source_rect": [
+    1164,
+    669,
+    97,
+    76
+   ],
+   "size": [
+    97,
+    76
+   ],
+   "pixels": 5538,
+   "components": 1,
+   "reddish_border_px": 0,
+   "used_by": [
+    "crashed_plane: parte 'piso_madeira' (de pé, com colisão)"
+   ],
+   "unused_reason": ""
+  },
+  "piso_com_assento": {
+   "file": "parts/piso_com_assento.png",
+   "source_rect": [
+    1267,
+    666,
+    84,
+    79
+   ],
+   "size": [
+    84,
+    79
+   ],
+   "pixels": 4445,
+   "components": 1,
+   "reddish_border_px": 0,
+   "used_by": [
+    "crashed_plane: parte 'piso_com_assento' (de pé, com colisão)"
+   ],
+   "unused_reason": ""
+  },
+  "caixote": {
+   "file": "parts/caixote.png",
+   "source_rect": [
+    1355,
+    685,
+    65,
+    49
+   ],
+   "size": [
+    65,
+    49
+   ],
+   "pixels": 2376,
+   "components": 1,
+   "reddish_border_px": 0,
+   "used_by": [
+    "crashed_plane: parte 'caixote' (de pé, com colisão)"
+   ],
+   "unused_reason": ""
+  },
+  "painel_dobrado_a": {
+   "file": "parts/painel_dobrado_a.png",
+   "source_rect": [
+    23,
+    783,
+    81,
+    62
+   ],
+   "size": [
+    81,
+    62
+   ],
+   "pixels": 2970,
+   "components": 1,
+   "reddish_border_px": 0,
+   "used_by": [
+    "crashed_plane: parte 'painel_dobrado_a' (deitada)"
+   ],
+   "unused_reason": ""
+  },
+  "painel_dobrado_b": {
+   "file": "parts/painel_dobrado_b.png",
+   "source_rect": [
+    128,
+    782,
+    72,
+    68
+   ],
+   "size": [
+    72,
+    68
+   ],
+   "pixels": 2869,
+   "components": 1,
+   "reddish_border_px": 0,
+   "used_by": [
+    "crashed_plane: parte 'painel_dobrado_b' (deitada)"
+   ],
+   "unused_reason": ""
+  },
+  "casco_janela": {
+   "file": "parts/casco_janela.png",
+   "source_rect": [
+    220,
+    778,
+    69,
+    71
+   ],
+   "size": [
+    69,
+    71
+   ],
+   "pixels": 3474,
+   "components": 1,
+   "reddish_border_px": 0,
+   "used_by": [
+    "crashed_plane: parte 'casco_janela' (de pé, com colisão)"
+   ],
+   "unused_reason": ""
+  },
+  "casco_curvo": {
+   "file": "parts/casco_curvo.png",
+   "source_rect": [
+    312,
+    776,
+    73,
+    71
+   ],
+   "size": [
+    73,
+    71
+   ],
+   "pixels": 3338,
+   "components": 1,
+   "reddish_border_px": 0,
+   "used_by": [
+    "crashed_plane: parte 'casco_curvo' (de pé, com colisão)"
+   ],
+   "unused_reason": ""
+  },
+  "painel_asa": {
+   "file": "parts/painel_asa.png",
+   "source_rect": [
+    403,
+    775,
+    83,
+    70
+   ],
+   "size": [
+    83,
+    70
+   ],
+   "pixels": 2951,
+   "components": 1,
+   "reddish_border_px": 0,
+   "used_by": [
+    "crashed_plane: parte 'painel_asa' (deitada)"
+   ],
+   "unused_reason": ""
+  },
+  "vigas_madeira": {
+   "file": "parts/vigas_madeira.png",
+   "source_rect": [
+    489,
+    784,
+    68,
+    62
+   ],
+   "size": [
+    68,
+    62
+   ],
+   "pixels": 1972,
+   "components": 1,
+   "reddish_border_px": 0,
+   "used_by": [
+    "crashed_plane: parte 'vigas_madeira' (deitada)"
+   ],
+   "unused_reason": ""
+  },
+  "entulho_a": {
+   "file": "parts/entulho_a.png",
+   "source_rect": [
+    570,
+    793,
+    64,
+    47
+   ],
+   "size": [
+    64,
+    47
+   ],
+   "pixels": 2041,
+   "components": 1,
+   "reddish_border_px": 0,
+   "used_by": [
+    "crashed_plane: parte 'entulho_a' (deitada)"
+   ],
+   "unused_reason": ""
+  },
+  "viga_torta": {
+   "file": "parts/viga_torta.png",
+   "source_rect": [
+    651,
+    778,
+    69,
+    67
+   ],
+   "size": [
+    69,
+    67
+   ],
+   "pixels": 2227,
+   "components": 1,
+   "reddish_border_px": 0,
+   "used_by": [
+    "crashed_plane: parte 'viga_torta' (deitada)"
+   ],
+   "unused_reason": ""
+  },
+  "moldura_janela": {
+   "file": "parts/moldura_janela.png",
+   "source_rect": [
+    727,
+    789,
+    60,
+    51
+   ],
+   "size": [
+    60,
+    51
+   ],
+   "pixels": 2197,
+   "components": 1,
+   "reddish_border_px": 0,
+   "used_by": [
+    "crashed_plane: parte 'moldura_janela' (deitada)"
+   ],
+   "unused_reason": ""
+  },
+  "painel_quebrado": {
+   "file": "parts/painel_quebrado.png",
+   "source_rect": [
+    798,
+    787,
+    81,
+    53
+   ],
+   "size": [
+    81,
+    53
+   ],
+   "pixels": 3162,
+   "components": 1,
+   "reddish_border_px": 0,
+   "used_by": [
+    "crashed_plane: parte 'painel_quebrado' (deitada)"
+   ],
+   "unused_reason": ""
+  },
+  "cabo_escuro": {
+   "file": "parts/cabo_escuro.png",
+   "source_rect": [
+    904,
+    793,
+    43,
+    27
+   ],
+   "size": [
+    43,
+    27
+   ],
+   "pixels": 391,
+   "components": 1,
+   "reddish_border_px": 0,
+   "used_by": [
+    "crashed_plane: parte 'cabo_escuro' (deitada)"
+   ],
+   "unused_reason": ""
+  },
+  "cabo_vermelho": {
+   "file": "parts/cabo_vermelho.png",
+   "source_rect": [
+    904,
+    812,
+    42,
+    27
+   ],
+   "size": [
+    42,
+    27
+   ],
+   "pixels": 312,
+   "components": 1,
+   "reddish_border_px": 14,
+   "used_by": [
+    "crashed_plane: parte 'cabo_vermelho' (deitada)"
+   ],
+   "unused_reason": ""
+  },
+  "pedra_a": {
+   "file": "parts/pedra_a.png",
+   "source_rect": [
+    965,
+    800,
+    47,
+    36
+   ],
+   "size": [
+    47,
+    36
+   ],
+   "pixels": 1309,
+   "components": 1,
+   "reddish_border_px": 0,
+   "used_by": [
+    "crashed_plane: parte 'pedra_a' (deitada)"
+   ],
+   "unused_reason": ""
+  },
+  "pedra_b": {
+   "file": "parts/pedra_b.png",
+   "source_rect": [
+    1035,
+    803,
+    50,
+    33
+   ],
+   "size": [
+    50,
+    33
+   ],
+   "pixels": 1312,
+   "components": 1,
+   "reddish_border_px": 0,
+   "used_by": [
+    "crashed_plane: parte 'pedra_b' (deitada)"
+   ],
+   "unused_reason": ""
+  },
+  "pedra_grande": {
+   "file": "parts/pedra_grande.png",
+   "source_rect": [
+    1107,
+    788,
+    75,
+    56
+   ],
+   "size": [
+    75,
+    56
+   ],
+   "pixels": 3075,
+   "components": 1,
+   "reddish_border_px": 0,
+   "used_by": [
+    "crashed_plane: parte 'pedra_grande' (de pé, com colisão)"
+   ],
+   "unused_reason": ""
+  },
+  "pedra_dupla": {
+   "file": "parts/pedra_dupla.png",
+   "source_rect": [
+    1202,
+    805,
+    52,
+    35
+   ],
+   "size": [
+    52,
+    35
+   ],
+   "pixels": 1219,
+   "components": 1,
+   "reddish_border_px": 0,
+   "used_by": [
+    "crashed_plane: parte 'pedra_dupla' (deitada)"
+   ],
+   "unused_reason": ""
+  },
+  "pedra_c": {
+   "file": "parts/pedra_c.png",
+   "source_rect": [
+    1274,
+    806,
+    44,
+    30
+   ],
+   "size": [
+    44,
+    30
+   ],
+   "pixels": 983,
+   "components": 1,
+   "reddish_border_px": 0,
+   "used_by": [
+    "crashed_plane: parte 'pedra_c' (deitada)"
+   ],
+   "unused_reason": ""
+  },
+  "pedrinhas_a": {
+   "file": "parts/pedrinhas_a.png",
+   "source_rect": [
+    1337,
+    805,
+    30,
+    27
+   ],
+   "size": [
+    30,
+    27
+   ],
+   "pixels": 531,
+   "components": 1,
+   "reddish_border_px": 0,
+   "used_by": [
+    "crashed_plane: parte 'pedrinhas_a' (deitada)"
+   ],
+   "unused_reason": ""
+  },
+  "pedrinhas_b": {
+   "file": "parts/pedrinhas_b.png",
+   "source_rect": [
+    1382,
+    800,
+    39,
+    31
+   ],
+   "size": [
+    39,
+    31
+   ],
+   "pixels": 500,
+   "components": 3,
+   "reddish_border_px": 0,
+   "used_by": [
+    "crashed_plane: parte 'pedrinhas_b' (deitada)"
+   ],
+   "unused_reason": ""
+  },
+  "placa_a": {
+   "file": "parts/placa_a.png",
+   "source_rect": [
+    36,
+    864,
+    86,
+    45
+   ],
+   "size": [
+    86,
+    45
+   ],
+   "pixels": 2444,
+   "components": 1,
+   "reddish_border_px": 0,
+   "used_by": [
+    "crashed_plane: parte 'placa_a' (deitada)"
+   ],
+   "unused_reason": ""
+  },
+  "placa_b": {
+   "file": "parts/placa_b.png",
+   "source_rect": [
+    140,
+    864,
+    76,
+    44
+   ],
+   "size": [
+    76,
+    44
+   ],
+   "pixels": 1820,
+   "components": 1,
+   "reddish_border_px": 0,
+   "used_by": [
+    "crashed_plane: parte 'placa_b' (deitada)"
+   ],
+   "unused_reason": ""
+  },
+  "placa_c": {
+   "file": "parts/placa_c.png",
+   "source_rect": [
+    241,
+    864,
+    79,
+    46
+   ],
+   "size": [
+    79,
+    46
+   ],
+   "pixels": 2200,
+   "components": 1,
+   "reddish_border_px": 0,
+   "used_by": [
+    "crashed_plane: parte 'placa_c' (deitada)"
+   ],
+   "unused_reason": ""
+  },
+  "placa_triangulo": {
+   "file": "parts/placa_triangulo.png",
+   "source_rect": [
+    332,
+    873,
+    45,
+    28
+   ],
+   "size": [
+    45,
+    28
+   ],
+   "pixels": 768,
+   "components": 1,
+   "reddish_border_px": 0,
+   "used_by": [
+    "crashed_plane: parte 'placa_triangulo' (deitada)"
+   ],
+   "unused_reason": ""
+  },
+  "placa_d": {
+   "file": "parts/placa_d.png",
+   "source_rect": [
+    403,
+    864,
+    74,
+    42
+   ],
+   "size": [
+    74,
+    42
+   ],
+   "pixels": 2060,
+   "components": 1,
+   "reddish_border_px": 0,
+   "used_by": [
+    "crashed_plane: parte 'placa_d' (deitada)"
+   ],
+   "unused_reason": ""
+  },
+  "placa_e": {
+   "file": "parts/placa_e.png",
+   "source_rect": [
+    502,
+    870,
+    49,
+    36
+   ],
+   "size": [
+    49,
+    36
+   ],
+   "pixels": 1031,
+   "components": 1,
+   "reddish_border_px": 0,
+   "used_by": [
+    "crashed_plane: parte 'placa_e' (deitada)"
+   ],
+   "unused_reason": ""
+  },
+  "lasca_a": {
+   "file": "parts/lasca_a.png",
+   "source_rect": [
+    576,
+    866,
+    40,
+    28
+   ],
+   "size": [
+    40,
+    28
+   ],
+   "pixels": 631,
+   "components": 1,
+   "reddish_border_px": 0,
+   "used_by": [
+    "crashed_plane: parte 'lasca_a' (deitada)"
+   ],
+   "unused_reason": ""
+  },
+  "lasca_b": {
+   "file": "parts/lasca_b.png",
+   "source_rect": [
+    643,
+    871,
+    41,
+    29
+   ],
+   "size": [
+    41,
+    29
+   ],
+   "pixels": 747,
+   "components": 1,
+   "reddish_border_px": 0,
+   "used_by": [
+    "crashed_plane: parte 'lasca_b' (deitada)"
+   ],
+   "unused_reason": ""
+  },
+  "lascas_cruzadas": {
+   "file": "parts/lascas_cruzadas.png",
+   "source_rect": [
+    708,
+    866,
+    66,
+    40
+   ],
+   "size": [
+    66,
+    40
+   ],
+   "pixels": 1846,
+   "components": 1,
+   "reddish_border_px": 0,
+   "used_by": [
+    "crashed_plane: parte 'lascas_cruzadas_rastro' (deitada)",
+    "crashed_plane: parte 'lascas_cruzadas' (deitada)"
+   ],
+   "unused_reason": ""
+  },
+  "pedrinhas_c": {
+   "file": "parts/pedrinhas_c.png",
+   "source_rect": [
+    799,
+    876,
+    36,
+    25
+   ],
+   "size": [
+    36,
+    25
+   ],
+   "pixels": 657,
+   "components": 1,
+   "reddish_border_px": 0,
+   "used_by": [
+    "crashed_plane: parte 'pedrinhas_c' (deitada)"
+   ],
+   "unused_reason": ""
+  },
+  "entulho_b": {
+   "file": "parts/entulho_b.png",
+   "source_rect": [
+    861,
+    866,
+    82,
+    40
+   ],
+   "size": [
+    82,
+    40
+   ],
+   "pixels": 2235,
+   "components": 1,
+   "reddish_border_px": 0,
+   "used_by": [
+    "crashed_plane: parte 'entulho_b' (deitada)"
+   ],
+   "unused_reason": ""
+  },
+  "pedrinha_d": {
+   "file": "parts/pedrinha_d.png",
+   "source_rect": [
+    977,
+    873,
+    33,
+    27
+   ],
+   "size": [
+    33,
+    27
+   ],
+   "pixels": 510,
+   "components": 1,
+   "reddish_border_px": 0,
+   "used_by": [
+    "crashed_plane: parte 'pedrinha_d' (deitada)"
+   ],
+   "unused_reason": ""
+  },
+  "pedrinha_e": {
+   "file": "parts/pedrinha_e.png",
+   "source_rect": [
+    1026,
+    873,
+    40,
+    27
+   ],
+   "size": [
+    40,
+    27
+   ],
+   "pixels": 502,
+   "components": 2,
+   "reddish_border_px": 0,
+   "used_by": [
+    "crashed_plane: parte 'pedrinha_e' (deitada)"
+   ],
+   "unused_reason": ""
+  },
+  "pedra_d": {
+   "file": "parts/pedra_d.png",
+   "source_rect": [
+    1089,
+    873,
+    42,
+    28
+   ],
+   "size": [
+    42,
+    28
+   ],
+   "pixels": 904,
+   "components": 1,
+   "reddish_border_px": 0,
+   "used_by": [
+    "crashed_plane: parte 'pedra_d' (deitada)"
+   ],
+   "unused_reason": ""
+  },
+  "entulho_c": {
+   "file": "parts/entulho_c.png",
+   "source_rect": [
+    1157,
+    870,
+    70,
+    32
+   ],
+   "size": [
+    70,
+    32
+   ],
+   "pixels": 1540,
+   "components": 1,
+   "reddish_border_px": 0,
+   "used_by": [
+    "crashed_plane: parte 'entulho_c' (deitada)"
+   ],
+   "unused_reason": ""
+  },
+  "tufo_capim": {
+   "file": "parts/tufo_capim.png",
+   "source_rect": [
+    1264,
+    877,
+    45,
+    22
+   ],
+   "size": [
+    45,
+    22
+   ],
+   "pixels": 554,
+   "components": 1,
+   "reddish_border_px": 0,
+   "used_by": [
+    "crashed_plane: parte 'tufo_capim_b' (deitada)",
+    "crashed_plane: parte 'tufo_capim' (deitada)"
+   ],
+   "unused_reason": ""
+  },
+  "pedrinha_f": {
+   "file": "parts/pedrinha_f.png",
+   "source_rect": [
+    1335,
+    876,
+    24,
+    17
+   ],
+   "size": [
+    24,
+    17
+   ],
+   "pixels": 343,
+   "components": 1,
+   "reddish_border_px": 0,
+   "used_by": [
+    "crashed_plane: parte 'pedrinha_f' (deitada)"
+   ],
+   "unused_reason": ""
+  },
+  "pedrinha_g": {
+   "file": "parts/pedrinha_g.png",
+   "source_rect": [
+    1362,
+    860,
+    30,
+    19
+   ],
+   "size": [
+    30,
+    19
+   ],
+   "pixels": 454,
+   "components": 1,
+   "reddish_border_px": 0,
+   "used_by": [
+    "crashed_plane: parte 'pedrinha_g' (deitada)"
+   ],
+   "unused_reason": ""
+  },
+  "pedrinha_h": {
+   "file": "parts/pedrinha_h.png",
+   "source_rect": [
+    1372,
+    880,
+    27,
+    16
+   ],
+   "size": [
+    27,
+    16
+   ],
+   "pixels": 343,
+   "components": 1,
+   "reddish_border_px": 0,
+   "used_by": [
+    "crashed_plane: parte 'pedrinha_h' (deitada)"
+   ],
+   "unused_reason": ""
+  },
+  "solo_impacto_grande": {
+   "file": "parts/solo_impacto_grande.png",
+   "source_rect": [
+    66,
+    915,
+    397,
+    171
+   ],
+   "size": [
+    397,
+    171
+   ],
+   "pixels": 47873,
+   "components": 1,
+   "reddish_border_px": 0,
+   "used_by": [
+    "crashed_plane: parte 'solo_impacto_grande' (deitada)"
+   ],
+   "unused_reason": ""
+  },
+  "solo_impacto_medio": {
+   "file": "parts/solo_impacto_medio.png",
+   "source_rect": [
+    498,
+    925,
+    250,
+    141
+   ],
+   "size": [
+    250,
+    141
+   ],
+   "pixels": 20949,
+   "components": 1,
+   "reddish_border_px": 0,
+   "used_by": [
+    "crashed_plane: parte 'solo_impacto_medio' (deitada)"
+   ],
+   "unused_reason": ""
+  },
+  "solo_impacto_a": {
+   "file": "parts/solo_impacto_a.png",
+   "source_rect": [
+    788,
+    951,
+    207,
+    105
+   ],
+   "size": [
+    207,
+    105
+   ],
+   "pixels": 13892,
+   "components": 1,
+   "reddish_border_px": 0,
+   "used_by": [
+    "crashed_plane: parte 'solo_impacto_a' (deitada)"
+   ],
+   "unused_reason": ""
+  },
+  "solo_impacto_b": {
+   "file": "parts/solo_impacto_b.png",
+   "source_rect": [
+    1049,
+    963,
+    168,
+    77
+   ],
+   "size": [
+    168,
+    77
+   ],
+   "pixels": 7699,
+   "components": 1,
+   "reddish_border_px": 0,
+   "used_by": [
+    "crashed_plane: parte 'solo_impacto_b' (deitada)"
+   ],
+   "unused_reason": ""
+  },
+  "solo_impacto_pequeno": {
+   "file": "parts/solo_impacto_pequeno.png",
+   "source_rect": [
+    1264,
+    979,
+    116,
+    48
+   ],
+   "size": [
+    116,
+    48
+   ],
+   "pixels": 3198,
+   "components": 1,
+   "reddish_border_px": 0,
+   "used_by": [
+    "crashed_plane: parte 'solo_impacto_pequeno' (deitada)"
+   ],
+   "unused_reason": ""
+  }
+ }
+}

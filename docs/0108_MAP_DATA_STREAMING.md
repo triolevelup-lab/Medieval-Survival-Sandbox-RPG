@@ -1,0 +1,31 @@
+# 0.10.8 · Ciclo de vida e decisão
+
+Adotamos a alternativa A para os dados lógicos dos mapas. O carregamento por área continua nos chunks, nas construções e nas regiões persistentes. A textura integral do minimapa de diagnóstico agora só existe enquanto ele está aberto. Uma partida que nunca abriu o painel não recebe essa economia.
+
+## Como chegamos à decisão
+
+| Alternativa | Evidência | Consequência |
+|---|---|---|
+| A · Manter as fontes | As três cavernas juntas ocupam 33.792 bytes de pixels. As quatro fontes de consulta custam cerca de 0,060 MB adicionais com a configuração carregada. | Consultas imediatas, nenhum reload nas viagens e nenhum trabalho extra por tile. |
+| B · Adiar só MapSource | `WorldConfig.maps` mantém as definições e imagens. O teste que remove todas as fontes deixou o RSS igual. | Separar os metadados para economizar apenas as tabelas teria pouco efeito. |
+| C · Liberar também as imagens | Dentro da gruta, ao soltar simultaneamente os três campos de imagem da superfície e os três blocos de bytes, a memória estática caiu entre 10,49 e 10,50 MB. O RSS variou de 0 a +0,016 MB nessa etapa. Reler e reconstruir os blocos custou 42,935 / 37,131 / 44,563 ms. | A memória liberada pode ser reutilizada. Não houve queda mensurável de RSS. Exigiria separar dependências, validar novas falhas de leitura na volta e lidar com a latência. |
+| D · Reter o último mapa | A alternância mais comum é entre superfície e uma caverna. Manter ambos pouparia no máximo os pixels de duas cavernas. | Sem justificativa para LRU ou antecipação. |
+| E · Compactar | O protótipo FASTLZ sem perdas gerou 1.047.181 bytes de carga útil. Compactar custou 11,423 / 10,945 / 9,582 ms. Restaurar custou 4,998 / 5,333 / 7,857 ms. O RSS subiu nos três descartes. | Não há motivo medido para acrescentar outra representação. Conversão de paleta exigiria reproduzir aproximações e cores desconhecidas. Divisão em arquivos acrescentaria leituras e vizinhança nas bordas. Não implementamos essas duas variantes. |
+
+Os cenários C e E rodaram só em processos de teste com três idas e voltas cada. A nulidade das referências fracas foi verificada após 16 quadros. São ensaios de custo, sem escrita nos assets. Eles não simulam todos os benefícios possíveis de iniciar diretamente na gruta sem carregar a superfície. O custo de reabertura acima é adicional ao trabalho normal de viagem. A redução de memória estática é relevante sob pressão, mas não bastou para justificar novas leituras e novos modos de falha no retorno. Reavaliar se um aparelho demonstrar pressão, se uma partida passar longos períodos em mapas isolados ou se os mapas crescerem.
+
+## Inicialização e falhas
+
+1. A sessão de salvamento mantém o contrato de seleção de mundo. A configuração é validada antes de criar camadas. Cada mapa precisa de identidade única, terreno, limites sem interseção, referências padrão válidas, spawn dentro do mapa e livre, marcadores únicos e dentro dos limites. As dimensões e os bytes das camadas são conferidos. O bioma e a densidade são obrigatórios em `overworld`. A ausência dessas camadas nas cavernas mantém os valores históricos.
+2. Falhas agora bloqueiam a partida no painel existente em vez de construir um mapa fictício de 16 × 16. Um identificador de mapa salvo ausente também bloqueia. Para um mapa existente, continuam valendo o reposicionamento histórico perto de uma posição obstruída, a aceitação de água funda para o jogador nadando e o tratamento de posição fora da área. As verificações estruturais não autenticam a cor de cada pixel de um asset substituído.
+3. `world_offset − origin_pixel` define o canto global. `structure_map`, `_migration_config`, spawn, passagens e consultas ambientais permanecem acessíveis mesmo sem representações. A coordenada global de estruturas antigas continua determinando a qual mapa pertencem. Nenhuma conversão de save.
+4. `travel_through` recusa passagem obsoleta, outra viagem em andamento, marcador ausente ou de tipo incompatível, destino indisponível ou sem chegada livre. Se não houver posição de retorno utilizável, procura nos mesmos anéis de antes. Esgotar a busca agora impede a viagem.
+5. O fade suspende movimento e interações. Antes da publicação, `_travel` confere de novo sessão, destino, camadas e tile. Uma falha de preparação deixa a origem ativa. Uma tentativa de gravação recusada repõe a localização de origem. O jogo restaura o controle e a imagem. Depois da confirmação `_enter_map` muda chunks, marcos, câmera, iluminação, jogador e navegação. Se houver interrupção depois da publicação, a geração confirmada informa a retomada. Não existe uma segunda confirmação de viagem no minimapa.
+6. Tudo ocorre na thread principal. Ambos os mapas estão acessíveis durante o fade. Não há fila assíncrona, tarefa de prefetch, alocação de uma segunda superfície ou cache de mapas com acertos e faltas. O estado lógico fica separado da área ativa local. O painel informa bytes úteis, total de fontes, tempo de preparação, viagens confirmadas na sessão da cena e tempo da última viagem. Para detalhes por fase, consultar `map_metrics()`.
+
+## Responsabilidades preservadas
+
+- O inventário, a construção e os recursos continuam sujeitos a `SaveGeneration` e às regiões verificadas. Personagem v2, mundo v4, região v1 e índice v1. O fallback inicial de `.tmp` e `.bak` sem índice mantém as limitações da 0.10.7. Nenhum arquivo do jogador é apagado para recuperar RAM.
+- No Android, Godot 4.3 dispõe de `NOTIFICATION_OS_MEMORY_WARNING`. O WorldState já solicita manutenção sob pressão e respeita regiões protegidas e modificadas. O teste envia a notificação por software. A entrega do evento pelo aparelho não foi verificada. Não acrescentamos leitura de imagens sob pressão.
+- Fontes de atlas, animações, catálogos de espécies, materiais de água e PackedScenes compartilhados permanecem referenciados conforme o ciclo da cena. Não há alteração no shader, no fator de natação 0,75, na câmera, em seeds, IDs ou no conteúdo do mundo.
+- Para futuros animais continuam disponíveis `biome_at`, `density_at`, `terrain_at`, `terrain_water_depth`, `is_tile_blocked`, `region_at` e a navegação local. Um mapa conhecido não implica simulação de todos os seus seres ou colisões. Não há IA nova, rede nem limitação nova à existência simultânea de mapas.

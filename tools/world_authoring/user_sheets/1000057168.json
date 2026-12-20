@@ -1,0 +1,1213 @@
+{
+ "sheet": "res://assets/world/user_stone/rochas_cinzentas_b.png",
+ "layout": "regions",
+ "kind": "rock",
+ "output_dir": "res://data/world/species/user/",
+ "preview": "user://recorte_1000057168.png",
+ "species": [
+  {
+   "id": "pedra_musgosa_alta",
+   "name": "Pedra Musgosa Alta",
+   "biomes": {
+    "temperate_forest": 1,
+    "dense_forest": 1,
+    "tropical_forest": 0.6
+   },
+   "variants": [
+    "grande",
+    "media",
+    "pequena"
+   ],
+   "stages": [
+    {
+     "rect": [
+      332,
+      2,
+      125,
+      145
+     ],
+     "base": [
+      393,
+      145
+     ]
+    },
+    {
+     "rect": [
+      218,
+      169,
+      87,
+      109
+     ],
+     "base": [
+      260,
+      276
+     ]
+    },
+    {
+     "rect": [
+      1613,
+      169,
+      67,
+      83
+     ],
+     "base": [
+      1642,
+      250
+     ]
+    },
+    {
+     "rect": [
+      852,
+      288,
+      71,
+      62
+     ],
+     "base": [
+      882,
+      348
+     ]
+    },
+    {
+     "rect": [
+      1690,
+      288,
+      55,
+      35
+     ],
+     "base": [
+      1714,
+      321
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pedra_pontiaguda",
+   "name": "Pedra Pontiaguda",
+   "biomes": {
+    "mountains": 1,
+    "pine_forest": 1
+   },
+   "variants": [
+    "grande",
+    "media",
+    "pequena"
+   ],
+   "stages": [
+    {
+     "rect": [
+      103,
+      2,
+      110,
+      157
+     ],
+     "base": [
+      153,
+      157
+     ]
+    },
+    {
+     "rect": [
+      2,
+      169,
+      86,
+      117
+     ],
+     "base": [
+      47,
+      284
+     ]
+    },
+    {
+     "rect": [
+      476,
+      169,
+      74,
+      100
+     ],
+     "base": [
+      515,
+      267
+     ]
+    },
+    {
+     "rect": [
+      72,
+      288,
+      84,
+      74
+     ],
+     "base": [
+      94,
+      360
+     ]
+    },
+    {
+     "rect": [
+      1850,
+      288,
+      45,
+      33
+     ],
+     "base": [
+      1871,
+      319
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pedra_placas_musgo",
+   "name": "Pedra de Placas com Musgo",
+   "biomes": {
+    "temperate_forest": 1,
+    "dense_forest": 1
+   },
+   "variants": [
+    "grande",
+    "media",
+    "pequena"
+   ],
+   "stages": [
+    {
+     "rect": [
+      1771,
+      2,
+      130,
+      121
+     ],
+     "base": [
+      1819,
+      121
+     ]
+    },
+    {
+     "rect": [
+      1389,
+      169,
+      83,
+      87
+     ],
+     "base": [
+      1427,
+      254
+     ]
+    },
+    {
+     "rect": [
+      1845,
+      169,
+      65,
+      78
+     ],
+     "base": [
+      1881,
+      245
+     ]
+    },
+    {
+     "rect": [
+      494,
+      288,
+      86,
+      68
+     ],
+     "base": [
+      520,
+      354
+     ]
+    },
+    {
+     "rect": [
+      1747,
+      288,
+      43,
+      35
+     ],
+     "base": [
+      1766,
+      321
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pedra_empilhada",
+   "name": "Pedra Empilhada",
+   "biomes": {
+    "rocky_highlands": 1,
+    "plains": 1
+   },
+   "variants": [
+    "grande",
+    "media",
+    "pequena"
+   ],
+   "stages": [
+    {
+     "rect": [
+      967,
+      2,
+      112,
+      132
+     ],
+     "base": [
+      1027,
+      132
+     ]
+    },
+    {
+     "rect": [
+      552,
+      169,
+      81,
+      97
+     ],
+     "base": [
+      589,
+      264
+     ]
+    },
+    {
+     "rect": [
+      1474,
+      169,
+      69,
+      85
+     ],
+     "base": [
+      1506,
+      252
+     ]
+    },
+    {
+     "rect": [
+      356,
+      288,
+      60,
+      71
+     ],
+     "base": [
+      386,
+      357
+     ]
+    },
+    {
+     "rect": [
+      1559,
+      288,
+      70,
+      38
+     ],
+     "base": [
+      1595,
+      324
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pedra_musgosa",
+   "name": "Pedra Musgosa",
+   "biomes": {
+    "dense_forest": 1,
+    "tropical_forest": 1
+   },
+   "variants": [
+    "grande",
+    "media",
+    "pequena"
+   ],
+   "stages": [
+    {
+     "rect": [
+      722,
+      2,
+      119,
+      137
+     ],
+     "base": [
+      778,
+      137
+     ]
+    },
+    {
+     "rect": [
+      307,
+      169,
+      80,
+      102
+     ],
+     "base": [
+      342,
+      269
+     ]
+    },
+    {
+     "rect": [
+      1545,
+      169,
+      66,
+      85
+     ],
+     "base": [
+      1580,
+      252
+     ]
+    },
+    {
+     "rect": [
+      647,
+      288,
+      64,
+      66
+     ],
+     "base": [
+      671,
+      351
+     ]
+    },
+    {
+     "rect": [
+      1897,
+      288,
+      73,
+      32
+     ],
+     "base": [
+      1932,
+      318
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pedra_agulha",
+   "name": "Pedra Agulha",
+   "biomes": {
+    "mountains": 1,
+    "rocky_highlands": 1
+   },
+   "variants": [
+    "grande",
+    "media",
+    "pequena"
+   ],
+   "stages": [
+    {
+     "rect": [
+      2,
+      2,
+      99,
+      165
+     ],
+     "base": [
+      53,
+      164
+     ]
+    },
+    {
+     "rect": [
+      1208,
+      2,
+      79,
+      127
+     ],
+     "base": [
+      1243,
+      127
+     ]
+    },
+    {
+     "rect": [
+      811,
+      169,
+      67,
+      94
+     ],
+     "base": [
+      840,
+      261
+     ]
+    },
+    {
+     "rect": [
+      582,
+      288,
+      63,
+      68
+     ],
+     "base": [
+      611,
+      354
+     ]
+    },
+    {
+     "rect": [
+      1972,
+      288,
+      58,
+      31
+     ],
+     "base": [
+      1999,
+      317
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pedra_redonda",
+   "name": "Pedra Redonda",
+   "biomes": {
+    "plains": 1,
+    "rocky_highlands": 0.6
+   },
+   "variants": [
+    "grande",
+    "media",
+    "pequena"
+   ],
+   "stages": [
+    {
+     "rect": [
+      1289,
+      2,
+      118,
+      125
+     ],
+     "base": [
+      1343,
+      125
+     ]
+    },
+    {
+     "rect": [
+      1304,
+      169,
+      83,
+      90
+     ],
+     "base": [
+      1337,
+      257
+     ]
+    },
+    {
+     "rect": [
+      158,
+      288,
+      69,
+      74
+     ],
+     "base": [
+      193,
+      360
+     ]
+    },
+    {
+     "rect": [
+      1368,
+      288,
+      75,
+      49
+     ],
+     "base": [
+      1401,
+      335
+     ]
+    },
+    {
+     "rect": [
+      244,
+      366,
+      43,
+      26
+     ],
+     "base": [
+      267,
+      390
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pedra_lajes",
+   "name": "Pedra em Lajes",
+   "biomes": {
+    "rocky_highlands": 1,
+    "plains": 1
+   },
+   "variants": [
+    "grande",
+    "media",
+    "pequena"
+   ],
+   "stages": [
+    {
+     "rect": [
+      1409,
+      2,
+      114,
+      125
+     ],
+     "base": [
+      1461,
+      125
+     ]
+    },
+    {
+     "rect": [
+      635,
+      169,
+      84,
+      96
+     ],
+     "base": [
+      678,
+      263
+     ]
+    },
+    {
+     "rect": [
+      1912,
+      169,
+      66,
+      76
+     ],
+     "base": [
+      1940,
+      243
+     ]
+    },
+    {
+     "rect": [
+      991,
+      288,
+      54,
+      58
+     ],
+     "base": [
+      1016,
+      344
+     ]
+    },
+    {
+     "rect": [
+      1631,
+      288,
+      57,
+      37
+     ],
+     "base": [
+      1660,
+      323
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pedra_em_blocos",
+   "name": "Pedra em Blocos",
+   "biomes": {
+    "mountains": 1,
+    "rocky_highlands": 1
+   },
+   "variants": [
+    "grande",
+    "media",
+    "pequena"
+   ],
+   "stages": [
+    {
+     "rect": [
+      843,
+      2,
+      122,
+      133
+     ],
+     "base": [
+      907,
+      133
+     ]
+    },
+    {
+     "rect": [
+      880,
+      169,
+      81,
+      94
+     ],
+     "base": [
+      923,
+      261
+     ]
+    },
+    {
+     "rect": [
+      713,
+      288,
+      70,
+      63
+     ],
+     "base": [
+      748,
+      349
+     ]
+    },
+    {
+     "rect": [
+      1445,
+      288,
+      56,
+      43
+     ],
+     "base": [
+      1472,
+      329
+     ]
+    },
+    {
+     "rect": [
+      399,
+      366,
+      70,
+      21
+     ],
+     "base": [
+      436,
+      385
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pedra_achatada",
+   "name": "Pedra Achatada",
+   "biomes": {
+    "plains": 1,
+    "rocky_highlands": 0.6
+   },
+   "variants": [
+    "grande",
+    "media",
+    "pequena"
+   ],
+   "stages": [
+    {
+     "rect": [
+      90,
+      169,
+      126,
+      110
+     ],
+     "base": [
+      146,
+      277
+     ]
+    },
+    {
+     "rect": [
+      1752,
+      169,
+      91,
+      80
+     ],
+     "base": [
+      1800,
+      247
+     ]
+    },
+    {
+     "rect": [
+      925,
+      288,
+      64,
+      61
+     ],
+     "base": [
+      959,
+      347
+     ]
+    },
+    {
+     "rect": [
+      1503,
+      288,
+      54,
+      43
+     ],
+     "base": [
+      1530,
+      329
+     ]
+    },
+    {
+     "rect": [
+      289,
+      366,
+      61,
+      25
+     ],
+     "base": [
+      320,
+      389
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pedra_musgosa_redonda",
+   "name": "Pedra Musgosa Redonda",
+   "biomes": {
+    "dense_forest": 1,
+    "temperate_forest": 1,
+    "tropical_forest": 0.6
+   },
+   "variants": [
+    "grande",
+    "media",
+    "pequena"
+   ],
+   "stages": [
+    {
+     "rect": [
+      588,
+      2,
+      132,
+      140
+     ],
+     "base": [
+      660,
+      140
+     ]
+    },
+    {
+     "rect": [
+      1217,
+      169,
+      85,
+      91
+     ],
+     "base": [
+      1258,
+      258
+     ]
+    },
+    {
+     "rect": [
+      418,
+      288,
+      74,
+      69
+     ],
+     "base": [
+      462,
+      355
+     ]
+    },
+    {
+     "rect": [
+      1311,
+      288,
+      55,
+      50
+     ],
+     "base": [
+      1342,
+      336
+     ]
+    },
+    {
+     "rect": [
+      193,
+      366,
+      49,
+      27
+     ],
+     "base": [
+      216,
+      391
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pedra_em_colunas",
+   "name": "Pedra em Colunas",
+   "biomes": {
+    "rocky_highlands": 1,
+    "mountains": 1
+   },
+   "variants": [
+    "grande",
+    "media",
+    "pequena"
+   ],
+   "stages": [
+    {
+     "rect": [
+      215,
+      2,
+      115,
+      150
+     ],
+     "base": [
+      280,
+      150
+     ]
+    },
+    {
+     "rect": [
+      1903,
+      2,
+      88,
+      119
+     ],
+     "base": [
+      1957,
+      119
+     ]
+    },
+    {
+     "rect": [
+      963,
+      169,
+      79,
+      94
+     ],
+     "base": [
+      1003,
+      261
+     ]
+    },
+    {
+     "rect": [
+      785,
+      288,
+      65,
+      63
+     ],
+     "base": [
+      813,
+      349
+     ]
+    },
+    {
+     "rect": [
+      2,
+      366,
+      61,
+      31
+     ],
+     "base": [
+      34,
+      395
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pedra_arredondada",
+   "name": "Pedra Arredondada",
+   "biomes": {
+    "pine_forest": 1,
+    "plains": 1
+   },
+   "variants": [
+    "grande",
+    "media",
+    "pequena"
+   ],
+   "stages": [
+    {
+     "rect": [
+      1081,
+      2,
+      125,
+      130
+     ],
+     "base": [
+      1150,
+      130
+     ]
+    },
+    {
+     "rect": [
+      1044,
+      169,
+      85,
+      94
+     ],
+     "base": [
+      1080,
+      261
+     ]
+    },
+    {
+     "rect": [
+      229,
+      288,
+      63,
+      73
+     ],
+     "base": [
+      265,
+      359
+     ]
+    },
+    {
+     "rect": [
+      1108,
+      288,
+      52,
+      56
+     ],
+     "base": [
+      1137,
+      342
+     ]
+    },
+    {
+     "rect": [
+      125,
+      366,
+      66,
+      29
+     ],
+     "base": [
+      162,
+      393
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pedra_placas",
+   "name": "Pedra em Placas",
+   "biomes": {
+    "temperate_forest": 0.6,
+    "colorful_grove": 0.6,
+    "pine_forest": 0.6
+   },
+   "variants": [
+    "grande",
+    "media",
+    "pequena"
+   ],
+   "stages": [
+    {
+     "rect": [
+      1639,
+      2,
+      130,
+      124
+     ],
+     "base": [
+      1694,
+      124
+     ]
+    },
+    {
+     "rect": [
+      1131,
+      169,
+      84,
+      94
+     ],
+     "base": [
+      1178,
+      260
+     ]
+    },
+    {
+     "rect": [
+      294,
+      288,
+      60,
+      73
+     ],
+     "base": [
+      324,
+      359
+     ]
+    },
+    {
+     "rect": [
+      1162,
+      288,
+      65,
+      55
+     ],
+     "base": [
+      1187,
+      341
+     ]
+    },
+    {
+     "rect": [
+      1792,
+      288,
+      56,
+      34
+     ],
+     "base": [
+      1821,
+      320
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pedra_pontiaguda_baixa",
+   "name": "Pedra Pontiaguda Baixa",
+   "biomes": {
+    "mountains": 1,
+    "pine_forest": 1
+   },
+   "variants": [
+    "grande",
+    "media",
+    "pequena"
+   ],
+   "stages": [
+    {
+     "rect": [
+      459,
+      2,
+      127,
+      144
+     ],
+     "base": [
+      519,
+      143
+     ]
+    },
+    {
+     "rect": [
+      389,
+      169,
+      85,
+      102
+     ],
+     "base": [
+      434,
+      269
+     ]
+    },
+    {
+     "rect": [
+      1682,
+      169,
+      68,
+      81
+     ],
+     "base": [
+      1714,
+      248
+     ]
+    },
+    {
+     "rect": [
+      1047,
+      288,
+      59,
+      58
+     ],
+     "base": [
+      1078,
+      344
+     ]
+    },
+    {
+     "rect": [
+      65,
+      366,
+      58,
+      30
+     ],
+     "base": [
+      93,
+      394
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pedra_musgosa_baixa",
+   "name": "Pedra Musgosa Baixa",
+   "biomes": {
+    "temperate_forest": 1,
+    "tropical_forest": 1,
+    "colorful_grove": 0.6
+   },
+   "variants": [
+    "grande",
+    "media",
+    "pequena"
+   ],
+   "stages": [
+    {
+     "rect": [
+      1525,
+      2,
+      112,
+      125
+     ],
+     "base": [
+      1579,
+      125
+     ]
+    },
+    {
+     "rect": [
+      721,
+      169,
+      88,
+      96
+     ],
+     "base": [
+      773,
+      263
+     ]
+    },
+    {
+     "rect": [
+      2,
+      288,
+      68,
+      76
+     ],
+     "base": [
+      41,
+      362
+     ]
+    },
+    {
+     "rect": [
+      1229,
+      288,
+      80,
+      54
+     ],
+     "base": [
+      1267,
+      339
+     ]
+    },
+    {
+     "rect": [
+      352,
+      366,
+      45,
+      24
+     ],
+     "base": [
+      375,
+      388
+     ]
+    }
+   ]
+  }
+ ]
+}

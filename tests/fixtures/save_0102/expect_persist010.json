@@ -1,0 +1,47 @@
+{
+	"cave_rock": {
+		"hp": 1,
+		"id": "cave_small:r_816_28",
+		"x": 26128,
+		"y": 924
+	},
+	"door": "bp_1797537780_8463",
+	"floor": "bp_1797537780_5383",
+	"house": [
+		-117,
+		658
+	],
+	"inventory": {
+		"basic_axe": 1,
+		"basic_pickaxe": 1,
+		"construction_hammer": 1,
+		"padded_tunic": 1,
+		"simple_sword": 1,
+		"slime_gel": 1,
+		"stick": 4,
+		"stone": 2,
+		"wood": 10,
+		"wood_plank": 6
+	},
+	"player": {
+		"x": -4048,
+		"y": 20828
+	},
+	"rock": {
+		"id": "overworld:r_-140_636",
+		"x": -4464,
+		"y": 20380
+	},
+	"tree": {
+		"id": "overworld:t_-128_649",
+		"x": -4079,
+		"y": 20796
+	},
+	"tree2": {
+		"hp": 1,
+		"id": "overworld:t_-129_652",
+		"x": -4111,
+		"y": 20892
+	},
+	"workbench": "workbench_1797537780_0163"
+}

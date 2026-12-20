@@ -1,0 +1,51 @@
+{
+	"maps": {
+
+	},
+	"nodes": {
+
+	},
+	"player": {
+		"map_id": "cave_medium",
+		"return_map": "overworld",
+		"return_x": 5200,
+		"return_y": -336,
+		"spawn_x": 29712,
+		"spawn_y": 1368,
+		"x": 29712,
+		"y": 1336
+	},
+	"saved_at": 1797035478,
+	"storage": {
+		"region_tiles": 32
+	},
+	"structures": {
+		"bp_1797035119_6912": {
+			"cell_x": -20,
+			"cell_y": 19,
+			"construction_hits_required": 2,
+			"construction_progress": 0,
+			"construction_state": "UNDER_CONSTRUCTION",
+			"material_type": "stone",
+			"mirror": false,
+			"piece_id": "stone_floor_bricks",
+			"placed_at": 1797035119,
+			"room_id": 0,
+			"rotation": 0,
+			"structure_id": "bp_1797035119_6912",
+			"type": "building_piece",
+			"variant": 0,
+			"x": -640,
+			"y": 608
+		},
+		"workbench_1797035119_4669": {
+			"item_id": "workbench",
+			"placed_at": 1797035119,
+			"type": "workbench",
+			"x": -560,
+			"y": 568
+		}
+	},
+	"version": 3,
+	"world_id": "demo_world"
+}

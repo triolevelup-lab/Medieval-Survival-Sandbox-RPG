@@ -1,0 +1,81 @@
+[gd_resource type="Resource" load_steps=11 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/world/user_trees/arvores_24_especies.png" id="1_drt6n"]
+[ext_resource type="Resource" path="res://data/world/loot/wood_3.tres" id="2_4vm7c"]
+[ext_resource type="Script" path="res://scripts/data/resource_node_data.gd" id="3_ug8o7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g5i2e"]
+atlas = ExtResource("1_drt6n")
+region = Rect2(836, 293, 114, 65)
+margin = Rect2(45, 35, 45, 35)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_16teb"]
+atlas = ExtResource("1_drt6n")
+region = Rect2(427, 2, 110, 100)
+margin = Rect2(0, 0, 49, 0)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v6o8d"]
+atlas = ExtResource("1_drt6n")
+region = Rect2(1666, 108, 84, 87)
+margin = Rect2(12, 13, 75, 13)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_crwui"]
+atlas = ExtResource("1_drt6n")
+region = Rect2(1752, 108, 66, 87)
+margin = Rect2(28, 13, 93, 13)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lt03u"]
+atlas = ExtResource("1_drt6n")
+region = Rect2(1666, 108, 84, 87)
+margin = Rect2(12, 13, 75, 13)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hjsij"]
+atlas = ExtResource("1_drt6n")
+region = Rect2(496, 433, 66, 30)
+margin = Rect2(24, 70, 93, 70)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1hk56"]
+atlas = ExtResource("1_drt6n")
+region = Rect2(427, 2, 110, 100)
+margin = Rect2(0, 0, 49, 0)
+filter_clip = true
+
+[resource]
+script = ExtResource("3_ug8o7")
+resource_id = "carvalho_oliva"
+display_name = "Carvalho Oliva"
+max_hp = 3
+damaged_below_fraction = 0.67
+required_tool = 1
+min_tool_power = 1
+reward_table = ExtResource("2_4vm7c")
+texture_healthy = SubResource("AtlasTexture_1hk56")
+texture_damaged = SubResource("AtlasTexture_lt03u")
+texture_exhausted = SubResource("AtlasTexture_hjsij")
+sprite_offset = Vector2(-57, -98)
+exhaust_effect = 1
+chip_colors = PackedColorArray(0.133333, 0.137255, 0.0784314, 1, 0.152941, 0.14902, 0.0980392, 1, 0.180392, 0.172549, 0.109804, 1, 0.439216, 0.443137, 0.0627451, 1)
+hit_fx = "chop"
+exhausted_collision_size = Vector2(0, 0)
+select_rect = Rect2(-57, -98, 110, 100)
+footprint_rect = Rect2(-14, -7, 28, 8)
+category = 0
+size_class = 1
+material_label = "Carvalho"
+canopy_fade = true
+placeholder = false
+stage_textures = Array[Texture2D]([SubResource("AtlasTexture_16teb"), SubResource("AtlasTexture_v6o8d"), SubResource("AtlasTexture_crwui")])
+stage_footprints = Array[Rect2]([])
+stage_select_rects = Array[Rect2]([])
+falling_texture = SubResource("AtlasTexture_g5i2e")
+respawn_enabled = false
+respawn_seconds = 300.0
+allowed_biome_ids = PackedStringArray("temperate_forest", "dense_forest")
+allowed_terrain_ids = PackedStringArray("grass", "dark_grass")
+habitat_weight = 1

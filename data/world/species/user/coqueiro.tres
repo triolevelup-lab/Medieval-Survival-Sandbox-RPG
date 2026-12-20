@@ -1,0 +1,81 @@
+[gd_resource type="Resource" load_steps=11 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/world/user_trees/arvores_16_especies.png" id="1_vue4v"]
+[ext_resource type="Resource" path="res://data/world/loot/wood_5.tres" id="2_yo000"]
+[ext_resource type="Script" path="res://scripts/data/resource_node_data.gd" id="3_wwvqy"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0q5hc"]
+atlas = ExtResource("1_vue4v")
+region = Rect2(1673, 281, 132, 84)
+margin = Rect2(41, 51, 41, 51)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2m6q1"]
+atlas = ExtResource("1_vue4v")
+region = Rect2(1562, 2, 115, 135)
+margin = Rect2(0, 0, 58, 0)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uuc2h"]
+atlas = ExtResource("1_vue4v")
+region = Rect2(1422, 148, 92, 122)
+margin = Rect2(11, 13, 81, 13)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ufq8r"]
+atlas = ExtResource("1_vue4v")
+region = Rect2(174, 281, 68, 114)
+margin = Rect2(26, 21, 105, 21)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gl8uu"]
+atlas = ExtResource("1_vue4v")
+region = Rect2(1422, 148, 92, 122)
+margin = Rect2(11, 13, 81, 13)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yudre"]
+atlas = ExtResource("1_vue4v")
+region = Rect2(1766, 402, 66, 36)
+margin = Rect2(20, 99, 107, 99)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dcp50"]
+atlas = ExtResource("1_vue4v")
+region = Rect2(1562, 2, 115, 135)
+margin = Rect2(0, 0, 58, 0)
+filter_clip = true
+
+[resource]
+script = ExtResource("3_wwvqy")
+resource_id = "coqueiro"
+display_name = "Coqueiro"
+max_hp = 5
+damaged_below_fraction = 0.67
+required_tool = 1
+min_tool_power = 1
+reward_table = ExtResource("2_yo000")
+texture_healthy = SubResource("AtlasTexture_dcp50")
+texture_damaged = SubResource("AtlasTexture_gl8uu")
+texture_exhausted = SubResource("AtlasTexture_yudre")
+sprite_offset = Vector2(-54, -133)
+exhaust_effect = 1
+chip_colors = PackedColorArray(0.243137, 0.254902, 0.0823529, 1, 0.266667, 0.32549, 0.0666667, 1, 0.180392, 0.266667, 0.0823529, 1, 0.156863, 0.223529, 0.0705882, 1)
+hit_fx = "chop"
+exhausted_collision_size = Vector2(0, 0)
+select_rect = Rect2(-54, -133, 115, 135)
+footprint_rect = Rect2(-14, -7, 28, 8)
+category = 0
+size_class = 2
+material_label = "Coqueiro"
+canopy_fade = true
+placeholder = false
+stage_textures = Array[Texture2D]([SubResource("AtlasTexture_2m6q1"), SubResource("AtlasTexture_uuc2h"), SubResource("AtlasTexture_ufq8r")])
+stage_footprints = Array[Rect2]([])
+stage_select_rects = Array[Rect2]([])
+falling_texture = SubResource("AtlasTexture_0q5hc")
+respawn_enabled = false
+respawn_seconds = 300.0
+allowed_biome_ids = PackedStringArray("tropical_forest")
+allowed_terrain_ids = PackedStringArray("grass", "dark_grass", "sand")
+habitat_weight = 1

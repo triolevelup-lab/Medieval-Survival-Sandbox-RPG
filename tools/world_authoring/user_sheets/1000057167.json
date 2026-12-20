@@ -1,0 +1,1208 @@
+{
+ "sheet": "res://assets/world/user_stone/rochas_cinzentas_a.png",
+ "layout": "regions",
+ "kind": "rock",
+ "output_dir": "res://data/world/species/user/",
+ "preview": "user://recorte_1000057167.png",
+ "species": [
+  {
+   "id": "rocha_musgosa_alta",
+   "name": "Rocha Musgosa Alta",
+   "biomes": {
+    "temperate_forest": 1,
+    "dense_forest": 1
+   },
+   "variants": [
+    "grande",
+    "media",
+    "pequena"
+   ],
+   "stages": [
+    {
+     "rect": [
+      401,
+      2,
+      148,
+      156
+     ],
+     "base": [
+      472,
+      156
+     ]
+    },
+    {
+     "rect": [
+      171,
+      189,
+      88,
+      114
+     ],
+     "base": [
+      211,
+      301
+     ]
+    },
+    {
+     "rect": [
+      1049,
+      189,
+      66,
+      97
+     ],
+     "base": [
+      1076,
+      284
+     ]
+    },
+    {
+     "rect": [
+      490,
+      308,
+      70,
+      74
+     ],
+     "base": [
+      522,
+      380
+     ]
+    },
+    {
+     "rect": [
+      1737,
+      308,
+      58,
+      43
+     ],
+     "base": [
+      1764,
+      349
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rocha_pontiaguda",
+   "name": "Rocha Pontiaguda",
+   "biomes": {
+    "mountains": 1,
+    "rocky_highlands": 1
+   },
+   "variants": [
+    "grande",
+    "media",
+    "pequena"
+   ],
+   "stages": [
+    {
+     "rect": [
+      551,
+      2,
+      122,
+      156
+     ],
+     "base": [
+      623,
+      156
+     ]
+    },
+    {
+     "rect": [
+      84,
+      189,
+      85,
+      116
+     ],
+     "base": [
+      128,
+      303
+     ]
+    },
+    {
+     "rect": [
+      1658,
+      189,
+      74,
+      92
+     ],
+     "base": [
+      1697,
+      279
+     ]
+    },
+    {
+     "rect": [
+      834,
+      308,
+      66,
+      68
+     ],
+     "base": [
+      858,
+      374
+     ]
+    },
+    {
+     "rect": [
+      1859,
+      308,
+      63,
+      36
+     ],
+     "base": [
+      1885,
+      342
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rocha_em_blocos",
+   "name": "Rocha em Blocos",
+   "biomes": {
+    "dense_forest": 1,
+    "temperate_forest": 0.6,
+    "pine_forest": 0.6
+   },
+   "variants": [
+    "grande",
+    "media",
+    "pequena"
+   ],
+   "stages": [
+    {
+     "rect": [
+      258,
+      2,
+      141,
+      163
+     ],
+     "base": [
+      328,
+      163
+     ]
+    },
+    {
+     "rect": [
+      2,
+      189,
+      80,
+      117
+     ],
+     "base": [
+      40,
+      304
+     ]
+    },
+    {
+     "rect": [
+      1358,
+      189,
+      69,
+      93
+     ],
+     "base": [
+      1386,
+      280
+     ]
+    },
+    {
+     "rect": [
+      1086,
+      308,
+      63,
+      60
+     ],
+     "base": [
+      1108,
+      366
+     ]
+    },
+    {
+     "rect": [
+      335,
+      390,
+      58,
+      33
+     ],
+     "base": [
+      362,
+      421
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rocha_redonda_musgosa",
+   "name": "Rocha Redonda Musgosa",
+   "biomes": {
+    "temperate_forest": 1,
+    "pine_forest": 1
+   },
+   "variants": [
+    "grande",
+    "media",
+    "pequena"
+   ],
+   "stages": [
+    {
+     "rect": [
+      835,
+      2,
+      135,
+      143
+     ],
+     "base": [
+      912,
+      143
+     ]
+    },
+    {
+     "rect": [
+      354,
+      189,
+      86,
+      110
+     ],
+     "base": [
+      398,
+      297
+     ]
+    },
+    {
+     "rect": [
+      1734,
+      189,
+      73,
+      92
+     ],
+     "base": [
+      1767,
+      279
+     ]
+    },
+    {
+     "rect": [
+      1151,
+      308,
+      68,
+      58
+     ],
+     "base": [
+      1177,
+      364
+     ]
+    },
+    {
+     "rect": [
+      395,
+      390,
+      55,
+      32
+     ],
+     "base": [
+      421,
+      420
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rocha_em_camadas",
+   "name": "Rocha em Camadas",
+   "biomes": {
+    "rocky_highlands": 1,
+    "mountains": 1
+   },
+   "variants": [
+    "grande",
+    "media",
+    "pequena"
+   ],
+   "stages": [
+    {
+     "rect": [
+      1250,
+      2,
+      162,
+      137
+     ],
+     "base": [
+      1331,
+      137
+     ]
+    },
+    {
+     "rect": [
+      601,
+      189,
+      82,
+      99
+     ],
+     "base": [
+      640,
+      286
+     ]
+    },
+    {
+     "rect": [
+      1901,
+      189,
+      75,
+      83
+     ],
+     "base": [
+      1932,
+      270
+     ]
+    },
+    {
+     "rect": [
+      1361,
+      308,
+      60,
+      52
+     ],
+     "base": [
+      1389,
+      358
+     ]
+    },
+    {
+     "rect": [
+      1924,
+      308,
+      60,
+      36
+     ],
+     "base": [
+      1951,
+      342
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rocha_agulha",
+   "name": "Rocha Agulha",
+   "biomes": {
+    "mountains": 1,
+    "rocky_highlands": 1
+   },
+   "variants": [
+    "grande",
+    "media",
+    "pequena"
+   ],
+   "stages": [
+    {
+     "rect": [
+      2,
+      2,
+      118,
+      185
+     ],
+     "base": [
+      65,
+      185
+     ]
+    },
+    {
+     "rect": [
+      1414,
+      2,
+      85,
+      133
+     ],
+     "base": [
+      1460,
+      133
+     ]
+    },
+    {
+     "rect": [
+      442,
+      189,
+      69,
+      106
+     ],
+     "base": [
+      474,
+      293
+     ]
+    },
+    {
+     "rect": [
+      712,
+      308,
+      50,
+      69
+     ],
+     "base": [
+      732,
+      375
+     ]
+    },
+    {
+     "rect": [
+      139,
+      390,
+      91,
+      35
+     ],
+     "base": [
+      183,
+      423
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rocha_redonda",
+   "name": "Rocha Redonda",
+   "biomes": {
+    "plains": 1,
+    "pine_forest": 1
+   },
+   "variants": [
+    "grande",
+    "media",
+    "pequena"
+   ],
+   "stages": [
+    {
+     "rect": [
+      1501,
+      2,
+      141,
+      128
+     ],
+     "base": [
+      1586,
+      128
+     ]
+    },
+    {
+     "rect": [
+      1809,
+      189,
+      90,
+      92
+     ],
+     "base": [
+      1855,
+      279
+     ]
+    },
+    {
+     "rect": [
+      562,
+      308,
+      72,
+      74
+     ],
+     "base": [
+      598,
+      380
+     ]
+    },
+    {
+     "rect": [
+      1485,
+      308,
+      58,
+      50
+     ],
+     "base": [
+      1507,
+      356
+     ]
+    },
+    {
+     "rect": [
+      452,
+      390,
+      59,
+      32
+     ],
+     "base": [
+      478,
+      420
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rocha_em_colunas",
+   "name": "Rocha em Colunas",
+   "biomes": {
+    "rocky_highlands": 1
+   },
+   "variants": [
+    "grande",
+    "media",
+    "pequena"
+   ],
+   "stages": [
+    {
+     "rect": [
+      122,
+      2,
+      134,
+      177
+     ],
+     "base": [
+      197,
+      177
+     ]
+    },
+    {
+     "rect": [
+      1644,
+      2,
+      86,
+      128
+     ],
+     "base": [
+      1683,
+      128
+     ]
+    },
+    {
+     "rect": [
+      976,
+      189,
+      71,
+      98
+     ],
+     "base": [
+      1008,
+      285
+     ]
+    },
+    {
+     "rect": [
+      961,
+      308,
+      56,
+      64
+     ],
+     "base": [
+      988,
+      370
+     ]
+    },
+    {
+     "rect": [
+      2,
+      390,
+      78,
+      36
+     ],
+     "base": [
+      46,
+      424
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rocha_achatada",
+   "name": "Rocha Achatada",
+   "biomes": {
+    "plains": 1,
+    "rocky_highlands": 0.6
+   },
+   "variants": [
+    "grande",
+    "media",
+    "pequena"
+   ],
+   "stages": [
+    {
+     "rect": [
+      1429,
+      189,
+      144,
+      93
+     ],
+     "base": [
+      1491,
+      280
+     ]
+    },
+    {
+     "rect": [
+      389,
+      308,
+      99,
+      75
+     ],
+     "base": [
+      440,
+      381
+     ]
+    },
+    {
+     "rect": [
+      1221,
+      308,
+      67,
+      58
+     ],
+     "base": [
+      1252,
+      364
+     ]
+    },
+    {
+     "rect": [
+      82,
+      390,
+      55,
+      36
+     ],
+     "base": [
+      103,
+      424
+     ]
+    },
+    {
+     "rect": [
+      789,
+      390,
+      58,
+      27
+     ],
+     "base": [
+      815,
+      415
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rocha_blocos_musgo",
+   "name": "Rocha de Blocos com Musgo",
+   "biomes": {
+    "dense_forest": 1,
+    "temperate_forest": 1
+   },
+   "variants": [
+    "grande",
+    "media",
+    "pequena"
+   ],
+   "stages": [
+    {
+     "rect": [
+      972,
+      2,
+      132,
+      142
+     ],
+     "base": [
+      1039,
+      142
+     ]
+    },
+    {
+     "rect": [
+      513,
+      189,
+      86,
+      104
+     ],
+     "base": [
+      559,
+      291
+     ]
+    },
+    {
+     "rect": [
+      636,
+      308,
+      74,
+      71
+     ],
+     "base": [
+      673,
+      377
+     ]
+    },
+    {
+     "rect": [
+      1663,
+      308,
+      72,
+      45
+     ],
+     "base": [
+      1693,
+      351
+     ]
+    },
+    {
+     "rect": [
+      576,
+      390,
+      40,
+      30
+     ],
+     "base": [
+      594,
+      418
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rocha_arredondada",
+   "name": "Rocha Arredondada",
+   "biomes": {
+    "pine_forest": 1,
+    "plains": 1
+   },
+   "variants": [
+    "grande",
+    "media",
+    "pequena"
+   ],
+   "stages": [
+    {
+     "rect": [
+      685,
+      189,
+      143,
+      99
+     ],
+     "base": [
+      765,
+      286
+     ]
+    },
+    {
+     "rect": [
+      2,
+      308,
+      86,
+      80
+     ],
+     "base": [
+      52,
+      386
+     ]
+    },
+    {
+     "rect": [
+      764,
+      308,
+      68,
+      69
+     ],
+     "base": [
+      787,
+      375
+     ]
+    },
+    {
+     "rect": [
+      1545,
+      308,
+      52,
+      48
+     ],
+     "base": [
+      1566,
+      354
+     ]
+    },
+    {
+     "rect": [
+      513,
+      390,
+      61,
+      31
+     ],
+     "base": [
+      543,
+      419
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rocha_rachada",
+   "name": "Rocha Rachada",
+   "biomes": {
+    "mountains": 1
+   },
+   "variants": [
+    "grande",
+    "media",
+    "pequena"
+   ],
+   "stages": [
+    {
+     "rect": [
+      1877,
+      2,
+      130,
+      120
+     ],
+     "base": [
+      1944,
+      120
+     ]
+    },
+    {
+     "rect": [
+      1117,
+      189,
+      82,
+      96
+     ],
+     "base": [
+      1155,
+      283
+     ]
+    },
+    {
+     "rect": [
+      90,
+      308,
+      61,
+      80
+     ],
+     "base": [
+      106,
+      386
+     ]
+    },
+    {
+     "rect": [
+      1290,
+      308,
+      69,
+      58
+     ],
+     "base": [
+      1319,
+      364
+     ]
+    },
+    {
+     "rect": [
+      232,
+      390,
+      45,
+      35
+     ],
+     "base": [
+      247,
+      423
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rocha_quadrada",
+   "name": "Rocha Quadrada",
+   "biomes": {
+    "rocky_highlands": 1,
+    "mountains": 1
+   },
+   "variants": [
+    "grande",
+    "media",
+    "pequena"
+   ],
+   "stages": [
+    {
+     "rect": [
+      675,
+      2,
+      158,
+      150
+     ],
+     "base": [
+      755,
+      150
+     ]
+    },
+    {
+     "rect": [
+      261,
+      189,
+      91,
+      113
+     ],
+     "base": [
+      304,
+      300
+     ]
+    },
+    {
+     "rect": [
+      1285,
+      189,
+      71,
+      94
+     ],
+     "base": [
+      1313,
+      281
+     ]
+    },
+    {
+     "rect": [
+      902,
+      308,
+      57,
+      65
+     ],
+     "base": [
+      924,
+      371
+     ]
+    },
+    {
+     "rect": [
+      279,
+      390,
+      54,
+      35
+     ],
+     "base": [
+      302,
+      423
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rocha_musgosa_redonda",
+   "name": "Rocha Musgosa Redonda",
+   "biomes": {
+    "dense_forest": 1,
+    "tropical_forest": 1
+   },
+   "variants": [
+    "grande",
+    "media",
+    "pequena"
+   ],
+   "stages": [
+    {
+     "rect": [
+      1732,
+      2,
+      143,
+      121
+     ],
+     "base": [
+      1800,
+      121
+     ]
+    },
+    {
+     "rect": [
+      1575,
+      189,
+      81,
+      93
+     ],
+     "base": [
+      1612,
+      280
+     ]
+    },
+    {
+     "rect": [
+      228,
+      308,
+      73,
+      77
+     ],
+     "base": [
+      260,
+      383
+     ]
+    },
+    {
+     "rect": [
+      1423,
+      308,
+      60,
+      51
+     ],
+     "base": [
+      1450,
+      357
+     ]
+    },
+    {
+     "rect": [
+      669,
+      390,
+      57,
+      29
+     ],
+     "base": [
+      695,
+      417
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rocha_placas_musgo",
+   "name": "Rocha de Placas com Musgo",
+   "biomes": {
+    "temperate_forest": 1,
+    "colorful_grove": 0.6
+   },
+   "variants": [
+    "grande",
+    "media",
+    "pequena"
+   ],
+   "stages": [
+    {
+     "rect": [
+      1106,
+      2,
+      142,
+      139
+     ],
+     "base": [
+      1169,
+      139
+     ]
+    },
+    {
+     "rect": [
+      1201,
+      189,
+      82,
+      95
+     ],
+     "base": [
+      1242,
+      282
+     ]
+    },
+    {
+     "rect": [
+      153,
+      308,
+      73,
+      78
+     ],
+     "base": [
+      197,
+      384
+     ]
+    },
+    {
+     "rect": [
+      1599,
+      308,
+      62,
+      48
+     ],
+     "base": [
+      1630,
+      354
+     ]
+    },
+    {
+     "rect": [
+      618,
+      390,
+      49,
+      30
+     ],
+     "base": [
+      642,
+      418
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rocha_achatada_rachada",
+   "name": "Rocha Achatada Rachada",
+   "biomes": {
+    "plains": 1,
+    "rocky_highlands": 1
+   },
+   "variants": [
+    "grande",
+    "media",
+    "pequena"
+   ],
+   "stages": [
+    {
+     "rect": [
+      830,
+      189,
+      144,
+      99
+     ],
+     "base": [
+      895,
+      286
+     ]
+    },
+    {
+     "rect": [
+      303,
+      308,
+      84,
+      77
+     ],
+     "base": [
+      346,
+      383
+     ]
+    },
+    {
+     "rect": [
+      1019,
+      308,
+      65,
+      61
+     ],
+     "base": [
+      1058,
+      367
+     ]
+    },
+    {
+     "rect": [
+      1797,
+      308,
+      60,
+      42
+     ],
+     "base": [
+      1814,
+      348
+     ]
+    },
+    {
+     "rect": [
+      728,
+      390,
+      59,
+      29
+     ],
+     "base": [
+      756,
+      417
+     ]
+    }
+   ]
+  }
+ ]
+}

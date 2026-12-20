@@ -1,0 +1,22 @@
+{
+	"key": "overworld/r_7_19",
+	"nodes": {
+		"overworld:t_245_620": {
+			"exhausted": true,
+			"exhausted_at": 1797080482,
+			"hp": 0,
+			"resource_id": "carvalho_verde",
+			"visual": "exhausted"
+		},
+		"overworld:t_249_629": {
+			"exhausted": false,
+			"exhausted_at": 0,
+			"hp": 2,
+			"resource_id": "carvalho",
+			"visual": "damaged"
+		}
+	},
+	"saved_at": 1797080486,
+	"version": 1,
+	"world_id": "demo_world"
+}

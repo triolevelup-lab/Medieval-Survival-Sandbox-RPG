@@ -1,0 +1,6423 @@
+{
+ "configuracao": {
+  "personagem": "Personagem principal (sem nome definido)",
+  "oficina": "Oficina de personagens (claude.ai/code/artifact/5d9ef1b0-4a15-4e8d-b77e-f6a5d0021190, versão 1796973845-77f2)",
+  "modelo_base": "Modelo 01 — Adulto equilibrado",
+  "parametros": {
+   "age": 18,
+   "sex": "m",
+   "height": 1.75,
+   "headSize": 1,
+   "shoulderW": 1.08,
+   "chestW": 1.08,
+   "waistW": 0.95,
+   "hipW": 0.98,
+   "armLen": 1,
+   "legLen": 1,
+   "torsoVol": 1.03,
+   "belly": 0.92,
+   "armVol": 1.1,
+   "legVol": 1.08,
+   "neckW": 1.03,
+   "spineCurve": 0.02,
+   "neckFwd": 0.03,
+   "shoulderSlope": 0.08,
+   "lean": 0.01,
+   "kneeFlex": 0.02,
+   "armFwd": 0.04
+  },
+  "aparencia": {
+   "skin": "media",
+   "hair": "castanho_escuro (paleta adicionada)",
+   "hairStyle": "messy — curto desarrumado (estilo adicionado)",
+   "eyes": "verde",
+   "outfit": "casual (traje adicionado: camiseta, jeans, jaqueta amarrada, tênis)",
+   "expression": "neutral"
+  },
+  "render": {
+   "mode": "final (Anime HD Pixel Art)",
+   "lightAng": -37,
+   "elev": 35,
+   "outline": "selout",
+   "inner": "soft",
+   "cleanup": true,
+   "direcoes_esquerda": "ajuste manual (NW, W, SW renderizadas direto)"
+  },
+  "configuracoes": {
+   "A_basico": {
+    "armadura": false,
+    "espada": "off",
+    "ferramenta": "off"
+   },
+   "B_machado": {
+    "armadura": false,
+    "espada": "off",
+    "ferramenta": "always (machado)"
+   },
+   "C_armadura_espada": {
+    "armadura": true,
+    "espada": "always",
+    "ferramenta": "off"
+   },
+   "D_armadura": {
+    "armadura": true,
+    "espada": "off",
+    "ferramenta": "off"
+   }
+  },
+  "ordem_linhas_4dir": [
+   "down (Sul)",
+   "up (Norte)",
+   "left (Oeste)",
+   "right (Leste)"
+  ],
+  "ordem_linhas_8dir": [
+   "S",
+   "SE",
+   "E",
+   "NE",
+   "N",
+   "NW",
+   "W",
+   "SW"
+  ]
+ },
+ "arquivos": {
+  "armor/character_armor_attack_4dir_32x32.png": {
+   "arquivo": "character/armor/character_armor_attack_4dir_32x32.png",
+   "camada": "Armadura (ArmorLayer)",
+   "quadro": [
+    32,
+    32
+   ],
+   "origem": [
+    16,
+    30
+   ],
+   "colunas_quadros": 5,
+   "linhas_direcoes": [
+    "down",
+    "up",
+    "left",
+    "right"
+   ],
+   "fps": 10,
+   "animacoes_godot": {
+    "attack_down": {
+     "linha": 0,
+     "quadros": 5,
+     "region_y": 0
+    },
+    "attack_up": {
+     "linha": 1,
+     "quadros": 5,
+     "region_y": 32
+    },
+    "attack_left": {
+     "linha": 2,
+     "quadros": 5,
+     "region_y": 64
+    },
+    "attack_right": {
+     "linha": 3,
+     "quadros": 5,
+     "region_y": 96
+    }
+   }
+  },
+  "armor/character_armor_attack_4dir_48x64.png": {
+   "arquivo": "character/armor/character_armor_attack_4dir_48x64.png",
+   "camada": "Armadura (ArmorLayer)",
+   "quadro": [
+    48,
+    64
+   ],
+   "origem": [
+    24,
+    61
+   ],
+   "colunas_quadros": 5,
+   "linhas_direcoes": [
+    "down",
+    "up",
+    "left",
+    "right"
+   ],
+   "fps": 10,
+   "animacoes_godot": {
+    "attack_down": {
+     "linha": 0,
+     "quadros": 5,
+     "region_y": 0
+    },
+    "attack_up": {
+     "linha": 1,
+     "quadros": 5,
+     "region_y": 64
+    },
+    "attack_left": {
+     "linha": 2,
+     "quadros": 5,
+     "region_y": 128
+    },
+    "attack_right": {
+     "linha": 3,
+     "quadros": 5,
+     "region_y": 192
+    }
+   }
+  },
+  "armor/character_armor_attack_4dir_96x128.png": {
+   "arquivo": "character/armor/character_armor_attack_4dir_96x128.png",
+   "camada": "Armadura (ArmorLayer)",
+   "quadro": [
+    96,
+    128
+   ],
+   "origem": [
+    48,
+    122
+   ],
+   "colunas_quadros": 5,
+   "linhas_direcoes": [
+    "down",
+    "up",
+    "left",
+    "right"
+   ],
+   "fps": 10,
+   "animacoes_godot": {
+    "attack_down": {
+     "linha": 0,
+     "quadros": 5,
+     "region_y": 0
+    },
+    "attack_up": {
+     "linha": 1,
+     "quadros": 5,
+     "region_y": 128
+    },
+    "attack_left": {
+     "linha": 2,
+     "quadros": 5,
+     "region_y": 256
+    },
+    "attack_right": {
+     "linha": 3,
+     "quadros": 5,
+     "region_y": 384
+    }
+   }
+  },
+  "armor/character_armor_attack_8dir_32x32.png": {
+   "arquivo": "character/armor/character_armor_attack_8dir_32x32.png",
+   "camada": "Armadura (ArmorLayer)",
+   "quadro": [
+    32,
+    32
+   ],
+   "origem": [
+    16,
+    30
+   ],
+   "colunas_quadros": 5,
+   "linhas_direcoes": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "fps": 10,
+   "animacoes_8dir": {
+    "attack_s": {
+     "linha": 0,
+     "quadros": 5
+    },
+    "attack_se": {
+     "linha": 1,
+     "quadros": 5
+    },
+    "attack_e": {
+     "linha": 2,
+     "quadros": 5
+    },
+    "attack_ne": {
+     "linha": 3,
+     "quadros": 5
+    },
+    "attack_n": {
+     "linha": 4,
+     "quadros": 5
+    },
+    "attack_nw": {
+     "linha": 5,
+     "quadros": 5
+    },
+    "attack_w": {
+     "linha": 6,
+     "quadros": 5
+    },
+    "attack_sw": {
+     "linha": 7,
+     "quadros": 5
+    }
+   }
+  },
+  "armor/character_armor_attack_8dir_48x64.png": {
+   "arquivo": "character/armor/character_armor_attack_8dir_48x64.png",
+   "camada": "Armadura (ArmorLayer)",
+   "quadro": [
+    48,
+    64
+   ],
+   "origem": [
+    24,
+    61
+   ],
+   "colunas_quadros": 5,
+   "linhas_direcoes": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "fps": 10,
+   "animacoes_8dir": {
+    "attack_s": {
+     "linha": 0,
+     "quadros": 5
+    },
+    "attack_se": {
+     "linha": 1,
+     "quadros": 5
+    },
+    "attack_e": {
+     "linha": 2,
+     "quadros": 5
+    },
+    "attack_ne": {
+     "linha": 3,
+     "quadros": 5
+    },
+    "attack_n": {
+     "linha": 4,
+     "quadros": 5
+    },
+    "attack_nw": {
+     "linha": 5,
+     "quadros": 5
+    },
+    "attack_w": {
+     "linha": 6,
+     "quadros": 5
+    },
+    "attack_sw": {
+     "linha": 7,
+     "quadros": 5
+    }
+   }
+  },
+  "armor/character_armor_attack_8dir_96x128.png": {
+   "arquivo": "character/armor/character_armor_attack_8dir_96x128.png",
+   "camada": "Armadura (ArmorLayer)",
+   "quadro": [
+    96,
+    128
+   ],
+   "origem": [
+    48,
+    122
+   ],
+   "colunas_quadros": 5,
+   "linhas_direcoes": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "fps": 10,
+   "animacoes_8dir": {
+    "attack_s": {
+     "linha": 0,
+     "quadros": 5
+    },
+    "attack_se": {
+     "linha": 1,
+     "quadros": 5
+    },
+    "attack_e": {
+     "linha": 2,
+     "quadros": 5
+    },
+    "attack_ne": {
+     "linha": 3,
+     "quadros": 5
+    },
+    "attack_n": {
+     "linha": 4,
+     "quadros": 5
+    },
+    "attack_nw": {
+     "linha": 5,
+     "quadros": 5
+    },
+    "attack_w": {
+     "linha": 6,
+     "quadros": 5
+    },
+    "attack_sw": {
+     "linha": 7,
+     "quadros": 5
+    }
+   }
+  },
+  "armor/character_armor_idle_4dir_32x32.png": {
+   "arquivo": "character/armor/character_armor_idle_4dir_32x32.png",
+   "camada": "Armadura (ArmorLayer)",
+   "quadro": [
+    32,
+    32
+   ],
+   "origem": [
+    16,
+    30
+   ],
+   "colunas_quadros": 4,
+   "linhas_direcoes": [
+    "down",
+    "up",
+    "left",
+    "right"
+   ],
+   "fps": 5,
+   "animacoes_godot": {
+    "idle_down": {
+     "linha": 0,
+     "quadros": 4,
+     "region_y": 0
+    },
+    "idle_up": {
+     "linha": 1,
+     "quadros": 4,
+     "region_y": 32
+    },
+    "idle_left": {
+     "linha": 2,
+     "quadros": 4,
+     "region_y": 64
+    },
+    "idle_right": {
+     "linha": 3,
+     "quadros": 4,
+     "region_y": 96
+    }
+   }
+  },
+  "armor/character_armor_idle_4dir_48x64.png": {
+   "arquivo": "character/armor/character_armor_idle_4dir_48x64.png",
+   "camada": "Armadura (ArmorLayer)",
+   "quadro": [
+    48,
+    64
+   ],
+   "origem": [
+    24,
+    61
+   ],
+   "colunas_quadros": 4,
+   "linhas_direcoes": [
+    "down",
+    "up",
+    "left",
+    "right"
+   ],
+   "fps": 5,
+   "animacoes_godot": {
+    "idle_down": {
+     "linha": 0,
+     "quadros": 4,
+     "region_y": 0
+    },
+    "idle_up": {
+     "linha": 1,
+     "quadros": 4,
+     "region_y": 64
+    },
+    "idle_left": {
+     "linha": 2,
+     "quadros": 4,
+     "region_y": 128
+    },
+    "idle_right": {
+     "linha": 3,
+     "quadros": 4,
+     "region_y": 192
+    }
+   }
+  },
+  "armor/character_armor_idle_4dir_96x128.png": {
+   "arquivo": "character/armor/character_armor_idle_4dir_96x128.png",
+   "camada": "Armadura (ArmorLayer)",
+   "quadro": [
+    96,
+    128
+   ],
+   "origem": [
+    48,
+    122
+   ],
+   "colunas_quadros": 4,
+   "linhas_direcoes": [
+    "down",
+    "up",
+    "left",
+    "right"
+   ],
+   "fps": 5,
+   "animacoes_godot": {
+    "idle_down": {
+     "linha": 0,
+     "quadros": 4,
+     "region_y": 0
+    },
+    "idle_up": {
+     "linha": 1,
+     "quadros": 4,
+     "region_y": 128
+    },
+    "idle_left": {
+     "linha": 2,
+     "quadros": 4,
+     "region_y": 256
+    },
+    "idle_right": {
+     "linha": 3,
+     "quadros": 4,
+     "region_y": 384
+    }
+   }
+  },
+  "armor/character_armor_idle_8dir_32x32.png": {
+   "arquivo": "character/armor/character_armor_idle_8dir_32x32.png",
+   "camada": "Armadura (ArmorLayer)",
+   "quadro": [
+    32,
+    32
+   ],
+   "origem": [
+    16,
+    30
+   ],
+   "colunas_quadros": 4,
+   "linhas_direcoes": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "fps": 5,
+   "animacoes_8dir": {
+    "idle_s": {
+     "linha": 0,
+     "quadros": 4
+    },
+    "idle_se": {
+     "linha": 1,
+     "quadros": 4
+    },
+    "idle_e": {
+     "linha": 2,
+     "quadros": 4
+    },
+    "idle_ne": {
+     "linha": 3,
+     "quadros": 4
+    },
+    "idle_n": {
+     "linha": 4,
+     "quadros": 4
+    },
+    "idle_nw": {
+     "linha": 5,
+     "quadros": 4
+    },
+    "idle_w": {
+     "linha": 6,
+     "quadros": 4
+    },
+    "idle_sw": {
+     "linha": 7,
+     "quadros": 4
+    }
+   }
+  },
+  "armor/character_armor_idle_8dir_48x64.png": {
+   "arquivo": "character/armor/character_armor_idle_8dir_48x64.png",
+   "camada": "Armadura (ArmorLayer)",
+   "quadro": [
+    48,
+    64
+   ],
+   "origem": [
+    24,
+    61
+   ],
+   "colunas_quadros": 4,
+   "linhas_direcoes": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "fps": 5,
+   "animacoes_8dir": {
+    "idle_s": {
+     "linha": 0,
+     "quadros": 4
+    },
+    "idle_se": {
+     "linha": 1,
+     "quadros": 4
+    },
+    "idle_e": {
+     "linha": 2,
+     "quadros": 4
+    },
+    "idle_ne": {
+     "linha": 3,
+     "quadros": 4
+    },
+    "idle_n": {
+     "linha": 4,
+     "quadros": 4
+    },
+    "idle_nw": {
+     "linha": 5,
+     "quadros": 4
+    },
+    "idle_w": {
+     "linha": 6,
+     "quadros": 4
+    },
+    "idle_sw": {
+     "linha": 7,
+     "quadros": 4
+    }
+   }
+  },
+  "armor/character_armor_idle_8dir_96x128.png": {
+   "arquivo": "character/armor/character_armor_idle_8dir_96x128.png",
+   "camada": "Armadura (ArmorLayer)",
+   "quadro": [
+    96,
+    128
+   ],
+   "origem": [
+    48,
+    122
+   ],
+   "colunas_quadros": 4,
+   "linhas_direcoes": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "fps": 5,
+   "animacoes_8dir": {
+    "idle_s": {
+     "linha": 0,
+     "quadros": 4
+    },
+    "idle_se": {
+     "linha": 1,
+     "quadros": 4
+    },
+    "idle_e": {
+     "linha": 2,
+     "quadros": 4
+    },
+    "idle_ne": {
+     "linha": 3,
+     "quadros": 4
+    },
+    "idle_n": {
+     "linha": 4,
+     "quadros": 4
+    },
+    "idle_nw": {
+     "linha": 5,
+     "quadros": 4
+    },
+    "idle_w": {
+     "linha": 6,
+     "quadros": 4
+    },
+    "idle_sw": {
+     "linha": 7,
+     "quadros": 4
+    }
+   }
+  },
+  "armor/character_armor_run_4dir_32x32.png": {
+   "arquivo": "character/armor/character_armor_run_4dir_32x32.png",
+   "camada": "Armadura (ArmorLayer)",
+   "quadro": [
+    32,
+    32
+   ],
+   "origem": [
+    16,
+    30
+   ],
+   "colunas_quadros": 6,
+   "linhas_direcoes": [
+    "down",
+    "up",
+    "left",
+    "right"
+   ],
+   "fps": 13,
+   "animacoes_godot": {
+    "run_down": {
+     "linha": 0,
+     "quadros": 6,
+     "region_y": 0
+    },
+    "run_up": {
+     "linha": 1,
+     "quadros": 6,
+     "region_y": 32
+    },
+    "run_left": {
+     "linha": 2,
+     "quadros": 6,
+     "region_y": 64
+    },
+    "run_right": {
+     "linha": 3,
+     "quadros": 6,
+     "region_y": 96
+    }
+   }
+  },
+  "armor/character_armor_run_4dir_48x64.png": {
+   "arquivo": "character/armor/character_armor_run_4dir_48x64.png",
+   "camada": "Armadura (ArmorLayer)",
+   "quadro": [
+    48,
+    64
+   ],
+   "origem": [
+    24,
+    61
+   ],
+   "colunas_quadros": 6,
+   "linhas_direcoes": [
+    "down",
+    "up",
+    "left",
+    "right"
+   ],
+   "fps": 13,
+   "animacoes_godot": {
+    "run_down": {
+     "linha": 0,
+     "quadros": 6,
+     "region_y": 0
+    },
+    "run_up": {
+     "linha": 1,
+     "quadros": 6,
+     "region_y": 64
+    },
+    "run_left": {
+     "linha": 2,
+     "quadros": 6,
+     "region_y": 128
+    },
+    "run_right": {
+     "linha": 3,
+     "quadros": 6,
+     "region_y": 192
+    }
+   }
+  },
+  "armor/character_armor_run_4dir_96x128.png": {
+   "arquivo": "character/armor/character_armor_run_4dir_96x128.png",
+   "camada": "Armadura (ArmorLayer)",
+   "quadro": [
+    96,
+    128
+   ],
+   "origem": [
+    48,
+    122
+   ],
+   "colunas_quadros": 6,
+   "linhas_direcoes": [
+    "down",
+    "up",
+    "left",
+    "right"
+   ],
+   "fps": 13,
+   "animacoes_godot": {
+    "run_down": {
+     "linha": 0,
+     "quadros": 6,
+     "region_y": 0
+    },
+    "run_up": {
+     "linha": 1,
+     "quadros": 6,
+     "region_y": 128
+    },
+    "run_left": {
+     "linha": 2,
+     "quadros": 6,
+     "region_y": 256
+    },
+    "run_right": {
+     "linha": 3,
+     "quadros": 6,
+     "region_y": 384
+    }
+   }
+  },
+  "armor/character_armor_run_8dir_32x32.png": {
+   "arquivo": "character/armor/character_armor_run_8dir_32x32.png",
+   "camada": "Armadura (ArmorLayer)",
+   "quadro": [
+    32,
+    32
+   ],
+   "origem": [
+    16,
+    30
+   ],
+   "colunas_quadros": 6,
+   "linhas_direcoes": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "fps": 13,
+   "animacoes_8dir": {
+    "run_s": {
+     "linha": 0,
+     "quadros": 6
+    },
+    "run_se": {
+     "linha": 1,
+     "quadros": 6
+    },
+    "run_e": {
+     "linha": 2,
+     "quadros": 6
+    },
+    "run_ne": {
+     "linha": 3,
+     "quadros": 6
+    },
+    "run_n": {
+     "linha": 4,
+     "quadros": 6
+    },
+    "run_nw": {
+     "linha": 5,
+     "quadros": 6
+    },
+    "run_w": {
+     "linha": 6,
+     "quadros": 6
+    },
+    "run_sw": {
+     "linha": 7,
+     "quadros": 6
+    }
+   }
+  },
+  "armor/character_armor_run_8dir_48x64.png": {
+   "arquivo": "character/armor/character_armor_run_8dir_48x64.png",
+   "camada": "Armadura (ArmorLayer)",
+   "quadro": [
+    48,
+    64
+   ],
+   "origem": [
+    24,
+    61
+   ],
+   "colunas_quadros": 6,
+   "linhas_direcoes": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "fps": 13,
+   "animacoes_8dir": {
+    "run_s": {
+     "linha": 0,
+     "quadros": 6
+    },
+    "run_se": {
+     "linha": 1,
+     "quadros": 6
+    },
+    "run_e": {
+     "linha": 2,
+     "quadros": 6
+    },
+    "run_ne": {
+     "linha": 3,
+     "quadros": 6
+    },
+    "run_n": {
+     "linha": 4,
+     "quadros": 6
+    },
+    "run_nw": {
+     "linha": 5,
+     "quadros": 6
+    },
+    "run_w": {
+     "linha": 6,
+     "quadros": 6
+    },
+    "run_sw": {
+     "linha": 7,
+     "quadros": 6
+    }
+   }
+  },
+  "armor/character_armor_run_8dir_96x128.png": {
+   "arquivo": "character/armor/character_armor_run_8dir_96x128.png",
+   "camada": "Armadura (ArmorLayer)",
+   "quadro": [
+    96,
+    128
+   ],
+   "origem": [
+    48,
+    122
+   ],
+   "colunas_quadros": 6,
+   "linhas_direcoes": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "fps": 13,
+   "animacoes_8dir": {
+    "run_s": {
+     "linha": 0,
+     "quadros": 6
+    },
+    "run_se": {
+     "linha": 1,
+     "quadros": 6
+    },
+    "run_e": {
+     "linha": 2,
+     "quadros": 6
+    },
+    "run_ne": {
+     "linha": 3,
+     "quadros": 6
+    },
+    "run_n": {
+     "linha": 4,
+     "quadros": 6
+    },
+    "run_nw": {
+     "linha": 5,
+     "quadros": 6
+    },
+    "run_w": {
+     "linha": 6,
+     "quadros": 6
+    },
+    "run_sw": {
+     "linha": 7,
+     "quadros": 6
+    }
+   }
+  },
+  "armor/character_armor_walk_4dir_32x32.png": {
+   "arquivo": "character/armor/character_armor_walk_4dir_32x32.png",
+   "camada": "Armadura (ArmorLayer)",
+   "quadro": [
+    32,
+    32
+   ],
+   "origem": [
+    16,
+    30
+   ],
+   "colunas_quadros": 6,
+   "linhas_direcoes": [
+    "down",
+    "up",
+    "left",
+    "right"
+   ],
+   "fps": 9,
+   "animacoes_godot": {
+    "walk_down": {
+     "linha": 0,
+     "quadros": 6,
+     "region_y": 0
+    },
+    "walk_up": {
+     "linha": 1,
+     "quadros": 6,
+     "region_y": 32
+    },
+    "walk_left": {
+     "linha": 2,
+     "quadros": 6,
+     "region_y": 64
+    },
+    "walk_right": {
+     "linha": 3,
+     "quadros": 6,
+     "region_y": 96
+    }
+   }
+  },
+  "armor/character_armor_walk_4dir_48x64.png": {
+   "arquivo": "character/armor/character_armor_walk_4dir_48x64.png",
+   "camada": "Armadura (ArmorLayer)",
+   "quadro": [
+    48,
+    64
+   ],
+   "origem": [
+    24,
+    61
+   ],
+   "colunas_quadros": 6,
+   "linhas_direcoes": [
+    "down",
+    "up",
+    "left",
+    "right"
+   ],
+   "fps": 9,
+   "animacoes_godot": {
+    "walk_down": {
+     "linha": 0,
+     "quadros": 6,
+     "region_y": 0
+    },
+    "walk_up": {
+     "linha": 1,
+     "quadros": 6,
+     "region_y": 64
+    },
+    "walk_left": {
+     "linha": 2,
+     "quadros": 6,
+     "region_y": 128
+    },
+    "walk_right": {
+     "linha": 3,
+     "quadros": 6,
+     "region_y": 192
+    }
+   }
+  },
+  "armor/character_armor_walk_4dir_96x128.png": {
+   "arquivo": "character/armor/character_armor_walk_4dir_96x128.png",
+   "camada": "Armadura (ArmorLayer)",
+   "quadro": [
+    96,
+    128
+   ],
+   "origem": [
+    48,
+    122
+   ],
+   "colunas_quadros": 6,
+   "linhas_direcoes": [
+    "down",
+    "up",
+    "left",
+    "right"
+   ],
+   "fps": 9,
+   "animacoes_godot": {
+    "walk_down": {
+     "linha": 0,
+     "quadros": 6,
+     "region_y": 0
+    },
+    "walk_up": {
+     "linha": 1,
+     "quadros": 6,
+     "region_y": 128
+    },
+    "walk_left": {
+     "linha": 2,
+     "quadros": 6,
+     "region_y": 256
+    },
+    "walk_right": {
+     "linha": 3,
+     "quadros": 6,
+     "region_y": 384
+    }
+   }
+  },
+  "armor/character_armor_walk_8dir_32x32.png": {
+   "arquivo": "character/armor/character_armor_walk_8dir_32x32.png",
+   "camada": "Armadura (ArmorLayer)",
+   "quadro": [
+    32,
+    32
+   ],
+   "origem": [
+    16,
+    30
+   ],
+   "colunas_quadros": 6,
+   "linhas_direcoes": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "fps": 9,
+   "animacoes_8dir": {
+    "walk_s": {
+     "linha": 0,
+     "quadros": 6
+    },
+    "walk_se": {
+     "linha": 1,
+     "quadros": 6
+    },
+    "walk_e": {
+     "linha": 2,
+     "quadros": 6
+    },
+    "walk_ne": {
+     "linha": 3,
+     "quadros": 6
+    },
+    "walk_n": {
+     "linha": 4,
+     "quadros": 6
+    },
+    "walk_nw": {
+     "linha": 5,
+     "quadros": 6
+    },
+    "walk_w": {
+     "linha": 6,
+     "quadros": 6
+    },
+    "walk_sw": {
+     "linha": 7,
+     "quadros": 6
+    }
+   }
+  },
+  "armor/character_armor_walk_8dir_48x64.png": {
+   "arquivo": "character/armor/character_armor_walk_8dir_48x64.png",
+   "camada": "Armadura (ArmorLayer)",
+   "quadro": [
+    48,
+    64
+   ],
+   "origem": [
+    24,
+    61
+   ],
+   "colunas_quadros": 6,
+   "linhas_direcoes": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "fps": 9,
+   "animacoes_8dir": {
+    "walk_s": {
+     "linha": 0,
+     "quadros": 6
+    },
+    "walk_se": {
+     "linha": 1,
+     "quadros": 6
+    },
+    "walk_e": {
+     "linha": 2,
+     "quadros": 6
+    },
+    "walk_ne": {
+     "linha": 3,
+     "quadros": 6
+    },
+    "walk_n": {
+     "linha": 4,
+     "quadros": 6
+    },
+    "walk_nw": {
+     "linha": 5,
+     "quadros": 6
+    },
+    "walk_w": {
+     "linha": 6,
+     "quadros": 6
+    },
+    "walk_sw": {
+     "linha": 7,
+     "quadros": 6
+    }
+   }
+  },
+  "armor/character_armor_walk_8dir_96x128.png": {
+   "arquivo": "character/armor/character_armor_walk_8dir_96x128.png",
+   "camada": "Armadura (ArmorLayer)",
+   "quadro": [
+    96,
+    128
+   ],
+   "origem": [
+    48,
+    122
+   ],
+   "colunas_quadros": 6,
+   "linhas_direcoes": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "fps": 9,
+   "animacoes_8dir": {
+    "walk_s": {
+     "linha": 0,
+     "quadros": 6
+    },
+    "walk_se": {
+     "linha": 1,
+     "quadros": 6
+    },
+    "walk_e": {
+     "linha": 2,
+     "quadros": 6
+    },
+    "walk_ne": {
+     "linha": 3,
+     "quadros": 6
+    },
+    "walk_n": {
+     "linha": 4,
+     "quadros": 6
+    },
+    "walk_nw": {
+     "linha": 5,
+     "quadros": 6
+    },
+    "walk_w": {
+     "linha": 6,
+     "quadros": 6
+    },
+    "walk_sw": {
+     "linha": 7,
+     "quadros": 6
+    }
+   }
+  },
+  "axe/character_axe_harvest_4dir_32x32.png": {
+   "arquivo": "character/axe/character_axe_harvest_4dir_32x32.png",
+   "camada": "Machado (ToolLayer)",
+   "quadro": [
+    32,
+    32
+   ],
+   "origem": [
+    16,
+    30
+   ],
+   "colunas_quadros": 5,
+   "linhas_direcoes": [
+    "down",
+    "up",
+    "left",
+    "right"
+   ],
+   "fps": 7,
+   "animacoes_godot": {
+    "harvest_axe_down": {
+     "linha": 0,
+     "quadros": 5,
+     "region_y": 0
+    },
+    "harvest_axe_up": {
+     "linha": 1,
+     "quadros": 5,
+     "region_y": 32
+    },
+    "harvest_axe_left": {
+     "linha": 2,
+     "quadros": 5,
+     "region_y": 64
+    },
+    "harvest_axe_right": {
+     "linha": 3,
+     "quadros": 5,
+     "region_y": 96
+    }
+   }
+  },
+  "axe/character_axe_harvest_4dir_48x64.png": {
+   "arquivo": "character/axe/character_axe_harvest_4dir_48x64.png",
+   "camada": "Machado (ToolLayer)",
+   "quadro": [
+    48,
+    64
+   ],
+   "origem": [
+    24,
+    61
+   ],
+   "colunas_quadros": 5,
+   "linhas_direcoes": [
+    "down",
+    "up",
+    "left",
+    "right"
+   ],
+   "fps": 7,
+   "animacoes_godot": {
+    "harvest_axe_down": {
+     "linha": 0,
+     "quadros": 5,
+     "region_y": 0
+    },
+    "harvest_axe_up": {
+     "linha": 1,
+     "quadros": 5,
+     "region_y": 64
+    },
+    "harvest_axe_left": {
+     "linha": 2,
+     "quadros": 5,
+     "region_y": 128
+    },
+    "harvest_axe_right": {
+     "linha": 3,
+     "quadros": 5,
+     "region_y": 192
+    }
+   }
+  },
+  "axe/character_axe_harvest_4dir_96x128.png": {
+   "arquivo": "character/axe/character_axe_harvest_4dir_96x128.png",
+   "camada": "Machado (ToolLayer)",
+   "quadro": [
+    96,
+    128
+   ],
+   "origem": [
+    48,
+    122
+   ],
+   "colunas_quadros": 5,
+   "linhas_direcoes": [
+    "down",
+    "up",
+    "left",
+    "right"
+   ],
+   "fps": 7,
+   "animacoes_godot": {
+    "harvest_axe_down": {
+     "linha": 0,
+     "quadros": 5,
+     "region_y": 0
+    },
+    "harvest_axe_up": {
+     "linha": 1,
+     "quadros": 5,
+     "region_y": 128
+    },
+    "harvest_axe_left": {
+     "linha": 2,
+     "quadros": 5,
+     "region_y": 256
+    },
+    "harvest_axe_right": {
+     "linha": 3,
+     "quadros": 5,
+     "region_y": 384
+    }
+   }
+  },
+  "axe/character_axe_harvest_8dir_32x32.png": {
+   "arquivo": "character/axe/character_axe_harvest_8dir_32x32.png",
+   "camada": "Machado (ToolLayer)",
+   "quadro": [
+    32,
+    32
+   ],
+   "origem": [
+    16,
+    30
+   ],
+   "colunas_quadros": 5,
+   "linhas_direcoes": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "fps": 7,
+   "animacoes_8dir": {
+    "harvest_axe_s": {
+     "linha": 0,
+     "quadros": 5
+    },
+    "harvest_axe_se": {
+     "linha": 1,
+     "quadros": 5
+    },
+    "harvest_axe_e": {
+     "linha": 2,
+     "quadros": 5
+    },
+    "harvest_axe_ne": {
+     "linha": 3,
+     "quadros": 5
+    },
+    "harvest_axe_n": {
+     "linha": 4,
+     "quadros": 5
+    },
+    "harvest_axe_nw": {
+     "linha": 5,
+     "quadros": 5
+    },
+    "harvest_axe_w": {
+     "linha": 6,
+     "quadros": 5
+    },
+    "harvest_axe_sw": {
+     "linha": 7,
+     "quadros": 5
+    }
+   }
+  },
+  "axe/character_axe_harvest_8dir_48x64.png": {
+   "arquivo": "character/axe/character_axe_harvest_8dir_48x64.png",
+   "camada": "Machado (ToolLayer)",
+   "quadro": [
+    48,
+    64
+   ],
+   "origem": [
+    24,
+    61
+   ],
+   "colunas_quadros": 5,
+   "linhas_direcoes": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "fps": 7,
+   "animacoes_8dir": {
+    "harvest_axe_s": {
+     "linha": 0,
+     "quadros": 5
+    },
+    "harvest_axe_se": {
+     "linha": 1,
+     "quadros": 5
+    },
+    "harvest_axe_e": {
+     "linha": 2,
+     "quadros": 5
+    },
+    "harvest_axe_ne": {
+     "linha": 3,
+     "quadros": 5
+    },
+    "harvest_axe_n": {
+     "linha": 4,
+     "quadros": 5
+    },
+    "harvest_axe_nw": {
+     "linha": 5,
+     "quadros": 5
+    },
+    "harvest_axe_w": {
+     "linha": 6,
+     "quadros": 5
+    },
+    "harvest_axe_sw": {
+     "linha": 7,
+     "quadros": 5
+    }
+   }
+  },
+  "axe/character_axe_harvest_8dir_96x128.png": {
+   "arquivo": "character/axe/character_axe_harvest_8dir_96x128.png",
+   "camada": "Machado (ToolLayer)",
+   "quadro": [
+    96,
+    128
+   ],
+   "origem": [
+    48,
+    122
+   ],
+   "colunas_quadros": 5,
+   "linhas_direcoes": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "fps": 7,
+   "animacoes_8dir": {
+    "harvest_axe_s": {
+     "linha": 0,
+     "quadros": 5
+    },
+    "harvest_axe_se": {
+     "linha": 1,
+     "quadros": 5
+    },
+    "harvest_axe_e": {
+     "linha": 2,
+     "quadros": 5
+    },
+    "harvest_axe_ne": {
+     "linha": 3,
+     "quadros": 5
+    },
+    "harvest_axe_n": {
+     "linha": 4,
+     "quadros": 5
+    },
+    "harvest_axe_nw": {
+     "linha": 5,
+     "quadros": 5
+    },
+    "harvest_axe_w": {
+     "linha": 6,
+     "quadros": 5
+    },
+    "harvest_axe_sw": {
+     "linha": 7,
+     "quadros": 5
+    }
+   }
+  },
+  "axe/character_axe_idle_4dir_32x32.png": {
+   "arquivo": "character/axe/character_axe_idle_4dir_32x32.png",
+   "camada": "Machado (ToolLayer)",
+   "quadro": [
+    32,
+    32
+   ],
+   "origem": [
+    16,
+    30
+   ],
+   "colunas_quadros": 4,
+   "linhas_direcoes": [
+    "down",
+    "up",
+    "left",
+    "right"
+   ],
+   "fps": 5,
+   "animacoes_godot": {
+    "idle_down": {
+     "linha": 0,
+     "quadros": 4,
+     "region_y": 0
+    },
+    "idle_up": {
+     "linha": 1,
+     "quadros": 4,
+     "region_y": 32
+    },
+    "idle_left": {
+     "linha": 2,
+     "quadros": 4,
+     "region_y": 64
+    },
+    "idle_right": {
+     "linha": 3,
+     "quadros": 4,
+     "region_y": 96
+    }
+   }
+  },
+  "axe/character_axe_idle_4dir_48x64.png": {
+   "arquivo": "character/axe/character_axe_idle_4dir_48x64.png",
+   "camada": "Machado (ToolLayer)",
+   "quadro": [
+    48,
+    64
+   ],
+   "origem": [
+    24,
+    61
+   ],
+   "colunas_quadros": 4,
+   "linhas_direcoes": [
+    "down",
+    "up",
+    "left",
+    "right"
+   ],
+   "fps": 5,
+   "animacoes_godot": {
+    "idle_down": {
+     "linha": 0,
+     "quadros": 4,
+     "region_y": 0
+    },
+    "idle_up": {
+     "linha": 1,
+     "quadros": 4,
+     "region_y": 64
+    },
+    "idle_left": {
+     "linha": 2,
+     "quadros": 4,
+     "region_y": 128
+    },
+    "idle_right": {
+     "linha": 3,
+     "quadros": 4,
+     "region_y": 192
+    }
+   }
+  },
+  "axe/character_axe_idle_4dir_96x128.png": {
+   "arquivo": "character/axe/character_axe_idle_4dir_96x128.png",
+   "camada": "Machado (ToolLayer)",
+   "quadro": [
+    96,
+    128
+   ],
+   "origem": [
+    48,
+    122
+   ],
+   "colunas_quadros": 4,
+   "linhas_direcoes": [
+    "down",
+    "up",
+    "left",
+    "right"
+   ],
+   "fps": 5,
+   "animacoes_godot": {
+    "idle_down": {
+     "linha": 0,
+     "quadros": 4,
+     "region_y": 0
+    },
+    "idle_up": {
+     "linha": 1,
+     "quadros": 4,
+     "region_y": 128
+    },
+    "idle_left": {
+     "linha": 2,
+     "quadros": 4,
+     "region_y": 256
+    },
+    "idle_right": {
+     "linha": 3,
+     "quadros": 4,
+     "region_y": 384
+    }
+   }
+  },
+  "axe/character_axe_idle_8dir_32x32.png": {
+   "arquivo": "character/axe/character_axe_idle_8dir_32x32.png",
+   "camada": "Machado (ToolLayer)",
+   "quadro": [
+    32,
+    32
+   ],
+   "origem": [
+    16,
+    30
+   ],
+   "colunas_quadros": 4,
+   "linhas_direcoes": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "fps": 5,
+   "animacoes_8dir": {
+    "idle_s": {
+     "linha": 0,
+     "quadros": 4
+    },
+    "idle_se": {
+     "linha": 1,
+     "quadros": 4
+    },
+    "idle_e": {
+     "linha": 2,
+     "quadros": 4
+    },
+    "idle_ne": {
+     "linha": 3,
+     "quadros": 4
+    },
+    "idle_n": {
+     "linha": 4,
+     "quadros": 4
+    },
+    "idle_nw": {
+     "linha": 5,
+     "quadros": 4
+    },
+    "idle_w": {
+     "linha": 6,
+     "quadros": 4
+    },
+    "idle_sw": {
+     "linha": 7,
+     "quadros": 4
+    }
+   }
+  },
+  "axe/character_axe_idle_8dir_48x64.png": {
+   "arquivo": "character/axe/character_axe_idle_8dir_48x64.png",
+   "camada": "Machado (ToolLayer)",
+   "quadro": [
+    48,
+    64
+   ],
+   "origem": [
+    24,
+    61
+   ],
+   "colunas_quadros": 4,
+   "linhas_direcoes": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "fps": 5,
+   "animacoes_8dir": {
+    "idle_s": {
+     "linha": 0,
+     "quadros": 4
+    },
+    "idle_se": {
+     "linha": 1,
+     "quadros": 4
+    },
+    "idle_e": {
+     "linha": 2,
+     "quadros": 4
+    },
+    "idle_ne": {
+     "linha": 3,
+     "quadros": 4
+    },
+    "idle_n": {
+     "linha": 4,
+     "quadros": 4
+    },
+    "idle_nw": {
+     "linha": 5,
+     "quadros": 4
+    },
+    "idle_w": {
+     "linha": 6,
+     "quadros": 4
+    },
+    "idle_sw": {
+     "linha": 7,
+     "quadros": 4
+    }
+   }
+  },
+  "axe/character_axe_idle_8dir_96x128.png": {
+   "arquivo": "character/axe/character_axe_idle_8dir_96x128.png",
+   "camada": "Machado (ToolLayer)",
+   "quadro": [
+    96,
+    128
+   ],
+   "origem": [
+    48,
+    122
+   ],
+   "colunas_quadros": 4,
+   "linhas_direcoes": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "fps": 5,
+   "animacoes_8dir": {
+    "idle_s": {
+     "linha": 0,
+     "quadros": 4
+    },
+    "idle_se": {
+     "linha": 1,
+     "quadros": 4
+    },
+    "idle_e": {
+     "linha": 2,
+     "quadros": 4
+    },
+    "idle_ne": {
+     "linha": 3,
+     "quadros": 4
+    },
+    "idle_n": {
+     "linha": 4,
+     "quadros": 4
+    },
+    "idle_nw": {
+     "linha": 5,
+     "quadros": 4
+    },
+    "idle_w": {
+     "linha": 6,
+     "quadros": 4
+    },
+    "idle_sw": {
+     "linha": 7,
+     "quadros": 4
+    }
+   }
+  },
+  "axe/character_axe_run_4dir_32x32.png": {
+   "arquivo": "character/axe/character_axe_run_4dir_32x32.png",
+   "camada": "Machado (ToolLayer)",
+   "quadro": [
+    32,
+    32
+   ],
+   "origem": [
+    16,
+    30
+   ],
+   "colunas_quadros": 6,
+   "linhas_direcoes": [
+    "down",
+    "up",
+    "left",
+    "right"
+   ],
+   "fps": 13,
+   "animacoes_godot": {
+    "run_down": {
+     "linha": 0,
+     "quadros": 6,
+     "region_y": 0
+    },
+    "run_up": {
+     "linha": 1,
+     "quadros": 6,
+     "region_y": 32
+    },
+    "run_left": {
+     "linha": 2,
+     "quadros": 6,
+     "region_y": 64
+    },
+    "run_right": {
+     "linha": 3,
+     "quadros": 6,
+     "region_y": 96
+    }
+   }
+  },
+  "axe/character_axe_run_4dir_48x64.png": {
+   "arquivo": "character/axe/character_axe_run_4dir_48x64.png",
+   "camada": "Machado (ToolLayer)",
+   "quadro": [
+    48,
+    64
+   ],
+   "origem": [
+    24,
+    61
+   ],
+   "colunas_quadros": 6,
+   "linhas_direcoes": [
+    "down",
+    "up",
+    "left",
+    "right"
+   ],
+   "fps": 13,
+   "animacoes_godot": {
+    "run_down": {
+     "linha": 0,
+     "quadros": 6,
+     "region_y": 0
+    },
+    "run_up": {
+     "linha": 1,
+     "quadros": 6,
+     "region_y": 64
+    },
+    "run_left": {
+     "linha": 2,
+     "quadros": 6,
+     "region_y": 128
+    },
+    "run_right": {
+     "linha": 3,
+     "quadros": 6,
+     "region_y": 192
+    }
+   }
+  },
+  "axe/character_axe_run_4dir_96x128.png": {
+   "arquivo": "character/axe/character_axe_run_4dir_96x128.png",
+   "camada": "Machado (ToolLayer)",
+   "quadro": [
+    96,
+    128
+   ],
+   "origem": [
+    48,
+    122
+   ],
+   "colunas_quadros": 6,
+   "linhas_direcoes": [
+    "down",
+    "up",
+    "left",
+    "right"
+   ],
+   "fps": 13,
+   "animacoes_godot": {
+    "run_down": {
+     "linha": 0,
+     "quadros": 6,
+     "region_y": 0
+    },
+    "run_up": {
+     "linha": 1,
+     "quadros": 6,
+     "region_y": 128
+    },
+    "run_left": {
+     "linha": 2,
+     "quadros": 6,
+     "region_y": 256
+    },
+    "run_right": {
+     "linha": 3,
+     "quadros": 6,
+     "region_y": 384
+    }
+   }
+  },
+  "axe/character_axe_run_8dir_32x32.png": {
+   "arquivo": "character/axe/character_axe_run_8dir_32x32.png",
+   "camada": "Machado (ToolLayer)",
+   "quadro": [
+    32,
+    32
+   ],
+   "origem": [
+    16,
+    30
+   ],
+   "colunas_quadros": 6,
+   "linhas_direcoes": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "fps": 13,
+   "animacoes_8dir": {
+    "run_s": {
+     "linha": 0,
+     "quadros": 6
+    },
+    "run_se": {
+     "linha": 1,
+     "quadros": 6
+    },
+    "run_e": {
+     "linha": 2,
+     "quadros": 6
+    },
+    "run_ne": {
+     "linha": 3,
+     "quadros": 6
+    },
+    "run_n": {
+     "linha": 4,
+     "quadros": 6
+    },
+    "run_nw": {
+     "linha": 5,
+     "quadros": 6
+    },
+    "run_w": {
+     "linha": 6,
+     "quadros": 6
+    },
+    "run_sw": {
+     "linha": 7,
+     "quadros": 6
+    }
+   }
+  },
+  "axe/character_axe_run_8dir_48x64.png": {
+   "arquivo": "character/axe/character_axe_run_8dir_48x64.png",
+   "camada": "Machado (ToolLayer)",
+   "quadro": [
+    48,
+    64
+   ],
+   "origem": [
+    24,
+    61
+   ],
+   "colunas_quadros": 6,
+   "linhas_direcoes": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "fps": 13,
+   "animacoes_8dir": {
+    "run_s": {
+     "linha": 0,
+     "quadros": 6
+    },
+    "run_se": {
+     "linha": 1,
+     "quadros": 6
+    },
+    "run_e": {
+     "linha": 2,
+     "quadros": 6
+    },
+    "run_ne": {
+     "linha": 3,
+     "quadros": 6
+    },
+    "run_n": {
+     "linha": 4,
+     "quadros": 6
+    },
+    "run_nw": {
+     "linha": 5,
+     "quadros": 6
+    },
+    "run_w": {
+     "linha": 6,
+     "quadros": 6
+    },
+    "run_sw": {
+     "linha": 7,
+     "quadros": 6
+    }
+   }
+  },
+  "axe/character_axe_run_8dir_96x128.png": {
+   "arquivo": "character/axe/character_axe_run_8dir_96x128.png",
+   "camada": "Machado (ToolLayer)",
+   "quadro": [
+    96,
+    128
+   ],
+   "origem": [
+    48,
+    122
+   ],
+   "colunas_quadros": 6,
+   "linhas_direcoes": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "fps": 13,
+   "animacoes_8dir": {
+    "run_s": {
+     "linha": 0,
+     "quadros": 6
+    },
+    "run_se": {
+     "linha": 1,
+     "quadros": 6
+    },
+    "run_e": {
+     "linha": 2,
+     "quadros": 6
+    },
+    "run_ne": {
+     "linha": 3,
+     "quadros": 6
+    },
+    "run_n": {
+     "linha": 4,
+     "quadros": 6
+    },
+    "run_nw": {
+     "linha": 5,
+     "quadros": 6
+    },
+    "run_w": {
+     "linha": 6,
+     "quadros": 6
+    },
+    "run_sw": {
+     "linha": 7,
+     "quadros": 6
+    }
+   }
+  },
+  "axe/character_axe_walk_4dir_32x32.png": {
+   "arquivo": "character/axe/character_axe_walk_4dir_32x32.png",
+   "camada": "Machado (ToolLayer)",
+   "quadro": [
+    32,
+    32
+   ],
+   "origem": [
+    16,
+    30
+   ],
+   "colunas_quadros": 6,
+   "linhas_direcoes": [
+    "down",
+    "up",
+    "left",
+    "right"
+   ],
+   "fps": 9,
+   "animacoes_godot": {
+    "walk_down": {
+     "linha": 0,
+     "quadros": 6,
+     "region_y": 0
+    },
+    "walk_up": {
+     "linha": 1,
+     "quadros": 6,
+     "region_y": 32
+    },
+    "walk_left": {
+     "linha": 2,
+     "quadros": 6,
+     "region_y": 64
+    },
+    "walk_right": {
+     "linha": 3,
+     "quadros": 6,
+     "region_y": 96
+    }
+   }
+  },
+  "axe/character_axe_walk_4dir_48x64.png": {
+   "arquivo": "character/axe/character_axe_walk_4dir_48x64.png",
+   "camada": "Machado (ToolLayer)",
+   "quadro": [
+    48,
+    64
+   ],
+   "origem": [
+    24,
+    61
+   ],
+   "colunas_quadros": 6,
+   "linhas_direcoes": [
+    "down",
+    "up",
+    "left",
+    "right"
+   ],
+   "fps": 9,
+   "animacoes_godot": {
+    "walk_down": {
+     "linha": 0,
+     "quadros": 6,
+     "region_y": 0
+    },
+    "walk_up": {
+     "linha": 1,
+     "quadros": 6,
+     "region_y": 64
+    },
+    "walk_left": {
+     "linha": 2,
+     "quadros": 6,
+     "region_y": 128
+    },
+    "walk_right": {
+     "linha": 3,
+     "quadros": 6,
+     "region_y": 192
+    }
+   }
+  },
+  "axe/character_axe_walk_4dir_96x128.png": {
+   "arquivo": "character/axe/character_axe_walk_4dir_96x128.png",
+   "camada": "Machado (ToolLayer)",
+   "quadro": [
+    96,
+    128
+   ],
+   "origem": [
+    48,
+    122
+   ],
+   "colunas_quadros": 6,
+   "linhas_direcoes": [
+    "down",
+    "up",
+    "left",
+    "right"
+   ],
+   "fps": 9,
+   "animacoes_godot": {
+    "walk_down": {
+     "linha": 0,
+     "quadros": 6,
+     "region_y": 0
+    },
+    "walk_up": {
+     "linha": 1,
+     "quadros": 6,
+     "region_y": 128
+    },
+    "walk_left": {
+     "linha": 2,
+     "quadros": 6,
+     "region_y": 256
+    },
+    "walk_right": {
+     "linha": 3,
+     "quadros": 6,
+     "region_y": 384
+    }
+   }
+  },
+  "axe/character_axe_walk_8dir_32x32.png": {
+   "arquivo": "character/axe/character_axe_walk_8dir_32x32.png",
+   "camada": "Machado (ToolLayer)",
+   "quadro": [
+    32,
+    32
+   ],
+   "origem": [
+    16,
+    30
+   ],
+   "colunas_quadros": 6,
+   "linhas_direcoes": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "fps": 9,
+   "animacoes_8dir": {
+    "walk_s": {
+     "linha": 0,
+     "quadros": 6
+    },
+    "walk_se": {
+     "linha": 1,
+     "quadros": 6
+    },
+    "walk_e": {
+     "linha": 2,
+     "quadros": 6
+    },
+    "walk_ne": {
+     "linha": 3,
+     "quadros": 6
+    },
+    "walk_n": {
+     "linha": 4,
+     "quadros": 6
+    },
+    "walk_nw": {
+     "linha": 5,
+     "quadros": 6
+    },
+    "walk_w": {
+     "linha": 6,
+     "quadros": 6
+    },
+    "walk_sw": {
+     "linha": 7,
+     "quadros": 6
+    }
+   }
+  },
+  "axe/character_axe_walk_8dir_48x64.png": {
+   "arquivo": "character/axe/character_axe_walk_8dir_48x64.png",
+   "camada": "Machado (ToolLayer)",
+   "quadro": [
+    48,
+    64
+   ],
+   "origem": [
+    24,
+    61
+   ],
+   "colunas_quadros": 6,
+   "linhas_direcoes": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "fps": 9,
+   "animacoes_8dir": {
+    "walk_s": {
+     "linha": 0,
+     "quadros": 6
+    },
+    "walk_se": {
+     "linha": 1,
+     "quadros": 6
+    },
+    "walk_e": {
+     "linha": 2,
+     "quadros": 6
+    },
+    "walk_ne": {
+     "linha": 3,
+     "quadros": 6
+    },
+    "walk_n": {
+     "linha": 4,
+     "quadros": 6
+    },
+    "walk_nw": {
+     "linha": 5,
+     "quadros": 6
+    },
+    "walk_w": {
+     "linha": 6,
+     "quadros": 6
+    },
+    "walk_sw": {
+     "linha": 7,
+     "quadros": 6
+    }
+   }
+  },
+  "axe/character_axe_walk_8dir_96x128.png": {
+   "arquivo": "character/axe/character_axe_walk_8dir_96x128.png",
+   "camada": "Machado (ToolLayer)",
+   "quadro": [
+    96,
+    128
+   ],
+   "origem": [
+    48,
+    122
+   ],
+   "colunas_quadros": 6,
+   "linhas_direcoes": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "fps": 9,
+   "animacoes_8dir": {
+    "walk_s": {
+     "linha": 0,
+     "quadros": 6
+    },
+    "walk_se": {
+     "linha": 1,
+     "quadros": 6
+    },
+    "walk_e": {
+     "linha": 2,
+     "quadros": 6
+    },
+    "walk_ne": {
+     "linha": 3,
+     "quadros": 6
+    },
+    "walk_n": {
+     "linha": 4,
+     "quadros": 6
+    },
+    "walk_nw": {
+     "linha": 5,
+     "quadros": 6
+    },
+    "walk_w": {
+     "linha": 6,
+     "quadros": 6
+    },
+    "walk_sw": {
+     "linha": 7,
+     "quadros": 6
+    }
+   }
+  },
+  "base/character_base_attack_unarmed_4dir_32x32.png": {
+   "arquivo": "character/base/character_base_attack_unarmed_4dir_32x32.png",
+   "camada": "Corpo base (BodySprite)",
+   "quadro": [
+    32,
+    32
+   ],
+   "origem": [
+    16,
+    30
+   ],
+   "colunas_quadros": 5,
+   "linhas_direcoes": [
+    "down",
+    "up",
+    "left",
+    "right"
+   ],
+   "fps": 10,
+   "animacoes_godot": {
+    "attack_down": {
+     "linha": 0,
+     "quadros": 5,
+     "region_y": 0
+    },
+    "attack_up": {
+     "linha": 1,
+     "quadros": 5,
+     "region_y": 32
+    },
+    "attack_left": {
+     "linha": 2,
+     "quadros": 5,
+     "region_y": 64
+    },
+    "attack_right": {
+     "linha": 3,
+     "quadros": 5,
+     "region_y": 96
+    }
+   }
+  },
+  "base/character_base_attack_unarmed_4dir_48x64.png": {
+   "arquivo": "character/base/character_base_attack_unarmed_4dir_48x64.png",
+   "camada": "Corpo base (BodySprite)",
+   "quadro": [
+    48,
+    64
+   ],
+   "origem": [
+    24,
+    61
+   ],
+   "colunas_quadros": 5,
+   "linhas_direcoes": [
+    "down",
+    "up",
+    "left",
+    "right"
+   ],
+   "fps": 10,
+   "animacoes_godot": {
+    "attack_down": {
+     "linha": 0,
+     "quadros": 5,
+     "region_y": 0
+    },
+    "attack_up": {
+     "linha": 1,
+     "quadros": 5,
+     "region_y": 64
+    },
+    "attack_left": {
+     "linha": 2,
+     "quadros": 5,
+     "region_y": 128
+    },
+    "attack_right": {
+     "linha": 3,
+     "quadros": 5,
+     "region_y": 192
+    }
+   }
+  },
+  "base/character_base_attack_unarmed_4dir_96x128.png": {
+   "arquivo": "character/base/character_base_attack_unarmed_4dir_96x128.png",
+   "camada": "Corpo base (BodySprite)",
+   "quadro": [
+    96,
+    128
+   ],
+   "origem": [
+    48,
+    122
+   ],
+   "colunas_quadros": 5,
+   "linhas_direcoes": [
+    "down",
+    "up",
+    "left",
+    "right"
+   ],
+   "fps": 10,
+   "animacoes_godot": {
+    "attack_down": {
+     "linha": 0,
+     "quadros": 5,
+     "region_y": 0
+    },
+    "attack_up": {
+     "linha": 1,
+     "quadros": 5,
+     "region_y": 128
+    },
+    "attack_left": {
+     "linha": 2,
+     "quadros": 5,
+     "region_y": 256
+    },
+    "attack_right": {
+     "linha": 3,
+     "quadros": 5,
+     "region_y": 384
+    }
+   }
+  },
+  "base/character_base_attack_unarmed_8dir_32x32.png": {
+   "arquivo": "character/base/character_base_attack_unarmed_8dir_32x32.png",
+   "camada": "Corpo base (BodySprite)",
+   "quadro": [
+    32,
+    32
+   ],
+   "origem": [
+    16,
+    30
+   ],
+   "colunas_quadros": 5,
+   "linhas_direcoes": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "fps": 10,
+   "animacoes_8dir": {
+    "attack_s": {
+     "linha": 0,
+     "quadros": 5
+    },
+    "attack_se": {
+     "linha": 1,
+     "quadros": 5
+    },
+    "attack_e": {
+     "linha": 2,
+     "quadros": 5
+    },
+    "attack_ne": {
+     "linha": 3,
+     "quadros": 5
+    },
+    "attack_n": {
+     "linha": 4,
+     "quadros": 5
+    },
+    "attack_nw": {
+     "linha": 5,
+     "quadros": 5
+    },
+    "attack_w": {
+     "linha": 6,
+     "quadros": 5
+    },
+    "attack_sw": {
+     "linha": 7,
+     "quadros": 5
+    }
+   }
+  },
+  "base/character_base_attack_unarmed_8dir_48x64.png": {
+   "arquivo": "character/base/character_base_attack_unarmed_8dir_48x64.png",
+   "camada": "Corpo base (BodySprite)",
+   "quadro": [
+    48,
+    64
+   ],
+   "origem": [
+    24,
+    61
+   ],
+   "colunas_quadros": 5,
+   "linhas_direcoes": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "fps": 10,
+   "animacoes_8dir": {
+    "attack_s": {
+     "linha": 0,
+     "quadros": 5
+    },
+    "attack_se": {
+     "linha": 1,
+     "quadros": 5
+    },
+    "attack_e": {
+     "linha": 2,
+     "quadros": 5
+    },
+    "attack_ne": {
+     "linha": 3,
+     "quadros": 5
+    },
+    "attack_n": {
+     "linha": 4,
+     "quadros": 5
+    },
+    "attack_nw": {
+     "linha": 5,
+     "quadros": 5
+    },
+    "attack_w": {
+     "linha": 6,
+     "quadros": 5
+    },
+    "attack_sw": {
+     "linha": 7,
+     "quadros": 5
+    }
+   }
+  },
+  "base/character_base_attack_unarmed_8dir_96x128.png": {
+   "arquivo": "character/base/character_base_attack_unarmed_8dir_96x128.png",
+   "camada": "Corpo base (BodySprite)",
+   "quadro": [
+    96,
+    128
+   ],
+   "origem": [
+    48,
+    122
+   ],
+   "colunas_quadros": 5,
+   "linhas_direcoes": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "fps": 10,
+   "animacoes_8dir": {
+    "attack_s": {
+     "linha": 0,
+     "quadros": 5
+    },
+    "attack_se": {
+     "linha": 1,
+     "quadros": 5
+    },
+    "attack_e": {
+     "linha": 2,
+     "quadros": 5
+    },
+    "attack_ne": {
+     "linha": 3,
+     "quadros": 5
+    },
+    "attack_n": {
+     "linha": 4,
+     "quadros": 5
+    },
+    "attack_nw": {
+     "linha": 5,
+     "quadros": 5
+    },
+    "attack_w": {
+     "linha": 6,
+     "quadros": 5
+    },
+    "attack_sw": {
+     "linha": 7,
+     "quadros": 5
+    }
+   }
+  },
+  "base/character_base_harvest_axe_body_4dir_32x32.png": {
+   "arquivo": "character/base/character_base_harvest_axe_body_4dir_32x32.png",
+   "camada": "Corpo base (BodySprite)",
+   "quadro": [
+    32,
+    32
+   ],
+   "origem": [
+    16,
+    30
+   ],
+   "colunas_quadros": 5,
+   "linhas_direcoes": [
+    "down",
+    "up",
+    "left",
+    "right"
+   ],
+   "fps": 7,
+   "animacoes_godot": {
+    "harvest_axe_down": {
+     "linha": 0,
+     "quadros": 5,
+     "region_y": 0
+    },
+    "harvest_axe_up": {
+     "linha": 1,
+     "quadros": 5,
+     "region_y": 32
+    },
+    "harvest_axe_left": {
+     "linha": 2,
+     "quadros": 5,
+     "region_y": 64
+    },
+    "harvest_axe_right": {
+     "linha": 3,
+     "quadros": 5,
+     "region_y": 96
+    }
+   }
+  },
+  "base/character_base_harvest_axe_body_4dir_48x64.png": {
+   "arquivo": "character/base/character_base_harvest_axe_body_4dir_48x64.png",
+   "camada": "Corpo base (BodySprite)",
+   "quadro": [
+    48,
+    64
+   ],
+   "origem": [
+    24,
+    61
+   ],
+   "colunas_quadros": 5,
+   "linhas_direcoes": [
+    "down",
+    "up",
+    "left",
+    "right"
+   ],
+   "fps": 7,
+   "animacoes_godot": {
+    "harvest_axe_down": {
+     "linha": 0,
+     "quadros": 5,
+     "region_y": 0
+    },
+    "harvest_axe_up": {
+     "linha": 1,
+     "quadros": 5,
+     "region_y": 64
+    },
+    "harvest_axe_left": {
+     "linha": 2,
+     "quadros": 5,
+     "region_y": 128
+    },
+    "harvest_axe_right": {
+     "linha": 3,
+     "quadros": 5,
+     "region_y": 192
+    }
+   }
+  },
+  "base/character_base_harvest_axe_body_4dir_96x128.png": {
+   "arquivo": "character/base/character_base_harvest_axe_body_4dir_96x128.png",
+   "camada": "Corpo base (BodySprite)",
+   "quadro": [
+    96,
+    128
+   ],
+   "origem": [
+    48,
+    122
+   ],
+   "colunas_quadros": 5,
+   "linhas_direcoes": [
+    "down",
+    "up",
+    "left",
+    "right"
+   ],
+   "fps": 7,
+   "animacoes_godot": {
+    "harvest_axe_down": {
+     "linha": 0,
+     "quadros": 5,
+     "region_y": 0
+    },
+    "harvest_axe_up": {
+     "linha": 1,
+     "quadros": 5,
+     "region_y": 128
+    },
+    "harvest_axe_left": {
+     "linha": 2,
+     "quadros": 5,
+     "region_y": 256
+    },
+    "harvest_axe_right": {
+     "linha": 3,
+     "quadros": 5,
+     "region_y": 384
+    }
+   }
+  },
+  "base/character_base_harvest_axe_body_8dir_32x32.png": {
+   "arquivo": "character/base/character_base_harvest_axe_body_8dir_32x32.png",
+   "camada": "Corpo base (BodySprite)",
+   "quadro": [
+    32,
+    32
+   ],
+   "origem": [
+    16,
+    30
+   ],
+   "colunas_quadros": 5,
+   "linhas_direcoes": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "fps": 7,
+   "animacoes_8dir": {
+    "harvest_axe_s": {
+     "linha": 0,
+     "quadros": 5
+    },
+    "harvest_axe_se": {
+     "linha": 1,
+     "quadros": 5
+    },
+    "harvest_axe_e": {
+     "linha": 2,
+     "quadros": 5
+    },
+    "harvest_axe_ne": {
+     "linha": 3,
+     "quadros": 5
+    },
+    "harvest_axe_n": {
+     "linha": 4,
+     "quadros": 5
+    },
+    "harvest_axe_nw": {
+     "linha": 5,
+     "quadros": 5
+    },
+    "harvest_axe_w": {
+     "linha": 6,
+     "quadros": 5
+    },
+    "harvest_axe_sw": {
+     "linha": 7,
+     "quadros": 5
+    }
+   }
+  },
+  "base/character_base_harvest_axe_body_8dir_48x64.png": {
+   "arquivo": "character/base/character_base_harvest_axe_body_8dir_48x64.png",
+   "camada": "Corpo base (BodySprite)",
+   "quadro": [
+    48,
+    64
+   ],
+   "origem": [
+    24,
+    61
+   ],
+   "colunas_quadros": 5,
+   "linhas_direcoes": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "fps": 7,
+   "animacoes_8dir": {
+    "harvest_axe_s": {
+     "linha": 0,
+     "quadros": 5
+    },
+    "harvest_axe_se": {
+     "linha": 1,
+     "quadros": 5
+    },
+    "harvest_axe_e": {
+     "linha": 2,
+     "quadros": 5
+    },
+    "harvest_axe_ne": {
+     "linha": 3,
+     "quadros": 5
+    },
+    "harvest_axe_n": {
+     "linha": 4,
+     "quadros": 5
+    },
+    "harvest_axe_nw": {
+     "linha": 5,
+     "quadros": 5
+    },
+    "harvest_axe_w": {
+     "linha": 6,
+     "quadros": 5
+    },
+    "harvest_axe_sw": {
+     "linha": 7,
+     "quadros": 5
+    }
+   }
+  },
+  "base/character_base_harvest_axe_body_8dir_96x128.png": {
+   "arquivo": "character/base/character_base_harvest_axe_body_8dir_96x128.png",
+   "camada": "Corpo base (BodySprite)",
+   "quadro": [
+    96,
+    128
+   ],
+   "origem": [
+    48,
+    122
+   ],
+   "colunas_quadros": 5,
+   "linhas_direcoes": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "fps": 7,
+   "animacoes_8dir": {
+    "harvest_axe_s": {
+     "linha": 0,
+     "quadros": 5
+    },
+    "harvest_axe_se": {
+     "linha": 1,
+     "quadros": 5
+    },
+    "harvest_axe_e": {
+     "linha": 2,
+     "quadros": 5
+    },
+    "harvest_axe_ne": {
+     "linha": 3,
+     "quadros": 5
+    },
+    "harvest_axe_n": {
+     "linha": 4,
+     "quadros": 5
+    },
+    "harvest_axe_nw": {
+     "linha": 5,
+     "quadros": 5
+    },
+    "harvest_axe_w": {
+     "linha": 6,
+     "quadros": 5
+    },
+    "harvest_axe_sw": {
+     "linha": 7,
+     "quadros": 5
+    }
+   }
+  },
+  "base/character_base_harvest_pickaxe_body_4dir_32x32.png": {
+   "arquivo": "character/base/character_base_harvest_pickaxe_body_4dir_32x32.png",
+   "camada": "Corpo base (BodySprite)",
+   "quadro": [
+    32,
+    32
+   ],
+   "origem": [
+    16,
+    30
+   ],
+   "colunas_quadros": 5,
+   "linhas_direcoes": [
+    "down",
+    "up",
+    "left",
+    "right"
+   ],
+   "fps": 7,
+   "animacoes_godot": {
+    "harvest_pickaxe_down": {
+     "linha": 0,
+     "quadros": 5,
+     "region_y": 0
+    },
+    "harvest_pickaxe_up": {
+     "linha": 1,
+     "quadros": 5,
+     "region_y": 32
+    },
+    "harvest_pickaxe_left": {
+     "linha": 2,
+     "quadros": 5,
+     "region_y": 64
+    },
+    "harvest_pickaxe_right": {
+     "linha": 3,
+     "quadros": 5,
+     "region_y": 96
+    }
+   }
+  },
+  "base/character_base_harvest_pickaxe_body_4dir_48x64.png": {
+   "arquivo": "character/base/character_base_harvest_pickaxe_body_4dir_48x64.png",
+   "camada": "Corpo base (BodySprite)",
+   "quadro": [
+    48,
+    64
+   ],
+   "origem": [
+    24,
+    61
+   ],
+   "colunas_quadros": 5,
+   "linhas_direcoes": [
+    "down",
+    "up",
+    "left",
+    "right"
+   ],
+   "fps": 7,
+   "animacoes_godot": {
+    "harvest_pickaxe_down": {
+     "linha": 0,
+     "quadros": 5,
+     "region_y": 0
+    },
+    "harvest_pickaxe_up": {
+     "linha": 1,
+     "quadros": 5,
+     "region_y": 64
+    },
+    "harvest_pickaxe_left": {
+     "linha": 2,
+     "quadros": 5,
+     "region_y": 128
+    },
+    "harvest_pickaxe_right": {
+     "linha": 3,
+     "quadros": 5,
+     "region_y": 192
+    }
+   }
+  },
+  "base/character_base_harvest_pickaxe_body_4dir_96x128.png": {
+   "arquivo": "character/base/character_base_harvest_pickaxe_body_4dir_96x128.png",
+   "camada": "Corpo base (BodySprite)",
+   "quadro": [
+    96,
+    128
+   ],
+   "origem": [
+    48,
+    122
+   ],
+   "colunas_quadros": 5,
+   "linhas_direcoes": [
+    "down",
+    "up",
+    "left",
+    "right"
+   ],
+   "fps": 7,
+   "animacoes_godot": {
+    "harvest_pickaxe_down": {
+     "linha": 0,
+     "quadros": 5,
+     "region_y": 0
+    },
+    "harvest_pickaxe_up": {
+     "linha": 1,
+     "quadros": 5,
+     "region_y": 128
+    },
+    "harvest_pickaxe_left": {
+     "linha": 2,
+     "quadros": 5,
+     "region_y": 256
+    },
+    "harvest_pickaxe_right": {
+     "linha": 3,
+     "quadros": 5,
+     "region_y": 384
+    }
+   }
+  },
+  "base/character_base_harvest_pickaxe_body_8dir_32x32.png": {
+   "arquivo": "character/base/character_base_harvest_pickaxe_body_8dir_32x32.png",
+   "camada": "Corpo base (BodySprite)",
+   "quadro": [
+    32,
+    32
+   ],
+   "origem": [
+    16,
+    30
+   ],
+   "colunas_quadros": 5,
+   "linhas_direcoes": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "fps": 7,
+   "animacoes_8dir": {
+    "harvest_pickaxe_s": {
+     "linha": 0,
+     "quadros": 5
+    },
+    "harvest_pickaxe_se": {
+     "linha": 1,
+     "quadros": 5
+    },
+    "harvest_pickaxe_e": {
+     "linha": 2,
+     "quadros": 5
+    },
+    "harvest_pickaxe_ne": {
+     "linha": 3,
+     "quadros": 5
+    },
+    "harvest_pickaxe_n": {
+     "linha": 4,
+     "quadros": 5
+    },
+    "harvest_pickaxe_nw": {
+     "linha": 5,
+     "quadros": 5
+    },
+    "harvest_pickaxe_w": {
+     "linha": 6,
+     "quadros": 5
+    },
+    "harvest_pickaxe_sw": {
+     "linha": 7,
+     "quadros": 5
+    }
+   }
+  },
+  "base/character_base_harvest_pickaxe_body_8dir_48x64.png": {
+   "arquivo": "character/base/character_base_harvest_pickaxe_body_8dir_48x64.png",
+   "camada": "Corpo base (BodySprite)",
+   "quadro": [
+    48,
+    64
+   ],
+   "origem": [
+    24,
+    61
+   ],
+   "colunas_quadros": 5,
+   "linhas_direcoes": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "fps": 7,
+   "animacoes_8dir": {
+    "harvest_pickaxe_s": {
+     "linha": 0,
+     "quadros": 5
+    },
+    "harvest_pickaxe_se": {
+     "linha": 1,
+     "quadros": 5
+    },
+    "harvest_pickaxe_e": {
+     "linha": 2,
+     "quadros": 5
+    },
+    "harvest_pickaxe_ne": {
+     "linha": 3,
+     "quadros": 5
+    },
+    "harvest_pickaxe_n": {
+     "linha": 4,
+     "quadros": 5
+    },
+    "harvest_pickaxe_nw": {
+     "linha": 5,
+     "quadros": 5
+    },
+    "harvest_pickaxe_w": {
+     "linha": 6,
+     "quadros": 5
+    },
+    "harvest_pickaxe_sw": {
+     "linha": 7,
+     "quadros": 5
+    }
+   }
+  },
+  "base/character_base_harvest_pickaxe_body_8dir_96x128.png": {
+   "arquivo": "character/base/character_base_harvest_pickaxe_body_8dir_96x128.png",
+   "camada": "Corpo base (BodySprite)",
+   "quadro": [
+    96,
+    128
+   ],
+   "origem": [
+    48,
+    122
+   ],
+   "colunas_quadros": 5,
+   "linhas_direcoes": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "fps": 7,
+   "animacoes_8dir": {
+    "harvest_pickaxe_s": {
+     "linha": 0,
+     "quadros": 5
+    },
+    "harvest_pickaxe_se": {
+     "linha": 1,
+     "quadros": 5
+    },
+    "harvest_pickaxe_e": {
+     "linha": 2,
+     "quadros": 5
+    },
+    "harvest_pickaxe_ne": {
+     "linha": 3,
+     "quadros": 5
+    },
+    "harvest_pickaxe_n": {
+     "linha": 4,
+     "quadros": 5
+    },
+    "harvest_pickaxe_nw": {
+     "linha": 5,
+     "quadros": 5
+    },
+    "harvest_pickaxe_w": {
+     "linha": 6,
+     "quadros": 5
+    },
+    "harvest_pickaxe_sw": {
+     "linha": 7,
+     "quadros": 5
+    }
+   }
+  },
+  "base/character_base_idle_4dir_32x32.png": {
+   "arquivo": "character/base/character_base_idle_4dir_32x32.png",
+   "camada": "Corpo base (BodySprite)",
+   "quadro": [
+    32,
+    32
+   ],
+   "origem": [
+    16,
+    30
+   ],
+   "colunas_quadros": 4,
+   "linhas_direcoes": [
+    "down",
+    "up",
+    "left",
+    "right"
+   ],
+   "fps": 5,
+   "animacoes_godot": {
+    "idle_down": {
+     "linha": 0,
+     "quadros": 4,
+     "region_y": 0
+    },
+    "idle_up": {
+     "linha": 1,
+     "quadros": 4,
+     "region_y": 32
+    },
+    "idle_left": {
+     "linha": 2,
+     "quadros": 4,
+     "region_y": 64
+    },
+    "idle_right": {
+     "linha": 3,
+     "quadros": 4,
+     "region_y": 96
+    }
+   }
+  },
+  "base/character_base_idle_4dir_48x64.png": {
+   "arquivo": "character/base/character_base_idle_4dir_48x64.png",
+   "camada": "Corpo base (BodySprite)",
+   "quadro": [
+    48,
+    64
+   ],
+   "origem": [
+    24,
+    61
+   ],
+   "colunas_quadros": 4,
+   "linhas_direcoes": [
+    "down",
+    "up",
+    "left",
+    "right"
+   ],
+   "fps": 5,
+   "animacoes_godot": {
+    "idle_down": {
+     "linha": 0,
+     "quadros": 4,
+     "region_y": 0
+    },
+    "idle_up": {
+     "linha": 1,
+     "quadros": 4,
+     "region_y": 64
+    },
+    "idle_left": {
+     "linha": 2,
+     "quadros": 4,
+     "region_y": 128
+    },
+    "idle_right": {
+     "linha": 3,
+     "quadros": 4,
+     "region_y": 192
+    }
+   }
+  },
+  "base/character_base_idle_4dir_96x128.png": {
+   "arquivo": "character/base/character_base_idle_4dir_96x128.png",
+   "camada": "Corpo base (BodySprite)",
+   "quadro": [
+    96,
+    128
+   ],
+   "origem": [
+    48,
+    122
+   ],
+   "colunas_quadros": 4,
+   "linhas_direcoes": [
+    "down",
+    "up",
+    "left",
+    "right"
+   ],
+   "fps": 5,
+   "animacoes_godot": {
+    "idle_down": {
+     "linha": 0,
+     "quadros": 4,
+     "region_y": 0
+    },
+    "idle_up": {
+     "linha": 1,
+     "quadros": 4,
+     "region_y": 128
+    },
+    "idle_left": {
+     "linha": 2,
+     "quadros": 4,
+     "region_y": 256
+    },
+    "idle_right": {
+     "linha": 3,
+     "quadros": 4,
+     "region_y": 384
+    }
+   }
+  },
+  "base/character_base_idle_8dir_32x32.png": {
+   "arquivo": "character/base/character_base_idle_8dir_32x32.png",
+   "camada": "Corpo base (BodySprite)",
+   "quadro": [
+    32,
+    32
+   ],
+   "origem": [
+    16,
+    30
+   ],
+   "colunas_quadros": 4,
+   "linhas_direcoes": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "fps": 5,
+   "animacoes_8dir": {
+    "idle_s": {
+     "linha": 0,
+     "quadros": 4
+    },
+    "idle_se": {
+     "linha": 1,
+     "quadros": 4
+    },
+    "idle_e": {
+     "linha": 2,
+     "quadros": 4
+    },
+    "idle_ne": {
+     "linha": 3,
+     "quadros": 4
+    },
+    "idle_n": {
+     "linha": 4,
+     "quadros": 4
+    },
+    "idle_nw": {
+     "linha": 5,
+     "quadros": 4
+    },
+    "idle_w": {
+     "linha": 6,
+     "quadros": 4
+    },
+    "idle_sw": {
+     "linha": 7,
+     "quadros": 4
+    }
+   }
+  },
+  "base/character_base_idle_8dir_48x64.png": {
+   "arquivo": "character/base/character_base_idle_8dir_48x64.png",
+   "camada": "Corpo base (BodySprite)",
+   "quadro": [
+    48,
+    64
+   ],
+   "origem": [
+    24,
+    61
+   ],
+   "colunas_quadros": 4,
+   "linhas_direcoes": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "fps": 5,
+   "animacoes_8dir": {
+    "idle_s": {
+     "linha": 0,
+     "quadros": 4
+    },
+    "idle_se": {
+     "linha": 1,
+     "quadros": 4
+    },
+    "idle_e": {
+     "linha": 2,
+     "quadros": 4
+    },
+    "idle_ne": {
+     "linha": 3,
+     "quadros": 4
+    },
+    "idle_n": {
+     "linha": 4,
+     "quadros": 4
+    },
+    "idle_nw": {
+     "linha": 5,
+     "quadros": 4
+    },
+    "idle_w": {
+     "linha": 6,
+     "quadros": 4
+    },
+    "idle_sw": {
+     "linha": 7,
+     "quadros": 4
+    }
+   }
+  },
+  "base/character_base_idle_8dir_96x128.png": {
+   "arquivo": "character/base/character_base_idle_8dir_96x128.png",
+   "camada": "Corpo base (BodySprite)",
+   "quadro": [
+    96,
+    128
+   ],
+   "origem": [
+    48,
+    122
+   ],
+   "colunas_quadros": 4,
+   "linhas_direcoes": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "fps": 5,
+   "animacoes_8dir": {
+    "idle_s": {
+     "linha": 0,
+     "quadros": 4
+    },
+    "idle_se": {
+     "linha": 1,
+     "quadros": 4
+    },
+    "idle_e": {
+     "linha": 2,
+     "quadros": 4
+    },
+    "idle_ne": {
+     "linha": 3,
+     "quadros": 4
+    },
+    "idle_n": {
+     "linha": 4,
+     "quadros": 4
+    },
+    "idle_nw": {
+     "linha": 5,
+     "quadros": 4
+    },
+    "idle_w": {
+     "linha": 6,
+     "quadros": 4
+    },
+    "idle_sw": {
+     "linha": 7,
+     "quadros": 4
+    }
+   }
+  },
+  "base/character_base_run_4dir_32x32.png": {
+   "arquivo": "character/base/character_base_run_4dir_32x32.png",
+   "camada": "Corpo base (BodySprite)",
+   "quadro": [
+    32,
+    32
+   ],
+   "origem": [
+    16,
+    30
+   ],
+   "colunas_quadros": 6,
+   "linhas_direcoes": [
+    "down",
+    "up",
+    "left",
+    "right"
+   ],
+   "fps": 13,
+   "animacoes_godot": {
+    "run_down": {
+     "linha": 0,
+     "quadros": 6,
+     "region_y": 0
+    },
+    "run_up": {
+     "linha": 1,
+     "quadros": 6,
+     "region_y": 32
+    },
+    "run_left": {
+     "linha": 2,
+     "quadros": 6,
+     "region_y": 64
+    },
+    "run_right": {
+     "linha": 3,
+     "quadros": 6,
+     "region_y": 96
+    }
+   }
+  },
+  "base/character_base_run_4dir_48x64.png": {
+   "arquivo": "character/base/character_base_run_4dir_48x64.png",
+   "camada": "Corpo base (BodySprite)",
+   "quadro": [
+    48,
+    64
+   ],
+   "origem": [
+    24,
+    61
+   ],
+   "colunas_quadros": 6,
+   "linhas_direcoes": [
+    "down",
+    "up",
+    "left",
+    "right"
+   ],
+   "fps": 13,
+   "animacoes_godot": {
+    "run_down": {
+     "linha": 0,
+     "quadros": 6,
+     "region_y": 0
+    },
+    "run_up": {
+     "linha": 1,
+     "quadros": 6,
+     "region_y": 64
+    },
+    "run_left": {
+     "linha": 2,
+     "quadros": 6,
+     "region_y": 128
+    },
+    "run_right": {
+     "linha": 3,
+     "quadros": 6,
+     "region_y": 192
+    }
+   }
+  },
+  "base/character_base_run_4dir_96x128.png": {
+   "arquivo": "character/base/character_base_run_4dir_96x128.png",
+   "camada": "Corpo base (BodySprite)",
+   "quadro": [
+    96,
+    128
+   ],
+   "origem": [
+    48,
+    122
+   ],
+   "colunas_quadros": 6,
+   "linhas_direcoes": [
+    "down",
+    "up",
+    "left",
+    "right"
+   ],
+   "fps": 13,
+   "animacoes_godot": {
+    "run_down": {
+     "linha": 0,
+     "quadros": 6,
+     "region_y": 0
+    },
+    "run_up": {
+     "linha": 1,
+     "quadros": 6,
+     "region_y": 128
+    },
+    "run_left": {
+     "linha": 2,
+     "quadros": 6,
+     "region_y": 256
+    },
+    "run_right": {
+     "linha": 3,
+     "quadros": 6,
+     "region_y": 384
+    }
+   }
+  },
+  "base/character_base_run_8dir_32x32.png": {
+   "arquivo": "character/base/character_base_run_8dir_32x32.png",
+   "camada": "Corpo base (BodySprite)",
+   "quadro": [
+    32,
+    32
+   ],
+   "origem": [
+    16,
+    30
+   ],
+   "colunas_quadros": 6,
+   "linhas_direcoes": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "fps": 13,
+   "animacoes_8dir": {
+    "run_s": {
+     "linha": 0,
+     "quadros": 6
+    },
+    "run_se": {
+     "linha": 1,
+     "quadros": 6
+    },
+    "run_e": {
+     "linha": 2,
+     "quadros": 6
+    },
+    "run_ne": {
+     "linha": 3,
+     "quadros": 6
+    },
+    "run_n": {
+     "linha": 4,
+     "quadros": 6
+    },
+    "run_nw": {
+     "linha": 5,
+     "quadros": 6
+    },
+    "run_w": {
+     "linha": 6,
+     "quadros": 6
+    },
+    "run_sw": {
+     "linha": 7,
+     "quadros": 6
+    }
+   }
+  },
+  "base/character_base_run_8dir_48x64.png": {
+   "arquivo": "character/base/character_base_run_8dir_48x64.png",
+   "camada": "Corpo base (BodySprite)",
+   "quadro": [
+    48,
+    64
+   ],
+   "origem": [
+    24,
+    61
+   ],
+   "colunas_quadros": 6,
+   "linhas_direcoes": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "fps": 13,
+   "animacoes_8dir": {
+    "run_s": {
+     "linha": 0,
+     "quadros": 6
+    },
+    "run_se": {
+     "linha": 1,
+     "quadros": 6
+    },
+    "run_e": {
+     "linha": 2,
+     "quadros": 6
+    },
+    "run_ne": {
+     "linha": 3,
+     "quadros": 6
+    },
+    "run_n": {
+     "linha": 4,
+     "quadros": 6
+    },
+    "run_nw": {
+     "linha": 5,
+     "quadros": 6
+    },
+    "run_w": {
+     "linha": 6,
+     "quadros": 6
+    },
+    "run_sw": {
+     "linha": 7,
+     "quadros": 6
+    }
+   }
+  },
+  "base/character_base_run_8dir_96x128.png": {
+   "arquivo": "character/base/character_base_run_8dir_96x128.png",
+   "camada": "Corpo base (BodySprite)",
+   "quadro": [
+    96,
+    128
+   ],
+   "origem": [
+    48,
+    122
+   ],
+   "colunas_quadros": 6,
+   "linhas_direcoes": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "fps": 13,
+   "animacoes_8dir": {
+    "run_s": {
+     "linha": 0,
+     "quadros": 6
+    },
+    "run_se": {
+     "linha": 1,
+     "quadros": 6
+    },
+    "run_e": {
+     "linha": 2,
+     "quadros": 6
+    },
+    "run_ne": {
+     "linha": 3,
+     "quadros": 6
+    },
+    "run_n": {
+     "linha": 4,
+     "quadros": 6
+    },
+    "run_nw": {
+     "linha": 5,
+     "quadros": 6
+    },
+    "run_w": {
+     "linha": 6,
+     "quadros": 6
+    },
+    "run_sw": {
+     "linha": 7,
+     "quadros": 6
+    }
+   }
+  },
+  "base/character_base_walk_4dir_32x32.png": {
+   "arquivo": "character/base/character_base_walk_4dir_32x32.png",
+   "camada": "Corpo base (BodySprite)",
+   "quadro": [
+    32,
+    32
+   ],
+   "origem": [
+    16,
+    30
+   ],
+   "colunas_quadros": 6,
+   "linhas_direcoes": [
+    "down",
+    "up",
+    "left",
+    "right"
+   ],
+   "fps": 9,
+   "animacoes_godot": {
+    "walk_down": {
+     "linha": 0,
+     "quadros": 6,
+     "region_y": 0
+    },
+    "walk_up": {
+     "linha": 1,
+     "quadros": 6,
+     "region_y": 32
+    },
+    "walk_left": {
+     "linha": 2,
+     "quadros": 6,
+     "region_y": 64
+    },
+    "walk_right": {
+     "linha": 3,
+     "quadros": 6,
+     "region_y": 96
+    }
+   }
+  },
+  "base/character_base_walk_4dir_48x64.png": {
+   "arquivo": "character/base/character_base_walk_4dir_48x64.png",
+   "camada": "Corpo base (BodySprite)",
+   "quadro": [
+    48,
+    64
+   ],
+   "origem": [
+    24,
+    61
+   ],
+   "colunas_quadros": 6,
+   "linhas_direcoes": [
+    "down",
+    "up",
+    "left",
+    "right"
+   ],
+   "fps": 9,
+   "animacoes_godot": {
+    "walk_down": {
+     "linha": 0,
+     "quadros": 6,
+     "region_y": 0
+    },
+    "walk_up": {
+     "linha": 1,
+     "quadros": 6,
+     "region_y": 64
+    },
+    "walk_left": {
+     "linha": 2,
+     "quadros": 6,
+     "region_y": 128
+    },
+    "walk_right": {
+     "linha": 3,
+     "quadros": 6,
+     "region_y": 192
+    }
+   }
+  },
+  "base/character_base_walk_4dir_96x128.png": {
+   "arquivo": "character/base/character_base_walk_4dir_96x128.png",
+   "camada": "Corpo base (BodySprite)",
+   "quadro": [
+    96,
+    128
+   ],
+   "origem": [
+    48,
+    122
+   ],
+   "colunas_quadros": 6,
+   "linhas_direcoes": [
+    "down",
+    "up",
+    "left",
+    "right"
+   ],
+   "fps": 9,
+   "animacoes_godot": {
+    "walk_down": {
+     "linha": 0,
+     "quadros": 6,
+     "region_y": 0
+    },
+    "walk_up": {
+     "linha": 1,
+     "quadros": 6,
+     "region_y": 128
+    },
+    "walk_left": {
+     "linha": 2,
+     "quadros": 6,
+     "region_y": 256
+    },
+    "walk_right": {
+     "linha": 3,
+     "quadros": 6,
+     "region_y": 384
+    }
+   }
+  },
+  "base/character_base_walk_8dir_32x32.png": {
+   "arquivo": "character/base/character_base_walk_8dir_32x32.png",
+   "camada": "Corpo base (BodySprite)",
+   "quadro": [
+    32,
+    32
+   ],
+   "origem": [
+    16,
+    30
+   ],
+   "colunas_quadros": 6,
+   "linhas_direcoes": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "fps": 9,
+   "animacoes_8dir": {
+    "walk_s": {
+     "linha": 0,
+     "quadros": 6
+    },
+    "walk_se": {
+     "linha": 1,
+     "quadros": 6
+    },
+    "walk_e": {
+     "linha": 2,
+     "quadros": 6
+    },
+    "walk_ne": {
+     "linha": 3,
+     "quadros": 6
+    },
+    "walk_n": {
+     "linha": 4,
+     "quadros": 6
+    },
+    "walk_nw": {
+     "linha": 5,
+     "quadros": 6
+    },
+    "walk_w": {
+     "linha": 6,
+     "quadros": 6
+    },
+    "walk_sw": {
+     "linha": 7,
+     "quadros": 6
+    }
+   }
+  },
+  "base/character_base_walk_8dir_48x64.png": {
+   "arquivo": "character/base/character_base_walk_8dir_48x64.png",
+   "camada": "Corpo base (BodySprite)",
+   "quadro": [
+    48,
+    64
+   ],
+   "origem": [
+    24,
+    61
+   ],
+   "colunas_quadros": 6,
+   "linhas_direcoes": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "fps": 9,
+   "animacoes_8dir": {
+    "walk_s": {
+     "linha": 0,
+     "quadros": 6
+    },
+    "walk_se": {
+     "linha": 1,
+     "quadros": 6
+    },
+    "walk_e": {
+     "linha": 2,
+     "quadros": 6
+    },
+    "walk_ne": {
+     "linha": 3,
+     "quadros": 6
+    },
+    "walk_n": {
+     "linha": 4,
+     "quadros": 6
+    },
+    "walk_nw": {
+     "linha": 5,
+     "quadros": 6
+    },
+    "walk_w": {
+     "linha": 6,
+     "quadros": 6
+    },
+    "walk_sw": {
+     "linha": 7,
+     "quadros": 6
+    }
+   }
+  },
+  "base/character_base_walk_8dir_96x128.png": {
+   "arquivo": "character/base/character_base_walk_8dir_96x128.png",
+   "camada": "Corpo base (BodySprite)",
+   "quadro": [
+    96,
+    128
+   ],
+   "origem": [
+    48,
+    122
+   ],
+   "colunas_quadros": 6,
+   "linhas_direcoes": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "fps": 9,
+   "animacoes_8dir": {
+    "walk_s": {
+     "linha": 0,
+     "quadros": 6
+    },
+    "walk_se": {
+     "linha": 1,
+     "quadros": 6
+    },
+    "walk_e": {
+     "linha": 2,
+     "quadros": 6
+    },
+    "walk_ne": {
+     "linha": 3,
+     "quadros": 6
+    },
+    "walk_n": {
+     "linha": 4,
+     "quadros": 6
+    },
+    "walk_nw": {
+     "linha": 5,
+     "quadros": 6
+    },
+    "walk_w": {
+     "linha": 6,
+     "quadros": 6
+    },
+    "walk_sw": {
+     "linha": 7,
+     "quadros": 6
+    }
+   }
+  },
+  "base/character_shadow_1frame_32x32.png": {
+   "arquivo": "character/base/character_shadow_1frame_32x32.png",
+   "camada": "Sombra do chão",
+   "quadro": [
+    32,
+    32
+   ],
+   "origem": [
+    16,
+    30
+   ]
+  },
+  "base/character_shadow_1frame_48x64.png": {
+   "arquivo": "character/base/character_shadow_1frame_48x64.png",
+   "camada": "Sombra do chão",
+   "quadro": [
+    48,
+    64
+   ],
+   "origem": [
+    24,
+    61
+   ]
+  },
+  "base/character_shadow_1frame_96x128.png": {
+   "arquivo": "character/base/character_shadow_1frame_96x128.png",
+   "camada": "Sombra do chão",
+   "quadro": [
+    96,
+    128
+   ],
+   "origem": [
+    48,
+    122
+   ]
+  },
+  "composites/character_composite_armor_only_32x32.png": {
+   "arquivo": "character/composites/character_composite_armor_only_32x32.png",
+   "camada": "Composição de conferência",
+   "quadro": [
+    32,
+    32
+   ],
+   "origem": [
+    16,
+    30
+   ],
+   "configuracao": "D",
+   "secoes": [
+    {
+     "animacao": "idle",
+     "y_inicial": 0,
+     "linhas": [
+      "S",
+      "SE",
+      "E",
+      "NE",
+      "N",
+      "NW",
+      "W",
+      "SW"
+     ],
+     "quadros": 4
+    },
+    {
+     "animacao": "walk",
+     "y_inicial": 256,
+     "linhas": [
+      "S",
+      "SE",
+      "E",
+      "NE",
+      "N",
+      "NW",
+      "W",
+      "SW"
+     ],
+     "quadros": 6
+    },
+    {
+     "animacao": "run",
+     "y_inicial": 512,
+     "linhas": [
+      "S",
+      "SE",
+      "E",
+      "NE",
+      "N",
+      "NW",
+      "W",
+      "SW"
+     ],
+     "quadros": 6
+    },
+    {
+     "animacao": "attack_unarmed",
+     "y_inicial": 768,
+     "linhas": [
+      "S",
+      "SE",
+      "E",
+      "NE",
+      "N",
+      "NW",
+      "W",
+      "SW"
+     ],
+     "quadros": 5
+    }
+   ]
+  },
+  "composites/character_composite_armor_only_48x64.png": {
+   "arquivo": "character/composites/character_composite_armor_only_48x64.png",
+   "camada": "Composição de conferência",
+   "quadro": [
+    48,
+    64
+   ],
+   "origem": [
+    24,
+    61
+   ],
+   "configuracao": "D",
+   "secoes": [
+    {
+     "animacao": "idle",
+     "y_inicial": 0,
+     "linhas": [
+      "S",
+      "SE",
+      "E",
+      "NE",
+      "N",
+      "NW",
+      "W",
+      "SW"
+     ],
+     "quadros": 4
+    },
+    {
+     "animacao": "walk",
+     "y_inicial": 512,
+     "linhas": [
+      "S",
+      "SE",
+      "E",
+      "NE",
+      "N",
+      "NW",
+      "W",
+      "SW"
+     ],
+     "quadros": 6
+    },
+    {
+     "animacao": "run",
+     "y_inicial": 1024,
+     "linhas": [
+      "S",
+      "SE",
+      "E",
+      "NE",
+      "N",
+      "NW",
+      "W",
+      "SW"
+     ],
+     "quadros": 6
+    },
+    {
+     "animacao": "attack_unarmed",
+     "y_inicial": 1536,
+     "linhas": [
+      "S",
+      "SE",
+      "E",
+      "NE",
+      "N",
+      "NW",
+      "W",
+      "SW"
+     ],
+     "quadros": 5
+    }
+   ]
+  },
+  "composites/character_composite_armor_only_96x128.png": {
+   "arquivo": "character/composites/character_composite_armor_only_96x128.png",
+   "camada": "Composição de conferência",
+   "quadro": [
+    96,
+    128
+   ],
+   "origem": [
+    48,
+    122
+   ],
+   "configuracao": "D",
+   "secoes": [
+    {
+     "animacao": "idle",
+     "y_inicial": 0,
+     "linhas": [
+      "S",
+      "SE",
+      "E",
+      "NE",
+      "N",
+      "NW",
+      "W",
+      "SW"
+     ],
+     "quadros": 4
+    },
+    {
+     "animacao": "walk",
+     "y_inicial": 1024,
+     "linhas": [
+      "S",
+      "SE",
+      "E",
+      "NE",
+      "N",
+      "NW",
+      "W",
+      "SW"
+     ],
+     "quadros": 6
+    },
+    {
+     "animacao": "run",
+     "y_inicial": 2048,
+     "linhas": [
+      "S",
+      "SE",
+      "E",
+      "NE",
+      "N",
+      "NW",
+      "W",
+      "SW"
+     ],
+     "quadros": 6
+    },
+    {
+     "animacao": "attack_unarmed",
+     "y_inicial": 3072,
+     "linhas": [
+      "S",
+      "SE",
+      "E",
+      "NE",
+      "N",
+      "NW",
+      "W",
+      "SW"
+     ],
+     "quadros": 5
+    }
+   ]
+  },
+  "composites/character_composite_armor_sword_32x32.png": {
+   "arquivo": "character/composites/character_composite_armor_sword_32x32.png",
+   "camada": "Composição de conferência",
+   "quadro": [
+    32,
+    32
+   ],
+   "origem": [
+    16,
+    30
+   ],
+   "configuracao": "C",
+   "secoes": [
+    {
+     "animacao": "idle",
+     "y_inicial": 0,
+     "linhas": [
+      "S",
+      "SE",
+      "E",
+      "NE",
+      "N",
+      "NW",
+      "W",
+      "SW"
+     ],
+     "quadros": 4
+    },
+    {
+     "animacao": "walk",
+     "y_inicial": 256,
+     "linhas": [
+      "S",
+      "SE",
+      "E",
+      "NE",
+      "N",
+      "NW",
+      "W",
+      "SW"
+     ],
+     "quadros": 6
+    },
+    {
+     "animacao": "run",
+     "y_inicial": 512,
+     "linhas": [
+      "S",
+      "SE",
+      "E",
+      "NE",
+      "N",
+      "NW",
+      "W",
+      "SW"
+     ],
+     "quadros": 6
+    },
+    {
+     "animacao": "attack",
+     "y_inicial": 768,
+     "linhas": [
+      "S",
+      "SE",
+      "E",
+      "NE",
+      "N",
+      "NW",
+      "W",
+      "SW"
+     ],
+     "quadros": 5
+    }
+   ]
+  },
+  "composites/character_composite_armor_sword_48x64.png": {
+   "arquivo": "character/composites/character_composite_armor_sword_48x64.png",
+   "camada": "Composição de conferência",
+   "quadro": [
+    48,
+    64
+   ],
+   "origem": [
+    24,
+    61
+   ],
+   "configuracao": "C",
+   "secoes": [
+    {
+     "animacao": "idle",
+     "y_inicial": 0,
+     "linhas": [
+      "S",
+      "SE",
+      "E",
+      "NE",
+      "N",
+      "NW",
+      "W",
+      "SW"
+     ],
+     "quadros": 4
+    },
+    {
+     "animacao": "walk",
+     "y_inicial": 512,
+     "linhas": [
+      "S",
+      "SE",
+      "E",
+      "NE",
+      "N",
+      "NW",
+      "W",
+      "SW"
+     ],
+     "quadros": 6
+    },
+    {
+     "animacao": "run",
+     "y_inicial": 1024,
+     "linhas": [
+      "S",
+      "SE",
+      "E",
+      "NE",
+      "N",
+      "NW",
+      "W",
+      "SW"
+     ],
+     "quadros": 6
+    },
+    {
+     "animacao": "attack",
+     "y_inicial": 1536,
+     "linhas": [
+      "S",
+      "SE",
+      "E",
+      "NE",
+      "N",
+      "NW",
+      "W",
+      "SW"
+     ],
+     "quadros": 5
+    }
+   ]
+  },
+  "composites/character_composite_armor_sword_96x128.png": {
+   "arquivo": "character/composites/character_composite_armor_sword_96x128.png",
+   "camada": "Composição de conferência",
+   "quadro": [
+    96,
+    128
+   ],
+   "origem": [
+    48,
+    122
+   ],
+   "configuracao": "C",
+   "secoes": [
+    {
+     "animacao": "idle",
+     "y_inicial": 0,
+     "linhas": [
+      "S",
+      "SE",
+      "E",
+      "NE",
+      "N",
+      "NW",
+      "W",
+      "SW"
+     ],
+     "quadros": 4
+    },
+    {
+     "animacao": "walk",
+     "y_inicial": 1024,
+     "linhas": [
+      "S",
+      "SE",
+      "E",
+      "NE",
+      "N",
+      "NW",
+      "W",
+      "SW"
+     ],
+     "quadros": 6
+    },
+    {
+     "animacao": "run",
+     "y_inicial": 2048,
+     "linhas": [
+      "S",
+      "SE",
+      "E",
+      "NE",
+      "N",
+      "NW",
+      "W",
+      "SW"
+     ],
+     "quadros": 6
+    },
+    {
+     "animacao": "attack",
+     "y_inicial": 3072,
+     "linhas": [
+      "S",
+      "SE",
+      "E",
+      "NE",
+      "N",
+      "NW",
+      "W",
+      "SW"
+     ],
+     "quadros": 5
+    }
+   ]
+  },
+  "composites/character_composite_axe_32x32.png": {
+   "arquivo": "character/composites/character_composite_axe_32x32.png",
+   "camada": "Composição de conferência",
+   "quadro": [
+    32,
+    32
+   ],
+   "origem": [
+    16,
+    30
+   ],
+   "configuracao": "B",
+   "secoes": [
+    {
+     "animacao": "idle",
+     "y_inicial": 0,
+     "linhas": [
+      "S",
+      "SE",
+      "E",
+      "NE",
+      "N",
+      "NW",
+      "W",
+      "SW"
+     ],
+     "quadros": 4
+    },
+    {
+     "animacao": "walk",
+     "y_inicial": 256,
+     "linhas": [
+      "S",
+      "SE",
+      "E",
+      "NE",
+      "N",
+      "NW",
+      "W",
+      "SW"
+     ],
+     "quadros": 6
+    },
+    {
+     "animacao": "run",
+     "y_inicial": 512,
+     "linhas": [
+      "S",
+      "SE",
+      "E",
+      "NE",
+      "N",
+      "NW",
+      "W",
+      "SW"
+     ],
+     "quadros": 6
+    },
+    {
+     "animacao": "harvest_axe",
+     "y_inicial": 768,
+     "linhas": [
+      "S",
+      "SE",
+      "E",
+      "NE",
+      "N",
+      "NW",
+      "W",
+      "SW"
+     ],
+     "quadros": 5
+    }
+   ]
+  },
+  "composites/character_composite_axe_48x64.png": {
+   "arquivo": "character/composites/character_composite_axe_48x64.png",
+   "camada": "Composição de conferência",
+   "quadro": [
+    48,
+    64
+   ],
+   "origem": [
+    24,
+    61
+   ],
+   "configuracao": "B",
+   "secoes": [
+    {
+     "animacao": "idle",
+     "y_inicial": 0,
+     "linhas": [
+      "S",
+      "SE",
+      "E",
+      "NE",
+      "N",
+      "NW",
+      "W",
+      "SW"
+     ],
+     "quadros": 4
+    },
+    {
+     "animacao": "walk",
+     "y_inicial": 512,
+     "linhas": [
+      "S",
+      "SE",
+      "E",
+      "NE",
+      "N",
+      "NW",
+      "W",
+      "SW"
+     ],
+     "quadros": 6
+    },
+    {
+     "animacao": "run",
+     "y_inicial": 1024,
+     "linhas": [
+      "S",
+      "SE",
+      "E",
+      "NE",
+      "N",
+      "NW",
+      "W",
+      "SW"
+     ],
+     "quadros": 6
+    },
+    {
+     "animacao": "harvest_axe",
+     "y_inicial": 1536,
+     "linhas": [
+      "S",
+      "SE",
+      "E",
+      "NE",
+      "N",
+      "NW",
+      "W",
+      "SW"
+     ],
+     "quadros": 5
+    }
+   ]
+  },
+  "composites/character_composite_axe_96x128.png": {
+   "arquivo": "character/composites/character_composite_axe_96x128.png",
+   "camada": "Composição de conferência",
+   "quadro": [
+    96,
+    128
+   ],
+   "origem": [
+    48,
+    122
+   ],
+   "configuracao": "B",
+   "secoes": [
+    {
+     "animacao": "idle",
+     "y_inicial": 0,
+     "linhas": [
+      "S",
+      "SE",
+      "E",
+      "NE",
+      "N",
+      "NW",
+      "W",
+      "SW"
+     ],
+     "quadros": 4
+    },
+    {
+     "animacao": "walk",
+     "y_inicial": 1024,
+     "linhas": [
+      "S",
+      "SE",
+      "E",
+      "NE",
+      "N",
+      "NW",
+      "W",
+      "SW"
+     ],
+     "quadros": 6
+    },
+    {
+     "animacao": "run",
+     "y_inicial": 2048,
+     "linhas": [
+      "S",
+      "SE",
+      "E",
+      "NE",
+      "N",
+      "NW",
+      "W",
+      "SW"
+     ],
+     "quadros": 6
+    },
+    {
+     "animacao": "harvest_axe",
+     "y_inicial": 3072,
+     "linhas": [
+      "S",
+      "SE",
+      "E",
+      "NE",
+      "N",
+      "NW",
+      "W",
+      "SW"
+     ],
+     "quadros": 5
+    }
+   ]
+  },
+  "composites/character_composite_base_32x32.png": {
+   "arquivo": "character/composites/character_composite_base_32x32.png",
+   "camada": "Composição de conferência",
+   "quadro": [
+    32,
+    32
+   ],
+   "origem": [
+    16,
+    30
+   ],
+   "configuracao": "A",
+   "secoes": [
+    {
+     "animacao": "idle",
+     "y_inicial": 0,
+     "linhas": [
+      "S",
+      "SE",
+      "E",
+      "NE",
+      "N",
+      "NW",
+      "W",
+      "SW"
+     ],
+     "quadros": 4
+    },
+    {
+     "animacao": "walk",
+     "y_inicial": 256,
+     "linhas": [
+      "S",
+      "SE",
+      "E",
+      "NE",
+      "N",
+      "NW",
+      "W",
+      "SW"
+     ],
+     "quadros": 6
+    },
+    {
+     "animacao": "run",
+     "y_inicial": 512,
+     "linhas": [
+      "S",
+      "SE",
+      "E",
+      "NE",
+      "N",
+      "NW",
+      "W",
+      "SW"
+     ],
+     "quadros": 6
+    },
+    {
+     "animacao": "attack_unarmed",
+     "y_inicial": 768,
+     "linhas": [
+      "S",
+      "SE",
+      "E",
+      "NE",
+      "N",
+      "NW",
+      "W",
+      "SW"
+     ],
+     "quadros": 5
+    }
+   ]
+  },
+  "composites/character_composite_base_48x64.png": {
+   "arquivo": "character/composites/character_composite_base_48x64.png",
+   "camada": "Composição de conferência",
+   "quadro": [
+    48,
+    64
+   ],
+   "origem": [
+    24,
+    61
+   ],
+   "configuracao": "A",
+   "secoes": [
+    {
+     "animacao": "idle",
+     "y_inicial": 0,
+     "linhas": [
+      "S",
+      "SE",
+      "E",
+      "NE",
+      "N",
+      "NW",
+      "W",
+      "SW"
+     ],
+     "quadros": 4
+    },
+    {
+     "animacao": "walk",
+     "y_inicial": 512,
+     "linhas": [
+      "S",
+      "SE",
+      "E",
+      "NE",
+      "N",
+      "NW",
+      "W",
+      "SW"
+     ],
+     "quadros": 6
+    },
+    {
+     "animacao": "run",
+     "y_inicial": 1024,
+     "linhas": [
+      "S",
+      "SE",
+      "E",
+      "NE",
+      "N",
+      "NW",
+      "W",
+      "SW"
+     ],
+     "quadros": 6
+    },
+    {
+     "animacao": "attack_unarmed",
+     "y_inicial": 1536,
+     "linhas": [
+      "S",
+      "SE",
+      "E",
+      "NE",
+      "N",
+      "NW",
+      "W",
+      "SW"
+     ],
+     "quadros": 5
+    }
+   ]
+  },
+  "composites/character_composite_base_96x128.png": {
+   "arquivo": "character/composites/character_composite_base_96x128.png",
+   "camada": "Composição de conferência",
+   "quadro": [
+    96,
+    128
+   ],
+   "origem": [
+    48,
+    122
+   ],
+   "configuracao": "A",
+   "secoes": [
+    {
+     "animacao": "idle",
+     "y_inicial": 0,
+     "linhas": [
+      "S",
+      "SE",
+      "E",
+      "NE",
+      "N",
+      "NW",
+      "W",
+      "SW"
+     ],
+     "quadros": 4
+    },
+    {
+     "animacao": "walk",
+     "y_inicial": 1024,
+     "linhas": [
+      "S",
+      "SE",
+      "E",
+      "NE",
+      "N",
+      "NW",
+      "W",
+      "SW"
+     ],
+     "quadros": 6
+    },
+    {
+     "animacao": "run",
+     "y_inicial": 2048,
+     "linhas": [
+      "S",
+      "SE",
+      "E",
+      "NE",
+      "N",
+      "NW",
+      "W",
+      "SW"
+     ],
+     "quadros": 6
+    },
+    {
+     "animacao": "attack_unarmed",
+     "y_inicial": 3072,
+     "linhas": [
+      "S",
+      "SE",
+      "E",
+      "NE",
+      "N",
+      "NW",
+      "W",
+      "SW"
+     ],
+     "quadros": 5
+    }
+   ]
+  },
+  "sword/character_sword_attack_4dir_32x32.png": {
+   "arquivo": "character/sword/character_sword_attack_4dir_32x32.png",
+   "camada": "Espada (WeaponLayer)",
+   "quadro": [
+    32,
+    32
+   ],
+   "origem": [
+    16,
+    30
+   ],
+   "colunas_quadros": 5,
+   "linhas_direcoes": [
+    "down",
+    "up",
+    "left",
+    "right"
+   ],
+   "fps": 10,
+   "animacoes_godot": {
+    "attack_down": {
+     "linha": 0,
+     "quadros": 5,
+     "region_y": 0
+    },
+    "attack_up": {
+     "linha": 1,
+     "quadros": 5,
+     "region_y": 32
+    },
+    "attack_left": {
+     "linha": 2,
+     "quadros": 5,
+     "region_y": 64
+    },
+    "attack_right": {
+     "linha": 3,
+     "quadros": 5,
+     "region_y": 96
+    }
+   }
+  },
+  "sword/character_sword_attack_4dir_48x64.png": {
+   "arquivo": "character/sword/character_sword_attack_4dir_48x64.png",
+   "camada": "Espada (WeaponLayer)",
+   "quadro": [
+    48,
+    64
+   ],
+   "origem": [
+    24,
+    61
+   ],
+   "colunas_quadros": 5,
+   "linhas_direcoes": [
+    "down",
+    "up",
+    "left",
+    "right"
+   ],
+   "fps": 10,
+   "animacoes_godot": {
+    "attack_down": {
+     "linha": 0,
+     "quadros": 5,
+     "region_y": 0
+    },
+    "attack_up": {
+     "linha": 1,
+     "quadros": 5,
+     "region_y": 64
+    },
+    "attack_left": {
+     "linha": 2,
+     "quadros": 5,
+     "region_y": 128
+    },
+    "attack_right": {
+     "linha": 3,
+     "quadros": 5,
+     "region_y": 192
+    }
+   }
+  },
+  "sword/character_sword_attack_4dir_96x128.png": {
+   "arquivo": "character/sword/character_sword_attack_4dir_96x128.png",
+   "camada": "Espada (WeaponLayer)",
+   "quadro": [
+    96,
+    128
+   ],
+   "origem": [
+    48,
+    122
+   ],
+   "colunas_quadros": 5,
+   "linhas_direcoes": [
+    "down",
+    "up",
+    "left",
+    "right"
+   ],
+   "fps": 10,
+   "animacoes_godot": {
+    "attack_down": {
+     "linha": 0,
+     "quadros": 5,
+     "region_y": 0
+    },
+    "attack_up": {
+     "linha": 1,
+     "quadros": 5,
+     "region_y": 128
+    },
+    "attack_left": {
+     "linha": 2,
+     "quadros": 5,
+     "region_y": 256
+    },
+    "attack_right": {
+     "linha": 3,
+     "quadros": 5,
+     "region_y": 384
+    }
+   }
+  },
+  "sword/character_sword_attack_8dir_32x32.png": {
+   "arquivo": "character/sword/character_sword_attack_8dir_32x32.png",
+   "camada": "Espada (WeaponLayer)",
+   "quadro": [
+    32,
+    32
+   ],
+   "origem": [
+    16,
+    30
+   ],
+   "colunas_quadros": 5,
+   "linhas_direcoes": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "fps": 10,
+   "animacoes_8dir": {
+    "attack_s": {
+     "linha": 0,
+     "quadros": 5
+    },
+    "attack_se": {
+     "linha": 1,
+     "quadros": 5
+    },
+    "attack_e": {
+     "linha": 2,
+     "quadros": 5
+    },
+    "attack_ne": {
+     "linha": 3,
+     "quadros": 5
+    },
+    "attack_n": {
+     "linha": 4,
+     "quadros": 5
+    },
+    "attack_nw": {
+     "linha": 5,
+     "quadros": 5
+    },
+    "attack_w": {
+     "linha": 6,
+     "quadros": 5
+    },
+    "attack_sw": {
+     "linha": 7,
+     "quadros": 5
+    }
+   }
+  },
+  "sword/character_sword_attack_8dir_48x64.png": {
+   "arquivo": "character/sword/character_sword_attack_8dir_48x64.png",
+   "camada": "Espada (WeaponLayer)",
+   "quadro": [
+    48,
+    64
+   ],
+   "origem": [
+    24,
+    61
+   ],
+   "colunas_quadros": 5,
+   "linhas_direcoes": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "fps": 10,
+   "animacoes_8dir": {
+    "attack_s": {
+     "linha": 0,
+     "quadros": 5
+    },
+    "attack_se": {
+     "linha": 1,
+     "quadros": 5
+    },
+    "attack_e": {
+     "linha": 2,
+     "quadros": 5
+    },
+    "attack_ne": {
+     "linha": 3,
+     "quadros": 5
+    },
+    "attack_n": {
+     "linha": 4,
+     "quadros": 5
+    },
+    "attack_nw": {
+     "linha": 5,
+     "quadros": 5
+    },
+    "attack_w": {
+     "linha": 6,
+     "quadros": 5
+    },
+    "attack_sw": {
+     "linha": 7,
+     "quadros": 5
+    }
+   }
+  },
+  "sword/character_sword_attack_8dir_96x128.png": {
+   "arquivo": "character/sword/character_sword_attack_8dir_96x128.png",
+   "camada": "Espada (WeaponLayer)",
+   "quadro": [
+    96,
+    128
+   ],
+   "origem": [
+    48,
+    122
+   ],
+   "colunas_quadros": 5,
+   "linhas_direcoes": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "fps": 10,
+   "animacoes_8dir": {
+    "attack_s": {
+     "linha": 0,
+     "quadros": 5
+    },
+    "attack_se": {
+     "linha": 1,
+     "quadros": 5
+    },
+    "attack_e": {
+     "linha": 2,
+     "quadros": 5
+    },
+    "attack_ne": {
+     "linha": 3,
+     "quadros": 5
+    },
+    "attack_n": {
+     "linha": 4,
+     "quadros": 5
+    },
+    "attack_nw": {
+     "linha": 5,
+     "quadros": 5
+    },
+    "attack_w": {
+     "linha": 6,
+     "quadros": 5
+    },
+    "attack_sw": {
+     "linha": 7,
+     "quadros": 5
+    }
+   }
+  },
+  "sword/character_sword_idle_4dir_32x32.png": {
+   "arquivo": "character/sword/character_sword_idle_4dir_32x32.png",
+   "camada": "Espada (WeaponLayer)",
+   "quadro": [
+    32,
+    32
+   ],
+   "origem": [
+    16,
+    30
+   ],
+   "colunas_quadros": 4,
+   "linhas_direcoes": [
+    "down",
+    "up",
+    "left",
+    "right"
+   ],
+   "fps": 5,
+   "animacoes_godot": {
+    "idle_down": {
+     "linha": 0,
+     "quadros": 4,
+     "region_y": 0
+    },
+    "idle_up": {
+     "linha": 1,
+     "quadros": 4,
+     "region_y": 32
+    },
+    "idle_left": {
+     "linha": 2,
+     "quadros": 4,
+     "region_y": 64
+    },
+    "idle_right": {
+     "linha": 3,
+     "quadros": 4,
+     "region_y": 96
+    }
+   }
+  },
+  "sword/character_sword_idle_4dir_48x64.png": {
+   "arquivo": "character/sword/character_sword_idle_4dir_48x64.png",
+   "camada": "Espada (WeaponLayer)",
+   "quadro": [
+    48,
+    64
+   ],
+   "origem": [
+    24,
+    61
+   ],
+   "colunas_quadros": 4,
+   "linhas_direcoes": [
+    "down",
+    "up",
+    "left",
+    "right"
+   ],
+   "fps": 5,
+   "animacoes_godot": {
+    "idle_down": {
+     "linha": 0,
+     "quadros": 4,
+     "region_y": 0
+    },
+    "idle_up": {
+     "linha": 1,
+     "quadros": 4,
+     "region_y": 64
+    },
+    "idle_left": {
+     "linha": 2,
+     "quadros": 4,
+     "region_y": 128
+    },
+    "idle_right": {
+     "linha": 3,
+     "quadros": 4,
+     "region_y": 192
+    }
+   }
+  },
+  "sword/character_sword_idle_4dir_96x128.png": {
+   "arquivo": "character/sword/character_sword_idle_4dir_96x128.png",
+   "camada": "Espada (WeaponLayer)",
+   "quadro": [
+    96,
+    128
+   ],
+   "origem": [
+    48,
+    122
+   ],
+   "colunas_quadros": 4,
+   "linhas_direcoes": [
+    "down",
+    "up",
+    "left",
+    "right"
+   ],
+   "fps": 5,
+   "animacoes_godot": {
+    "idle_down": {
+     "linha": 0,
+     "quadros": 4,
+     "region_y": 0
+    },
+    "idle_up": {
+     "linha": 1,
+     "quadros": 4,
+     "region_y": 128
+    },
+    "idle_left": {
+     "linha": 2,
+     "quadros": 4,
+     "region_y": 256
+    },
+    "idle_right": {
+     "linha": 3,
+     "quadros": 4,
+     "region_y": 384
+    }
+   }
+  },
+  "sword/character_sword_idle_8dir_32x32.png": {
+   "arquivo": "character/sword/character_sword_idle_8dir_32x32.png",
+   "camada": "Espada (WeaponLayer)",
+   "quadro": [
+    32,
+    32
+   ],
+   "origem": [
+    16,
+    30
+   ],
+   "colunas_quadros": 4,
+   "linhas_direcoes": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "fps": 5,
+   "animacoes_8dir": {
+    "idle_s": {
+     "linha": 0,
+     "quadros": 4
+    },
+    "idle_se": {
+     "linha": 1,
+     "quadros": 4
+    },
+    "idle_e": {
+     "linha": 2,
+     "quadros": 4
+    },
+    "idle_ne": {
+     "linha": 3,
+     "quadros": 4
+    },
+    "idle_n": {
+     "linha": 4,
+     "quadros": 4
+    },
+    "idle_nw": {
+     "linha": 5,
+     "quadros": 4
+    },
+    "idle_w": {
+     "linha": 6,
+     "quadros": 4
+    },
+    "idle_sw": {
+     "linha": 7,
+     "quadros": 4
+    }
+   }
+  },
+  "sword/character_sword_idle_8dir_48x64.png": {
+   "arquivo": "character/sword/character_sword_idle_8dir_48x64.png",
+   "camada": "Espada (WeaponLayer)",
+   "quadro": [
+    48,
+    64
+   ],
+   "origem": [
+    24,
+    61
+   ],
+   "colunas_quadros": 4,
+   "linhas_direcoes": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "fps": 5,
+   "animacoes_8dir": {
+    "idle_s": {
+     "linha": 0,
+     "quadros": 4
+    },
+    "idle_se": {
+     "linha": 1,
+     "quadros": 4
+    },
+    "idle_e": {
+     "linha": 2,
+     "quadros": 4
+    },
+    "idle_ne": {
+     "linha": 3,
+     "quadros": 4
+    },
+    "idle_n": {
+     "linha": 4,
+     "quadros": 4
+    },
+    "idle_nw": {
+     "linha": 5,
+     "quadros": 4
+    },
+    "idle_w": {
+     "linha": 6,
+     "quadros": 4
+    },
+    "idle_sw": {
+     "linha": 7,
+     "quadros": 4
+    }
+   }
+  },
+  "sword/character_sword_idle_8dir_96x128.png": {
+   "arquivo": "character/sword/character_sword_idle_8dir_96x128.png",
+   "camada": "Espada (WeaponLayer)",
+   "quadro": [
+    96,
+    128
+   ],
+   "origem": [
+    48,
+    122
+   ],
+   "colunas_quadros": 4,
+   "linhas_direcoes": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "fps": 5,
+   "animacoes_8dir": {
+    "idle_s": {
+     "linha": 0,
+     "quadros": 4
+    },
+    "idle_se": {
+     "linha": 1,
+     "quadros": 4
+    },
+    "idle_e": {
+     "linha": 2,
+     "quadros": 4
+    },
+    "idle_ne": {
+     "linha": 3,
+     "quadros": 4
+    },
+    "idle_n": {
+     "linha": 4,
+     "quadros": 4
+    },
+    "idle_nw": {
+     "linha": 5,
+     "quadros": 4
+    },
+    "idle_w": {
+     "linha": 6,
+     "quadros": 4
+    },
+    "idle_sw": {
+     "linha": 7,
+     "quadros": 4
+    }
+   }
+  },
+  "sword/character_sword_run_4dir_32x32.png": {
+   "arquivo": "character/sword/character_sword_run_4dir_32x32.png",
+   "camada": "Espada (WeaponLayer)",
+   "quadro": [
+    32,
+    32
+   ],
+   "origem": [
+    16,
+    30
+   ],
+   "colunas_quadros": 6,
+   "linhas_direcoes": [
+    "down",
+    "up",
+    "left",
+    "right"
+   ],
+   "fps": 13,
+   "animacoes_godot": {
+    "run_down": {
+     "linha": 0,
+     "quadros": 6,
+     "region_y": 0
+    },
+    "run_up": {
+     "linha": 1,
+     "quadros": 6,
+     "region_y": 32
+    },
+    "run_left": {
+     "linha": 2,
+     "quadros": 6,
+     "region_y": 64
+    },
+    "run_right": {
+     "linha": 3,
+     "quadros": 6,
+     "region_y": 96
+    }
+   }
+  },
+  "sword/character_sword_run_4dir_48x64.png": {
+   "arquivo": "character/sword/character_sword_run_4dir_48x64.png",
+   "camada": "Espada (WeaponLayer)",
+   "quadro": [
+    48,
+    64
+   ],
+   "origem": [
+    24,
+    61
+   ],
+   "colunas_quadros": 6,
+   "linhas_direcoes": [
+    "down",
+    "up",
+    "left",
+    "right"
+   ],
+   "fps": 13,
+   "animacoes_godot": {
+    "run_down": {
+     "linha": 0,
+     "quadros": 6,
+     "region_y": 0
+    },
+    "run_up": {
+     "linha": 1,
+     "quadros": 6,
+     "region_y": 64
+    },
+    "run_left": {
+     "linha": 2,
+     "quadros": 6,
+     "region_y": 128
+    },
+    "run_right": {
+     "linha": 3,
+     "quadros": 6,
+     "region_y": 192
+    }
+   }
+  },
+  "sword/character_sword_run_4dir_96x128.png": {
+   "arquivo": "character/sword/character_sword_run_4dir_96x128.png",
+   "camada": "Espada (WeaponLayer)",
+   "quadro": [
+    96,
+    128
+   ],
+   "origem": [
+    48,
+    122
+   ],
+   "colunas_quadros": 6,
+   "linhas_direcoes": [
+    "down",
+    "up",
+    "left",
+    "right"
+   ],
+   "fps": 13,
+   "animacoes_godot": {
+    "run_down": {
+     "linha": 0,
+     "quadros": 6,
+     "region_y": 0
+    },
+    "run_up": {
+     "linha": 1,
+     "quadros": 6,
+     "region_y": 128
+    },
+    "run_left": {
+     "linha": 2,
+     "quadros": 6,
+     "region_y": 256
+    },
+    "run_right": {
+     "linha": 3,
+     "quadros": 6,
+     "region_y": 384
+    }
+   }
+  },
+  "sword/character_sword_run_8dir_32x32.png": {
+   "arquivo": "character/sword/character_sword_run_8dir_32x32.png",
+   "camada": "Espada (WeaponLayer)",
+   "quadro": [
+    32,
+    32
+   ],
+   "origem": [
+    16,
+    30
+   ],
+   "colunas_quadros": 6,
+   "linhas_direcoes": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "fps": 13,
+   "animacoes_8dir": {
+    "run_s": {
+     "linha": 0,
+     "quadros": 6
+    },
+    "run_se": {
+     "linha": 1,
+     "quadros": 6
+    },
+    "run_e": {
+     "linha": 2,
+     "quadros": 6
+    },
+    "run_ne": {
+     "linha": 3,
+     "quadros": 6
+    },
+    "run_n": {
+     "linha": 4,
+     "quadros": 6
+    },
+    "run_nw": {
+     "linha": 5,
+     "quadros": 6
+    },
+    "run_w": {
+     "linha": 6,
+     "quadros": 6
+    },
+    "run_sw": {
+     "linha": 7,
+     "quadros": 6
+    }
+   }
+  },
+  "sword/character_sword_run_8dir_48x64.png": {
+   "arquivo": "character/sword/character_sword_run_8dir_48x64.png",
+   "camada": "Espada (WeaponLayer)",
+   "quadro": [
+    48,
+    64
+   ],
+   "origem": [
+    24,
+    61
+   ],
+   "colunas_quadros": 6,
+   "linhas_direcoes": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "fps": 13,
+   "animacoes_8dir": {
+    "run_s": {
+     "linha": 0,
+     "quadros": 6
+    },
+    "run_se": {
+     "linha": 1,
+     "quadros": 6
+    },
+    "run_e": {
+     "linha": 2,
+     "quadros": 6
+    },
+    "run_ne": {
+     "linha": 3,
+     "quadros": 6
+    },
+    "run_n": {
+     "linha": 4,
+     "quadros": 6
+    },
+    "run_nw": {
+     "linha": 5,
+     "quadros": 6
+    },
+    "run_w": {
+     "linha": 6,
+     "quadros": 6
+    },
+    "run_sw": {
+     "linha": 7,
+     "quadros": 6
+    }
+   }
+  },
+  "sword/character_sword_run_8dir_96x128.png": {
+   "arquivo": "character/sword/character_sword_run_8dir_96x128.png",
+   "camada": "Espada (WeaponLayer)",
+   "quadro": [
+    96,
+    128
+   ],
+   "origem": [
+    48,
+    122
+   ],
+   "colunas_quadros": 6,
+   "linhas_direcoes": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "fps": 13,
+   "animacoes_8dir": {
+    "run_s": {
+     "linha": 0,
+     "quadros": 6
+    },
+    "run_se": {
+     "linha": 1,
+     "quadros": 6
+    },
+    "run_e": {
+     "linha": 2,
+     "quadros": 6
+    },
+    "run_ne": {
+     "linha": 3,
+     "quadros": 6
+    },
+    "run_n": {
+     "linha": 4,
+     "quadros": 6
+    },
+    "run_nw": {
+     "linha": 5,
+     "quadros": 6
+    },
+    "run_w": {
+     "linha": 6,
+     "quadros": 6
+    },
+    "run_sw": {
+     "linha": 7,
+     "quadros": 6
+    }
+   }
+  },
+  "sword/character_sword_walk_4dir_32x32.png": {
+   "arquivo": "character/sword/character_sword_walk_4dir_32x32.png",
+   "camada": "Espada (WeaponLayer)",
+   "quadro": [
+    32,
+    32
+   ],
+   "origem": [
+    16,
+    30
+   ],
+   "colunas_quadros": 6,
+   "linhas_direcoes": [
+    "down",
+    "up",
+    "left",
+    "right"
+   ],
+   "fps": 9,
+   "animacoes_godot": {
+    "walk_down": {
+     "linha": 0,
+     "quadros": 6,
+     "region_y": 0
+    },
+    "walk_up": {
+     "linha": 1,
+     "quadros": 6,
+     "region_y": 32
+    },
+    "walk_left": {
+     "linha": 2,
+     "quadros": 6,
+     "region_y": 64
+    },
+    "walk_right": {
+     "linha": 3,
+     "quadros": 6,
+     "region_y": 96
+    }
+   }
+  },
+  "sword/character_sword_walk_4dir_48x64.png": {
+   "arquivo": "character/sword/character_sword_walk_4dir_48x64.png",
+   "camada": "Espada (WeaponLayer)",
+   "quadro": [
+    48,
+    64
+   ],
+   "origem": [
+    24,
+    61
+   ],
+   "colunas_quadros": 6,
+   "linhas_direcoes": [
+    "down",
+    "up",
+    "left",
+    "right"
+   ],
+   "fps": 9,
+   "animacoes_godot": {
+    "walk_down": {
+     "linha": 0,
+     "quadros": 6,
+     "region_y": 0
+    },
+    "walk_up": {
+     "linha": 1,
+     "quadros": 6,
+     "region_y": 64
+    },
+    "walk_left": {
+     "linha": 2,
+     "quadros": 6,
+     "region_y": 128
+    },
+    "walk_right": {
+     "linha": 3,
+     "quadros": 6,
+     "region_y": 192
+    }
+   }
+  },
+  "sword/character_sword_walk_4dir_96x128.png": {
+   "arquivo": "character/sword/character_sword_walk_4dir_96x128.png",
+   "camada": "Espada (WeaponLayer)",
+   "quadro": [
+    96,
+    128
+   ],
+   "origem": [
+    48,
+    122
+   ],
+   "colunas_quadros": 6,
+   "linhas_direcoes": [
+    "down",
+    "up",
+    "left",
+    "right"
+   ],
+   "fps": 9,
+   "animacoes_godot": {
+    "walk_down": {
+     "linha": 0,
+     "quadros": 6,
+     "region_y": 0
+    },
+    "walk_up": {
+     "linha": 1,
+     "quadros": 6,
+     "region_y": 128
+    },
+    "walk_left": {
+     "linha": 2,
+     "quadros": 6,
+     "region_y": 256
+    },
+    "walk_right": {
+     "linha": 3,
+     "quadros": 6,
+     "region_y": 384
+    }
+   }
+  },
+  "sword/character_sword_walk_8dir_32x32.png": {
+   "arquivo": "character/sword/character_sword_walk_8dir_32x32.png",
+   "camada": "Espada (WeaponLayer)",
+   "quadro": [
+    32,
+    32
+   ],
+   "origem": [
+    16,
+    30
+   ],
+   "colunas_quadros": 6,
+   "linhas_direcoes": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "fps": 9,
+   "animacoes_8dir": {
+    "walk_s": {
+     "linha": 0,
+     "quadros": 6
+    },
+    "walk_se": {
+     "linha": 1,
+     "quadros": 6
+    },
+    "walk_e": {
+     "linha": 2,
+     "quadros": 6
+    },
+    "walk_ne": {
+     "linha": 3,
+     "quadros": 6
+    },
+    "walk_n": {
+     "linha": 4,
+     "quadros": 6
+    },
+    "walk_nw": {
+     "linha": 5,
+     "quadros": 6
+    },
+    "walk_w": {
+     "linha": 6,
+     "quadros": 6
+    },
+    "walk_sw": {
+     "linha": 7,
+     "quadros": 6
+    }
+   }
+  },
+  "sword/character_sword_walk_8dir_48x64.png": {
+   "arquivo": "character/sword/character_sword_walk_8dir_48x64.png",
+   "camada": "Espada (WeaponLayer)",
+   "quadro": [
+    48,
+    64
+   ],
+   "origem": [
+    24,
+    61
+   ],
+   "colunas_quadros": 6,
+   "linhas_direcoes": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "fps": 9,
+   "animacoes_8dir": {
+    "walk_s": {
+     "linha": 0,
+     "quadros": 6
+    },
+    "walk_se": {
+     "linha": 1,
+     "quadros": 6
+    },
+    "walk_e": {
+     "linha": 2,
+     "quadros": 6
+    },
+    "walk_ne": {
+     "linha": 3,
+     "quadros": 6
+    },
+    "walk_n": {
+     "linha": 4,
+     "quadros": 6
+    },
+    "walk_nw": {
+     "linha": 5,
+     "quadros": 6
+    },
+    "walk_w": {
+     "linha": 6,
+     "quadros": 6
+    },
+    "walk_sw": {
+     "linha": 7,
+     "quadros": 6
+    }
+   }
+  },
+  "sword/character_sword_walk_8dir_96x128.png": {
+   "arquivo": "character/sword/character_sword_walk_8dir_96x128.png",
+   "camada": "Espada (WeaponLayer)",
+   "quadro": [
+    96,
+    128
+   ],
+   "origem": [
+    48,
+    122
+   ],
+   "colunas_quadros": 6,
+   "linhas_direcoes": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "fps": 9,
+   "animacoes_8dir": {
+    "walk_s": {
+     "linha": 0,
+     "quadros": 6
+    },
+    "walk_se": {
+     "linha": 1,
+     "quadros": 6
+    },
+    "walk_e": {
+     "linha": 2,
+     "quadros": 6
+    },
+    "walk_ne": {
+     "linha": 3,
+     "quadros": 6
+    },
+    "walk_n": {
+     "linha": 4,
+     "quadros": 6
+    },
+    "walk_nw": {
+     "linha": 5,
+     "quadros": 6
+    },
+    "walk_w": {
+     "linha": 6,
+     "quadros": 6
+    },
+    "walk_sw": {
+     "linha": 7,
+     "quadros": 6
+    }
+   }
+  }
+ }
+}

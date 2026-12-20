@@ -1,0 +1,5 @@
+Imagem ORIGINAL enviada pelo dono do projeto (0.10.1): 1000057183.png, "Pedra rosa — cinco estágios".
+Guardada sem nenhuma alteração (2172 x 724, RGBA, fundo transparente).
+O Godot não importa esta pasta (arquivo .gdignore). O jogo usa as imagens geradas por
+tools/world_authoring/user_states_0101.py, na pasta de cima.
+Não apague: é a fonte para gerar tudo de novo.

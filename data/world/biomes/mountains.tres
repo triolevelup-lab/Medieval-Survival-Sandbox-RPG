@@ -1,0 +1,69 @@
+[gd_resource type="Resource" load_steps=49 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/data/biome_definition.gd" id="1_def"]
+[ext_resource type="Resource" path="res://data/world/species/user/abeto.tres" id="t1"]
+[ext_resource type="Resource" path="res://data/world/species/user/abeto_grande.tres" id="t2"]
+[ext_resource type="Resource" path="res://data/world/species/user/cipreste.tres" id="t3"]
+[ext_resource type="Resource" path="res://data/world/species/user/pinheiro_nevado.tres" id="t4"]
+[ext_resource type="Resource" path="res://data/world/species/user/pinheiro_nevado_alto.tres" id="t5"]
+[ext_resource type="Resource" path="res://data/world/species/small_rock.tres" id="r1"]
+[ext_resource type="Resource" path="res://data/world/species/boulder.tres" id="r2"]
+[ext_resource type="Resource" path="res://data/resources/stone_deposit.tres" id="r3"]
+[ext_resource type="Resource" path="res://data/world/species/user/quartzo_grande.tres" id="r4"]
+[ext_resource type="Resource" path="res://data/world/species/user/quartzo_media.tres" id="r5"]
+[ext_resource type="Resource" path="res://data/world/species/user/quartzo_pequena.tres" id="r6"]
+[ext_resource type="Resource" path="res://data/world/species/user/rocha_nevada_grande.tres" id="r7"]
+[ext_resource type="Resource" path="res://data/world/species/user/rocha_nevada_media.tres" id="r8"]
+[ext_resource type="Resource" path="res://data/world/species/user/rocha_nevada_pequena.tres" id="r9"]
+[ext_resource type="Resource" path="res://data/world/species/user/rocha_vulcanica_grande.tres" id="r10"]
+[ext_resource type="Resource" path="res://data/world/species/user/rocha_vulcanica_media.tres" id="r11"]
+[ext_resource type="Resource" path="res://data/world/species/user/rocha_vulcanica_pequena.tres" id="r12"]
+[ext_resource type="Resource" path="res://data/world/species/user/rocha_pontiaguda_grande.tres" id="r13"]
+[ext_resource type="Resource" path="res://data/world/species/user/rocha_pontiaguda_media.tres" id="r14"]
+[ext_resource type="Resource" path="res://data/world/species/user/rocha_pontiaguda_pequena.tres" id="r15"]
+[ext_resource type="Resource" path="res://data/world/species/user/rocha_em_camadas_grande.tres" id="r16"]
+[ext_resource type="Resource" path="res://data/world/species/user/rocha_em_camadas_media.tres" id="r17"]
+[ext_resource type="Resource" path="res://data/world/species/user/rocha_em_camadas_pequena.tres" id="r18"]
+[ext_resource type="Resource" path="res://data/world/species/user/rocha_agulha_grande.tres" id="r19"]
+[ext_resource type="Resource" path="res://data/world/species/user/rocha_agulha_media.tres" id="r20"]
+[ext_resource type="Resource" path="res://data/world/species/user/rocha_agulha_pequena.tres" id="r21"]
+[ext_resource type="Resource" path="res://data/world/species/user/rocha_rachada_grande.tres" id="r22"]
+[ext_resource type="Resource" path="res://data/world/species/user/rocha_rachada_media.tres" id="r23"]
+[ext_resource type="Resource" path="res://data/world/species/user/rocha_rachada_pequena.tres" id="r24"]
+[ext_resource type="Resource" path="res://data/world/species/user/rocha_quadrada_grande.tres" id="r25"]
+[ext_resource type="Resource" path="res://data/world/species/user/rocha_quadrada_media.tres" id="r26"]
+[ext_resource type="Resource" path="res://data/world/species/user/rocha_quadrada_pequena.tres" id="r27"]
+[ext_resource type="Resource" path="res://data/world/species/user/pedra_pontiaguda_grande.tres" id="r28"]
+[ext_resource type="Resource" path="res://data/world/species/user/pedra_pontiaguda_media.tres" id="r29"]
+[ext_resource type="Resource" path="res://data/world/species/user/pedra_pontiaguda_pequena.tres" id="r30"]
+[ext_resource type="Resource" path="res://data/world/species/user/pedra_agulha_grande.tres" id="r31"]
+[ext_resource type="Resource" path="res://data/world/species/user/pedra_agulha_media.tres" id="r32"]
+[ext_resource type="Resource" path="res://data/world/species/user/pedra_agulha_pequena.tres" id="r33"]
+[ext_resource type="Resource" path="res://data/world/species/user/pedra_em_blocos_grande.tres" id="r34"]
+[ext_resource type="Resource" path="res://data/world/species/user/pedra_em_blocos_media.tres" id="r35"]
+[ext_resource type="Resource" path="res://data/world/species/user/pedra_em_blocos_pequena.tres" id="r36"]
+[ext_resource type="Resource" path="res://data/world/species/user/pedra_em_colunas_grande.tres" id="r37"]
+[ext_resource type="Resource" path="res://data/world/species/user/pedra_em_colunas_media.tres" id="r38"]
+[ext_resource type="Resource" path="res://data/world/species/user/pedra_em_colunas_pequena.tres" id="r39"]
+[ext_resource type="Resource" path="res://data/world/species/user/pedra_pontiaguda_baixa_grande.tres" id="r40"]
+[ext_resource type="Resource" path="res://data/world/species/user/pedra_pontiaguda_baixa_media.tres" id="r41"]
+[ext_resource type="Resource" path="res://data/world/species/user/pedra_pontiaguda_baixa_pequena.tres" id="r42"]
+
+[resource]
+script = ExtResource("1_def")
+biome_id = "mountains"
+display_name = "Montanhas"
+map_color = Color(0.478431, 0.439216, 0.407843, 1)
+debug_color = Color(0.478431, 0.439216, 0.407843, 0.35)
+tree_species = Array[Resource]([ExtResource("t1"), ExtResource("t2"), ExtResource("t3"), ExtResource("t4"), ExtResource("t5")])
+tree_weights = PackedFloat32Array(1, 0.5, 1, 0.6, 0.4)
+tree_terrains = PackedStringArray("grass", "dark_grass", "snow", "stone_ground")
+rock_species = Array[Resource]([ExtResource("r1"), ExtResource("r2"), ExtResource("r3"), ExtResource("r4"), ExtResource("r5"), ExtResource("r6"), ExtResource("r7"), ExtResource("r8"), ExtResource("r9"), ExtResource("r10"), ExtResource("r11"), ExtResource("r12"), ExtResource("r13"), ExtResource("r14"), ExtResource("r15"), ExtResource("r16"), ExtResource("r17"), ExtResource("r18"), ExtResource("r19"), ExtResource("r20"), ExtResource("r21"), ExtResource("r22"), ExtResource("r23"), ExtResource("r24"), ExtResource("r25"), ExtResource("r26"), ExtResource("r27"), ExtResource("r28"), ExtResource("r29"), ExtResource("r30"), ExtResource("r31"), ExtResource("r32"), ExtResource("r33"), ExtResource("r34"), ExtResource("r35"), ExtResource("r36"), ExtResource("r37"), ExtResource("r38"), ExtResource("r39"), ExtResource("r40"), ExtResource("r41"), ExtResource("r42")])
+rock_weights = PackedFloat32Array(2, 2, 3, 0.25, 0.5, 1, 0.25, 0.5, 1, 0.15, 0.3, 0.6, 0.25, 0.5, 1, 0.25, 0.5, 1, 0.25, 0.5, 1, 0.25, 0.5, 1, 0.25, 0.5, 1, 0.25, 0.5, 1, 0.25, 0.5, 1, 0.25, 0.5, 1, 0.25, 0.5, 1, 0.25, 0.5, 1)
+rock_terrains = PackedStringArray("grass", "dark_grass", "snow", "stone_ground", "dirt")
+tree_density = 0.1
+rock_density = 0.09
+decor_tiles = Array[Vector2i]([Vector2i(9, 0)])
+decor_weights = PackedFloat32Array(2)
+decor_density = 0.03
+decor_terrains = PackedStringArray("stone_ground")

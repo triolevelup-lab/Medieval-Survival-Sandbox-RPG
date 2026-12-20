@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://r4giwiwc6u8"
+path="res://.godot/imported/terrain.png-b774ca9c8d6e8c266ba57c4e254b05ae.image"
+
+[deps]
+
+source_file="res://data/world/maps/cave_large/terrain.png"
+dest_files=["res://.godot/imported/terrain.png-b774ca9c8d6e8c266ba57c4e254b05ae.image"]
+
+[params]
+

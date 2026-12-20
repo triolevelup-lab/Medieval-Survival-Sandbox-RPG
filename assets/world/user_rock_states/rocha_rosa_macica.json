@@ -1,0 +1,303 @@
+{
+ "id": "rocha_rosa_macica",
+ "name": "Rocha Rosa Maciça",
+ "kind": "rock",
+ "source": "source/1000057183.png",
+ "source_sha256": "e72c02f0f793d4b2f3f5e3cc93a4b8a34cf57c821a08fa145712845dff3aeec2",
+ "source_size": [
+  2172,
+  724
+ ],
+ "scale": "1/6 por medoide (cada pixel novo é um pixel da imagem recebida; nenhuma cor nova; sem filtro)",
+ "alpha": "binária (>= 128 opaco)",
+ "background": {
+  "alpha_levels_received": 256,
+  "alpha_rule": "binária (>= 128 opaco)",
+  "opaque_on_border_px": 0
+ },
+ "dropped_small_px": 0,
+ "atlas": "assets/world/user_rock_states/rocha_rosa_macica.png",
+ "atlas_size": [
+  339,
+  58
+ ],
+ "frame": {
+  "size": [
+   69,
+   54
+  ],
+  "origin": [
+   33,
+   50
+  ],
+  "sprite_offset": [
+   -33,
+   -50
+  ]
+ },
+ "states": [
+  {
+   "name": "intacta",
+   "region": [
+    2,
+    2,
+    69,
+    54
+   ],
+   "margin": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "anchor_in_crop": [
+    33,
+    50
+   ],
+   "size": [
+    69,
+    54
+   ],
+   "reduced_rect": [
+    6,
+    36,
+    69,
+    54
+   ],
+   "source_rect": [
+    36,
+    216,
+    414,
+    324
+   ],
+   "select": [
+    -33,
+    -50,
+    69,
+    54
+   ],
+   "footprint": [
+    -27,
+    -19,
+    62,
+    22
+   ]
+  },
+  {
+   "name": "rachada",
+   "region": [
+    73,
+    2,
+    64,
+    51
+   ],
+   "margin": [
+    3,
+    2,
+    5,
+    3
+   ],
+   "anchor_in_crop": [
+    30,
+    48
+   ],
+   "size": [
+    64,
+    51
+   ],
+   "reduced_rect": [
+    81,
+    38,
+    64,
+    51
+   ],
+   "source_rect": [
+    486,
+    228,
+    384,
+    306
+   ],
+   "select": [
+    -30,
+    -48,
+    64,
+    51
+   ],
+   "footprint": [
+    -27,
+    -17,
+    59,
+    20
+   ]
+  },
+  {
+   "name": "quebrada",
+   "region": [
+    139,
+    2,
+    65,
+    48
+   ],
+   "margin": [
+    2,
+    6,
+    4,
+    6
+   ],
+   "anchor_in_crop": [
+    31,
+    44
+   ],
+   "size": [
+    65,
+    48
+   ],
+   "reduced_rect": [
+    150,
+    41,
+    65,
+    48
+   ],
+   "source_rect": [
+    900,
+    246,
+    390,
+    288
+   ],
+   "select": [
+    -31,
+    -44,
+    65,
+    48
+   ],
+   "footprint": [
+    -27,
+    -16,
+    59,
+    19
+   ]
+  },
+  {
+   "name": "muito_quebrada",
+   "region": [
+    206,
+    2,
+    66,
+    43
+   ],
+   "margin": [
+    3,
+    10,
+    3,
+    11
+   ],
+   "anchor_in_crop": [
+    30,
+    40
+   ],
+   "size": [
+    66,
+    43
+   ],
+   "reduced_rect": [
+    220,
+    46,
+    66,
+    43
+   ],
+   "source_rect": [
+    1320,
+    276,
+    396,
+    258
+   ],
+   "select": [
+    -30,
+    -40,
+    66,
+    43
+   ],
+   "footprint": [
+    -27,
+    -14,
+    59,
+    17
+   ]
+  },
+  {
+   "name": "restos",
+   "region": [
+    274,
+    2,
+    63,
+    29
+   ],
+   "margin": [
+    3,
+    24,
+    6,
+    25
+   ],
+   "anchor_in_crop": [
+    30,
+    26
+   ],
+   "size": [
+    63,
+    29
+   ],
+   "reduced_rect": [
+    290,
+    60,
+    63,
+    29
+   ],
+   "source_rect": [
+    1740,
+    360,
+    378,
+    174
+   ],
+   "select": [
+    -30,
+    -26,
+    63,
+    29
+   ],
+   "footprint": [
+    -20,
+    -9,
+    50,
+    12
+   ]
+  }
+ ],
+ "footprint": [
+  -27,
+  -19,
+  62,
+  22
+ ],
+ "chip_colors": [
+  [
+   82,
+   60,
+   85
+  ],
+  [
+   111,
+   86,
+   112
+  ],
+  [
+   111,
+   84,
+   110
+  ]
+ ],
+ "game": {
+  "max_hp": 4,
+  "size_class": 1,
+  "loot": "stone_2"
+ }
+}

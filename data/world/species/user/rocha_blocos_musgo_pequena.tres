@@ -1,0 +1,56 @@
+[gd_resource type="Resource" load_steps=7 format=3]
+
+[ext_resource type="Resource" path="res://data/world/loot/stone_1.tres" id="1_5u8ga"]
+[ext_resource type="Script" path="res://scripts/data/resource_node_data.gd" id="2_r8crg"]
+[ext_resource type="Texture2D" path="res://assets/world/user_stone/rochas_cinzentas_a.png" id="3_c3o2y"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ej2wx"]
+atlas = ExtResource("3_c3o2y")
+region = Rect2(636, 308, 74, 71)
+margin = Rect2(0, 0, 5, 0)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2325e"]
+atlas = ExtResource("3_c3o2y")
+region = Rect2(1663, 308, 72, 45)
+margin = Rect2(7, 26, 7, 26)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ryc5h"]
+atlas = ExtResource("3_c3o2y")
+region = Rect2(576, 390, 40, 30)
+margin = Rect2(19, 41, 39, 41)
+filter_clip = true
+
+[resource]
+script = ExtResource("2_r8crg")
+resource_id = "rocha_blocos_musgo_pequena"
+display_name = "Rocha de Blocos com Musgo (pequena)"
+max_hp = 2
+damaged_below_fraction = 0.67
+required_tool = 2
+min_tool_power = 1
+reward_table = ExtResource("1_5u8ga")
+texture_healthy = SubResource("AtlasTexture_ej2wx")
+texture_damaged = SubResource("AtlasTexture_2325e")
+texture_exhausted = SubResource("AtlasTexture_ryc5h")
+sprite_offset = Vector2(-37, -69)
+exhaust_effect = 2
+chip_colors = PackedColorArray(0.345098, 0.298039, 0.290196, 1, 0.219608, 0.2, 0.211765, 1, 0.223529, 0.211765, 0.219608, 1)
+hit_fx = "spark"
+exhausted_collision_size = Vector2(0, 0)
+select_rect = Rect2(-37, -69, 74, 72)
+footprint_rect = Rect2(-26, -18, 52, 20)
+category = 1
+size_class = 0
+material_label = "Pedra"
+canopy_fade = false
+placeholder = false
+stage_textures = Array[Texture2D]([SubResource("AtlasTexture_ej2wx"), SubResource("AtlasTexture_2325e")])
+stage_footprints = Array[Rect2]([Rect2(-26, -18, 52, 20), Rect2(-20, -11, 52, 13)])
+stage_select_rects = Array[Rect2]([Rect2(-37, -69, 74, 72), Rect2(-30, -43, 72, 46)])
+respawn_enabled = false
+respawn_seconds = 300.0
+allowed_biome_ids = PackedStringArray("temperate_forest", "dense_forest")
+allowed_terrain_ids = PackedStringArray("grass", "dark_grass")
+habitat_weight = 1

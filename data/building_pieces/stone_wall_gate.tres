@@ -1,0 +1,45 @@
+[gd_resource type="Resource" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/build_piece_data.gd" id="1_data"]
+[ext_resource type="Texture2D" path="res://assets/building/icons/stone_wall_gate.png" id="2_icon"]
+[ext_resource type="Texture2D" path="res://assets/building/previews/stone_wall_gate.png" id="3_preview"]
+[ext_resource type="SpriteFrames" path="res://assets/building/fences/stone_wall_gate_frames.tres" id="4_frames"]
+
+[resource]
+script = ExtResource("1_data")
+piece_id = "stone_wall_gate"
+display_name = "Portão de Mureta"
+description = "Pilaretes de pedra com folha de madeira."
+category = 6
+subcategory = "Pedra"
+material_type = "stone"
+material_costs = {
+"stone": 4,
+"wood_plank": 2
+}
+icon = ExtResource("2_icon")
+preview_texture = ExtResource("3_preview")
+sprite_frames = ExtResource("4_frames")
+anchor_offset = Vector2(28, 96)
+construction_frames = 4
+render_layer = 1
+placement_mode = 1
+footprint_size = Vector2(32, 8)
+collision_kind = 2
+blocks_player = true
+blocks_enemies = true
+blocks_navigation = true
+rotation_steps = 4
+autotile_group = "fence_stone"
+wall_height = 28
+support_requirements = 0
+replaces_walls = false
+is_interactive = true
+interaction_type = 1
+interaction_speed = 8.0
+can_mirror = true
+can_be_rotated = true
+demolition_refund_ratio = 0.50
+build_time = 0.50
+construction_hits_required = 3
+enabled = true

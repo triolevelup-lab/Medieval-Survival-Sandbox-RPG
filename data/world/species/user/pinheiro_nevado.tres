@@ -1,0 +1,81 @@
+[gd_resource type="Resource" load_steps=11 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/world/user_trees/arvores_24_especies.png" id="1_myvg3"]
+[ext_resource type="Resource" path="res://data/world/loot/wood_3.tres" id="2_6v46u"]
+[ext_resource type="Script" path="res://scripts/data/resource_node_data.gd" id="3_61tge"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cgklf"]
+atlas = ExtResource("1_myvg3")
+region = Rect2(702, 374, 117, 55)
+margin = Rect2(36, 43, 36, 43)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7xsxa"]
+atlas = ExtResource("1_myvg3")
+region = Rect2(843, 2, 92, 98)
+margin = Rect2(0, 0, 61, 0)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_87not"]
+atlas = ExtResource("1_myvg3")
+region = Rect2(611, 108, 75, 92)
+margin = Rect2(8, 6, 78, 6)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mt7sd"]
+atlas = ExtResource("1_myvg3")
+region = Rect2(1846, 206, 66, 79)
+margin = Rect2(14, 19, 87, 19)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7ndrf"]
+atlas = ExtResource("1_myvg3")
+region = Rect2(611, 108, 75, 92)
+margin = Rect2(8, 6, 78, 6)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oe62u"]
+atlas = ExtResource("1_myvg3")
+region = Rect2(1198, 374, 71, 33)
+margin = Rect2(12, 65, 82, 65)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sy3u8"]
+atlas = ExtResource("1_myvg3")
+region = Rect2(843, 2, 92, 98)
+margin = Rect2(0, 0, 61, 0)
+filter_clip = true
+
+[resource]
+script = ExtResource("3_61tge")
+resource_id = "pinheiro_nevado"
+display_name = "Pinheiro Nevado"
+max_hp = 3
+damaged_below_fraction = 0.67
+required_tool = 1
+min_tool_power = 1
+reward_table = ExtResource("2_6v46u")
+texture_healthy = SubResource("AtlasTexture_sy3u8")
+texture_damaged = SubResource("AtlasTexture_7ndrf")
+texture_exhausted = SubResource("AtlasTexture_oe62u")
+sprite_offset = Vector2(-47, -96)
+exhaust_effect = 1
+chip_colors = PackedColorArray(0.290196, 0.176471, 0.152941, 1, 0.223529, 0.180392, 0.168627, 1, 0.913725, 0.909804, 0.960784, 1, 0.941176, 0.929412, 0.972549, 1)
+hit_fx = "chop"
+exhausted_collision_size = Vector2(0, 0)
+select_rect = Rect2(-47, -96, 92, 98)
+footprint_rect = Rect2(-14, -7, 28, 8)
+category = 0
+size_class = 1
+material_label = "Pinho"
+canopy_fade = true
+placeholder = false
+stage_textures = Array[Texture2D]([SubResource("AtlasTexture_7xsxa"), SubResource("AtlasTexture_87not"), SubResource("AtlasTexture_mt7sd")])
+stage_footprints = Array[Rect2]([])
+stage_select_rects = Array[Rect2]([])
+falling_texture = SubResource("AtlasTexture_cgklf")
+respawn_enabled = false
+respawn_seconds = 300.0
+allowed_biome_ids = PackedStringArray("pine_forest", "cold", "mountains")
+allowed_terrain_ids = PackedStringArray("snow")
+habitat_weight = 1

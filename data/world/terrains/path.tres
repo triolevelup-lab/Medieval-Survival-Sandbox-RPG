@@ -1,0 +1,24 @@
+[gd_resource type="Resource" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/data/terrain_definition.gd" id="1_def"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/medieval_tileset.png" id="tex_1"]
+
+[resource]
+script = ExtResource("1_def")
+terrain_id = "path"
+display_name = "Estrada de terra"
+map_color = Color(0.752941, 0.541176, 0.290196, 1)
+priority = 9
+mode = 1
+base_terrain_id = "grass"
+full_tiles = Array[Vector2i]([])
+edge_texture = ExtResource("tex_1")
+edge_origin = Vector2i(0, 1)
+animation_frames = 1
+frame_offset = Vector2i(0, 2)
+animation_fps = 3.0
+blocks_movement = false
+water_depth = 0
+allows_building = true
+full_placeholder = false
+edge_placeholder = false

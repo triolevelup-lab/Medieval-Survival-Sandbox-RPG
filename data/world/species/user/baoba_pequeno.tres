@@ -1,0 +1,81 @@
+[gd_resource type="Resource" load_steps=11 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/world/user_trees/arvores_24_especies.png" id="1_u4cwc"]
+[ext_resource type="Resource" path="res://data/world/loot/wood_3.tres" id="2_q1fbj"]
+[ext_resource type="Script" path="res://scripts/data/resource_node_data.gd" id="3_5tio4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5t8k8"]
+atlas = ExtResource("1_u4cwc")
+region = Rect2(135, 293, 118, 68)
+margin = Rect2(43, 32, 43, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qrw7b"]
+atlas = ExtResource("1_u4cwc")
+region = Rect2(316, 2, 109, 100)
+margin = Rect2(0, 0, 52, 0)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_etkl3"]
+atlas = ExtResource("1_u4cwc")
+region = Rect2(787, 108, 80, 91)
+margin = Rect2(16, 9, 81, 9)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7n5a4"]
+atlas = ExtResource("1_u4cwc")
+region = Rect2(985, 206, 69, 81)
+margin = Rect2(23, 19, 92, 19)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_su3d8"]
+atlas = ExtResource("1_u4cwc")
+region = Rect2(787, 108, 80, 91)
+margin = Rect2(16, 9, 81, 9)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d4g36"]
+atlas = ExtResource("1_u4cwc")
+region = Rect2(821, 374, 75, 36)
+margin = Rect2(19, 64, 86, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xsjpj"]
+atlas = ExtResource("1_u4cwc")
+region = Rect2(316, 2, 109, 100)
+margin = Rect2(0, 0, 52, 0)
+filter_clip = true
+
+[resource]
+script = ExtResource("3_5tio4")
+resource_id = "baoba_pequeno"
+display_name = "Baobá Pequeno"
+max_hp = 3
+damaged_below_fraction = 0.67
+required_tool = 1
+min_tool_power = 1
+reward_table = ExtResource("2_q1fbj")
+texture_healthy = SubResource("AtlasTexture_xsjpj")
+texture_damaged = SubResource("AtlasTexture_su3d8")
+texture_exhausted = SubResource("AtlasTexture_d4g36")
+sprite_offset = Vector2(-54, -98)
+exhaust_effect = 1
+chip_colors = PackedColorArray(0.454902, 0.278431, 0.168627, 1, 0.4, 0.235294, 0.168627, 1, 0.364706, 0.207843, 0.137255, 1, 0.270588, 0.364706, 0.117647, 1)
+hit_fx = "chop"
+exhausted_collision_size = Vector2(0, 0)
+select_rect = Rect2(-54, -98, 109, 100)
+footprint_rect = Rect2(-14, -7, 28, 8)
+category = 0
+size_class = 1
+material_label = "Baobá"
+canopy_fade = true
+placeholder = false
+stage_textures = Array[Texture2D]([SubResource("AtlasTexture_qrw7b"), SubResource("AtlasTexture_etkl3"), SubResource("AtlasTexture_7n5a4")])
+stage_footprints = Array[Rect2]([])
+stage_select_rects = Array[Rect2]([])
+falling_texture = SubResource("AtlasTexture_5t8k8")
+respawn_enabled = false
+respawn_seconds = 300.0
+allowed_biome_ids = PackedStringArray("dry")
+allowed_terrain_ids = PackedStringArray("dry_dirt", "grass")
+habitat_weight = 1

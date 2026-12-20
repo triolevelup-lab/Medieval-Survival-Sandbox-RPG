@@ -1,0 +1,67 @@
+[gd_resource type="Resource" load_steps=9 format=3]
+
+[ext_resource type="Resource" path="res://data/world/loot/stone_3.tres" id="1_q4c6w"]
+[ext_resource type="Script" path="res://scripts/data/resource_node_data.gd" id="2_spkb5"]
+[ext_resource type="Texture2D" path="res://assets/world/user_stone/rochas_cinzentas_a.png" id="3_umxg8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r87n7"]
+atlas = ExtResource("3_umxg8")
+region = Rect2(1250, 2, 162, 137)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qd01i"]
+atlas = ExtResource("3_umxg8")
+region = Rect2(601, 189, 82, 99)
+margin = Rect2(42, 38, 80, 38)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_finaw"]
+atlas = ExtResource("3_umxg8")
+region = Rect2(1901, 189, 75, 83)
+margin = Rect2(50, 54, 87, 54)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k6joi"]
+atlas = ExtResource("3_umxg8")
+region = Rect2(1361, 308, 60, 52)
+margin = Rect2(53, 85, 102, 85)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lxr4m"]
+atlas = ExtResource("3_umxg8")
+region = Rect2(1924, 308, 60, 36)
+margin = Rect2(54, 101, 102, 101)
+filter_clip = true
+
+[resource]
+script = ExtResource("2_spkb5")
+resource_id = "rocha_em_camadas_grande"
+display_name = "Rocha em Camadas (grande)"
+max_hp = 6
+damaged_below_fraction = 0.67
+required_tool = 2
+min_tool_power = 1
+reward_table = ExtResource("1_q4c6w")
+texture_healthy = SubResource("AtlasTexture_r87n7")
+texture_damaged = SubResource("AtlasTexture_qd01i")
+texture_exhausted = SubResource("AtlasTexture_lxr4m")
+sprite_offset = Vector2(-81, -135)
+exhaust_effect = 2
+chip_colors = PackedColorArray(0.227451, 0.207843, 0.215686, 1, 0.219608, 0.2, 0.207843, 1, 0.160784, 0.152941, 0.172549, 1)
+hit_fx = "spark"
+exhausted_collision_size = Vector2(0, 0)
+select_rect = Rect2(-81, -135, 162, 138)
+footprint_rect = Rect2(-58, -36, 116, 38)
+category = 1
+size_class = 3
+material_label = "Pedra"
+canopy_fade = true
+placeholder = false
+stage_textures = Array[Texture2D]([SubResource("AtlasTexture_r87n7"), SubResource("AtlasTexture_qd01i"), SubResource("AtlasTexture_finaw"), SubResource("AtlasTexture_k6joi")])
+stage_footprints = Array[Rect2]([Rect2(-58, -36, 116, 38), Rect2(-27, -26, 58, 28), Rect2(-21, -21, 54, 23), Rect2(-19, -13, 42, 15)])
+stage_select_rects = Array[Rect2]([Rect2(-81, -135, 162, 138), Rect2(-39, -97, 82, 100), Rect2(-31, -81, 75, 84), Rect2(-28, -50, 60, 53)])
+respawn_enabled = false
+respawn_seconds = 300.0
+allowed_biome_ids = PackedStringArray("mountains", "rocky_highlands")
+allowed_terrain_ids = PackedStringArray("stone_ground", "grass", "dark_grass", "dirt")
+habitat_weight = 1

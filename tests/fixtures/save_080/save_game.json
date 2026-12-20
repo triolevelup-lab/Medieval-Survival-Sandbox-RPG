@@ -1,0 +1,60 @@
+{
+	"equipment": {
+		"armor": "",
+		"tool": "basic_pickaxe",
+		"weapon": "simple_sword"
+	},
+	"hp": 110,
+	"inventory": [
+		null,
+		{
+			"count": 1,
+			"id": "padded_tunic"
+		},
+		{
+			"count": 5,
+			"id": "wood"
+		},
+		{
+			"count": 1,
+			"id": "basic_axe"
+		},
+		{
+			"count": 8,
+			"id": "stone"
+		},
+		{
+			"count": 4,
+			"id": "wood_plank"
+		},
+		{
+			"count": 1,
+			"id": "workbench"
+		},
+		{
+			"count": 1,
+			"id": "workbench"
+		},
+		{
+			"count": 1,
+			"id": "workbench"
+		},
+		null,
+		null,
+		null,
+		null,
+		null,
+		null,
+		null,
+		null,
+		null,
+		null,
+		null
+	],
+	"level": 2,
+	"pending": [],
+	"starter_items_granted": true,
+	"unknown_items": [],
+	"version": 2,
+	"xp": 20
+}

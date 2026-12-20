@@ -1,0 +1,48 @@
+{
+	"cave_rock": {
+		"id": "cave_small:r_816_28",
+		"key": "cave_small/r_25_0",
+		"x": 26128,
+		"y": 924
+	},
+	"cut_tree": {
+		"id": "overworld:t_245_620",
+		"key": "overworld/r_7_19",
+		"x": 7855,
+		"y": 19868
+	},
+	"damaged_tree": {
+		"hp": 2,
+		"id": "overworld:t_249_629",
+		"key": "overworld/r_7_19",
+		"x": 7984,
+		"y": 20156
+	},
+	"door_sid": "bp_1797080493_0955",
+	"floor_sid": "bp_1797080493_2245",
+	"inventory": {
+		"basic_axe": 1,
+		"construction_hammer": 1,
+		"padded_tunic": 1,
+		"simple_sword": 1,
+		"stone": 4,
+		"wood": 7,
+		"wood_plank": 4
+	},
+	"player": {
+		"map": "cave_medium",
+		"x": 29712,
+		"y": 1336
+	},
+	"rock": {
+		"id": "overworld:r_714_516",
+		"key": "overworld/r_22_16",
+		"x": 22864,
+		"y": 16540
+	},
+	"spawn": {
+		"x": 7920,
+		"y": 19256
+	},
+	"workbench": "workbench_1797080493_8797"
+}

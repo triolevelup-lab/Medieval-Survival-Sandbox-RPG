@@ -1,0 +1,29 @@
+{
+	"key": "overworld/r_-1_0",
+	"nodes": {
+		"overworld:r_-2_12": {
+			"exhausted": true,
+			"exhausted_at": 1797035116,
+			"hp": 0,
+			"resource_id": "small_rock",
+			"visual": "exhausted"
+		},
+		"overworld:t_-11_31": {
+			"exhausted": false,
+			"exhausted_at": 0,
+			"hp": 2,
+			"resource_id": "oak_tree",
+			"visual": "damaged"
+		},
+		"overworld:t_-8_21": {
+			"exhausted": true,
+			"exhausted_at": 1797035113,
+			"hp": 0,
+			"resource_id": "oak_tree",
+			"visual": "exhausted"
+		}
+	},
+	"saved_at": 1797035116,
+	"version": 1,
+	"world_id": "demo_world"
+}
