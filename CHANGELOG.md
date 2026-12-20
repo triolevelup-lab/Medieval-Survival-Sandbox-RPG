@@ -1,5 +1,9 @@
 # Changelog
 
+## Em desenvolvimento • 0.11.0
+
+[Fauna, monstros, captura, cercados e montaria](CHANGELOG_0110.md).
+
 ## 0.10.8 — Dados do mundo e segurança nas viagens
 
 [Validação dos mapas, proteção da chegada, ciclo da textura do minimapa e comparação de memória](CHANGELOG_0108.md).

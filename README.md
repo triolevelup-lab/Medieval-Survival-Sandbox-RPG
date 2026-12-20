@@ -1,5 +1,7 @@
 # Medieval MMORPG 2D — Protótipo 0.10.8
 
+**Branch de desenvolvimento da fauna.** [Guia, receitas e limitações da prévia 0.11.0](docs/0110_RELATORIO.md) · [Catálogo](docs/0110_ESPECIES.md) · [Teste isolado](docs/0110_TESTES.md). Guarde a pasta completa da partida e use um perfil separado. O número do último lançamento permanece 0.10.8.
+
 **Dados do mundo e viagens.** O jogo valida os mapas antes de abrir a partida e confere a chegada antes de gravar uma viagem. O minimapa de diagnóstico libera sua textura ao fechar. As imagens lógicas dos quatro mapas continuam em memória por decisão baseada em medições.
 
 [Relatório da 0.10.8](docs/0108_RELATORIO.md) · [Tabela antes e depois](docs/0108_MEDICOES.md) · [Roteiro para celular](docs/0108_TESTES.md) · [Changelog](CHANGELOG_0108.md)
