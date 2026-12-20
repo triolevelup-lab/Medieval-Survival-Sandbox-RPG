@@ -92,6 +92,7 @@ var _player_extra: Dictionary = {}
 var _nav_dirty: bool = false
 
 
+var wildlife
 var save_ready := false
 
 
@@ -131,6 +132,11 @@ func _ready() -> void:
 	_enter_map(str(start["map_id"]), start["pos"])
 	_spawn_map_enemies()
 	chunks.refresh_globals()
+	wildlife = preload("res://scripts/wildlife/wildlife.gd").new()
+	wildlife.name = "Wildlife"
+	add_child(wildlife)
+	wildlife.setup(self)
+	player.set("wildlife",wildlife)
 	_setup_debug_overlay()
 
 
@@ -402,6 +408,8 @@ func _enter_map(map_id: String, pos: Vector2) -> void:
 		cam.reset_smoothing()
 	started = Time.get_ticks_usec()
 	chunks.load_area_now(_view_rect_at(pos), pos)
+	if wildlife != null:
+		wildlife.enter()
 	_map_times.chunks_us = Time.get_ticks_usec()-started
 	_recenter_navigation(true)
 	_save_player_location(true)
@@ -479,6 +487,8 @@ func _save_player_location(force: bool) -> void:
 
 
 func _on_before_world_save() -> void:
+	if wildlife != null:
+		wildlife.snapshot()
 	_save_player_location(true)
 
 
@@ -515,11 +525,15 @@ func travel_through(link: Node) -> String:
 	if not leaving_to_overworld:
 		extra = {"return_map": current_map.map_id, "return_x": snappedf(player.global_position.x, 0.5),
 				"return_y": snappedf(player.global_position.y, 0.5)}
+	if wildlife != null and (wildlife.mount != "" or wildlife.lead != ""):
+		return "Desmonte e prenda ou solte o animal antes de viajar."
 	_travel(target.map_id, pos, extra)
 	return ""
 
 
 func _travel(map_id: String, pos: Vector2, extra: Dictionary) -> void:
+	if wildlife != null:
+		wildlife.snapshot()
 	_traveling = true
 	var started := Time.get_ticks_usec()
 	var session := Game.session

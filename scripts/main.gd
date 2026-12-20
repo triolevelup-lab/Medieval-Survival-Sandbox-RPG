@@ -15,6 +15,7 @@ const ConstructionWorker = preload("res://scripts/building/construction_worker.g
 @onready var world: Node2D = $World
 @onready var hud: CanvasLayer = $HUD
 
+var fauna_actions
 var placement: PlacementController
 var build_placement: BuildingPlacement
 var building: Node
@@ -37,6 +38,9 @@ func _ready() -> void:
 		return
 	var player = world.get_player()
 	hud.bind_player(player)
+	fauna_actions = preload("res://scripts/wildlife/actions.gd").new()
+	add_child(fauna_actions)
+	fauna_actions.setup(self)
 	hud.move_vector_changed.connect(player.set_touch_vector)
 	hud.attack_pressed.connect(func() -> void: player.try_attack())
 	hud.attack_held.connect(func() -> void: player.try_attack(true))
@@ -102,6 +106,9 @@ func _to_world(viewport_pos: Vector2) -> Vector2:
 
 
 func _on_place_requested(item_id: String) -> void:
+	if world.wildlife.mount != "":
+		Game.notice.emit("Desmonte para construir.","warning")
+		return
 	hud.close_all_windows()
 	if _edit_mode:
 		_exit_edit_mode()
@@ -134,6 +141,8 @@ func _on_world_tapped(viewport_pos: Vector2) -> void:
 		return
 	if _edit_mode:
 		_select_for_edit(building.piece_at(world_pos, true, true))
+		return
+	if fauna_actions.select(world_pos):
 		return
 	var enemy = world.enemy_at(world_pos)
 	if enemy != null:

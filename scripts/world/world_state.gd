@@ -636,6 +636,21 @@ func get_map_data(map_id: String) -> Dictionary:
 	return (raw as Dictionary).duplicate(true) if typeof(raw) == TYPE_DICTIONARY else {}
 
 
+## Alteração pontual. A cópia impede que a simulação mude uma transação já preparada.
+func wildlife_update(map_id: String, uid: String, row: Dictionary) -> void:
+	if not _maps.has(map_id):
+		_maps[map_id] = {}
+	var info: Dictionary = _maps[map_id]
+	if not info.has("wildlife_v1"):
+		info["wildlife_v1"] = {}
+	var records: Dictionary = info["wildlife_v1"]
+	if row.is_empty():
+		records.erase(uid)
+	else:
+		records[uid] = row.duplicate(true)
+	_master_dirty = true
+
+
 func set_map_value(map_id: String, key: String, value: Variant) -> void:
 	var raw: Variant = _maps.get(map_id, {})
 	var d: Dictionary = raw if typeof(raw) == TYPE_DICTIONARY else {}

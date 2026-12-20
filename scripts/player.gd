@@ -76,6 +76,7 @@ const SWIM_SINK_WADE := 58.0
 var health: int = 100
 var max_health: int = 100
 var facing: String = "down"
+var wildlife
 var target: Node = null
 var dead: bool = false
 ## true enquanto a animação de coleta (machado/picareta) toca: o personagem fica parado e não ataca.
@@ -285,6 +286,15 @@ func _physics_process(delta: float) -> void:
 	var dir := _snap_direction(_read_input())
 	if harvesting or working:
 		dir = Vector2.ZERO   # durante o golpe de coleta ou a martelada o personagem fica parado
+	if wildlife != null:
+		if wildlife.mount != "":
+			wildlife.drive(self,dir,delta)
+			return
+		var animal = wildlife.live.get(wildlife.lead)
+		if animal != null:
+			var next := global_position + dir*current_move_speed()*delta
+			if next.distance_to(animal.global_position)>wildlife.LENGTH and next.distance_to(animal.global_position)>global_position.distance_to(animal.global_position):
+				dir = Vector2.ZERO
 	velocity = dir * current_move_speed()
 	move_and_slide()
 	_update_swim(delta)
@@ -417,6 +427,10 @@ func _find_nearest_enemy(radius: float) -> Node:
 
 ## `silent` = true quando o botão está sendo segurado (não mostra avisos repetidos).
 func try_attack(silent: bool = false) -> void:
+	if wildlife != null and wildlife.mount != "":
+		if not silent:
+			_say("Desmonte para lutar")
+		return
 	if dead or harvesting or working or input_locked or _cooldown > 0.0:
 		return
 	if is_in_water():
@@ -436,12 +450,17 @@ func try_attack(silent: bool = false) -> void:
 	_end_attack_visual()
 	_set_facing_from(to_target)
 	_play("idle_" + facing)
-	if to_target.length() > attack_range:
+	var extra := 0.0
+	if target.has_method("protected"):
+		if target.protected() or target.row.ko > 0:
+			return
+		extra = target.radius
+	if to_target.length() > attack_range + extra:
 		if not silent:
 			_say("LONGE DEMAIS!")
 		_cooldown = 0.25
 		return
-	_cooldown = attack_cooldown
+	_cooldown = attack_cooldown * (1.5 if Game.equipment.get_equipped_id("weapon")=="stone_club" else 1.0)
 	_play_attack_animation()
 	_play_swing()
 	var dmg: Vector2i = get_damage_range()

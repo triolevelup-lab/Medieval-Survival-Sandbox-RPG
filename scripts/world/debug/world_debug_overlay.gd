@@ -125,6 +125,8 @@ func _refresh() -> void:
 		Engine.get_frames_per_second(), "%.1f MB" % (bytes / 1e6) if bytes > 0 else "N/D",
 		int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT)),
 		int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME))])
+	if world.wildlife != null:
+		lines.append(world.wildlife.diagnostics())
 	var maps: Dictionary = world.map_metrics()
 	lines.append("Mapa: %s (%s) | %d residentes | %.2f MB pixels" % [
 		src.map_id, src.def.display_name, maps.maps, maps.pixel_bytes / 1e6])
