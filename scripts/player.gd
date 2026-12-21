@@ -286,17 +286,15 @@ func _physics_process(delta: float) -> void:
 	var dir := _snap_direction(_read_input())
 	if harvesting or working:
 		dir = Vector2.ZERO   # durante o golpe de coleta ou a martelada o personagem fica parado
-	if wildlife != null:
-		if wildlife.mount != "":
-			wildlife.drive(self, dir.normalized()*minf(1.0,_read_input().length()), delta)
-			return
-		var animal = wildlife.live.get(wildlife.lead)
-		if animal != null:
-			var next := global_position + dir*current_move_speed()*delta
-			if next.distance_to(animal.global_position)>wildlife.LENGTH and next.distance_to(animal.global_position)>global_position.distance_to(animal.global_position):
-				dir = Vector2.ZERO
+	if wildlife != null and wildlife.mount != "":
+		wildlife.drive(self, Vector2.ZERO if dir.is_zero_approx() else _read_input().limit_length(), delta)
+		return
 	velocity = dir * current_move_speed()
-	move_and_slide()
+	if wildlife != null and wildlife.live.has(wildlife.lead):
+		# Uma colisão não pode redirecionar o condutor para fora do raio.
+		velocity = wildlife.guide(self,velocity*delta)/delta
+	else:
+		move_and_slide()
 	_update_swim(delta)
 	# segurança: se outra animação substituiu o ataque (coleta, morte...), o estado visual de ataque termina
 	if _attacking and sprite.animation != _attack_anim:

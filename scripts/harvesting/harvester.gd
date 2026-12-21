@@ -216,7 +216,12 @@ func _on_impact(token: int) -> void:
 		return
 	var summary := Game.prepare_resource_rewards(str(node.call("get_resource_id")), node.call("get_reward_table") as Resource)
 	var when := int(Time.get_unix_time_from_system())
-	if not world_state.call("commit_exhaustion", node, when):
+	var fauna = _player.get("wildlife")
+	var tied: Dictionary = fauna.detach_for_removal("tree",node.get("node_id")) if fauna != null else {}
+	var done: bool = world_state.call("commit_exhaustion", node, when)
+	if fauna != null:
+		fauna.finish_removal(tied,done)
+	if not done:
 		Game.end_inventory(false)
 		Game.notice.emit("Falha ao salvar. O último golpe foi cancelado.", "warning")
 		return

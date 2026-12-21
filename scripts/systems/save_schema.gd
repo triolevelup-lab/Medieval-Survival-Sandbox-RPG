@@ -57,7 +57,7 @@ static func valid(path: String, data: Dictionary, world: String, tiles := 32) ->
 			for map in data.maps:
 				if not name_ok(map) or not data.maps[map] is Dictionary:
 					return false
-				if data.maps[map].has("wildlife_v1") and not Wildlife.valid(data.maps[map].wildlife_v1):
+				if data.maps[map].has("wildlife_v1") and not Wildlife.valid(data.maps[map].wildlife_v1,map==data.player.get("map_id","overworld")):
 					return false
 			for k in ["spawn_x", "spawn_y"]:
 				if data.player.has(k) and not number(data.player[k]):

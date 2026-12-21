@@ -329,6 +329,9 @@ func can_place(piece_id: String, c: Vector2i, rot: int, mirror: bool, moving_sid
 				return res
 	# jogador e slimes (só peças que bloqueiam)
 	if ghost_rect.size != Vector2.ZERO and data.blocks_player:
+		if world.wildlife != null and world.wildlife.occupies(ghost_rect.grow(1)):
+			res["reason"] = "Há um animal na área da construção."
+			return res
 		var pr2 := Rect2(player.global_position - Vector2(7, 6), Vector2(14, 8))
 		if pr2.intersects(ghost_rect.grow(1.0)):
 			res["reason"] = "Saia do lugar da construção."
@@ -678,6 +681,10 @@ func can_work_on_piece(structure_id: String, player_position: Vector2, equipped_
 	if progress + 1 >= required and node.data.blocks_player:
 		var r: Rect2 = node.call("get_footprint_rect")
 		if r.size != Vector2.ZERO:
+			if world.wildlife != null and world.wildlife.occupies(r.grow(1)):
+				res["code"] = "blocked"
+				res["reason"] = "Há um animal na área da construção."
+				return res
 			if Rect2(player_position - Vector2(7, 6), Vector2(14, 8)).intersects(r.grow(1.0)):
 				res["code"] = "blocked"
 				res["reason"] = "Saia de cima da construção."
@@ -756,6 +763,8 @@ func move_piece(sid: String, c: Vector2i, rot: int, mirror: bool) -> Dictionary:
 		return {"ok": false, "reason": "Termine a construção primeiro."}
 	if c == node.cell and posmod(rot, 4) == node.rotation_step and mirror == node.mirrored:
 		return {"ok": true, "reason": "", "unchanged": true}
+	if world.wildlife != null and not world.wildlife.attached("fence",sid).is_empty():
+		return {"ok":false,"reason":"Desamarre o animal antes de mover a cerca."}
 	var check: Dictionary = can_place(data.piece_id, c, rot, mirror, sid)
 	if not bool(check["ok"]):
 		return {"ok": false, "reason": str(check["reason"])}
@@ -815,7 +824,12 @@ func demolish(sid: String) -> Dictionary:
 		Game.end_inventory(false)
 		return {"ok":false, "reason":"Peça ausente no registro do mundo."}
 	var refund_text: String = _give_refund(data.get_refund())
-	if not _world_state.call("commit_action", "demolish"):
+	var fauna = world.wildlife
+	var tied: Dictionary = fauna.detach_for_removal("fence",sid) if fauna != null else {}
+	var ok: bool = _world_state.call("commit_action", "demolish")
+	if fauna != null:
+		fauna.finish_removal(tied,ok)
+	if not ok:
 		_world_state.call("add_structure", sid, rec)
 		Game.end_inventory(false)
 		return {"ok": false, "reason": "Não foi possível salvar o mundo. Nada foi demolido."}
@@ -850,6 +864,8 @@ func toggle_open(sid: String) -> Dictionary:
 	if not opening and node.data.collision_kind == BuildPieceData.CollisionKind.DOOR:
 		var r: Rect2 = _footprint_for(node.data, node.cell, node.rotation_step).grow(2.0)
 		var player: Node2D = world.call("get_player")
+		if world.wildlife != null and world.wildlife.occupies(r):
+			return {"ok":false,"reason":"Há um animal na passagem."}
 		if Rect2(player.global_position - Vector2(7, 6), Vector2(14, 8)).intersects(r):
 			return {"ok": false, "reason": "Saia da passagem para fechar."}
 		for e in get_tree().get_nodes_in_group("enemies"):

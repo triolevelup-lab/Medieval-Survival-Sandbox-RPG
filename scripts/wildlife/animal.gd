@@ -36,7 +36,8 @@ var sockets := {}
 var _pose := -1
 var _clip := ""
 var _pages := {}
-var _saddle: Texture2D
+var leash := preload("res://scripts/wildlife/tether.gd").new()
+var hunt_rest := 0.0
 
 
 func setup(owner_node, key: String, data: Dictionary, spec: Dictionary) -> void:
@@ -50,7 +51,7 @@ func setup(owner_node, key: String, data: Dictionary, spec: Dictionary) -> void:
 	position = Vector2(row.x, row.y)
 	home = position
 	courage = 0.8 + posmod(uid.hash(), 41) * 0.01
-	hunger = posmod(uid.hash(), 90) * 0.01
+	hunger = row.get("hunger",posmod(uid.hash(),90)*.01)
 	rethink = posmod(uid.hash(), 220) / 1000.0
 	motion_mode = MOTION_MODE_FLOATING
 	collision_layer = 16
@@ -104,7 +105,7 @@ func pose() -> void:
 	var table: PackedInt32Array = atlas.frames
 	var slot := table[at]
 	if not _pages.has(slot):
-		_pages[slot] = load(atlas.pages[slot])
+		_pages[slot] = manager.texture(atlas.pages[slot])
 	page = _pages[slot]
 	region = Rect2(table[at+1], table[at+2], table[at+3], table[at+4])
 	origin = Vector2(table[at+5], table[at+6]) * 0.5
@@ -121,7 +122,7 @@ func tick(delta: float) -> void:
 	cooldown = maxf(0,cooldown-delta)
 	row.calm = maxf(0,row.calm-delta)
 	rethink -= delta
-	hunger = minf(1,hunger+delta*0.012)
+	manager.Behavior.metabolism(self,delta)
 	var seq: Array = atlas.animations.get(mode, atlas.animations.idle)
 	phase += delta * float(seq[2])/seq[1]
 	if is_dead:
@@ -137,6 +138,7 @@ func tick(delta: float) -> void:
 			impact_done = true
 			manager.hit(self)
 		if mode == "grab":
+			pose()
 			manager.carry(self)
 		if phase >= 1:
 			manager.cancel(self)
@@ -156,34 +158,41 @@ func tick(delta: float) -> void:
 
 
 func walk(desired: Vector2,delta: float) -> void:
-	velocity = desired
-	facing = desired.normalized()
-	var next := global_position + desired*delta
-	if not manager.can_move(self,next):
-		intention = Vector2.ZERO
-		rethink = minf(rethink,.1)
-		velocity = Vector2.ZERO
+	if is_dead or row.ko > 0 or held_by != "":
 		return
-	move_and_slide()
-	if get_slide_collision_count() > 0:
-		rethink = minf(rethink,.12)
+	var dir := desired.normalized()
+	var motion := desired*delta
+	# O índice lógico também vale para peças sem StaticBody na cena.
+	# Cada subpasso curto testa o piso, a corda e depois o corpo varrido.
+	var count := clampi(ceili(motion.length()/4.0),1,32)
+	var step := motion.limit_length(128)/count
+	var start := global_position
+	for i in count:
+		var attempt := step
+		if row.tie != "":
+			attempt = leash.constrain(self,step,false,dir)
+		if attempt.is_zero_approx() or not manager.traversable(self,attempt):
+			break
+		var hit := move_and_collide(attempt,false,.001)
+		if hit != null:
+			break
+	velocity = (global_position-start)/maxf(delta,.00001)
+	if velocity.length_squared() < .01:
+		intention = Vector2.ZERO
+		rethink = maxf(rethink,.22)
+	elif row.tie != "":
+		facing = dir
+	else:
+		facing = velocity.normalized()
 	if row.tie != "":
-		queue_redraw()
+		leash.refresh(self)
 
 
 func _draw() -> void:
 	if page == null:
 		return
 	if row.tie != "":
-		var end: Vector2 = manager.anchor(row)-global_position
-		var start: Vector2 = sockets.get("rope",Vector2.ZERO)
-		var slack := clampf(1.0-end.length()/manager.LENGTH,0,1)
-		var points := PackedVector2Array()
-		for i in 11:
-			var u := i/10.0
-			points.append(start.lerp(end,u)+Vector2(0,slack*15*sin(PI*u)))
-		draw_polyline(points,Color("563221"),2.4)
-		draw_polyline(points,Color("eac070"),1.2)
+		leash.draw(self)
 	if selected:
 		draw_arc(Vector2.ZERO,radius+4,0,TAU,20,Color.GOLD,1.5)
 	if held_by == "":
@@ -191,40 +200,15 @@ func _draw() -> void:
 		draw_circle(Vector2.ZERO,radius,Color(0.08,0.04,0.06,.26))
 		draw_set_transform(Vector2.ZERO)
 	draw_texture_rect_region(page,Rect2(origin,region.size*.5),region)
-	if row.saddle:
-		if _saddle == null:
-			_saddle = load("res://assets/items/horse_saddle.png")
-		draw_texture_rect(_saddle,Rect2(sockets.saddle-Vector2(8,5),Vector2(16,14)),false)
-	if row.reins:
-		draw_line(sockets.mouth,sockets.rope,Color("653720"),1.5)
-		draw_line(sockets.rope,sockets.saddle-Vector2(0,6),Color("9e653b"),1.25)
+	if row.saddle or row.reins:
+		preload("res://scripts/wildlife/rider.gd").tack(self)
 	if row.mounted:
 		_rider()
 	if selected or health < max_health:
-		var y := origin.y-5.0
+		var y := minf(origin.y-5.0, sockets.rider.y-36.0) if row.mounted else origin.y-5.0
 		draw_rect(Rect2(-12,y,24,3),Color("38232e"))
 		draw_rect(Rect2(-11,y+1,22.0*health/max_health,1),Color("ec9259"))
 
 # Recorte superior da pose real, preservando o encaixe da armadura e o balanço da sela.
 func _rider() -> void:
-	var p = manager.world.player
-	var seat: Vector2 = sockets.rider.round()
-	var side := absf(facing.x)>.4
-	for sign_x in [-1,1]:
-		if side and sign_x*facing.x<0:
-			continue
-		var knee := seat+Vector2(sign_x*7,6)
-		var boot := seat+Vector2(sign_x*(5 if side else 8),14)
-		draw_line(seat,knee,Color("352b30"),6)
-		draw_line(seat,knee,Color("796049"),4)
-		draw_line(knee,boot,Color("412b24"),5)
-		draw_rect(Rect2(boot-Vector2(2,2),Vector2(6,4)),Color("563823"))
-	for layer in [p.sprite,p.sprite.get_node("ArmorLayer")]:
-		if layer.sprite_frames==null or (layer!=p.sprite and not layer.visible):
-			continue
-		if not layer.sprite_frames.has_animation(layer.animation):
-			continue
-		var tex: Texture2D = layer.sprite_frames.get_frame_texture(layer.animation,layer.frame)
-		if tex != null:
-			var crop := Rect2(0,0,176,90)
-			draw_texture_rect_region(tex,Rect2(seat-Vector2(44,44),crop.size*.5),crop)
+	preload("res://scripts/wildlife/rider.gd").draw(self)

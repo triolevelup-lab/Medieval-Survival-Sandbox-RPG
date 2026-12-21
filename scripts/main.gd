@@ -122,8 +122,8 @@ func _on_world_dragged(viewport_pos: Vector2) -> void:
 		build_placement.set_target(_to_world(viewport_pos))
 
 
-## Toque na área de jogo. Prioridade: inimigo (alvo de combate) > bancada > construção em andamento >
-## porta/janela/portão pronto > passagem de caverna (0.8.0) > árvore/pedra > limpar.
+## Toque na área de jogo. Prioridade: fauna e âncora > inimigo > bancada > construção em andamento >
+## porta/janela/portão pronto > passagem de caverna (0.8.0) > árvore/pedra > capim > limpar.
 ## Os alvos são independentes: tocar numa árvore NÃO muda o inimigo selecionado.
 ## No modo de posicionamento, o toque só move a prévia. No modo de edição, o toque escolhe uma peça construída.
 func _on_world_tapped(viewport_pos: Vector2) -> void:
@@ -172,6 +172,8 @@ func _on_world_tapped(viewport_pos: Vector2) -> void:
 	if resource_node != null:
 		_select_construction("")
 		player.harvester.set_interaction_target(resource_node)
+		return
+	if fauna_actions.select_grass(world_pos):
 		return
 	player.clear_target()
 	player.harvester.clear_interaction_target()

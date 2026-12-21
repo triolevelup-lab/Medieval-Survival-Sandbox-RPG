@@ -36,7 +36,18 @@ func _migration() -> void:
 	var a=sim.live.walker
 	var old=cm().chunk_of_pos(a.home)
 	var next=cm().chunk_rect_tiles(old+Vector2i.RIGHT).get_center()
-	a.position=Vector2(next)*32+Vector2(16,16)
+	# O centro histórico (264,600) fica no avião. Exercitar separadamente
+	# o bloqueio do landmark e a migração para uma célula válida no mesmo chunk.
+	check("avião continua sólido",world.current_map.is_tile_blocked(next))
+	var point_found := false
+	for x in range(1,8):
+		var candidate=Vector2(next+Vector2i(x,0))*32+Vector2(16,16)
+		if sim.viable(candidate,a.radius):
+			a.position=candidate
+			point_found=true
+			break
+	check("destino da migração livre",point_found)
+	var expected=a.position
 	var dest=cm().chunk_of_pos(a.position)
 	var wr=weakref(a)
 	sim.snapshot()
@@ -50,6 +61,7 @@ func _migration() -> void:
 	world._enter_map("overworld",Vector2(next)*32)
 	sim.populate(dest)
 	check("um registro e um corpo no destino",sim.live.has("walker") and sim.records.has("walker"))
+	check("posição exata na migração",sim.live.has("walker") and sim.live.walker.position==expected)
 	check("cache dentro da regra",ws().loaded_region_count()<=48)
 
 func _trees() -> void:
@@ -159,9 +171,10 @@ func _gallery() -> void:
 	horse.row.tie="player"
 	horse.switch("idle")
 	horse.pose()
+	horse.leash.refresh(horse)
 	await shot("corda")
 	horse.position+=Vector2(61,0)
-	horse.queue_redraw()
+	horse.leash.refresh(horse)
 	await shot("corda_tensa")
 	horse.position-=Vector2(61,0)
 	horse.row.merge({"tie":"","trust":3,"saddle":true,"reins":true,"mounted":true},true)

@@ -50,6 +50,7 @@ const KNOWN_KEYS: Array = ["version", "world_id", "saved_at", "nodes", "structur
 const REGION_CACHE_LIMIT := 48
 
 ## Emitido logo antes de gravar (o mundo atualiza a posição do jogador nessa hora).
+signal before_commit
 signal before_save
 
 @export var save_delay: float = 0.6
@@ -618,7 +619,7 @@ func get_player_location() -> Dictionary:
 func set_player_location(map_id: String, pos: Vector2, spawn: Vector2, extra: Dictionary = {}, min_move: float = 32.0) -> void:
 	var old_map: String = str(_player.get("map_id", ""))
 	var old_pos := Vector2(float(_player.get("x", 0.0)), float(_player.get("y", 0.0)))
-	var changed: bool = old_map != map_id or old_pos.distance_to(pos) >= min_move
+	var changed: bool = old_map != map_id or (old_pos != pos.snapped(Vector2(.5,.5)) and old_pos.distance_to(pos) >= min_move)
 	changed = changed or float(_player.get("spawn_x", 0.0)) != spawn.x or float(_player.get("spawn_y", 0.0)) != spawn.y
 	for k in extra.keys():
 		if str(_player.get(k, "")) != str(extra[k]):
@@ -845,6 +846,7 @@ func save_now() -> bool:
 func _commit(operation: String, changes: Dictionary) -> bool:
 	if session == null or session.busy or session.blocked != "":
 		return false
+	before_commit.emit()
 	if _timer != null:
 		_timer.stop()
 	for key in _region_dirty:
