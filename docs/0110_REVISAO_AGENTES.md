@@ -15,6 +15,8 @@ A coordenação trabalhou com oito agentes em lotes, contando duas execuções d
 
 ## Modelos e animações
 
+[Galeria de entrega com os 90 modelos](0110_PRANCHAS.md). É uma seleção gerada após a revisão. Os arquivos locais de avaliação e o filme da Godot não acompanham estas pranchas.
+
 As pranchas mostram oito direções em repouso, deslocamento e uma ação. Os ângulos ausentes nas referências foram inferidos. A última conferência de modelos usou o gerador f79bac182a. As imagens do caribu jovem e do coiote jovem mudaram na consolidação e André voltou a examiná-las.
 
 As correções incluem a crina ao pastar, marcações do cavalo, orelhas do potro, volume da lã, cascos, proporções e pelagem juvenis, patas, caudas, focinhos e as mãos do Ancestral. Caribu adulto e guaxinins adulto e jovem precisaram de três rodadas. Alguns detalhes da face dos esquilos e do guaxinim jovem se perdem na redução. Todos os 90 modelos tiveram ao menos uma página modificada.

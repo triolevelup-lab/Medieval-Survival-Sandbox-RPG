@@ -27,6 +27,10 @@ Não somamos novamente as repetições. A integridade da 0.10.5 também terminou
 - A primeira gravação da sequência completa teve três falhas. O roteiro criava o Ancestral sob identificador genérico e o validador recusava as transações. A correção usou o ID reservado, sem enfraquecer a validação. A versão A1 passou em 95 verificações, mas a revisão visual devolveu a elevação da presa. A2 tem uma verificação adicional.
 - O atlas do lago azul tem divergência gráfica intermitente documentada na pendência 8. O ensaio final de comparação passou em 34 verificações e o shader informou TUDO CERTO. A natação não foi alterada.
 
+## Evidências e reprodução
+
+A [galeria dos 90 modelos](0110_PRANCHAS.md) foi empacotada a partir da Oficina. A cópia local das capturas da Godot, do vídeo e dos relatórios brutos desta rodada ficou fora do GitHub após a desconexão da máquina. Os testes abaixo produzem novas capturas e arquivos de medição. Os dados históricos no diretório `0110_dados` pertencem à primeira etapa.
+
 ## Repetir em uma pasta nova
 
 Usar Linux, Python 3, Godot 4.3 e Xvfb. Os executores recusam um diretório de resultados já usado. Para comparar desempenho, rodar isoladamente, com o mesmo roteiro nas duas revisões. A bateria de uma hora acelerada usa 10 Hz. O ensaio de sessão integrada dispensa o passo fixo.

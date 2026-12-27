@@ -2,7 +2,7 @@
 
 A 0.11.0 está na [branch da fauna](https://github.com/triolevelup-lab/Medieval-Survival-Sandbox-RPG/tree/codex/wildlife-ecosystem-0.11.0). O número da versão mudou e o nome do aplicativo foi preservado. **Faça uma cópia da pasta inteira da partida antes de atualizar e use um mundo separado para os primeiros testes.** A validação foi feita na Godot 4.3 em Linux. Ainda não há APK desta entrega.
 
-[Como funciona e o que mudou](0110_FINALIZACAO.md) · [Espécies](0110_ESPECIES.md) · [Oficina](0110_OFICINA.md) · [Ecologia](0110_EQUILIBRIO_ECOLOGICO.md) · [Arte e revisão](0110_REVISAO_AGENTES.md) · [Desempenho](0110_MEDICOES.md) · [Testes e roteiro Android](0110_TESTES.md)
+[Como funciona e o que mudou](0110_FINALIZACAO.md) · [Espécies](0110_ESPECIES.md) · [90 modelos em imagens](0110_PRANCHAS.md) · [Oficina](0110_OFICINA.md) · [Ecologia](0110_EQUILIBRIO_ECOLOGICO.md) · [Arte e revisão](0110_REVISAO_AGENTES.md) · [Desempenho](0110_MEDICOES.md) · [Testes e roteiro Android](0110_TESTES.md)
 
 ## O que entrou no mundo
 

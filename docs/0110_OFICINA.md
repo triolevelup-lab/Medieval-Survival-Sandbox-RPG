@@ -1,5 +1,9 @@
 # Oficina de Personagens 2 e produção de sprites
 
+[Baixar o instalador e painel da fauna](https://github.com/triolevelup-lab/Medieval-Survival-Sandbox-RPG/raw/325990e63398f7d7d78a32a196b316818d1c100c/tools/oficina_export/fauna/Integrar-Oficina-2.html) · [Ver o arquivo na branch](../tools/oficina_export/fauna/Integrar-Oficina-2.html) · [Pranchas dos 90 modelos](0110_PRANCHAS.md)
+
+O instalador funciona localmente no navegador. No GitHub, use o botão de baixar o arquivo e abra o HTML salvo. O painel tem opções para animais, filhotes, monstros e montarias. É possível ajustar tronco, largura, quadril, cabeça, focinho, pescoço, orelhas e cauda nos modelos compatíveis.
+
 ## O que existe
 
 A equipe escolheu a [Oficina 2](REFERENCIA_OFICINA_DE_PERSONAGENS.md). O histórico Git e o anexo de planejamento não contêm o HTML de 1.259.627 bytes. O endereço privado forneceu a página de acesso sem o código do gerador. A autorização de usar a 2 ficou registrada. A Oficina 1 e os estudos paralelos continuam fora. O artefato hospedado no Claude permanece inalterado.
@@ -41,6 +45,8 @@ node "$P/install.js" --instalador "$dest/Integrar-Oficina-2.html"
 CHROMIUM=/usr/bin/chromium node "$P/test_panel.js"
 git status --short
 ```
+
+A cópia pronta no GitHub foi empacotada de novo após a interrupção da máquina. A conferência comparou o módulo e o HTML com os de `install.js`, usando os mesmos pixels das duas imagens internas com outra compressão PNG sem perda. Checamos a sintaxe do script, a inserção em documento de teste e a leitura completa do arquivo publicado. Os ensaios com Chromium usaram o instalador do lote anterior à desconexão. O teste sem o HTML oficial simula controles humanos. Para repetir com o original, use `OFICINA2=/caminho/Oficina_de_personagens_2.html CHROMIUM=/usr/bin/chromium node "$P/test_panel.js"`.
 
 Com o HTML oficial, também é possível chamar `node "$P/install.js" /caminho/Oficina_de_personagens_2.html "$dest/Oficina-2-com-fauna.html"`. Reimportar na Godot após regenerar. Os scripts JavaScript só rodam nas ferramentas externas.
 
