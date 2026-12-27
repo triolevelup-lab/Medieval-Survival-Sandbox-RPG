@@ -69,16 +69,16 @@
       {
         "id": "rabbit_field",
         "frames": 576,
-        "distinct": 501,
+        "distinct": 560,
         "pages": 1,
-        "bytes_rgba": 886780
+        "bytes_rgba": 1111008
       },
       {
         "id": "rabbit_field_young",
         "frames": 576,
-        "distinct": 487,
+        "distinct": 557,
         "pages": 1,
-        "bytes_rgba": 393360
+        "bytes_rgba": 518320
       }
     ]
   },
@@ -146,16 +146,16 @@
       {
         "id": "sheep",
         "frames": 576,
-        "distinct": 492,
-        "pages": 2,
-        "bytes_rgba": 4197800
+        "distinct": 558,
+        "pages": 3,
+        "bytes_rgba": 5189336
       },
       {
         "id": "sheep_young",
         "frames": 576,
-        "distinct": 494,
-        "pages": 1,
-        "bytes_rgba": 1760312
+        "distinct": 559,
+        "pages": 2,
+        "bytes_rgba": 2065708
       }
     ]
   },
@@ -220,16 +220,16 @@
       {
         "id": "horse",
         "frames": 704,
-        "distinct": 560,
-        "pages": 13,
-        "bytes_rgba": 27424796
+        "distinct": 688,
+        "pages": 17,
+        "bytes_rgba": 34505048
       },
       {
         "id": "horse_young",
         "frames": 576,
-        "distinct": 504,
-        "pages": 5,
-        "bytes_rgba": 10528512
+        "distinct": 560,
+        "pages": 6,
+        "bytes_rgba": 11416180
       }
     ]
   },
@@ -291,16 +291,16 @@
       {
         "id": "cattle",
         "frames": 640,
-        "distinct": 551,
-        "pages": 7,
-        "bytes_rgba": 13809256
+        "distinct": 607,
+        "pages": 9,
+        "bytes_rgba": 18351104
       },
       {
         "id": "cattle_young",
         "frames": 576,
-        "distinct": 502,
+        "distinct": 560,
         "pages": 3,
-        "bytes_rgba": 4855408
+        "bytes_rgba": 6104276
       }
     ]
   },
@@ -369,16 +369,16 @@
       {
         "id": "deer",
         "frames": 576,
-        "distinct": 504,
-        "pages": 5,
-        "bytes_rgba": 11235068
+        "distinct": 560,
+        "pages": 6,
+        "bytes_rgba": 13255388
       },
       {
         "id": "deer_young",
         "frames": 576,
-        "distinct": 504,
+        "distinct": 560,
         "pages": 3,
-        "bytes_rgba": 5456920
+        "bytes_rgba": 5830864
       }
     ]
   },
@@ -444,14 +444,14 @@
         "frames": 512,
         "distinct": 496,
         "pages": 3,
-        "bytes_rgba": 4675392
+        "bytes_rgba": 4654904
       },
       {
         "id": "red_fox_young",
         "frames": 448,
         "distinct": 440,
         "pages": 1,
-        "bytes_rgba": 1438184
+        "bytes_rgba": 1447824
       }
     ]
   },
@@ -518,16 +518,16 @@
       {
         "id": "wild_boar",
         "frames": 512,
-        "distinct": 496,
+        "distinct": 493,
         "pages": 3,
-        "bytes_rgba": 5617860
+        "bytes_rgba": 6466280
       },
       {
         "id": "wild_boar_young",
         "frames": 448,
-        "distinct": 435,
+        "distinct": 432,
         "pages": 2,
-        "bytes_rgba": 1985792
+        "bytes_rgba": 2227864
       }
     ]
   },
@@ -595,16 +595,16 @@
       {
         "id": "squirrel",
         "frames": 448,
-        "distinct": 439,
+        "distinct": 440,
         "pages": 1,
-        "bytes_rgba": 344448
+        "bytes_rgba": 409200
       },
       {
         "id": "squirrel_young",
         "frames": 448,
-        "distinct": 427,
+        "distinct": 438,
         "pages": 1,
-        "bytes_rgba": 178176
+        "bytes_rgba": 223076
       }
     ]
   },
@@ -671,14 +671,14 @@
         "frames": 512,
         "distinct": 496,
         "pages": 4,
-        "bytes_rgba": 8095504
+        "bytes_rgba": 7662772
       },
       {
         "id": "gray_wolf_young",
         "frames": 448,
         "distinct": 440,
         "pages": 2,
-        "bytes_rgba": 2560944
+        "bytes_rgba": 2431940
       }
     ]
   },
@@ -744,16 +744,16 @@
       {
         "id": "brown_bear",
         "frames": 512,
-        "distinct": 489,
+        "distinct": 493,
         "pages": 9,
-        "bytes_rgba": 18321156
+        "bytes_rgba": 19716656
       },
       {
         "id": "brown_bear_young",
         "frames": 448,
         "distinct": 432,
         "pages": 3,
-        "bytes_rgba": 6378500
+        "bytes_rgba": 6854672
       }
     ]
   },
@@ -814,15 +814,15 @@
         "id": "moose",
         "frames": 512,
         "distinct": 496,
-        "pages": 9,
-        "bytes_rgba": 18961096
+        "pages": 11,
+        "bytes_rgba": 22486276
       },
       {
         "id": "moose_young",
         "frames": 448,
         "distinct": 440,
         "pages": 4,
-        "bytes_rgba": 7636300
+        "bytes_rgba": 8077524
       }
     ]
   },
@@ -886,14 +886,14 @@
         "frames": 512,
         "distinct": 495,
         "pages": 2,
-        "bytes_rgba": 2611984
+        "bytes_rgba": 2599480
       },
       {
         "id": "badger_young",
         "frames": 448,
-        "distinct": 439,
+        "distinct": 436,
         "pages": 1,
-        "bytes_rgba": 902704
+        "bytes_rgba": 961528
       }
     ]
   },
@@ -958,14 +958,14 @@
         "frames": 512,
         "distinct": 496,
         "pages": 4,
-        "bytes_rgba": 8923980
+        "bytes_rgba": 7644316
       },
       {
         "id": "jaguar_young",
         "frames": 448,
         "distinct": 440,
         "pages": 2,
-        "bytes_rgba": 2694456
+        "bytes_rgba": 2759456
       }
     ]
   },
@@ -1028,14 +1028,14 @@
         "frames": 448,
         "distinct": 440,
         "pages": 2,
-        "bytes_rgba": 2475048
+        "bytes_rgba": 2054584
       },
       {
         "id": "jungle_monkey_young",
         "frames": 448,
         "distinct": 440,
         "pages": 1,
-        "bytes_rgba": 919032
+        "bytes_rgba": 950304
       }
     ]
   },
@@ -1097,14 +1097,14 @@
         "frames": 448,
         "distinct": 437,
         "pages": 4,
-        "bytes_rgba": 8355340
+        "bytes_rgba": 8580832
       },
       {
         "id": "tapir_young",
         "frames": 448,
         "distinct": 432,
         "pages": 2,
-        "bytes_rgba": 3291964
+        "bytes_rgba": 3611572
       }
     ]
   },
@@ -1168,16 +1168,16 @@
       {
         "id": "tropical_snake",
         "frames": 512,
-        "distinct": 360,
-        "pages": 2,
-        "bytes_rgba": 4000208
+        "distinct": 496,
+        "pages": 3,
+        "bytes_rgba": 5898080
       },
       {
         "id": "tropical_snake_young",
         "frames": 448,
-        "distinct": 312,
-        "pages": 1,
-        "bytes_rgba": 1434648
+        "distinct": 440,
+        "pages": 2,
+        "bytes_rgba": 1986624
       }
     ]
   },
@@ -1241,14 +1241,14 @@
         "frames": 512,
         "distinct": 496,
         "pages": 3,
-        "bytes_rgba": 5012812
+        "bytes_rgba": 5948352
       },
       {
         "id": "lynx_young",
         "frames": 448,
         "distinct": 439,
-        "pages": 1,
-        "bytes_rgba": 1682944
+        "pages": 2,
+        "bytes_rgba": 2071632
       }
     ]
   },
@@ -1310,15 +1310,15 @@
         "id": "caribou",
         "frames": 448,
         "distinct": 440,
-        "pages": 6,
-        "bytes_rgba": 11578956
+        "pages": 7,
+        "bytes_rgba": 13674564
       },
       {
         "id": "caribou_young",
         "frames": 448,
         "distinct": 440,
         "pages": 3,
-        "bytes_rgba": 5750480
+        "bytes_rgba": 5667188
       }
     ]
   },
@@ -1381,16 +1381,16 @@
       {
         "id": "forest_hare",
         "frames": 448,
-        "distinct": 437,
+        "distinct": 440,
         "pages": 1,
-        "bytes_rgba": 1002288
+        "bytes_rgba": 1083624
       },
       {
         "id": "forest_hare_young",
         "frames": 448,
-        "distinct": 431,
+        "distinct": 440,
         "pages": 1,
-        "bytes_rgba": 453252
+        "bytes_rgba": 516464
       }
     ]
   },
@@ -1454,14 +1454,14 @@
         "frames": 512,
         "distinct": 496,
         "pages": 3,
-        "bytes_rgba": 4996988
+        "bytes_rgba": 5002328
       },
       {
         "id": "arctic_fox_young",
         "frames": 448,
         "distinct": 440,
         "pages": 1,
-        "bytes_rgba": 1501416
+        "bytes_rgba": 1541000
       }
     ]
   },
@@ -1524,16 +1524,16 @@
       {
         "id": "polar_bear",
         "frames": 512,
-        "distinct": 489,
+        "distinct": 493,
         "pages": 12,
-        "bytes_rgba": 24678012
+        "bytes_rgba": 23934704
       },
       {
         "id": "polar_bear_young",
         "frames": 448,
         "distinct": 432,
         "pages": 4,
-        "bytes_rgba": 8229792
+        "bytes_rgba": 8281688
       }
     ]
   },
@@ -1593,16 +1593,16 @@
       {
         "id": "arctic_hare",
         "frames": 448,
-        "distinct": 439,
+        "distinct": 440,
         "pages": 1,
-        "bytes_rgba": 1220120
+        "bytes_rgba": 1390000
       },
       {
         "id": "arctic_hare_young",
         "frames": 448,
-        "distinct": 435,
+        "distinct": 440,
         "pages": 1,
-        "bytes_rgba": 531456
+        "bytes_rgba": 639392
       }
     ]
   },
@@ -1666,14 +1666,14 @@
         "frames": 512,
         "distinct": 496,
         "pages": 4,
-        "bytes_rgba": 7112340
+        "bytes_rgba": 7156352
       },
       {
         "id": "coyote_young",
         "frames": 448,
         "distinct": 440,
         "pages": 2,
-        "bytes_rgba": 2200324
+        "bytes_rgba": 2283556
       }
     ]
   },
@@ -1733,16 +1733,16 @@
       {
         "id": "armadillo",
         "frames": 448,
-        "distinct": 418,
+        "distinct": 438,
         "pages": 1,
-        "bytes_rgba": 1718640
+        "bytes_rgba": 1979264
       },
       {
         "id": "armadillo_young",
         "frames": 448,
-        "distinct": 426,
+        "distinct": 438,
         "pages": 1,
-        "bytes_rgba": 765440
+        "bytes_rgba": 773952
       }
     ]
   },
@@ -1807,16 +1807,16 @@
       {
         "id": "sun_lizard",
         "frames": 448,
-        "distinct": 433,
+        "distinct": 440,
         "pages": 1,
-        "bytes_rgba": 1270920
+        "bytes_rgba": 1140304
       },
       {
         "id": "sun_lizard_young",
         "frames": 448,
-        "distinct": 438,
+        "distinct": 439,
         "pages": 1,
-        "bytes_rgba": 487920
+        "bytes_rgba": 463008
       }
     ]
   },
@@ -1877,16 +1877,16 @@
       {
         "id": "mountain_goat",
         "frames": 576,
-        "distinct": 503,
-        "pages": 2,
-        "bytes_rgba": 4356100
+        "distinct": 560,
+        "pages": 3,
+        "bytes_rgba": 5200336
       },
       {
         "id": "mountain_goat_young",
         "frames": 576,
-        "distinct": 503,
-        "pages": 2,
-        "bytes_rgba": 2148100
+        "distinct": 560,
+        "pages": 1,
+        "bytes_rgba": 2065856
       }
     ]
   },
@@ -1949,16 +1949,16 @@
       {
         "id": "mountain_eagle",
         "frames": 512,
-        "distinct": 337,
-        "pages": 3,
-        "bytes_rgba": 5320532
+        "distinct": 440,
+        "pages": 4,
+        "bytes_rgba": 7099924
       },
       {
         "id": "mountain_eagle_young",
         "frames": 448,
-        "distinct": 310,
-        "pages": 1,
-        "bytes_rgba": 1689180
+        "distinct": 400,
+        "pages": 2,
+        "bytes_rgba": 2702236
       }
     ]
   },
@@ -2020,16 +2020,16 @@
       {
         "id": "wild_ram",
         "frames": 640,
-        "distinct": 552,
+        "distinct": 608,
         "pages": 4,
-        "bytes_rgba": 7049976
+        "bytes_rgba": 8394368
       },
       {
         "id": "wild_ram_young",
         "frames": 576,
-        "distinct": 504,
+        "distinct": 560,
         "pages": 2,
-        "bytes_rgba": 2759228
+        "bytes_rgba": 3105868
       }
     ]
   },
@@ -2093,16 +2093,16 @@
       {
         "id": "marmot",
         "frames": 448,
-        "distinct": 437,
+        "distinct": 432,
         "pages": 1,
-        "bytes_rgba": 1766124
+        "bytes_rgba": 1650128
       },
       {
         "id": "marmot_young",
         "frames": 448,
-        "distinct": 430,
+        "distinct": 428,
         "pages": 1,
-        "bytes_rgba": 715560
+        "bytes_rgba": 671640
       }
     ]
   },
@@ -2162,16 +2162,16 @@
       {
         "id": "rock_scorpion",
         "frames": 512,
-        "distinct": 312,
+        "distinct": 487,
         "pages": 1,
-        "bytes_rgba": 519684
+        "bytes_rgba": 825184
       },
       {
         "id": "rock_scorpion_young",
         "frames": 448,
-        "distinct": 223,
+        "distinct": 415,
         "pages": 1,
-        "bytes_rgba": 177844
+        "bytes_rgba": 309288
       }
     ]
   },
@@ -2228,16 +2228,16 @@
       {
         "id": "peacock",
         "frames": 448,
-        "distinct": 434,
+        "distinct": 440,
         "pages": 3,
-        "bytes_rgba": 5491984
+        "bytes_rgba": 5973024
       },
       {
         "id": "peacock_young",
         "frames": 448,
-        "distinct": 336,
+        "distinct": 400,
         "pages": 1,
-        "bytes_rgba": 1723232
+        "bytes_rgba": 2083520
       }
     ]
   },
@@ -2295,15 +2295,15 @@
         "id": "golden_deer",
         "frames": 448,
         "distinct": 440,
-        "pages": 5,
-        "bytes_rgba": 10959680
+        "pages": 6,
+        "bytes_rgba": 11618848
       },
       {
         "id": "golden_deer_young",
         "frames": 448,
         "distinct": 440,
         "pages": 3,
-        "bytes_rgba": 5247200
+        "bytes_rgba": 4949616
       }
     ]
   },
@@ -2360,16 +2360,16 @@
       {
         "id": "raccoon",
         "frames": 448,
-        "distinct": 439,
+        "distinct": 440,
         "pages": 2,
-        "bytes_rgba": 3623704
+        "bytes_rgba": 3531252
       },
       {
         "id": "raccoon_young",
         "frames": 448,
         "distinct": 440,
         "pages": 1,
-        "bytes_rgba": 1352124
+        "bytes_rgba": 1286944
       }
     ]
   },
@@ -2428,16 +2428,16 @@
       {
         "id": "pheasant",
         "frames": 448,
-        "distinct": 335,
+        "distinct": 400,
         "pages": 2,
-        "bytes_rgba": 2833532
+        "bytes_rgba": 3235632
       },
       {
         "id": "pheasant_young",
         "frames": 448,
-        "distinct": 336,
+        "distinct": 400,
         "pages": 1,
-        "bytes_rgba": 952848
+        "bytes_rgba": 1130976
       }
     ]
   },
@@ -2497,16 +2497,16 @@
       {
         "id": "cave_bat",
         "frames": 448,
-        "distinct": 309,
+        "distinct": 395,
         "pages": 1,
-        "bytes_rgba": 1346008
+        "bytes_rgba": 1247676
       },
       {
         "id": "cave_bat_young",
         "frames": 448,
-        "distinct": 309,
+        "distinct": 400,
         "pages": 1,
-        "bytes_rgba": 570448
+        "bytes_rgba": 556800
       }
     ]
   },
@@ -2566,16 +2566,16 @@
       {
         "id": "blind_salamander",
         "frames": 448,
-        "distinct": 433,
+        "distinct": 440,
         "pages": 1,
-        "bytes_rgba": 1693608
+        "bytes_rgba": 1822912
       },
       {
         "id": "blind_salamander_young",
         "frames": 448,
-        "distinct": 437,
+        "distinct": 440,
         "pages": 1,
-        "bytes_rgba": 621712
+        "bytes_rgba": 696960
       }
     ]
   },
@@ -2633,9 +2633,9 @@
       {
         "id": "green_slime",
         "frames": 512,
-        "distinct": 232,
+        "distinct": 392,
         "pages": 1,
-        "bytes_rgba": 1813240
+        "bytes_rgba": 3070740
       }
     ]
   },
@@ -2696,9 +2696,9 @@
       {
         "id": "field_maw",
         "frames": 512,
-        "distinct": 483,
+        "distinct": 492,
         "pages": 6,
-        "bytes_rgba": 11739000
+        "bytes_rgba": 11312148
       }
     ]
   },
@@ -2759,9 +2759,9 @@
       {
         "id": "thorn_walker",
         "frames": 512,
-        "distinct": 336,
-        "pages": 5,
-        "bytes_rgba": 9782296
+        "distinct": 456,
+        "pages": 9,
+        "bytes_rgba": 20054536
       }
     ]
   },
@@ -2828,9 +2828,9 @@
       {
         "id": "ancient_devourer",
         "frames": 640,
-        "distinct": 456,
-        "pages": 97,
-        "bytes_rgba": 149481148
+        "distinct": 583,
+        "pages": 86,
+        "bytes_rgba": 150231892
       }
     ]
   },
@@ -2888,9 +2888,9 @@
       {
         "id": "moss_eater",
         "frames": 512,
-        "distinct": 482,
-        "pages": 5,
-        "bytes_rgba": 8892016
+        "distinct": 492,
+        "pages": 4,
+        "bytes_rgba": 8499524
       }
     ]
   },
@@ -2953,8 +2953,8 @@
         "id": "jungle_jaws",
         "frames": 512,
         "distinct": 496,
-        "pages": 9,
-        "bytes_rgba": 20075668
+        "pages": 10,
+        "bytes_rgba": 21867908
       }
     ]
   },
@@ -3014,9 +3014,9 @@
       {
         "id": "living_vine",
         "frames": 512,
-        "distinct": 360,
-        "pages": 10,
-        "bytes_rgba": 20532212
+        "distinct": 496,
+        "pages": 9,
+        "bytes_rgba": 18834248
       }
     ]
   },
@@ -3076,9 +3076,9 @@
       {
         "id": "pine_watcher",
         "frames": 512,
-        "distinct": 336,
-        "pages": 8,
-        "bytes_rgba": 16037148
+        "distinct": 456,
+        "pages": 18,
+        "bytes_rgba": 36950608
       }
     ]
   },
@@ -3136,9 +3136,9 @@
       {
         "id": "ice_slime",
         "frames": 512,
-        "distinct": 232,
-        "pages": 1,
-        "bytes_rgba": 1881152
+        "distinct": 392,
+        "pages": 2,
+        "bytes_rgba": 3747680
       }
     ]
   },
@@ -3196,9 +3196,9 @@
       {
         "id": "ice_colossus",
         "frames": 512,
-        "distinct": 336,
-        "pages": 28,
-        "bytes_rgba": 59405988
+        "distinct": 456,
+        "pages": 44,
+        "bytes_rgba": 85380932
       }
     ]
   },
@@ -3259,9 +3259,9 @@
       {
         "id": "crimson_burrower",
         "frames": 512,
-        "distinct": 483,
-        "pages": 4,
-        "bytes_rgba": 8291652
+        "distinct": 492,
+        "pages": 5,
+        "bytes_rgba": 10163140
       }
     ]
   },
@@ -3319,9 +3319,9 @@
       {
         "id": "granite_golem",
         "frames": 512,
-        "distinct": 336,
-        "pages": 18,
-        "bytes_rgba": 38407784
+        "distinct": 456,
+        "pages": 25,
+        "bytes_rgba": 49303288
       }
     ]
   },
@@ -3381,9 +3381,9 @@
       {
         "id": "rock_breaker",
         "frames": 512,
-        "distinct": 486,
+        "distinct": 492,
         "pages": 8,
-        "bytes_rgba": 15586288
+        "bytes_rgba": 16888984
       }
     ]
   },
@@ -3441,9 +3441,9 @@
       {
         "id": "prism_guardian",
         "frames": 512,
-        "distinct": 496,
-        "pages": 12,
-        "bytes_rgba": 25388000
+        "distinct": 493,
+        "pages": 16,
+        "bytes_rgba": 32751428
       }
     ]
   },
@@ -3501,9 +3501,9 @@
       {
         "id": "petal_spirit",
         "frames": 512,
-        "distinct": 424,
-        "pages": 5,
-        "bytes_rgba": 9711696
+        "distinct": 496,
+        "pages": 6,
+        "bytes_rgba": 12146692
       }
     ]
   },
@@ -3561,9 +3561,9 @@
       {
         "id": "abyss_slime",
         "frames": 512,
-        "distinct": 232,
+        "distinct": 376,
         "pages": 2,
-        "bytes_rgba": 2405092
+        "bytes_rgba": 4132048
       }
     ]
   },
@@ -3624,9 +3624,9 @@
       {
         "id": "deep_spider",
         "frames": 512,
-        "distinct": 330,
-        "pages": 3,
-        "bytes_rgba": 6222684
+        "distinct": 454,
+        "pages": 4,
+        "bytes_rgba": 8800552
       }
     ]
   },
@@ -3688,8 +3688,8 @@
         "id": "cave_devourer",
         "frames": 512,
         "distinct": 496,
-        "pages": 17,
-        "bytes_rgba": 33825532
+        "pages": 14,
+        "bytes_rgba": 29167380
       }
     ]
   }
