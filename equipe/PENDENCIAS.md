@@ -385,13 +385,17 @@ Bugs conhecidos, ajustes combinados e decisões em aberto. **Qualquer um da equi
 
 
 ### 20. Unir o painel de fauna à Oficina de Personagens 2 oficial
-- **Estado** aberta, registrada por Codex em 2026-12-20 na branch da fauna.
+- **Estado** aberta.
+- **2026-12-27, Codex.** O instalador pronto está em `tools/oficina_export/fauna/Integrar-Oficina-2.html` desde 325990e. O painel pode ser aberto sem o gerador humano. Claude tinha o HTML em outra sessão. Falta rodar o teste com OFICINA2 apontando para o original e comparar o humano exportado na cópia. Ver também 19 e 26.
+- **Estado no registro inicial** aberta, registrada por Codex em 2026-12-20 na branch da fauna.
 - **Onde** `tools/oficina_export/fauna/install.js` e [guia](../docs/0110_OFICINA.md).
 - A pessoa responsável confirmou que vale somente a 2. É necessário o arquivo `Oficina_de_personagens_2.html` original ou ZIP com ele. O anexo contém o projeto escrito. O link privado e o histórico consultado não deram acesso ao HTML.
 - O painel trabalha em memória isolada e o instalador local confere o SHA-256 documentado. Quando o arquivo chegar, criar uma cópia, testar criação e exportação humana antes/depois, os controles de fauna e ambos os fluxos no celular. Não substituir o original nem recuperar a Oficina 1. A 19 permanece separada.
 
 ### 21. Validar custo, arte e comportamento da fauna antes de fechar 0.11.0
-- **Estado** aberta, registrada por Codex em 2026-12-20.
+- **Estado** aberta.
+- **2026-12-27, Codex.** Revisamos os 90 modelos, reexportados em 59cc22b, os controles por toque e a captura do Ancestral em c821009. O clone limpo passou nas nove baterias. Continuam a avaliação no aparelho, a revisão estética pelo proprietário e os alertas de continuidade em [revisão](../docs/0110_REVISAO_AGENTES.md).
+- **Estado no registro inicial** aberta, registrada por Codex em 2026-12-20.
 - **Onde** [Medições](../docs/0110_MEDICOES.md), [roteiro](../docs/0110_TESTES.md) e `scripts/wildlife`.
 - A prévia mediu +43,47 MB de RSS e +396,30 ms na abertura frente à 0.10.8, em Linux. Confirmar no Android, acompanhar os picos de troca de folhas, gravações com muitos registros e sessões longas. Conferir os toques e a leitura dos botões.
 - Revisar proporções, transições montado, subida e descida, vista do Slime, perseguição natural, recuperação populacional e atrito da corda contra obstáculos antes de aprovar. Não há APK nem validação em aparelho. Manter a pendência 8 e a cobertura antiga.
@@ -406,7 +410,9 @@ para não repetir números. Quando a prévia for juntada, os dois entram aqui, a
 (Corrigido em 2026-12-20 na branch da fauna. Os itens 20 e 21 estão acima.)
 
 ### 22. Folha original do Slime apagada e trocada por uma folha gerada por código, na prévia 0.11.0
-- **Estado:** aberta (registrada por Claude em 2026-12-20, na revisão da prévia). A escolha do desenho é da pessoa
+- **Estado** resolvida em 2026-12-27 por Codex, commit `59cc22b`.
+- **2026-12-27, Codex.** A folha original e a importação foram recuperadas. O pedido de finalização menciona explicitamente o Slime reformulado. Mantivemos em jogo a arte de fauna e as regras históricas, com o original disponível para a decisão visual do proprietário.
+- **Estado no registro inicial:** aberta (registrada por Claude em 2026-12-20, na revisão da prévia). A escolha do desenho é da pessoa
   responsável.
 - **Onde:** só na branch da prévia, `codex/wildlife-ecosystem-0.11.0` (ponta `ce8bfe4`). **Na versão completa a folha
   continua no lugar.**
@@ -428,7 +434,9 @@ para não repetir números. Quando a prévia for juntada, os dois entram aqui, a
   em `docs/0110_REVISAO_CLAUDE.md`, seção "O Slime".
 
 ### 23. Registros da fauna crescem sem limite e ficam todos no arquivo mestre
-- **Estado:** aberta (registrada por Claude em 2026-12-20, na revisão da prévia).
+- **Estado** aberta.
+- **2026-12-27, Codex.** O cache de a732614 acelerou a gravação com alteração real, de 57,300 para 6,539 ms em 3.000 registros e de 200,738 para 21,764 ms em 10 mil na mesma máquina. O mestre permanece global. Com 6 mil distantes não havia corpos e houve mais 11,36 MB estáticos. Acompanhar crescimento em partidas longas.
+- **Estado no registro inicial:** aberta (registrada por Claude em 2026-12-20, na revisão da prévia).
 - **Onde:** só na prévia (`codex/wildlife-ecosystem-0.11.0`): os registros `wildlife_v1` no arquivo mestre do mundo
   (`world_save.json`); código em `scripts/wildlife/` (por exemplo, `despawn()` e `snapshot()` em `wildlife.gd`) e em
   `scripts/world/world_state.gd`.
@@ -459,7 +467,9 @@ para não repetir números. Quando a prévia for juntada, os dois entram aqui, a
 - Medir no Android (pendências 5 e 6). Ver também: 24 (gravações com o jogador parado), 15 e 11.
 
 ### 24. Arquivo mestre regravado a cada ~45 s com o jogador parado
-- **Estado:** aberta (registrada por Claude em 2026-12-20, na revisão da prévia).
+- **Estado** aberta.
+- **2026-12-27, Codex.** Correções em a5ba678 e 1ba0db4. Na repetição de fauna_longa.gd foram 26 regravações do mestre em uma hora simulada a 60 Hz. A observação de 81 foi em outra máquina. Ainda há mudanças de fauna mesmo com o jogador parado. Medir custo no celular.
+- **Estado no registro inicial:** aberta (registrada por Claude em 2026-12-20, na revisão da prévia).
 - **Onde:** só na prévia: `scripts/wildlife/wildlife.gd`, `snapshot()`, chamada a cada 1 s.
 - **O problema:** com o jogador parado, a prévia gravou o mestre 81 vezes numa hora de jogo, contra 1 vez na 0.10.8
   (`docs/0110_revisao_claude/fauna_longa.gd`, passo fixo de 60 Hz; mesma máquina da 23). Nas 3 horas paradas
@@ -469,7 +479,9 @@ para não repetir números. Quando a prévia for juntada, os dois entram aqui, a
 - **Sugestão (da revisão; nada decidido):** só sujar o mestre com mudança que importa.
 
 ### 25. Montaria: pernas do cavaleiro desenhadas por código e cavaleiro de costas com o cavalo de lado
-- **Estado:** aberta (registrada por Claude em 2026-12-20, na revisão da prévia).
+- **Estado** resolvida em 2026-12-27 por Codex, commit `a5ba678`.
+- **2026-12-27, Codex.** A camada sentada e os arreios seguem a orientação da montaria. Há transições de subida e descida. As quatro vistas de tronco continuam compartilhadas entre as oito direções do cavalo. Avaliação visual pelo proprietário na 21.
+- **Estado no registro inicial:** aberta (registrada por Claude em 2026-12-20, na revisão da prévia).
 - **Onde:** só na prévia: `scripts/wildlife/animal.gd`, função `_rider()` (linhas 209 a 230 em `ce8bfe4`).
 - **O problema:**
   - as pernas do cavaleiro são `draw_line` e `draw_rect` (linhas e retângulos de cor), não arte. Isso vai contra a
@@ -479,7 +491,9 @@ para não repetir números. Quando a prévia for juntada, os dois entram aqui, a
 - A aprovação da arte é da pessoa responsável.
 
 ### 26. Instalador da fauna na Oficina 2: botão que cobre controles no celular e exportador que recusa a cópia
-- **Estado:** aberta (registrada por Claude em 2026-12-20, na revisão da prévia). Ligada à 20 da branch da fauna.
+- **Estado** aberta.
+- **2026-12-27, Codex.** 59cc22b atualizou o botão e o reconhecimento da cópia. Cinco dimensões passaram no Chromium com controles simulados. Falta verificar o HTML humano real com a versão atual e um celular. O [guia](../docs/0110_OFICINA.md) traz o comando para o original.
+- **Estado no registro inicial:** aberta (registrada por Claude em 2026-12-20, na revisão da prévia). Ligada à 20 da branch da fauna.
 - **Onde:** o instalador e o painel só existem na prévia (`tools/oficina_export/fauna/`). O
   `tools/oficina_export/fazer_copia_de_trabalho.py` existe nas duas branches e não mudou.
 - **O problema:**
@@ -491,7 +505,9 @@ para não repetir números. Quando a prévia for juntada, os dois entram aqui, a
 - Não testado num celular de verdade: só o Chromium simulando 390 × 790.
 
 ### 27. Medições da prévia 0.11.0 a corrigir ou confirmar
-- **Estado:** aberta (registrada por Claude em 2026-12-20, na revisão da prévia). Ligada à 21 da branch da fauna.
+- **Estado** resolvida em 2026-12-27 por Codex, commit `1ba0db4` (medição do mestre).
+- **2026-12-27, Codex.** O ensaio passou a alterar um registro antes de cada confirmação. A [tabela](../docs/0110_MEDICOES.md) distingue o save antigo da regravação com o mestre alterado. Medição em Android segue nas pendências 5, 6, 18 e 21.
+- **Estado no registro inicial:** aberta (registrada por Claude em 2026-12-20, na revisão da prévia). Ligada à 21 da branch da fauna.
 - **Onde:** `docs/0110_MEDICOES.md` (só na prévia) e `docs/0110_REVISAO_CLAUDE.md` (nesta branch).
 - **O que corrigir ou confirmar:**
   - a linha "3.000 distantes", com save de 0,587 ms, não mede o mestre: o `save_ms` é a mediana de 5 gravações, e só
@@ -503,7 +519,9 @@ para não repetir números. Quando a prévia for juntada, os dois entram aqui, a
   corrigir ou explicar a linha do `docs/0110_MEDICOES.md`.
 
 ### 28. Equilíbrio da fauna a longo prazo (acompanhar; não é defeito confirmado)
-- **Estado:** aberta (registrada por Claude em 2026-12-20, na revisão da prévia).
+- **Estado** aberta.
+- **2026-12-27, Codex.** Nove cenários de 60 minutos simulados com amostras aos 10, 30 e 60. Em oito, todas as espécies iniciais tiveram sobreviventes ou reposição. Na caça intensiva, 30 mortes e 25 chegadas, a população local caiu de 10 para 5 sem cavalos e vacas no fim. Houve dez minutos reais de sessão integrada. Ainda faltam 30 e 60 minutos reais.
+- **Estado no registro inicial:** aberta (registrada por Claude em 2026-12-20, na revisão da prévia).
 - **Onde:** só na prévia: `scripts/wildlife/`.
 - **O que preocupa:** pelo código, animal morto não volta a nascer no mesmo lugar (o registro fica com `hp` 0, como
   diz a 23), cada par só tem 1 cria e capim cortado não volta. Numa partida longa com caça, a região tende a esvaziar.
@@ -515,7 +533,9 @@ para não repetir números. Quando a prévia for juntada, os dois entram aqui, a
   prévia.
 
 ### 29. Lista para quando a pessoa responsável decidir juntar a prévia 0.11.0 na versão completa
-- **Estado:** aberta (registrada por Claude em 2026-12-20, na revisão da prévia). Só começa com a decisão da pessoa
+- **Estado** decisão da pessoa responsável.
+- **2026-12-27, Codex.** A solicitação atual fechou a numeração em 0.11.0 na branch da fauna. A integração b154443 trouxe a revisão 1b11a11 para a fauna. As duas listas e os dois diários estão preservados. As crases estão corrigidas, as seções 7 e 8 foram atualizadas e o original do Slime foi recuperado. A branch de referência anterior e a main não foram alteradas. Conferir a decisão antes de integrar de volta.
+- **Estado no registro inicial:** aberta (registrada por Claude em 2026-12-20, na revisão da prévia). Só começa com a decisão da pessoa
   responsável.
 - **O que fazer ao juntar** (`git merge origin/codex/wildlife-ecosystem-0.11.0`, sem descartar nada):
   - manter `assets/enemies/slime_sheet.png` (pendência 22) e usar o desenho que a pessoa responsável escolher;
@@ -536,3 +556,9 @@ para não repetir números. Quando a prévia for juntada, os dois entram aqui, a
   veem imagens paradas, mas não reproduzem animação. Periquito vai precisar de sequências de quadros com os tempos,
   que o fluxo já pede. O pacote externo `Arte-e-Bestiario.zip` (referências `Conceitos/*.png`) não está na sessão do
   Claude; sem ele, o Claude não conduz o fluxo de arte.
+
+### 30. Arquivar a evidência externa da 0.11.0
+- **Estado** aberta, registrada por Codex em 2026-12-27.
+- O terminal ficou indisponível entre a validação de c821009 e o fechamento da documentação. O código e os testes estão publicados. As pranchas disponibilizadas em 99fb7db vieram do gerador e o instalador em 325990e foi reempacotado.
+- Recuperar do ambiente da execução o pacote de vídeo, capturas reais da Godot, saídas brutas e fichas das revisões se ficar acessível. A história das revisões está resumida em [0110_REVISAO_AGENTES.md](../docs/0110_REVISAO_AGENTES.md). Os dados de medições antigos da pasta 0110_dados não representam a rodada final.
+- Na falta do pacote, [repetir os ensaios](../docs/0110_TESTES.md) em ambiente isolado. Identificar como uma nova rodada. As fichas individuais do fluxo de arte não devem ser inferidas só das imagens ou da tabela.
