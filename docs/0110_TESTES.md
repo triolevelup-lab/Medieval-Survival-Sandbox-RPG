@@ -1,4 +1,80 @@
-# Verificação da prévia da fauna
+# Testes da 0.11.0 — Vida Selvagem, Monstros e Montarias
+
+## Clone do GitHub
+
+Clone de superfície da branch em bd67c39, avanço direto para `c8210093ca4a413eac5f78d11824f67e5795b635` antes da primeira importação. Godot 4.3.stable.official.77dcf97d8, Linux x86_64, diretórios XDG exclusivos, sem saves do proprietário. O primeiro import exibiu sete erros relativos a pixel_font.fnt e pixel_theme.tres, já registrados antes da fauna. O segundo import terminou sem erro e a abertura de 160 quadros passou. A importação modificou localmente pixel_font.png.import, que não foi incluído na entrega.
+
+| Bateria no clone | Aprovadas | Falhas |
+|---|---:|---:|
+| Oficial, 60 fases com verificações, incluindo atlas e natação | 1.173 | 0 |
+| Fauna, receitas, danos, captura, montaria e reabertura | 208 | 0 |
+| Toques simulados em 1280 × 720, 1920 × 1080 e 2400 × 1080 | 341 | 0 |
+| Recuperação, guias, cache, bancadas e curral | 317 | 0 |
+| Casa ampliada, cercado e viagens em cinco processos | 272 | 0 |
+| Confirmações após 18 encerramentos forçados da fauna | 44 | 0 |
+| Cenas da galeria | 50 | 0 |
+| Regras de ecologia e persistência das vagas | 39 | 0 |
+| Nove cenários de uma hora simulada | 202 | 0 |
+| **Subtotal dessas baterias** | **2.646** | **0** |
+
+Não somamos novamente as repetições. A integridade da 0.10.5 também terminou com PASS no clone. Na execução registrada em a732614 a mesma bateria usou 202 processos e 23 encerramentos intencionais. Cache regional, construções e mapas passaram em a732614 com 206, 341 e 157 verificações, respectivamente. A revisão A2 do vídeo passou em 96 verificações, as capturas adicionais do curral e do tronco em 79 e o fluxo da equipe de arte em 7. A execução de segurança com interrupções da fauna cobre criatura única, âncora, captura, soltura, morte, confiança, arreios, montagem e deslocamento. Não simulamos qualquer tipo de defeito físico de armazenamento.
+
+## Falhas encontradas durante o desenvolvimento
+
+- A primeira prova de migração da fauna tentou usar uma célula bloqueada pelo avião. A fase agora exige a rejeição da célula, depois usa uma posição válida no mesmo chunk e confere a posição na reabertura. As verificações históricas não tiveram tolerâncias ampliadas.
+- A física na borda de um portão bloqueou uma passagem válida. A margem foi corrigida e a prova repete a colisão fechada, a passagem aberta e a recusa de fechamento sobre um animal.
+- Uma prova da guia pedia movimento tangencial enquanto esperava parada radial. O ensaio passou a testar as duas direções separadamente. No clone, o máximo registrado foi 128,000564575195 e o erro 0,0005645751953125 px, com zero violações.
+- A primeira gravação da sequência completa teve três falhas. O roteiro criava o Ancestral sob identificador genérico e o validador recusava as transações. A correção usou o ID reservado, sem enfraquecer a validação. A versão A1 passou em 95 verificações, mas a revisão visual devolveu a elevação da presa. A2 tem uma verificação adicional.
+- O atlas do lago azul tem divergência gráfica intermitente documentada na pendência 8. O ensaio final de comparação passou em 34 verificações e o shader informou TUDO CERTO. A natação não foi alterada.
+
+## Repetir em uma pasta nova
+
+Usar Linux, Python 3, Godot 4.3 e Xvfb. Os executores recusam um diretório de resultados já usado. Para comparar desempenho, rodar isoladamente, com o mesmo roteiro nas duas revisões. A bateria de uma hora acelerada usa 10 Hz. O ensaio de sessão integrada dispensa o passo fixo.
+
+```bash
+export GODOT=/caminho/para/Godot_v4.3-stable_linux.x86_64
+out=$(mktemp -d)
+export XDG_DATA_HOME="$out/data" XDG_CONFIG_HOME="$out/config" XDG_CACHE_HOME="$out/cache"
+"$GODOT" --headless --import -- --test-saves
+"$GODOT" --headless --import -- --test-saves
+"$GODOT" --headless --quit-after 160 -- --test-saves
+bash tests/run_world_tests.sh
+python3 tests/run_integrity_0105.py
+python3 tests/run_streaming_0106.py "$out/regioes" --suite
+python3 tests/run_building_stream.py "$out/construcoes"
+python3 tests/run_maps_0108.py "$out/mapas"
+python3 tests/run_wildlife.py "$out/fauna"
+python3 tests/run_wildlife.py "$out/casa" --journey
+python3 tests/run_wildlife.py "$out/falhas" --shutdown
+python3 tests/run_wildlife.py "$out/curral" --extended
+python3 tests/run_ecology.py "$out/regras" --contracts
+python3 tests/run_ecology.py "$out/eco" --minutes 60 --hz 10
+python3 tests/run_wildlife.py "$out/medicoes" --perf 3
+xvfb-run -a -s "-screen 0 2400x1080x24" python3 tests/run_wildlife.py "$out/toque" --mobile
+xvfb-run -a -s "-screen 0 1280x720x24" python3 tests/run_wildlife.py "$out/galeria" --gallery
+xvfb-run -a -s "-screen 0 1280x720x24" python3 tests/run_wildlife.py "$out/cinema" --stage
+ffmpeg -framerate 24 -i "$out/cinema/f%04d.png" -an -c:v libx264 -crf 14 -pix_fmt yuv420p -preset veryfast -threads 1 -movflags +faststart "$out/Fauna-na-Godot.mp4"
+export FAUNA_OUT="$out/vistas"
+mkdir "$FAUNA_OUT"
+XDG_DATA_HOME="$out/visitas" xvfb-run -a -s "-screen 0 1280x720x24" "$GODOT" --rendering-driver opengl3 --audio-driver Dummy --fixed-fps 60 --path . --script res://tests/wildlife_views.gd -- --test-saves --phase=views
+XDG_DATA_HOME="$out/sessao" "$GODOT" --headless --path . --script res://tests/wildlife_session.gd -- --test-saves --phase=session --fixture=10
+python3 -B tests/test_revisao_fauna.py
+python3 tools/oficina_export/fauna/auditar_ciclos.py --json "$out/ciclos.json" --folhas "$out/provas"
+```
+
+## Teste manual Android
+
+Não foi gerado APK. Não havia conjunto de exportação Android utilizável, template de depuração, adb e aparelho conectado nesta sessão. Não alteramos o identificador ou a assinatura. Não desinstale o jogo para testar. Guarde a pasta inteira da partida em lugar seguro antes de qualquer troca e use uma partida separada.
+
+1. Colete fibras, fabrique uma corda e um porrete pelo livro de receitas. Construa um cercado com portão e deixe uma árvore dentro.
+2. Capture um cavalo adulto. Observe a corda na mão, caminhe até o limite e contorne um tronco. Toque no poste do mesmo lado e use PRENDER AQUI. Repita numa árvore. Confira a contagem na bolsa.
+3. Depois que ele acordar, use ACALMAR três vezes. Desamarre, selecione o cavalo, toque MONTAR, teste diagonais e galope contra cercas. Desmonte em local livre. Repita com sela e rédeas. Confira a recuperação ao fechar e abrir montado.
+4. Conduza uma ovelha pelo portão e tente fechá-lo sobre ela. Deixe a passagem livre, feche o portão e solte-a. Amarre o cavalo novamente. Danifique uma árvore e uma pedra e verifique o inventário.
+5. Viaje às três cavernas, volte e confira animais, cordas, portão e bancadas. Feche e abra outra vez. Se surgir o aviso de partida protegida, preserve a pasta e interrompa o teste. Registre modelo do aparelho, versão do Android e qualquer travamento ou toque perdido.
+
+---
+
+## Histórico da primeira entrega
 
 ## Ambiente e revisões
 
