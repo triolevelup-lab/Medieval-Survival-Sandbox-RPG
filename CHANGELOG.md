@@ -1,6 +1,6 @@
 # Changelog
 
-## Em desenvolvimento • 0.11.0
+## 0.11.0 — Vida Selvagem, Monstros e Montarias
 
 [Fauna, monstros, captura, cercados e montaria](CHANGELOG_0110.md).
 

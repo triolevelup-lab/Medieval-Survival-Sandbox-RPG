@@ -193,6 +193,8 @@ cuida da sequência. Os especialistas convocados não devem iniciar outra equipe
 
 ## 7. Mapa rápido do jogo (para quem chega)
 
+- **Fauna e montaria (0.11.0)** em `scripts/wildlife/`. O catálogo fica em `data/wildlife/species.json`. A guia usa `tether.gd` e a persistência usa `wildlife_v1` por mapa no mestre. Consulte `docs/0110_FINALIZACAO.md` e `docs/0110_OFICINA.md` para os contratos e a geração externa.
+
 - Godot **4.3 stable**, 2D.
 - Mundo em chunks: `scripts/world/chunk_manager.gd`.
 - Estado do mundo e regiões: `scripts/world/world_state.gd`.
@@ -253,6 +255,9 @@ cuida da sequência. Os especialistas convocados não devem iniciar outra equipe
   - O resto da bateria (validador do mundo, casa, imagens, medições e o roteiro para o Android) está em
     `docs/0108_TESTES.md`.
   - Rode quando mexer em mapas, viagens, abertura da partida ou posição salva.
+- **Fauna da 0.11.0** com `python3 tests/run_wildlife.py <pasta_nova>`. Rode também uma vez por opção, em pastas separadas, com `--journey`, `--shutdown`, `--extended`, `--mobile`, `--gallery`, `--stage` e `--perf 3`. Os testes gráficos precisam de tela ou Xvfb.
+  - Para população, use `python3 tests/run_ecology.py <pasta_nova> --contracts` e em outra pasta `--minutes 60 --hz 10`.
+  - O fluxo de arte usa `python3 -B tests/test_revisao_fauna.py`. Requisitos, comandos, vídeo e testes de toque em `docs/0110_TESTES.md`.
 - Problemas conhecidos dos testes (oscilações e corridas de tempo) ficam em `equipe/PENDENCIAS.md`.
 
 ---

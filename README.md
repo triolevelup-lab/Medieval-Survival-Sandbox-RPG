@@ -1,6 +1,14 @@
-# Medieval MMORPG 2D — Protótipo 0.10.8
+# Medieval Survival Sandbox RPG
 
-**Branch de desenvolvimento da fauna.** [Guia, receitas e limitações da prévia 0.11.0](docs/0110_RELATORIO.md) · [Catálogo](docs/0110_ESPECIES.md) · [Teste isolado](docs/0110_TESTES.md). Guarde a pasta completa da partida e use um perfil separado. O número do último lançamento permanece 0.10.8.
+## 0.11.0 — Vida Selvagem, Monstros e Montarias
+
+Capture animais, construa um cercado, prenda uma corda a uma árvore ou cerca e domestique um cavalo. Para começar, veja [como jogar e fabricar os itens](docs/0110_RELATORIO.md). Há 36 espécies de animais, 36 filhotes e 18 monstros.
+
+[Catálogo](docs/0110_ESPECIES.md) · [Oficina](docs/0110_OFICINA.md) · [Mudanças e limitações](docs/0110_FINALIZACAO.md) · [Testes e roteiro para celular](docs/0110_TESTES.md) · [Desempenho](docs/0110_MEDICOES.md)
+
+Projeto para Godot 4.3. Guarde uma cópia completa da partida antes de atualizar. A validação desta versão ocorreu em Linux, com toque simulado. Android físico e a integração com o arquivo humano original da Oficina 2 seguem pendentes.
+
+## Histórico da 0.10.8
 
 **Dados do mundo e viagens.** O jogo valida os mapas antes de abrir a partida e confere a chegada antes de gravar uma viagem. O minimapa de diagnóstico libera sua textura ao fechar. As imagens lógicas dos quatro mapas continuam em memória por decisão baseada em medições.
 
