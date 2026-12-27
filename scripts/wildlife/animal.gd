@@ -173,7 +173,7 @@ func walk(desired: Vector2,delta: float) -> void:
 			attempt = leash.constrain(self,step,false,dir)
 		if attempt.is_zero_approx() or not manager.traversable(self,attempt):
 			break
-		var hit := move_and_collide(attempt,false,.001)
+		var hit := move_and_collide(attempt,false,.04)
 		if hit != null:
 			break
 	velocity = (global_position-start)/maxf(delta,.00001)

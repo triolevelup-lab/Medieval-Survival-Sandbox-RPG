@@ -167,10 +167,10 @@ func refresh(a) -> void:
 	var elapsed := Time.get_ticks_usec()-t
 	cost_us += elapsed
 	peak_us = maxi(peak_us,elapsed)
-	if path.size()>=2:
-		route = path
-		used = distance(a,path,a.facing)
-		a.queue_redraw()
+	# Uma porta fechada pode invalidar toda a polilinha anterior.
+	route = path
+	used = distance(a,path,a.facing)
+	a.queue_redraw()
 
 
 func constrain(a, step: Vector2, pulling: bool, dir: Vector2) -> Vector2:

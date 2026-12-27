@@ -488,7 +488,7 @@ func guide(p,step: Vector2) -> Vector2:
 		var motion: Vector2 = a.leash.constrain(a,step/count,true,a.facing)
 		if motion.is_zero_approx() or not world.chunks.is_pos_loaded(p.global_position+motion):
 			break
-		if p.move_and_collide(motion,false,.001) != null:
+		if p.move_and_collide(motion,false,.04) != null:
 			break
 	a.leash.refresh(a)
 	return p.global_position-start

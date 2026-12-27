@@ -74,6 +74,9 @@ var _structures: Dictionary = {}
 var _player: Dictionary = {}
 ## 0.8.0: dados por mapa (ex.: {"cave_01": {"visited": true, "first_visit_at": 123}}).
 var _maps: Dictionary = {}
+# Apenas os registros sob controle de wildlife_update são imutáveis no mestre.
+# O cache contém bytes, nunca o estado mutável das entidades em cena.
+var _animal_json := {}
 ## Chaves do arquivo que esta versão não conhece (preservadas).
 var _extra: Dictionary = {}
 ## Versão do arquivo carregado (0 = não havia arquivo).
@@ -138,6 +141,7 @@ func setup(id: String, migration: Dictionary = {}, active: Generation = null) ->
 	_structures.clear()
 	_player.clear()
 	_maps.clear()
+	_animal_json.clear()
 	_extra.clear()
 	_migrations.clear()
 	last_migration = {}
@@ -642,6 +646,8 @@ func wildlife_update(map_id: String, uid: String, row: Dictionary) -> void:
 	if not _maps.has(map_id):
 		_maps[map_id] = {}
 	var info: Dictionary = _maps[map_id]
+	if _animal_json.has(map_id):
+		_animal_json[map_id].erase(uid)
 	if not info.has("wildlife_v1"):
 		info["wildlife_v1"] = {}
 	var records: Dictionary = info["wildlife_v1"]
@@ -657,7 +663,11 @@ func set_map_value(map_id: String, key: String, value: Variant) -> void:
 	var d: Dictionary = raw if typeof(raw) == TYPE_DICTIONARY else {}
 	if d.has(key) and d[key] == value:
 		return
-	d[key] = value
+	if key=="wildlife_v1":
+		_animal_json.erase(map_id)
+		d[key] = value.duplicate(true) if value is Dictionary else value
+	else:
+		d[key] = value
 	_maps[map_id] = d
 	_master_dirty = true
 
@@ -769,6 +779,48 @@ func to_dict() -> Dictionary:
 ## copiar os dicionários (só leitura). As estruturas saem na mesma ordem de antes (ids em ordem alfabética, como o
 ## JSON.stringify fazia) e cada uma reaproveita o texto guardado se o registro não mudou. O arquivo continua um
 ## JSON com as mesmas chaves e valores: qualquer versão anterior lê do mesmo jeito.
+func _append_maps(out: PackedByteArray, descriptors: Dictionary) -> bool:
+	var first_map := true
+	for id in descriptors:
+		if not first_map:
+			out.append(44)
+		first_map = false
+		out.append_array((JSON.stringify(id)+":").to_utf8_buffer())
+		var meta: Dictionary = descriptors[id]
+		if not _maps[id].has("wildlife_v1"):
+			out.append_array(JSON.stringify(meta).to_utf8_buffer())
+			continue
+		out.append(123)
+		if not meta.is_empty():
+			var data := JSON.stringify(meta).to_utf8_buffer()
+			out.append_array(data.slice(1,data.size()-1))
+			out.append(44)
+		out.append_array('"wildlife_v1":{'.to_utf8_buffer())
+		if not _animal_json.has(id):
+			_animal_json[id] = {}
+		var cache: Dictionary = _animal_json[id]
+		var rows: Dictionary = _maps[id].wildlife_v1
+		var controls := 0
+		var first := true
+		for uid in rows:
+			if not cache.has(uid):
+				if not Schema.Wildlife.valid({uid:rows[uid]}):
+					return false
+				cache[uid] = (JSON.stringify(uid)+":"+JSON.stringify(rows[uid])).to_utf8_buffer()
+			# A unicidade é uma propriedade do conjunto, inclusive nos acertos de cache.
+			var row: Dictionary = rows[uid]
+			if row.get("mounted",false) or row.get("tie")=="player":
+				controls += 1
+				if controls>1 or id!=_player.get("map_id","overworld"):
+					return false
+			if not first:
+				out.append(44)
+			first = false
+			out.append_array(cache[uid])
+		out.append_array("}}".to_utf8_buffer())
+	return true
+
+
 func master_bytes() -> PackedByteArray:
 	var head: Dictionary = _extra.duplicate(false)
 	head["version"] = WORLD_SAVE_VERSION
@@ -776,7 +828,16 @@ func master_bytes() -> PackedByteArray:
 	head["saved_at"] = int(Time.get_unix_time_from_system())
 	head["nodes"] = _records
 	head["player"] = _player
-	head["maps"] = _maps
+	var descriptors := {}
+	for id in _maps:
+		if not _maps[id] is Dictionary:
+			return PackedByteArray()
+		var meta: Dictionary = _maps[id].duplicate(false)
+		if meta.has("wildlife_v1") and not meta.wildlife_v1 is Dictionary:
+			return PackedByteArray()
+		meta.erase("wildlife_v1")
+		descriptors[id] = meta
+	head["maps"] = descriptors
 	head["storage"] = {"region_tiles": storage_region_tiles}
 	if not _migrations.is_empty():
 		head["migrations"] = _migrations
@@ -785,12 +846,16 @@ func master_bytes() -> PackedByteArray:
 	if not Schema.valid(Generation.WORLD, head, world_id):
 		return PackedByteArray()
 	head.erase("structures")
+	head.erase("maps")
 	var ids: Array = _structures.keys()
 	ids.sort()
 	var head_bytes: PackedByteArray = JSON.stringify(head).to_utf8_buffer()
 	# tira o "}" final do cabeçalho e emenda as estruturas: ...,"structures":{"id":{...},"id2":{...}}}
 	var out: PackedByteArray = head_bytes.slice(0, head_bytes.size() - 1)
-	out.append_array(",\"structures\":{".to_utf8_buffer())
+	out.append_array(',"maps":{'.to_utf8_buffer())
+	if not _append_maps(out, descriptors):
+		return PackedByteArray()
+	out.append_array('},"structures":{'.to_utf8_buffer())
 	var first: bool = true
 	for sid in ids:
 		var rec: Dictionary = _structures[sid]
