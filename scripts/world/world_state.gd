@@ -70,6 +70,7 @@ var _store: WorldStateStore
 var _records: Dictionary = {}
 ## Estruturas colocadas: structure_id -> {"type", "item_id", "x", "y", "placed_at"}.
 var _structures: Dictionary = {}
+var structures_changed := false
 ## 0.8.0: mapa e posição do jogador {"map_id", "x", "y", "spawn_x", "spawn_y", ...}.
 var _player: Dictionary = {}
 ## 0.8.0: dados por mapa (ex.: {"cave_01": {"visited": true, "first_visit_at": 123}}).
@@ -158,6 +159,7 @@ func setup(id: String, migration: Dictionary = {}, active: Generation = null) ->
 	storage_region_tiles = DEFAULT_STORAGE_REGION_TILES
 	loaded_version = 0
 	_master_dirty = false
+	structures_changed = false
 	load_notice = ""
 	recovered_from = ""
 	_structure_json.clear()
@@ -597,6 +599,7 @@ func add_structure(structure_id: String, record: Dictionary) -> bool:
 	if not Schema.structure(structure_id, record):
 		push_error("Registro de estrutura inválido: " + structure_id)
 		return false
+	structures_changed = true
 	_structures[structure_id] = record.duplicate(true)
 	_structure_json.erase(structure_id)
 	_master_dirty = true
@@ -606,6 +609,7 @@ func add_structure(structure_id: String, record: Dictionary) -> bool:
 func remove_structure(structure_id: String) -> bool:
 	_structure_json.erase(structure_id)
 	if _structures.erase(structure_id):
+		structures_changed = true
 		_master_dirty = true
 		return true
 	return false
@@ -620,17 +624,18 @@ func get_player_location() -> Dictionary:
 
 ## Atualiza a posição do jogador. Só marca para gravar se mudou de mapa ou andou pelo menos `min_move` pixels
 ## (a gravação de verdade acontece junto com a próxima, ou ao fechar/minimizar o app).
-func set_player_location(map_id: String, pos: Vector2, spawn: Vector2, extra: Dictionary = {}, min_move: float = 32.0) -> void:
+func set_player_location(map_id: String, pos: Vector2, spawn: Vector2, extra: Dictionary = {}, min_move: float = 32.0, precise := false) -> void:
 	var old_map: String = str(_player.get("map_id", ""))
 	var old_pos := Vector2(float(_player.get("x", 0.0)), float(_player.get("y", 0.0)))
-	var changed: bool = old_map != map_id or (old_pos != pos.snapped(Vector2(.5,.5)) and old_pos.distance_to(pos) >= min_move)
+	var saved := pos if precise else pos.snapped(Vector2(.5,.5))
+	var changed: bool = old_map != map_id or (old_pos != saved and old_pos.distance_to(pos) >= min_move)
 	changed = changed or float(_player.get("spawn_x", 0.0)) != spawn.x or float(_player.get("spawn_y", 0.0)) != spawn.y
 	for k in extra.keys():
 		if str(_player.get(k, "")) != str(extra[k]):
 			changed = true
 	if not changed:
 		return
-	_player = {"map_id": map_id, "x": snappedf(pos.x, 0.5), "y": snappedf(pos.y, 0.5), "spawn_x": spawn.x, "spawn_y": spawn.y}
+	_player = {"map_id": map_id, "x": saved.x, "y": saved.y, "spawn_x": spawn.x, "spawn_y": spawn.y}
 	for k in extra.keys():
 		_player[k] = extra[k]
 	_master_dirty = true
@@ -932,6 +937,7 @@ func _commit(operation: String, changes: Dictionary) -> bool:
 	request_maintenance()
 	_retired.clear()
 	_master_dirty = false
+	structures_changed = false
 	return true
 
 

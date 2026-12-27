@@ -134,6 +134,9 @@ func obstacles(sim, start: Vector2, end: Vector2, row: Dictionary) -> Array:
 		var r: Rect2 = n.get_blocking_rect()
 		if r.has_area() and r.intersects(_box):
 			_obstacles.append(r)
+	for solid: Rect2 in sim.world.current_map.landmark_solids:
+		if solid.intersects(_box):
+			_obstacles.append(solid)
 	var first := Vector2i((_box.position/32).floor())
 	var last := Vector2i((_box.end/32).floor())
 	for tiles: Rect2i in sim.world.current_map.blocked_rects(Rect2i(first,last-first+Vector2i.ONE)):

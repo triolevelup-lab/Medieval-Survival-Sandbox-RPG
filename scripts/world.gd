@@ -483,7 +483,7 @@ func _save_player_location(force: bool) -> void:
 		return
 	var spawn: Vector2 = _cell_to_feet(current_map.spawn_tile_world())
 	var min_move: float = 0.0 if force else config.player_position_min_move
-	_world_state.call("set_player_location", current_map.map_id, player.global_position, spawn, _player_extra, min_move)
+	_world_state.call("set_player_location", current_map.map_id, player.global_position, spawn, _player_extra, min_move, wildlife != null and wildlife.lead!="")
 
 
 func _on_before_world_save() -> void:
@@ -838,6 +838,9 @@ func check_placement(item_id: String, world_pos: Vector2) -> Dictionary:
 	var player_rect := Rect2(player.global_position - Vector2(8, 7), Vector2(16, 9))
 	if player_rect.intersects(foot.grow(2.0)):
 		result["reason"] = "Saia do local para colocar."
+		return result
+	if wildlife != null and wildlife.occupies(foot.grow(2.0)):
+		result["reason"] = "Há uma criatura no local."
 		return result
 	for e in get_tree().get_nodes_in_group("enemies"):
 		if e.is_dead:

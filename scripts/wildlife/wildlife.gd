@@ -144,7 +144,7 @@ func _index(uid: String,r: Dictionary) -> void:
 
 func remember(a) -> void:
 	var r: Dictionary = a.row
-	if r.tie != "":
+	if r.tie != "" or r.get("claimed",false) or r.mounted:
 		r.x = a.global_position.x
 		r.y = a.global_position.y
 		r.neck_x = a.facing.x
@@ -168,6 +168,10 @@ func remember(a) -> void:
 
 
 func _sync_control() -> void:
+	# Uma construção pode ocupar a posição antiga de um animal que já saiu dali.
+	# Confirmar suas coordenadas novas na mesma geração da mudança estrutural.
+	if ws.structures_changed:
+		snapshot()
 	# Um commit de outra ação também não pode salvar as pontas em instantes diferentes.
 	for id in [lead,mount]:
 		if live.has(id):
@@ -496,7 +500,7 @@ func guide(p,step: Vector2) -> Vector2:
 
 func occupies(rect: Rect2) -> bool:
 	for a in live.values():
-		if not a.is_dead and a.global_position.distance_to(a.global_position.clamp(rect.position,rect.end)) <= a.radius:
+		if not a.is_dead and rect.grow(a.radius).has_point(a.global_position):
 			return true
 	# O chunk pode ter chegado antes do corpo do rebanho.
 	var first: Vector2i = world.chunks.chunk_of_pos(rect.position-Vector2.ONE*64)
@@ -507,7 +511,8 @@ func occupies(rect: Rect2) -> bool:
 				if not live.has(id):
 					var r: Dictionary = records[id]
 					var pos := Vector2(r.x,r.y)
-					if pos.distance_to(pos.clamp(rect.position,rect.end)) <= Catalog.all()[r.type].radius:
+					var size := maxf(2,Catalog.all()[r.type].radius * (.65 if r.young else 1.0))
+					if rect.grow(size).has_point(pos):
 						return true
 	return false
 
@@ -807,6 +812,9 @@ func detach_for_removal(kind: String, post: String) -> Dictionary:
 		before[uid] = records[uid]
 		updated.merge({"tie":"","anchor":"","ax":0,"ay":0,"claimed":true},true)
 		records[uid] = updated
+		# Uma fotografia da fauna durante o commit deve enxergar a mesma remoção.
+		if a != null:
+			a.row = updated.duplicate(true)
 		ws.wildlife_update(map,uid,updated)
 		game.inventory.add_or_hold("rope",1)
 	return before
@@ -817,7 +825,7 @@ func finish_removal(before: Dictionary, success: bool) -> void:
 		if not success:
 			records[uid] = before[uid]
 			ws.wildlife_update(map,uid,before[uid])
-		elif live.has(uid):
+		if live.has(uid):
 			live[uid].row = records[uid].duplicate(true)
 			live[uid].queue_redraw()
 

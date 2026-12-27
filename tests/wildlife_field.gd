@@ -133,7 +133,7 @@ func _giant() -> void:
 
 func specimen(kind,pos,young=false):
 	counter+=1
-	var id="demo"+str(counter)
+	var id="ancestor" if kind=="ancient_devourer" else "demo"+str(counter)
 	var s=Catalog.all()[kind]
 	sim.spawn(id,{"type":kind,"young":young,"hp":sim.max_hp(s,young),"x":pos.x,"y":pos.y,
 		"parent":"","tie":"","anchor":"","ax":0,"ay":0,"ko":0,"trust":0,"calm":0,

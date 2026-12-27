@@ -15,7 +15,7 @@ func _run() -> void:
 	_stats(0)
 	var a=sim.live.demo5
 	player.position=a.position+Vector2(0,-8)
-	check("cela livre",sim.interact(a,"MONTAR"))
+	check("monta sem sela",sim.interact(a,"MONTAR"))
 	var start=sim.clock
 	sim.set_physics_process(true)
 	var trips=0

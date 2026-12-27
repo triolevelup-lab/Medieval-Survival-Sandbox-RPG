@@ -10,7 +10,11 @@ func _run() -> void:
 	await frames(20)
 	var open_ms=(Time.get_ticks_usec()-opened)/1000.
 	base=player.global_position
-	var natural=phase in ["natural","houses"]
+	if phase=="forest":
+		world._enter_map("overworld",world._cell_to_feet(Vector2i(323,651)))
+	elif phase=="cave":
+		world._enter_map("cave_large",world._cell_to_feet(world.get_map_source("cave_large").spawn_tile_world()))
+	var natural=phase in ["natural","houses","forest","cave"]
 	if not natural:
 		for a in sim.live.values():
 			sim.despawn(a)
@@ -27,6 +31,13 @@ func _run() -> void:
 				sim.records[id]=row
 				sim._index(id,row)
 				ws().wildlife_update(sim.map,id,row)
+		elif phase=="combat":
+			for i in 5:
+				var fox=specimen("red_fox",base+Vector2((i-2)*65,42))
+				var prey=specimen("rabbit_field",fox.position+Vector2(16,0))
+				fox.facing=Vector2.RIGHT
+				fox.victim=prey.uid
+				fox.switch("attack")
 		elif phase=="gallop":
 			var horse=specimen("horse",base)
 			horse.row.mounted=true
@@ -46,6 +57,7 @@ func _run() -> void:
 	var ai=0.0
 	var nav=0.0
 	var last=Time.get_ticks_usec()
+	var rope_start=rope_time()
 	for i in 240:
 		await process_frame
 		var now=Time.get_ticks_usec()
@@ -53,6 +65,7 @@ func _run() -> void:
 		last=now
 		ai+=sim.stats.ai_us
 		nav+=sim.stats.nav_us
+	var rope_end=rope_time()
 	var times=[]
 	for i in 5:
 		sim.snapshot()
@@ -75,6 +88,25 @@ func _run() -> void:
 		"mean_ms":costs.reduce(func(a,b):return a+b,0)/costs.size(),"median_ms":costs[119],"p95_ms":costs[227],
 		"p99_ms":costs[237],"max_ms":costs.back(),"save_ms":times[2],"ai_ms":ai/240000.,"nav_ms":nav/240000.,
 		"pieces":ws().structure_count(),"regions":ws().loaded_region_count()}
+	result.merge({"chunk_max_ms":cm().stats.max_build_ms,"atlas_us":sim.stats.get("atlas_us"),
+		"atlas_loads":sim.stats.get("atlas_loads"),"atlas_hits":sim.stats.get("atlas_hits"),
+		"rope_ms":(rope_end-rope_start)/240000. if sim.stats.has("atlas_hits") and phase=="ties" else null,
+		"tied":sim.live.values().filter(func(a):return a.row.tie!="").size()})
+	if phase.begins_with("far"):
+		var dirty=[]
+		for i in 5:
+			var row=sim.records.far0.duplicate()
+			row.x+=1
+			sim.records.far0=row
+			ws().wildlife_update(sim.map,"far0",row)
+			var t=Time.get_ticks_usec()
+			var ok=ws().commit_action("perf_move")
+			dirty.append((Time.get_ticks_usec()-t)/1000.)
+			check("mestre alterado",ok)
+		dirty.sort()
+		result.dirty_ms=dirty[2]
+		result.dirty_samples_ms=dirty
+		result.master_bytes=ws().master_bytes().size()
 	print("FAUNA_RESULT ",JSON.stringify(result))
 	await finish()
 
@@ -86,3 +118,10 @@ func memory(field):
 			if line.begins_with(field):
 				return float(line.split(":",false)[1].strip_edges().split(" ")[0])*1024./1e6
 	return null
+
+func rope_time():
+	var us=0
+	if phase=="ties" and sim.stats.has("atlas_hits"):
+		for a in sim.live.values():
+			us+=a.leash.cost_us
+	return us

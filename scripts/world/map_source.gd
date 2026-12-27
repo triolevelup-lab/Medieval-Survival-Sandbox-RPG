@@ -33,6 +33,7 @@ var default_terrain: int = 0
 var default_biome: int = 0
 ## 0.9.0: tiles GLOBAIS cobertos pelas partes sólidas dos lugares grandes (LANDMARK, ex.: o avião). Calculado dos
 ## dados (LandmarkDefinition), sem montar a cena: vale para a navegação, a construção e o espalhamento.
+var landmark_solids: Array[Rect2] = []
 var landmark_blocked: Dictionary = {}
 
 var _t := {}   # imagem de terreno: {"data", "w", "h", "bpp"}
@@ -131,6 +132,7 @@ func setup(map_def: MapDefinition, terrain_list: Array, biome_list: Array) -> bo
 ## 0.9.0: marca os tiles cobertos (ao menos 8 px em cada direção) pelos retângulos sólidos de cada LANDMARK.
 ## 0.10.0: e pelos da aparência das passagens (link_visual: as rochas/raízes em volta da boca das cavernas).
 func _collect_landmark_tiles() -> void:
+	landmark_solids.clear()
 	for m in _marker_list:
 		var mk: WorldMarker = m
 		var origin: Vector2
@@ -145,6 +147,7 @@ func _collect_landmark_tiles() -> void:
 		for r in rects:
 			var rr: Rect2 = r
 			var a := Rect2(origin + rr.position, rr.size)
+			landmark_solids.append(a)
 			var t0 := Vector2i(floori(a.position.x / TILE), floori(a.position.y / TILE))
 			var t1 := Vector2i(floori((a.end.x - 0.01) / TILE), floori((a.end.y - 0.01) / TILE))
 			for ty in range(t0.y, t1.y + 1):
