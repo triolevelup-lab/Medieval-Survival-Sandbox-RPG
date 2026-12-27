@@ -26,6 +26,7 @@ var cooldown := 0.0
 var pursuing := 0.0
 var victim := ""
 var held_by := ""
+var lift_start := Vector2.ZERO
 var impact_done := false
 var home: Vector2
 var atlas

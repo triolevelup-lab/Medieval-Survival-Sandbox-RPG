@@ -532,6 +532,7 @@ func hit(a) -> void:
 	if a.mode=="grab":
 		if b != world.player and b.radius <= 12 and b.row.ko<=0:
 			b.held_by = a.uid
+			b.lift_start = b.origin + b.region.size*.25
 			b.intention = Vector2.ZERO
 			b.collision_layer = 0
 			b.z_index = 1
@@ -548,7 +549,12 @@ func carry(a) -> void:
 		return
 	# A posição física e salva continua no apoio. Apenas a apresentação acompanha a mão.
 	var offset: Vector2 = a.global_position-b.global_position+a.sockets.hand.lerp(a.sockets.mouth,clampf((a.phase-.56)*4,0,1))
-	b.origin = offset - b.region.size*.25
+	# No impacto, partir do centro do quadro que a presa exibia no chão.
+	# A palma já está acima dele. Completar a subida antes da ida até a boca.
+	var clip: Array = a.atlas.animations.grab
+	var contact := float(clip[3])/float(clip[1])
+	var lift := smoothstep(contact,contact+.125,a.phase)
+	b.origin = b.lift_start.lerp(offset,lift) - b.region.size*.25
 	b.queue_redraw()
 	if a.phase >= .9:
 		damage(b,b.health,a)

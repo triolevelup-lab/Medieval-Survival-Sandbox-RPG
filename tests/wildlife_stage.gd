@@ -161,12 +161,19 @@ func special():
 	giant.facing=Vector2.RIGHT
 	giant.victim=prey.uid
 	giant.switch("grab")
+	var previous=prey.origin+prey.region.size*.25
+	var jump=0.
 	for i in 55:
 		giant.tick(1./RATE)
 		prey.tick(1./RATE)
+		var center=prey.origin+prey.region.size*.25
+		if prey.held_by==giant.uid and not prey.is_dead:
+			jump=maxf(jump,center.distance_to(previous))
+		previous=center
 		if i==19:check("presa segura",prey.held_by==giant.uid)
 		if i==37:check("presa consumida",prey.is_dead and not prey.is_visible_in_tree())
 		await record()
+	check("subida gradual em vez de salto de 30 px no plano",jump<15,str(jump))
 
 func record():
 	await RenderingServer.frame_post_draw
