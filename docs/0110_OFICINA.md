@@ -6,7 +6,14 @@ A equipe escolheu a [Oficina 2](REFERENCIA_OFICINA_DE_PERSONAGENS.md). O histór
 
 A extensão em `tools/oficina_export/fauna` usa o mesmo gerador do lote da Godot. O instalador verifica o SHA-256 `0b55c02f55665ab21009e7e258890a04978fed086672ca240830fb57d2f90e14` do arquivo original antes de permitir uma cópia. Injeta um botão e painel isolado por Shadow DOM, sem sobrescrever o arquivo de entrada. O painel foi testado isoladamente. A convivência com os comandos e exportações humanas só poderá ser validada com o arquivo original.
 
+## Validação da ferramenta
+
+O botão de fauna mudou de posição para liberar controles humanos. O exportador reconhece a cópia com a extensão por meio de marcações no código e valida o original. O teste isolado em Chromium 156.0.8078.79 usou cinco dimensões de tela. Conferimos os 54 modelos adultos ou monstros e os 36 jovens nas oito direções, o tratamento de entradas inválidas e os oito quadros de uma exportação de galope contra o gerador de lote. Claude testou a instalação anterior com o original em outra sessão. A cópia atual ainda requer a comparação final humana abaixo. Não use o artefato da Oficina 1 como substituto.
+
 ## Usar no celular
+
+É possível abrir **Explorar a fauna** no próprio instalador e usar o painel sem o HTML humano. Para ter os dois geradores no mesmo arquivo, faça o seguinte.
+
 
 1. Guarde o arquivo original sem editar. Abra **Integrar-Oficina-2.html** no Chrome. Selecione o HTML oficial pelo seletor de arquivos. O instalador trabalha localmente. Se o navegador não oferecer a verificação ou a assinatura não conferir, o instalador não cria uma cópia.
 2. Baixe a cópia oferecida e abra em outra aba. Use **Fauna e monstros**. **Voltar aos humanos** fecha o painel.
@@ -39,8 +46,8 @@ Com o HTML oficial, também é possível chamar `node "$P/install.js" /caminho/O
 
 ## Decisões visuais
 
-O primeiro quadro frontal do player01 mede 176 × 152 com caixa alfa de 34 × 98, cerca de 17 × 49 no cenário. A escala de cada espécie no [catálogo](0110_ESPECIES.md) é uma referência para modelagem. A altura visível depende da pose. O traço usa volumes articulados, projeção em oito direções, profundidade, contornos e tons discretos em `rig.js`. As proporções dos jovens mudam. Várias espécies compartilham a mesma família de movimentos. Faltam revisão individual de anatomia, transições e aprovação no cenário.
+O primeiro quadro frontal do player01 mede 176 × 152 com caixa alfa de 34 × 98, cerca de 17 × 49 no cenário. A escala de cada espécie no [catálogo](0110_ESPECIES.md) é uma referência para modelagem. A altura visível depende da pose. O traço usa volumes articulados, projeção em oito direções, profundidade, contornos e tons discretos em `rig.js`. As proporções dos jovens mudam. Várias espécies compartilham a mesma família de movimentos. As [revisões de anatomia e de animação](0110_REVISAO_AGENTES.md) cobriram os 90 modelos. Ainda há alertas de continuidade para examinar em movimentos específicos.
 
-O exportador recorta o alfa, conserva pivôs e pontos de encaixe por quadro e reaproveita pixels idênticos dentro de cada modelo. `atlas.json` registra páginas e clipes, `WILDLIFE_ASSET_MANIFEST.json` relaciona referências, espécie e modelos. As páginas compactadas chegam a 770 px por eixo contando bordas. A camada dos porretes parte da orientação da mão na espada de madeira. O manifesto de comparação fica em `tools/texture_sources/wildlife/layers.json`. As camadas originais não foram reamostradas.
+O exportador recorta o alfa, conserva pivôs e pontos de encaixe por quadro e reaproveita pixels idênticos dentro de cada modelo. `atlas.json` registra páginas e clipes, `WILDLIFE_ASSET_MANIFEST.json` relaciona referências, espécie e modelos. As páginas compactadas chegam a 915 px por eixo contando bordas. A camada dos porretes parte da orientação da mão na espada de madeira. O manifesto de comparação fica em `tools/texture_sources/wildlife/layers.json`. As camadas originais não foram reamostradas.
 
-O cavalo atende oito direções. O cavaleiro compõe o tronco e a armadura existentes com pernas desenhadas na pose sentada. A orientação do corpo ainda usa as quatro vistas humanas. Montar e desmontar mudam o estado diretamente, sem uma sequência humana completa de subida e descida. A sela e as rédeas são visuais e persistentes. O Slime histórico usa as novas poses na sua cena com as regras antigas e uma vista frontal. O catálogo tem outras orientações que essa cena não seleciona.
+O cavalo atende oito direções. O cavaleiro combina tronco e armadura existentes com sprites de pernas sentadas. A orientação do tronco usa as quatro vistas humanas. Há uma transição de 0,44 segundo ao montar e desmontar. A sela e as rédeas são visuais e persistentes. O Slime histórico usa as novas poses na sua cena com as regras antigas e uma vista frontal. O original foi reposto no acervo em 59cc22b. O catálogo tem outras orientações que essa cena não seleciona.

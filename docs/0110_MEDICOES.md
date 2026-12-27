@@ -1,4 +1,73 @@
-# Custo da fauna em Linux
+# Medições da 0.11.0 — Vida Selvagem, Monstros e Montarias
+
+Três execuções por versão e cenário, processos novos. Linux x86_64, AMD EPYC 9V45, cota de duas CPUs, Godot 4.3.stable.official.77dcf97d8, sem janela, `--fixed-fps 60`. Cada valor é a mediana das três medidas, salvo indicação contrária. 1 MB representa 1.000.000 de bytes. RSS é o espaço residente do processo segundo /proc/self/status. O pico é VmHWM. A memória estática da Godot inclui alocações já refletidas no RSS. Não some as colunas. PSS, GPU, APK e aparelho físico ficaram sem medição.
+
+## Abertura de partida nova
+
+Três pares em ordem anterior/atual, atual/anterior e anterior/atual. O ensaio `bp_measure` manteve o mesmo código nos dois lados. As amostras de abertura em ms foram 647,965, 833,381 e 645,566 na base e 647,428, 719,023 e 642,888 na entrega.
+
+| Métrica | ce8bfe4 | 0.11.0 | Diferença |
+|---|---:|---:|---:|
+| RSS (MB) | 251,138 | 254,833 | +3,695 |
+| Estática (MB) | 210,294 | 210,926 | +0,632 |
+| Tempo (ms) | 647,965 | 647,428 | −0,537 |
+| Nós | 1.815 | 1.815 | 0 |
+| Objetos | 8.652 | 8.675 | +23 |
+
+A variação entre rodadas é maior que a diferença das medianas de tempo. A abertura custou mais RAM. As comparações antigas contra a 0.10.8 usam outra base e outra sessão.
+
+## Depois de estabilizar
+
+Foram 54 processos de medição por lado. O mesmo `wildlife_perf.gd` ampliado rodou contra a base e o jogo corrigido, primeiro um conjunto e depois o outro, em série. Medimos 240 quadros após a preparação, seguidos por cinco confirmações. A coleta de memória ocorre após essas gravações. Por isso a linha Início tem outra janela de observação. A seta indica a mudança da base para a entrega. As diferenças foram calculadas antes do arredondamento.
+
+O caso de 100 força o número de corpos. O combate inicia cinco duplas e mede também o tempo após os ataques. A floresta usa a célula 323,651 e a caverna usa o spawn da grande. O caso de casas possui 200 casas distantes de 30 peças. Os vínculos usam 20 pontos sintéticos para isolar custo. Há uma prova separada com curral, árvore e cerca reais. O custo de IA é o tempo das decisões, com a navegação dentro dele. O laço sem janela roda sem esperar a exibição e não estima os FPS de um telefone.
+
+| Cenário selecionado | Corpos finais | RSS antes (MB) | RSS depois (MB) | Δ MB | Pico MB | Estática MB | Nós |
+|---|---:|---:|---:|---:|---|---|---|
+| Início | 13 | 258,46 | 258,25 | −0,21 | 258,46 → 262,20 | 210,54 → 214,32 | 1.815 → 1.815 |
+| 100 | 100 | 282,01 | 282,82 | +0,81 | 282,01 → 282,82 | 229,85 → 240,06 | 1.991 → 1.991 |
+| 6.000 distantes | 0 | 245,44 | 257,68 | +12,25 | 258,10 → 257,68 | 181,59 → 192,95 | 1.789 → 1.789 |
+| Floresta densa | 20 | 271,49 | 284,66 | +13,18 | 271,49 → 284,66 | 222,92 → 223,57 | 2.311 → 2.311 |
+| Caverna grande | 14 | 237,14 | 240,50 | +3,36 | 251,65 → 255,24 | 175,75 → 176,39 | 939 → 939 |
+| 20 vínculos | 20 | 235,01 | 236,86 | +1,86 | 251,79 → 254,91 | 170,14 → 175,02 | 1.829 → 1.829 |
+| Galope | 1 | 236,71 | 237,69 | +0,98 | 251,84 → 255,01 | 169,76 → 174,59 | 1.791 → 1.791 |
+| 6.000 peças | 13 | 301,67 | 302,75 | +1,08 | 301,67 → 302,75 | 244,51 → 243,54 | 1.815 → 1.815 |
+
+## Custo de quadro em ms
+
+| Cenário | Média | Mediana | P95 | P99 | Máximo | IA | Maior montagem de chunk |
+|---|---|---|---|---|---|---|---|
+| Início | 0,314 → 0,359 | 0,263 → 0,270 | 0,877 → 0,415 | 1,617 → 3,393 | 1,910 → 5,069 | 0,015 → 0,013 | 3,100 → 2,878 |
+| Floresta densa | 0,467 → 0,492 | 0,303 → 0,347 | 1,598 → 1,616 | 2,323 → 3,160 | 4,971 → 3,992 | 0,022 → 0,020 | 6,113 → 3,224 |
+| 100 | 1,888 → 2,112 | 1,840 → 1,989 | 2,579 → 3,175 | 3,349 → 4,578 | 4,004 → 5,555 | 0,832 → 0,660 | 3,009 → 4,308 |
+| 20 vínculos | 0,109 → 0,538 | 0,093 → 0,477 | 0,205 → 0,782 | 0,233 → 1,739 | 0,343 → 1,817 | 0,009 → 0,029 | 3,103 → 2,976 |
+| Galope | 0,077 → 0,087 | 0,071 → 0,063 | 0,114 → 0,128 | 0,134 → 0,260 | 0,176 → 1,353 | 0,002 → 0,001 | N/D |
+
+N/D indica que não foi possível conferir novamente o pico de montagem durante o galope.
+
+## Gravações com alteração em cada amostra
+
+A antiga mediana `save_ms` pode incluir quatro confirmações de personagem com o mestre limpo. Conservamos esse dado bruto. Para medir a fauna, agora movemos um registro antes de cada gravação. Também usamos o [controle de Claude](0110_revisao_claude/fauna_mestre.gd), nove alternâncias por tamanho em um processo.
+
+| Registros | Mestre antes, ms | Mestre depois, ms | Diferença |
+|---|---:|---:|---:|
+| 3.000 | 57,300 | 6,539 | −50,761 |
+| 10.000 | 200,738 | 21,764 | −178,974 |
+
+O arquivo continua inteiro. Com 10 mil registros ainda passamos de um quadro a 60 Hz. O custo de manter os bytes validados em cache aparece mais claramente em 6 mil registros, com mais 11,36 MB estáticos e nenhum corpo distante.
+
+## Custos observados e limites
+
+- A guia consumiu em média 0,209 ms por quadro para as 20 ovelhas juntas, mediana das rodadas, somando os tempos de restrição e atualização da rota. Antes não havia instrumentação equivalente da guia. No curral, dois vínculos reais somaram 8,177 segundos de processamento acumulado até o fim dos 36 mil passos, incluindo a preparação, cerca de 0,227 ms por passo para o par.
+- Houve regressões de RSS na floresta densa e de P99 no início e com muitos corpos. O maior pico das 54 execuções atuais foi 302,924 MB. Nenhum nó órfão nas 54 amostras. Não atribuímos toda a diferença de RSS às texturas.
+- No início estabilizado, o cache registrou medianas de 14 acertos e 54 chamadas de carregamento, com 52,286 ms acumulados nessas chamadas. `load` também consulta o cache do motor. Não são necessariamente 54 leituras de disco. O cache compartilhado da fauna mantém até 6 MB de páginas estimadas em RGBA8 e descarta por uso recente. As poses ativas podem manter referências adicionais.
+- A sessão integrada de dez minutos em tempo real chegou a 307,278 MB antes da última reexportação. Não comparar diretamente com os processos curtos acima. [Ecologia e sessões](0110_EQUILIBRIO_ECOLOGICO.md).
+
+Os [comandos de reprodução](0110_TESTES.md) geram as amostras. A desconexão do terminal durante a documentação impediu anexar à branch todos os JSON e capturas da execução. Os números aqui foram transcritos dos resultados conferidos. Os arquivos da fase histórica abaixo correspondem à primeira entrega.
+
+---
+
+## Registro histórico da primeira entrega
 
 ## Partida nova nas duas versões
 
