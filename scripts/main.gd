@@ -29,6 +29,10 @@ var worker: ConstructionWorker
 var _last_placed_sid: String = ""
 
 
+func _enter_tree() -> void:
+	Game.start_classic()
+
+
 func _ready() -> void:
 	if not world.save_ready or Game.session == null or Game.session.blocked != "" or Game.session.world_id != world.world_id:
 		get_tree().paused = true

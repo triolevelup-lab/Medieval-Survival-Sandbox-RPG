@@ -16,8 +16,15 @@ const SCHOOLS=[["Lâminas","Baluarte","Fúria","Sentinela"],["Piromancia","Criom
 const FORMS=["Rajada","Pulso","Aura","Estilhaço"]
 const FOCUS=["Impacto","Rapidez","Resistência","Restauração"]
 const FINISH=["Eclipse","Vendaval","Renascimento","Apogeu"]
-const LEVELS=["Vocação","Escola","Técnica","Foco","Ascensão"]
-const BONUSES=[[0,3,2,4],[0,1,5,3],[3,0,1,4],[0,2,1,5],[3,2,5,0]]
+const LEVELS=["Vocação","Escola","Técnica","Foco","Ascensão","Vínculo","Doutrina","Selo","Legado","Constelação"]
+const BRANCHES=[
+	["Lâmina viva","Maré","Quartzo","Alvorada"],
+	["Ímpeto","Vigília","Ritual","Torrente"],
+	["Abundância","Ígneo","Aurora","Sangue"],
+	["Runa solar","Runa lunar","Runa do sal","Runa vital"],
+	["Dragão","Falcão","Tartaruga","Fênix"]
+]
+const BONUSES=[[0,3,2,4],[0,1,5,3],[3,0,1,4],[0,2,1,5],[3,2,5,0],[0,2,1,5],[0,1,3,2],[4,3,2,5],[0,3,4,5],[0,2,1,5]]
 const COUNT=2304
 
 static func title(id):
@@ -54,6 +61,7 @@ static func describe(id):
 	return "   ".join(parts)
 
 static func tier_names(path):
+	if path.size()>=5:return BRANCHES[path.size()-5]
 	return [CLASSES,SCHOOLS[0 if path.is_empty() else path[0]],FORMS,FOCUS,FINISH][path.size()]
 
 static func benefit(path:Array,i:int)->int:
@@ -86,4 +94,3 @@ static func consume(s,cost):
 
 static func add(s,item,amount=1):
 	s.bag[item]=s.bag.get(item,0)+amount
-

@@ -55,6 +55,15 @@ var _unknown_items: Array = []
 
 
 func _enter_tree() -> void:
+	# Os utilitários antigos com SceneTree própria usam os catálogos antes
+	# mesmo de abrir main.tscn. O menu normal adia esse custo até a escolha.
+	if get_tree().get_script() != null and not "--menu" in OS.get_cmdline_user_args():
+		start_classic()
+
+
+func start_classic() -> void:
+	if config != null:
+		return
 	_rng.randomize()
 	config = _load_config()
 	items = ItemDatabase.new()

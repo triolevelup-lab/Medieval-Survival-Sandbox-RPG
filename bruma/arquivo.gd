@@ -89,4 +89,3 @@ static func open(meta)->Dictionary:
 static func save(meta,state)->bool:
 	if meta.id!=state.id or state.version!=VERSION:return false
 	return write(meta.id+".world",state)
-

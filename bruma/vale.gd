@@ -148,4 +148,5 @@ func _draw():
 	draw_arc(Vector2.ZERO,118,0,TAU,80,Color("d4b971"),3)
 	draw_circle(Vector2.ZERO,91,Color("25393c"))
 	draw_set_transform(Vector2.ZERO,0,Vector2.ONE)
-
+	for i in range(24):
+		draw_circle(Vector2(1030,349),214-i*6,Color(1,.74,.32,.015))

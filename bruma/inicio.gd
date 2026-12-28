@@ -23,6 +23,14 @@ var msg_timer=0.0
 var start_time=0
 var creating=false
 
+func _enter_tree():
+	get_tree().quit_on_go_back=false
+	var window=get_window()
+	window.content_scale_size=Vector2i(1280,720)
+	window.content_scale_aspect=Window.CONTENT_SCALE_ASPECT_KEEP
+	Input.set_emulate_touch_from_mouse(false)
+	Input.set_emulate_mouse_from_touch(true)
+
 func _ready():
 	start_time=Time.get_ticks_msec()
 	look=Store.read("heroi")
@@ -33,12 +41,23 @@ func _ready():
 func rebuild():
 	lobby=Node2D.new()
 	add_child(lobby)
-	lobby.add_child(preload("vale.gd").new())
+	# O castelo e a floresta têm milhares de detalhes estáticos.
+	# Guardar uma única impressão evita reenviá-los a cada animação.
+	var backdrop=SubViewport.new()
+	backdrop.disable_3d=true
+	backdrop.size=Vector2i(1280,720)
+	backdrop.render_target_update_mode=SubViewport.UPDATE_ONCE
+	lobby.add_child(backdrop)
+	backdrop.add_child(preload("vale.gd").new())
+	var valley=TextureRect.new()
+	valley.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	valley.texture=backdrop.get_texture()
+	lobby.add_child(valley)
 	lobby.add_child(preload("luzes.gd").new())
 	actor=Hero.new()
 	lobby.add_child(actor)
 	actor.position=Vector2(1030,523)
-	actor.scale=Vector2.ONE*3.88
+	actor.scale=Vector2.ONE*3.36
 	actor.setup(look)
 	page=Control.new()
 	page.size=Vector2(1280,720)
@@ -82,11 +101,36 @@ func home():
 	hit.flat=true
 	hit.focus_mode=Control.FOCUS_NONE
 	hit.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
-	hit.pressed.connect(editor)
+	hit.pressed.connect(editor, CONNECT_DEFERRED)
 	for x in ["normal","hover","pressed"]:hit.add_theme_stylebox_override(x,StyleBoxEmpty.new())
 	UI.place(page,hit,834,131,390,434)
 	UI.button(page,"Personalizar",891,586,278,62,editor,false,21)
-	UI.label(page,"EDIÇÃO PROCEDURAL",32,656,360,48,14,Color("8eadac"))
+	UI.button(page,"Mundo original  ·  0.11.0",119,625,376,54,classic_info,false,19)
+
+func classic_info():
+	clean("classic")
+	var p=sheet("Mundo original",home)
+	UI.label(p,"A partida da versão 0.11.0",32,130,650,60,29,UI.GOLD)
+	UI.label(p,"Continue do ponto em que parou, com o seu personagem,",32,208,650,50,19)
+	UI.label(p,"equipamentos, construções e animais.",32,253,650,50,19)
+	UI.label(p,"Se ainda não jogou, você começará perto do avião.",32,325,650,44,19)
+	UI.label(p,"Os mundos por semente ficam em partidas separadas.",32,395,650,44,19,UI.FAINT)
+	UI.button(p,"Entrar no mundo original",32,527,650,72,enter_classic,true)
+
+func enter_classic():
+	var original=load("res://scenes/main.tscn")
+	if original==null:
+		announce("Não consegui abrir o mundo original. A partida foi preservada.")
+		return
+	var w=get_window()
+	if get_tree().change_scene_to_packed(original)!=OK:
+		announce("Não foi possível entrar no mundo original.")
+		return
+	w.get_tree().quit_on_go_back=true
+	w.content_scale_size=Vector2i(640,360)
+	w.content_scale_aspect=Window.CONTENT_SCALE_ASPECT_EXPAND
+	Input.set_emulate_mouse_from_touch(false)
+	Input.set_emulate_touch_from_mouse(true)
 
 func sheet(title:String,back:Callable):
 	var p=UI.panel(page,60,41,716,638,"081e29f7")
@@ -176,7 +220,7 @@ func create_now():
 
 
 func editor():
-	edited=look.duplicate()
+	edited=actor.look.duplicate()
 	cursor=0
 	customize()
 
@@ -186,9 +230,17 @@ func customize():
 	spin=old_spin
 	actor.setup(edited)
 	var p=sheet("Seu personagem",home)
+	UI.button(p,"Original",32,95,154,55,tab.bind(-1),edited.classic==1,19)
 	for i in 3:
-		UI.button(p,["Corpo","Rosto","Roupas"][i],32+i*220,95,210,55,tab.bind(i),cursor==i,20)
+		UI.button(p,["Corpo","Rosto","Roupas"][i],198+i*164,95,156,55,tab.bind(i),edited.classic==0 and cursor==i,19)
+	if edited.classic:
+		cursor=-1
 	match cursor:
+		-1:
+			UI.label(p,"Aparência original",32,192,650,58,32,UI.GOLD,1,true)
+			UI.label(p,"O mesmo personagem e as animações da sua partida.",32,267,650,52,20,UI.IVORY,1)
+			UI.label(p,"As outras abas mostram o modelo personalizável.",32,322,650,52,19,UI.FAINT,1)
+			UI.label(p,"Você pode voltar ao original quando quiser.",32,374,650,52,19,UI.FAINT,1)
 		0:
 			pick(p,"Corpo","body",Hero.BODIES,172)
 			pick(p,"Altura","height",[],233,85,115,5)
@@ -216,7 +268,7 @@ func toggle_spin():
 func rotate_model(by):
 	spin=false
 	customize()
-	actor.angle+=by*PI/4
+	actor.angle+=by*PI/(2 if edited.classic else 4)
 	actor.queue_redraw()
 
 func pick(p,txt,key,options,y,low=0,high=-1,step=1):
@@ -240,6 +292,7 @@ func adjust(k,v):
 	customize()
 
 func tab(i):
+	edited.classic=int(i==-1)
 	cursor=i
 	customize()
 
@@ -253,6 +306,7 @@ func _notification(what):
 	if what==NOTIFICATION_WM_GO_BACK_REQUEST and is_inside_tree():
 		if is_instance_valid(game):game.back()
 		elif screen!="home":home()
+		else:get_tree().quit()
 
 func drop_link():
 	if link:
@@ -324,4 +378,3 @@ func exit_world(message=""):
 		rebuild()
 	worlds()
 	if message!="":announce(message)
-

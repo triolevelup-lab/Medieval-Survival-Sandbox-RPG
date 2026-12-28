@@ -84,7 +84,7 @@ func biome(tile: Vector2i) -> int:
 		return 8
 	if realm > 0:
 		return BIOMES[mini(realm, 6)]
-	if absi(tile.x) < 11 and absi(tile.y) < 8:
+	if Vector2((tile.x - 6.) / 34., (tile.y + 6.) / 16.).length_squared() < 1. or (absi(tile.x) < 11 and absi(tile.y) < 8):
 		return 0
 	# As linhas deslocadas impedem que quatro regiões se encontrem em cruz.
 	var yy := tile.y + 16.0 + _warp.get_noise_2d(tile.x, tile.y) * 14.0
@@ -132,7 +132,9 @@ func _surface(t: Vector2i) -> String:
 		width = 0.029
 	var river := absf(basin) < width or basin < -0.61
 	# Pequenos vaus atravessam os rios, inclusive o curso junto à clareira.
-	if absf(x) < 19 and absf(y) < 14:
+	if realm == 0 and Vector2((x - 6.) / 36., (y + 6.) / 18.).length_squared() < 1.:
+		river = false
+	elif absf(x) < 19 and absf(y) < 14:
 		var bend := x - 12.5 + 1.55 * sin(y * 0.31 + float(_salt % 6))
 		river = absf(bend) < 1.45 and absi(t.y - 3) > 1
 	elif absi(posmod(t.x, 37) - 17) <= 1 or absi(posmod(t.y, 37) - 17) <= 1:
@@ -226,3 +228,27 @@ func focus(pos: Vector2) -> void:
 			order += 1
 	move_child(_objects, -1)
 	_window = next
+
+## Escolhe um afloramento por relevo, pedras e acesso pela face sul.
+## Nunca usa a lista de edições do jogador para mudar a entrada no retorno.
+func grotto() -> Vector2i:
+	var best := -INF
+	var site := Vector2i.ZERO
+	for y in range(13, 30, 2):
+		for x in range(-12, 11, 2):
+			var p := Vector2i(x,y)
+			var score := _warp.get_noise_2d(x,y) * 3.0 + (grain(p) % 10) * .04
+			for dy in range(-3, 3):
+				for dx in range(-3, 4):
+					var cell_type := _surface(p + Vector2i(dx,dy))
+					if cell_type == "water": score -= 7.0
+					elif dy <= 0 and cell_type == "rock": score += 2.0
+					elif dy > 0 and cell_type == "floor": score += .1
+			if score > best:
+				best = score
+				site = p
+	for y in range(-3, 3):
+		var w := 3 if y <= 0 else 1
+		for x in range(-w,w+1):
+			_free[site + Vector2i(x,y)] = true
+	return site

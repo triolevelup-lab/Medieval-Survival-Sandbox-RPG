@@ -10,8 +10,6 @@ func _process(delta):
 func _draw():
 	var c=Vector2(1030,349)
 	var light=Color("ffcf7b",.41)
-	for i in range(24):
-		draw_circle(c,214-i*6,Color(1,.74,.32,.015))
 	for a in [0,PI]:
 		draw_arc(c,179,t*.09+a+.06,t*.09+a+PI-.06,70,light,1.4,true)
 	draw_arc(c,186,0,TAU,150,Color("fff2ad",.25),1.1,true)
@@ -36,4 +34,3 @@ func _draw():
 		if pos.y<420 and pos.x<545: continue
 		draw_circle(pos,5,Color(1,.65,.15,.14*k))
 		draw_circle(pos,1.8 if i%3 else 2.7,Color(1,.86,.36,k))
-

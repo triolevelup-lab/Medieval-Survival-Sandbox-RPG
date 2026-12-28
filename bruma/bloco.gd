@@ -67,6 +67,13 @@ func setup(land: Node2D, coord: Vector2i, objects: bool) -> void:
 		_water.append(water)
 
 
+# Cada camada reúne a sua geometria em uma malha 2D. Os vetores
+# temporários só existem durante a montagem ou edição do bloco.
+var mesh: ArrayMesh
+var vertices := PackedVector2Array()
+var colors := PackedColorArray()
+var indices := PackedInt32Array()
+
 func _draw() -> void:
 	for row in _land.CHUNK:
 		for col in _land.CHUNK:
@@ -102,8 +109,38 @@ func _draw() -> void:
 				_grass(x, y, t, b, n)
 
 
+	if vertices.is_empty():
+		mesh = null
+		return
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = vertices
+	arrays[Mesh.ARRAY_COLOR] = colors
+	arrays[Mesh.ARRAY_INDEX] = indices
+	mesh = ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	draw_mesh(mesh, null)
+	vertices = PackedVector2Array()
+	colors = PackedColorArray()
+	indices = PackedInt32Array()
+
+
 func _box(x: int, y: int, w: int, h: int, c: Color) -> void:
-	draw_rect(Rect2(x, y, w, h), c)
+	var n := vertices.size()
+	vertices.append(Vector2(x, y))
+	vertices.append(Vector2(x+w, y))
+	vertices.append(Vector2(x+w, y+h))
+	vertices.append(Vector2(x, y+h))
+	colors.append(c)
+	colors.append(c)
+	colors.append(c)
+	colors.append(c)
+	indices.append(n)
+	indices.append(n+1)
+	indices.append(n+2)
+	indices.append(n)
+	indices.append(n+2)
+	indices.append(n+3)
 
 
 func _spot(x: int, y: int, w: int, h: int, c: Color) -> void:

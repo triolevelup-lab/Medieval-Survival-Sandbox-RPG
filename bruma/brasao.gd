@@ -18,4 +18,3 @@ func _draw():
 	draw_arc(Vector2(236,48),19,0,TAU,64,ink,1.5,true)
 	draw_circle(Vector2(236,48),8,ink)
 	draw_circle(Vector2(236,48),4,Color("15333a"))
-

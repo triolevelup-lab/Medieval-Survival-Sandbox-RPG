@@ -66,7 +66,7 @@ static func button(root,txt,x,y,w,h,cb,active=false,px=21):
 	for st in ["","_hover","_pressed","_focus"]:
 		b.add_theme_color_override("font"+st+"_color",INK if active else IVORY)
 	b.add_theme_color_override("font_disabled_color",Color("749589"))
-	b.pressed.connect(cb)
+	b.pressed.connect(cb, CONNECT_DEFERRED)
 	return place(root,b,x,y,w,h)
 
 static func input(root,hint,x,y,w,h,initial="",limit=32):
@@ -87,4 +87,3 @@ static func clear(root):
 	for child in root.get_children():
 		root.remove_child(child)
 		child.queue_free()
-
