@@ -2,6 +2,8 @@ extends Node2D
 ## Geometria de pixel art, retida pelo CanvasItem. O piso e os volumes são
 ## separados para que as copas cruzem os limites de bloco sem cortes.
 
+const Mat = preload("res://bruma/materiais.gd")
+
 # Cada paleta tem solo (3 tons), sombras e lâminas (3), flor, copa (5).
 const COLORS := [
 	"64944b 75a44f 85af56 4d8141 97bd5e bbd569 fff1ac 204733 276039 3e8138 65a53c 98c74b",
@@ -14,16 +16,9 @@ const COLORS := [
 	"394c70 465c7f 536b8e 303e66 607da0 8ca9c3 9df1ef 201d48 362e66 514286 775bab a28bd7",
 	"343444 3d3f51 49495b 25283a 606071 797584 6ed8cc 151a27 282234 4a4254 6d6170 92828b",
 ]
-const VEINS := {
-	"ore:cobre": Color("ef8554"), "ore:ferro": Color("a9afb9"), "ore:carvao": Color("393447"),
-	"ore:prata": Color("e8f2ff"), "ore:ouro": Color("ffbc31"), "ore:lapis": Color("507bff"),
-	"ore:diamante": Color("78f4fc"), "ore:rubi": Color("f3426c"), "ore:esmeralda": Color("36df9d"),
-	"ore:ametista": Color("bf75ff"), "ore:safira": Color("3cb1ff"), "ore:titanio": Color("c49387"),
-}
 const WATER := [Color("23668a"), Color("2e87a0"), Color("46b6b9"), Color("a3e4d0")]
 const SHADE := Color("16243d", 0.26)
 const INK := Color("332638")
-const WOOD := Color("774436")
 const SUN := Color("eaa357")
 const STEP := [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]
 
@@ -79,7 +74,8 @@ func _draw() -> void:
 		for col in _land.CHUNK:
 			var t := _start + Vector2i(col, row)
 			var value: String = _land.cell(t)
-			if _objects and (value == "floor" or value == "water" or value == "border"):
+			var paving := value.begins_with("piso:")
+			if _objects and (value == "floor" or value == "water" or value == "border" or paving):
 				continue
 			var b: int = _land.biome(t)
 			_paint = _land.palettes[b]
@@ -95,10 +91,13 @@ func _draw() -> void:
 						_rock(x + 24, y + 32, b, n)
 					"flower":
 						_flowers(x + 24, y + 29, b)
-					"built":
-						_built(x, y)
 					_:
-						_wall(x, y, t, value, n)
+						if value == "wall" or value.begins_with("ore:"):
+							_wall(x, y, t, value, n)
+						else:
+							_construction(x, y, t, value, n)
+			elif paving:
+				_construction(x, y, t, value, n)
 			elif value == "border":
 				_box(x, y, 48, 48, Color("1a1c2e"))
 			elif value == "water":
@@ -302,10 +301,20 @@ func _tree(x: int, y: int, b: int, n: int) -> void:
 		_crystal(x - 12, y, 10, h - 22, _paint[9])
 		_crystal(x + 13, y + 2, 8, h - 27, _paint[11])
 		return
+	# A casca escurece o tom da madeira que vai para a bolsa. A escora
+	# das raízes e o padrão da casca distinguem também troncos de cor próxima.
+	var timber := Mat.source("tree", b, n)
+	var grain := Mat.color(timber)
+	var bark := grain.lerp(INK, 0.40)
+	var gleam := grain.lightened(0.21)
 	var trunk := 6 + (n >> 14) % 3
+	if timber in ["carvalho", "nogueira"]:
+		trunk += 2
+	elif timber in ["pinho", "betula"]:
+		trunk -= 1
 	_box(x - trunk, y - h, 2 * trunk, h, INK)
-	_box(x - trunk + 2, y - h, trunk + 2, h - 2, WOOD)
-	_box(x - trunk + 3, y - h, 3, h - 5, Color("ad6741"))
+	_box(x - trunk + 2, y - h, trunk + 2, h - 2, bark)
+	_box(x - trunk + 3, y - h, 3, h - 5, grain)
 	for sign_dir in [-1, 1]:
 		var d := int(sign_dir)
 		var branches := _rng.randi_range(3, 5)
@@ -313,21 +322,38 @@ func _tree(x: int, y: int, b: int, n: int) -> void:
 			var shift := i * d * 3
 			var rise := y - 20 - i * 4
 			_box(x + shift - 4, rise, 9, 7, INK)
-			_box(x + shift - 3, rise + 1, 5, 4, WOOD)
+			_box(x + shift - 3, rise + 1, 5, 4, bark)
 		# Raízes de espessuras diferentes, soldadas à base do tronco.
 		for i in range(3, -1, -1):
 			var root_x := x + d * (3 + 3 * i)
 			var length := 15 - i * 2
 			var base := y - 9 + i * 3 + (1 if d == -1 else -2)
+			if timber == "mangue":
+				root_x += d * i
+				base -= (3 - i) * 2
 			_box(root_x - length / 2, base, length, 6, INK)
-			_box(root_x - length / 2 + 1, base, length - 3, 4, WOOD)
-			_box(root_x - length / 2 + 1, base, length - 5, 2, Color("a16440"))
-	_box(x - 6, y - 16, 10, 18, WOOD)
-	_box(x - 4, y - 17, 4, 18, Color("ad6b42"))
-	_box(x - 4, y - 6, 3, 10, Color("c2814a"))
-	_box(x - 2, y + 3, 5, 3, WOOD)
+			_box(root_x - length / 2 + 1, base, length - 3, 4, bark)
+			_box(root_x - length / 2 + 1, base, length - 5, 2, grain)
+	_box(x - 6, y - 16, 10, 18, bark)
+	_box(x - 4, y - 17, 4, 18, grain)
+	_box(x - 4, y - 6, 3, 10, gleam)
+	_box(x - 2, y + 3, 5, 3, bark)
+	match timber:
+		"betula", "cerejeira":
+			# Lenticelas e placas claras na casca.
+			var pale := grain.lightened(0.55 if timber == "betula" else 0.18)
+			_box(x - 4, y - 22, 7, 19, pale)
+			for i in 3:
+				_box(x - 5 + i % 2 * 5, y - 19 + i * 6, 4, 2, bark)
+		"lunar":
+			for i in 3:
+				_box(x - 3 + i % 2 * 3, y - 18 + i * 5, 2, 3, _paint[6])
+		"carvalho", "nogueira":
+			_box(x - 7, y - 13, 2, 10, grain)
+			_box(x, y - 10, 4, 5, grain)
+			_box(x + 1, y - 9, 2, 3, INK)
 	_blade(x + 12, y + 3, false)
-	if b == 2 or (b == 1 and n % 3 == 1):
+	if timber == "pinho":
 		_fir(x, y, h)
 		return
 	var w := 27 + (n >> 17) % 7
@@ -466,17 +492,13 @@ func _crystal(x: int, y: int, w: int, h: int, c: Color) -> void:
 
 
 func _rock(x: int, y: int, b: int, n: int) -> void:
-	var slate := Color("71717b")
-	if b == 3:
-		slate = Color("a96048")
-	elif b == 2:
-		slate = Color("8298a8")
-	elif b == 6 or b == 7:
-		slate = _paint[8]
+	var mineral := Mat.source("rock", b, n)
+	var slate := Mat.color(mineral)
 	_spot(x + 5, y + 3, 22, 7, SHADE)
 	_stone(x - 2, y, 16, 20 + n % 7, slate)
 	_stone(x + 11, y + 3, 9, 13, slate.lightened(0.1))
 	_stone(x - 14, y + 4, 7, 9, slate.darkened(0.14))
+	_inclusions(x - 12, y - 14, mineral, slate, n)
 	if b == 2:
 		_spot(x - 4, y - 20 - n % 7, 11, 4, _paint[11])
 	elif b == 6:
@@ -499,8 +521,10 @@ func _stone(x: int, y: int, w: int, h: int, color: Color) -> void:
 
 
 func _wall(x: int, y: int, t: Vector2i, value: String, n: int) -> void:
-	var exposed: bool = _land.cell(t + Vector2i.DOWN) == "floor"
-	var up: bool = _land.cell(t + Vector2i.UP) == "floor"
+	var south: String = _land.cell(t + Vector2i.DOWN)
+	var north: String = _land.cell(t + Vector2i.UP)
+	var exposed := south == "floor" or south.begins_with("piso:")
+	var up := north == "floor" or north.begins_with("piso:")
 	var lift := 15 if exposed else 3
 	var cap := y + 48 - lift
 	_box(x, y, 48, 48, _paint[7])
@@ -531,7 +555,7 @@ func _wall(x: int, y: int, t: Vector2i, value: String, n: int) -> void:
 			for i in 4:
 				_box(x + 8 + i * 3, y + 17 - i * 2, 4, 3, _paint[8])
 	if value.begins_with("ore:"):
-		var ore: Color = VEINS.get(value, Color("9c95ad"))
+		var ore := Mat.color(value.substr(4))
 		_spot(x + 24, y + 22, 17, 9, _paint[7])
 		for i in 5:
 			var dx := x + 10 + i * 7
@@ -556,18 +580,171 @@ func _slab(x: int, y: int, w: int, h: int, c: Color) -> void:
 	_box(x + w - 6, y + h - 9, 4, 5, _paint[8])
 
 
-func _built(x: int, y: int) -> void:
-	_box(x, y + 3, 48, 48, SHADE)
-	_box(x, y, 48, 48, INK)
-	for i in 4:
-		var top := y + 1 + i * 11
-		_box(x + 1, top, 46, 10, WOOD)
-		_box(x + 1, top, 46, 3, Color("bd7543"))
-		_box(x + 4, top + 4, 19 + i, 2, Color("945638"))
-	for side in [2, 38]:
-		_box(x + side, y - 3, 8, 49, INK)
-		_box(x + side + 1, y + 1, 5, 43, Color("b26d43"))
-		_box(x + side + 1, y, 6, 5, SUN)
-		for j in [12, 36]:
-			_box(x + side + 1, y + j, 6, 4, Color("544857"))
-			_box(x + side + 2, y + j, 2, 2, Color("c2ac88"))
+# A malha usa a matéria-prima gravada na peça mesmo fora do bioma de origem.
+# Os entalhes variam pela célula, sem sorteios nem texturas adicionais.
+func _construction(x: int, y: int, t: Vector2i, value: String, n: int) -> void:
+	var kind := Mat.shape(value)
+	var stock := Mat.material(value)
+	var tone := Mat.color(stock)
+	var timber := Mat.wood(stock)
+	if kind == "cerca":
+		_fence(x, y, t, tone, timber)
+		return
+	var paving := kind == "piso"
+	if not paving:
+		_box(x, y + 7, 48, 46, SHADE)
+	if timber:
+		_boards(x, y, tone, n, paving)
+	else:
+		_masonry(x, y, stock, tone, n, paving)
+
+
+func _boards(x: int, y: int, tone: Color, n: int, paving: bool) -> void:
+	var seam := tone.lerp(INK, 0.43 if paving else 0.68)
+	var sun := tone.lightened(0.26)
+	var recess := tone.lerp(INK, 0.25)
+	_box(x, y, 48, 48, seam)
+	# Réguas escalonadas no piso, tábuas inteiras travadas por vigas na parede.
+	for row in 4:
+		var top := y + row * 12
+		var shape := n >> (row * 4)
+		var board := tone if shape & 1 else tone.darkened(0.09)
+		_box(x, top, 48, 11 if paving else 10, board)
+		_box(x, top, 48, 1 if paving else 2, sun)
+		var knot := x + 11 + (shape >> 1) % 21
+		_box(knot - 7, top + 5, 18, 1, recess)
+		if shape & 2:
+			_box(knot, top + 4, 6, 4, recess)
+			_box(knot + 1, top + 4, 4, 1, sun)
+			_box(knot + 2, top + 5, 2, 2, seam)
+		else:
+			_box(knot + 6, top + 3, 10, 1, recess)
+		if paving:
+			var joint := x + 7 + shape % 5 + (row & 1) * 24
+			_box(joint, top, 1, 11, seam)
+			_box(joint + 3, top + 4, 2, 2, seam)
+	if paving:
+		return
+	_box(x, y - 4, 48, 10, INK)
+	_box(x, y - 3, 48, 5, sun)
+	_box(x, y + 1, 48, 3, recess)
+	for side in [x + 2, x + 37]:
+		_box(side, y - 5, 9, 53, INK)
+		_box(side + 1, y - 4, 7, 50, recess)
+		_box(side + 1, y, 4, 45, tone)
+		_box(side + 1, y - 4, 7, 4, sun)
+		for joint in [y + 5, y + 35]:
+			_box(side, joint, 9, 6, Color("423746"))
+			_box(side + 1, joint, 7, 2, Color("857770"))
+			_box(side + 3, joint + 1, 2, 2, Color("f3cb83"))
+
+
+func _inclusions(x: int, y: int, stock: String, tone: Color, n: int) -> void:
+	var light := tone.lightened(0.30)
+	var dark := tone.lerp(INK, 0.41)
+	match stock:
+		"marmore", "quartzito":
+			for i in 4:
+				_box(x + 3 * i, y + 4 - i, 4, 1, dark if stock == "marmore" else light)
+		"xisto", "arenito":
+			_box(x, y + 1, 13, 2, dark)
+			_box(x + 3, y + 4, 9, 1, light)
+		_:
+			_box(x + n % 3, y + 3, 3, 2, light)
+			_box(x + 7, y + 1, 2, 2, dark)
+			_box(x + 9, y + 4, 3, 1, light)
+
+
+func _masonry(x: int, y: int, stock: String, tone: Color, n: int, paving: bool) -> void:
+	# Juntas alternadas, pedra saliente na frente e capeamento iluminado.
+	var mortar := tone.lerp(INK, 0.38 if paving else 0.80)
+	var lip := tone.lightened(0.16 if paving else 0.30)
+	_box(x, y, 48, 48, mortar)
+	var height := 24 if paving else 13
+	for row in (2 if paving else 3):
+		var top := y + height * row + (0 if paving else 9)
+		var left := x
+		var width := 24 if paving or row % 2 == 0 else 12
+		while left < x + 48:
+			var grain := left / 12 + row + n
+			var face := tone.darkened((grain % 4) * 0.035)
+			if paving:
+				_box(left + 1, top + 1, 23, 23, face)
+				_box(left + 1, top + 1, 22, 1, lip)
+				_box(left + 1, top + 2, 1, 20, lip)
+				_inclusions(left + 4 + grain % 5, top + 5 + grain % 10, stock, face, grain)
+			else:
+				_box(left + 1, top + 2, width - 1, height - 4, face)
+				_box(left + 3, top, width - 5, height - 1, face)
+				_box(left + 2, top, width - 5, 2, lip)
+				_box(left + 1, top + 2, 2, 3, lip)
+				if width == 24:
+					_inclusions(left + 5, top + 4, stock, face, grain)
+			left += width
+			width = mini(24, x + 48 - left)
+	if not paving:
+		_box(x, y - 4, 48, 14, INK)
+		for i in 2:
+			var edge := x + i * 24
+			_box(edge + 1, y - 3, 23, 10, tone.darkened(0.16))
+			_box(edge + 1, y - 3, 23, 7, lip)
+			_box(edge + 3, y - 3, 15, 2, lip.lightened(0.39))
+
+
+func _fence(x: int, y: int, t: Vector2i, tone: Color, timber: bool) -> void:
+	# Consulta a grade, inclusive além da malha visível. A edição do terreno
+	# invalida também o bloco vizinho, então retirar uma peça solta a junção.
+	var north := _connects(t + Vector2i.UP)
+	var south := _connects(t + Vector2i.DOWN)
+	var east := _connects(t + Vector2i.RIGHT)
+	var west := _connects(t + Vector2i.LEFT)
+	var rail := tone if timber else Color("635665")
+	var light := rail.lightened(0.31)
+	var shade := rail.lerp(INK, 0.46)
+	var vertical := north or south
+	if vertical:
+		var start := y if north else y + 22
+		var height := (y + 48 if south else y + 24) - start
+		_box(x + 24, start, 12, height, SHADE)
+		_box(x + 18, start, 12, height, INK)
+		_box(x + 20, start, 8, height, shade)
+		_box(x + 20, start, 5, height, rail)
+		_box(x + 20, start, 2, height, light)
+	if not vertical or east or west:
+		var start := x if not vertical or west else x + 24
+		var width := 48 if not vertical or (west and east) else 24
+		_box(start, y + 32, width, 7, SHADE)
+		for top in [y + 6, y + 21]:
+			_box(start, top, width, 9, INK)
+			_box(start, top + 1, width, 6, shade)
+			_box(start, top + 1, width, 4, rail)
+			_box(start, top + 1, width, 2, light)
+		if not vertical:
+			var half := 6 if timber else 9
+			if not west:
+				_post(x + half, y, tone, timber)
+			if not east:
+				_post(x + 48 - half, y, tone, timber)
+	if vertical or (west and east):
+		_post(x + 24, y, tone, timber)
+
+
+func _connects(t: Vector2i) -> bool:
+	return Mat.shape(_land.cell(t)) in ["cerca", "built"]
+
+
+func _post(x: int, y: int, tone: Color, timber: bool) -> void:
+	var w := 6 if timber else 9
+	_box(x - w, y - 1, w * 2, 39, INK)
+	_box(x - w + 2, y, w * 2 - 4, 36, tone.lerp(INK, 0.35))
+	_box(x - w + 2, y, w, 34, tone)
+	_box(x - w, y - 3, w * 2, 7, INK)
+	_box(x - w + 1, y - 2, w * 2 - 2, 4, tone.lightened(0.34))
+	_box(x - w + 2, y - 2, w, 2, tone.lightened(0.59))
+	for top in [y + 9, y + 24]:
+		if timber:
+			_box(x - 2, top, 4, 4, INK)
+			_box(x - 2, top, 3, 2, Color("cec1aa"))
+		else:
+			_box(x - w + 1, top, w * 2 - 2, 2, INK)
+			_box(x - w + 2, top + 2, w + 1, 2, tone.lightened(0.29))
