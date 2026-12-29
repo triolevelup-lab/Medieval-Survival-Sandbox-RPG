@@ -1,5 +1,11 @@
 # Medieval Survival Sandbox RPG
 
+## Véspera — Reinos da Bruma
+
+Em desenvolvimento na Godot 4.3. Para jogar sua partida da 0.11.0 use **Mundo original**. Para experimentar os mapas independentes use **Criar mundo**. Em **Personalizar**, a aba **Original** volta à aparência do player01. Mantenha uma cópia dos seus saves antes de experimentar a linha de desenvolvimento.
+
+[Guia e diferenças entre os modos](docs/BRUMA.md) · [Testes e memória](docs/BRUMA_TESTES.md) · [Controle e destroços](docs/bruma/acidente.png) · [Gruta](docs/bruma/entrada.png)
+
 ## 0.11.0 — Vida Selvagem, Monstros e Montarias
 
 Capture animais, construa um cercado, prenda uma corda a uma árvore ou cerca e domestique um cavalo. Para começar, veja [como jogar e fabricar os itens](docs/0110_RELATORIO.md). Há 36 espécies de animais, 36 filhotes e 18 monstros.

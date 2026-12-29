@@ -1,10 +1,16 @@
 # Estado atual do jogo
 
-Atualizado por Codex em 2026-12-27. O histórico completo está no [diário](DIARIO.md). A [foto anterior](https://github.com/triolevelup-lab/Medieval-Survival-Sandbox-RPG/blob/c8210093ca4a413eac5f78d11824f67e5795b635/equipe/ESTADO_ATUAL.md) conserva os detalhes das entregas passadas.
+Atualizado por Codex em 2026-12-29. O histórico completo está no [diário](DIARIO.md). A [foto anterior](https://github.com/triolevelup-lab/Medieval-Survival-Sandbox-RPG/blob/c8210093ca4a413eac5f78d11824f67e5795b635/equipe/ESTADO_ATUAL.md) conserva os detalhes das entregas passadas.
 
 ## Onde continuar
 
-**0.11.0 — Vida Selvagem, Monstros e Montarias** está publicada em [codex/wildlife-ecosystem-0.11.0](https://github.com/triolevelup-lab/Medieval-Survival-Sandbox-RPG/tree/codex/wildlife-ecosystem-0.11.0). Para continuar a fauna, use a ponta dessa branch, que já inclui a revisão de Claude de 1b11a11. A entrega partiu de ce8bfe4. O commit b154443 reuniu os dois históricos. A versão do projeto foi atualizada em bd67c39 e o último ajuste do jogo testado no clone limpo está em c821009. Os commits seguintes tratam das evidências, do roteiro de capturas, do instalador externo e da documentação.
+O trabalho novo está em [codex/mundos-de-semente](https://github.com/triolevelup-lab/Medieval-Survival-Sandbox-RPG/tree/codex/mundos-de-semente), a partir de 77808fa, com a história de 1b11a11 incluída. Jogo em d17427d, clone de conferência em 53c0f95. A numeração continua 0.11.0. Sem alterações na main ou na referência compartilhada. Ler [Véspera](../docs/BRUMA.md), [testes](../docs/BRUMA_TESTES.md) e itens 31 a 33.
+
+A pessoa responsável esclareceu a direção de arte. Preservar o player01, os botões, os quadros de animação, o avião e os dois fluxos de criação. Desenhar por código a natureza dos mapas novos. A Oficina 2 segue oficial. As duas formas de entrar ficam no mesmo projeto. O mundo clássico abre a partida histórica e os mundos por semente têm arquivos próprios. A bateria conjunta atual registra 1.646 verificações aprovadas, nenhuma falha final e teste adicional em LAN no Linux.
+
+## Histórico da versão original
+
+**0.11.0 — Vida Selvagem, Monstros e Montarias** está publicada em [codex/wildlife-ecosystem-0.11.0](https://github.com/triolevelup-lab/Medieval-Survival-Sandbox-RPG/tree/codex/wildlife-ecosystem-0.11.0). Essa referência já inclui a revisão de Claude de 1b11a11. A entrega partiu de ce8bfe4. O commit b154443 reuniu os dois históricos. A versão do projeto foi atualizada em bd67c39 e o último ajuste do jogo testado no clone limpo está em c821009. Os commits seguintes tratam das evidências, do roteiro de capturas, do instalador externo e da documentação.
 
 A branch compartilhada de referência `claude/exciting-gates-7vdupq` continua em 1b11a11, com a 0.10.8 e o parecer sobre a primeira etapa. A integração de volta continua registrada no item 29. Não abrir uma linha de trabalho sem a fauna para continuar esta atualização. A main ficou em 8cf678e. O PR para a main permanece fora desta entrega.
 
@@ -15,7 +21,7 @@ A branch compartilhada de referência `claude/exciting-gates-7vdupq` continua em
 - [Galeria de 90 modelos](../docs/0110_PRANCHAS.md) · [Revisão dos agentes](../docs/0110_REVISAO_AGENTES.md) · [Instalador da Oficina 2](../tools/oficina_export/fauna/Integrar-Oficina-2.html)
 - Usar somente a [Oficina 2](../docs/REFERENCIA_OFICINA_DE_PERSONAGENS.md). A Oficina 1 é referência histórica da natação. O instalador traz o painel de fauna autônomo e exige a assinatura da 2 para gerar a cópia integrada. Falta conferir o HTML humano original com esta revisão do instalador. [Procedimento](../docs/0110_OFICINA.md).
 
-## Últimos testes
+## Testes na entrega da 0.11.0
 
 No clone do GitHub, 2.646 aprovações e zero falhas nas nove baterias discriminadas em [testes](../docs/0110_TESTES.md). A suíte oficial contou 1.173 verificações. A prova de fauna interrompeu 18 processos. O curral de dez animais com lobo externo e dois vínculos passou por dez minutos simulados, retorno das três cavernas e reabertura. Zero fugas. O teste de toque cobriu três dimensões. Houve uma sessão integrada de dez minutos reais e nove cenários de uma hora simulada. A primeira importação ainda registra problemas com a fonte. A segunda importação terminou sem erros. A divergência intermitente da natação não apareceu nesta rodada.
 

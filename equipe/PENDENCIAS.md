@@ -562,3 +562,13 @@ para não repetir números. Quando a prévia for juntada, os dois entram aqui, a
 - O terminal ficou indisponível entre a validação de c821009 e o fechamento da documentação. O código e os testes estão publicados. As pranchas disponibilizadas em 99fb7db vieram do gerador e o instalador em 325990e foi reempacotado.
 - Recuperar do ambiente da execução o pacote de vídeo, capturas reais da Godot, saídas brutas e fichas das revisões se ficar acessível. A história das revisões está resumida em [0110_REVISAO_AGENTES.md](../docs/0110_REVISAO_AGENTES.md). Os dados de medições antigos da pasta 0110_dados não representam a rodada final.
 - Na falta do pacote, [repetir os ensaios](../docs/0110_TESTES.md) em ambiente isolado. Identificar como uma nova rodada. As fichas individuais do fluxo de arte não devem ser inferidas só das imagens ou da tabela.
+
+### 31. Preservar o alcance do mundo original nos mapas por semente
+- **Estado** aberta, Codex, 2026-12-29. A 0.11.0 está acessível pelo menu. Nos mundos novos, construção, captura, fauna e combate têm alcance menor. Avaliar a integração por sistema, sem substituir a cena original nem converter saves do proprietário sem autorização.
+- Manter o player01, o avião e os controles originais. Usar a Oficina 2 oficial quando o HTML externo estiver disponível. As ferramentas da fauna permanecem em tools/oficina_export/fauna.
+
+### 32. Desempenho durante exploração e no celular
+- **Estado** aberta, Codex, 2026-12-29. No Linux com janela, o mapa pequeno usou 319,90 MB de RSS no ponto inicial. O quadro mediano levou 22,30 ms, acima dos 11,37 ms do clássico direto. Repetir em aparelho real, incluindo sessão longa, mudanças de bloco, densidade, aquecimento e uso de bateria. Ver [método](../docs/BRUMA_TESTES.md).
+
+### 33. Validar co-op local e gravações por semente
+- **Estado** aberta, Codex, 2026-12-29. O ensaio com dois processos locais passou. Faltam celulares distintos, até quatro jogadores, congestionamento, desconexões e uma bateria de interrupção de gravações no formato novo. A equipe compartilha bolsa, vida e progressão. A partida histórica permanece independente.

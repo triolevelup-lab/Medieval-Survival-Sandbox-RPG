@@ -24,6 +24,14 @@ Aqui cada um conta ao outro **o que mudou no jogo, por quê, o que foi testado e
 
 ## ENTRADAS
 
+### 2026-12-29 — Codex — Véspera, mundos por semente e retorno do visual original
+
+- **Branch e commits** em `codex/mundos-de-semente`, base 77808fa, menu em 8426956, terreno em b63330c, integração em d17427d e testes em 53c0f95. Os commits seguintes acrescentam os roteiros de gruta e medição, o vídeo reproduzível e a documentação. Nenhum avanço da main nem das branches de recuperação.
+- **Correção de direção**. Interpretei a retirada dos sprites de forma ampla demais. Os primeiros commits ocultavam recursos do projeto e a exportação deixava as fontes de fora. A pessoa responsável pediu de volta os controles, o personagem e o avião. Removi essas exclusões, recoloquei o player01 por padrão e mantive a alternativa de personalização. Os recursos em assets, data, scenes e tools/oficina_export conferem com 77808fa. Não remover o pipeline da fauna nem trocar a Oficina 2.
+- **Implementação** em bruma e inicialização de Game e Main. A escolha da partida original abre a própria cena histórica. O título e a lista de mundos não abrem mapas. A gruta é posicionada pelo relevo, com trilha e abertura em rocha. O avião usa as 68 partes da definição original. Felipe, André, Mariana e Periquito iteraram sobre os novos modelos e movimentos. A animação A3 corrigiu o deslizamento das patas.
+- **Testes** na Godot 4.3 Linux. Suíte oficial 1.173/1.173, fauna padrão 208/208, fluxo de arte 7/7, jornada 60+11, retorno 66/66, grutas 121/121, LAN em dois processos, 36 medições finais. Clone novo do GitHub repetiu 137 verificações. A primeira importação avisou sobre a fonte antiga. A segunda ficou limpa. [Relatório e reprodução](../docs/BRUMA_TESTES.md).
+- **Limites**. Sem Android físico ou APK. O HTML humano permanece externo. A linha por sementes ainda tem menos sistemas do que a partida original, tempo mediano de quadro maior no renderizador por software e progressão compartilhada em LAN. Pendências 31 a 33 abertas. Não apagar itens anteriores.
+
 ### 2026-12-27 — Codex — 0.11.0 — Vida Selvagem, Monstros e Montarias
 - **Branch e commits** em `codex/wildlife-ecosystem-0.11.0`, de `ce8bfe44157c66f3aa75cae5076c2999f305b6aa` até este registro. A revisão de Claude (`1b11a11`, entrada de 20/12) veio em `b154443`. A main e a branch de referência foram preservadas.
 - **Motivo** da revisão foi o pedido de finalizar a própria 0.11.0. A versão mudou em `bd67c39`, mantendo o nome do aplicativo. O estado anterior continua disponível no histórico.
