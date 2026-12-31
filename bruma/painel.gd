@@ -1,6 +1,21 @@
 extends Control
 const UI=preload("ui.gd")
 const Book=preload("grimorio.gd")
+const Mat=preload("materiais.gd")
+const Arc=preload("arcanos.gd")
+const Bench=preload("bancada.gd")
+var bench=Bench.new()
+var arts=preload("constelacao.gd").new()
+var removing=false
+var aiming=false
+var aimed_spell=-1
+var level_note
+var level_ttl=0.
+var magic_button
+var shield_button
+var shield_art
+var guard_pointer=-1
+const GUARD_CENTER=Vector2(992,386)
 const PAD=Vector2(146,542)
 var game
 var stick=Vector2.ZERO
@@ -21,11 +36,6 @@ var area_name
 var hint
 var ttl=0.
 var page=0
-var mat=0
-var rune=0
-var category=0
-var index=0
-var stat_line
 var progress2
 var accent=Color("efc273")
 var best=0
@@ -121,11 +131,18 @@ func setup(g):
 		run_button.add_theme_stylebox_override(st,UI.style("35283bea" if st=="normal" else "694031","e4b252",3,26))
 	badge("btn_inventory",1188,92,68,"Bolsa",bag)
 	badge("recipe_book",1093,92,68,"Criar",craft)
-	build_button=badge("btn_build",1001,463,94,"Parede",toggle_build)
+	build_button=badge("btn_build",1001,463,94,"Construir",toggle_build)
 	badge("btn_harvest",936,578,100,"Escavar",game.request.bind("dig"))
 	saddle_button=command("Montar",744,482,168,67,game.saddle_action)
 	badge("attack_button",1080,519,157,"Atacar",game.request.bind("fight"))
-	shortcut(1137,387,"Magia",game.request.bind("magic"),true)
+	magic_button=shortcut(1137,387,"Magia",aim_spell,true)
+	shield_button=UI.panel(bar,GUARD_CENTER.x-45,GUARD_CENTER.y-45,90,90,"1f4051","f2c571",45)
+	shield_button.mouse_filter=MOUSE_FILTER_IGNORE
+	shield_button.visible=false
+	shield_art=Bench.icon(shield_button,"",13,11,64)
+	var shield_label=UI.label(shield_button,"Defender",-23,90,136,26,15,UI.IVORY,1)
+	shield_label.add_theme_color_override("font_outline_color",Color("22182a"))
+	shield_label.add_theme_constant_override("outline_size",6)
 	use_button=shortcut(782,575,"Usar",game.request.bind("use"))
 	dialog=UI.place(self,Control.new(),0,0,1280,720)
 	dialog.visible=false
@@ -136,6 +153,9 @@ func setup(g):
 	hud_note.mouse_filter=MOUSE_FILTER_IGNORE
 	hint=UI.label(hud_note,"",13,1,457,75,16,UI.IVORY,1)
 	hud_note.visible=false
+	level_note=UI.label(bar,"",375,95,530,37,19,UI.GOLD,1)
+	level_note.add_theme_color_override("font_outline_color",UI.DARK)
+	level_note.add_theme_constant_override("outline_size",6)
 	if game.net:ip=game.net.local_ip()
 
 func note(txt):
@@ -145,15 +165,45 @@ func note(txt):
 	hud_note.visible=true
 	ttl=3.5
 
+func level_up(level,gained):
+	level_note.text="Nível %d   ·   +%d pontos arcanos"%[level,gained*2] if not game.meta.free else "Nível %d"%level
+	level_ttl=4.
+
 func _process(delta):
+	if level_ttl>0:
+		level_ttl-=delta
+		if level_ttl<=0:level_note.text=""
 	if ttl>0:
 		ttl-=delta
 		if ttl<=0:hud_note.visible=false
 
+func cancel_tools():
+	placing=false
+	removing=false
+	aiming=false
+	build_button.text="Construir"
+	magic_button.text="Magia"
+	guard_pointer=-1
+	game.guard(false)
+
 func toggle_build():
-	placing=not placing
-	build_button.text="Cancelar" if placing else "Parede"
-	note("Toque no chão próximo para erguer uma parede de madeira." if placing else "Construção encerrada.")
+	if placing or removing:
+		cancel_tools()
+		note("Construção encerrada.")
+	else:bench.construction(self)
+
+func aim_spell():
+	if game.state.get("spell",-1)<0:
+		game.request("magic")
+		return
+	var aim=not aiming
+	cancel_tools()
+	if not aim:return
+	aiming=true
+	aimed_spell=game.state.spell
+	magic_button.text="Cancelar"
+	var i=game.state.spell
+	note(Arc.SPELLS[i]+"  ·  Toque no alvo. Custo de %d de mana."%Arc.energy(game.state,i))
 
 func toggle_run():
 	running=not running
@@ -170,6 +220,16 @@ func update_labels():
 	zone_title.text=game.realm_title()+"   ·   "+game.BIOMES[game.ground.biome(t)]
 	area_name.text="%s   •   %d, %d"%[game.meta.title.left(26),t.x,t.y]
 	use_button.text=game.action_caption()
+	var shield=game.state.gear.get(1,"")
+	shield_button.visible=shield!="" and not game.heroes[game.me].seated and not game.heroes[game.me].swimming
+	if shield_button.visible:shield_art.show_item(shield)
+	elif guard_pointer!=-1:
+		guard_pointer=-1
+		game.guard(false)
+	shield_button.self_modulate=Color("71ffd7") if game.guards.get(game.me,false) else Color.WHITE
+	if not aiming:
+		var spell=game.state.get("spell",-1)
+		magic_button.text=Arc.SPELLS[spell] if spell>=0 else "Magia"
 	saddle_button.visible=not game.guest and (game.mount!=-1 or game.closest_horse()!=-1)
 	saddle_button.text="Desmontar" if game.mount!=-1 else "Montar"
 
@@ -177,13 +237,23 @@ func _draw():
 	if menu!="":return
 	var z=game.zone.position
 	var target=game.cursor
-	if game.center(target).distance_to(game.here())<=130:
+	if aiming:
+		var active=game.state.get("spell",-1)
+		if active>=0:
+			draw_arc(game.here()+z,Arc.reach(game.state,active),0,TAU,90,Color(Arc.HUES[active/4],.62),2)
+	elif game.center(target).distance_to(game.here())<=130:
 		draw_rect(Rect2(game.center(target)+z-Vector2(22,22),Vector2(44,44)),Color("83f9e4" if placing else "ffdf86"),false,2)
 	for e in game.effects:
 		var k=(e[0]-game.elapsed)/.36
 		var v=e[2]+z
 		draw_line(e[1]+z,v,Color(e[3],k),4)
 		draw_arc(v,9+29*(1.-k),0,TAU,28,Color(e[3],k),4)
+	for e in game.chips:
+		var k=clampf((game.elapsed-e[0]-.16)/.38,0.,1.)
+		if k<=0:continue
+		for i in 9:
+			var pt=e[1]+z+Vector2(cos(i*2.4)*k*35,56*k*k-(51+i%4*12)*k)
+			draw_rect(Rect2(pt.round(),Vector2(4+i%3,4)),Color(e[2].lightened((i%3)*.21),1.-k))
 	for id in game.heroes:
 		if id==game.me:continue
 		var p=game.heroes[id].position+z
@@ -193,6 +263,18 @@ func _draw():
 
 func _input(e):
 	if menu!="":return
+	if e is InputEventScreenTouch or e is InputEventMouseButton and e.button_index==MOUSE_BUTTON_LEFT:
+		var idx=e.index if e is InputEventScreenTouch else -2
+		if e.pressed and shield_button.visible and e.position.distance_to(GUARD_CENTER)<50:
+			guard_pointer=idx
+			game.guard(true)
+			get_viewport().set_input_as_handled()
+			return
+		if not e.pressed and guard_pointer==idx:
+			guard_pointer=-1
+			game.guard(false)
+			get_viewport().set_input_as_handled()
+			return
 	if e is InputEventScreenTouch:
 		if e.pressed and e.position.distance_to(PAD)<94:
 			pointer=e.index
@@ -228,9 +310,11 @@ func close():
 	queue_redraw()
 
 func window(id,title):
+	cancel_tools()
 	stick=Vector2.ZERO
 	pointer=-1
 	game.walking_to=null
+	game.pending_resource=null
 	menu=id
 	hud_note.visible=false
 	bar.visible=false
@@ -264,13 +348,13 @@ func save_now():
 func guide():
 	var p=window("guide","Guia do viajante")
 	var text=[
-		["Mover","Arraste o controle, toque no destino ou use WASD. Shift para correr."],
-		["Interagir","Toque em um recurso próximo ou use E. Construa com B ou Parede."],
+		["Mover","Use o controle ou WASD. Toque no recurso para se aproximar e colher."],
+		["Interagir","Toque no tronco ou na rocha. Escolha peça e material em Construir."],
 		["Escavar","F no chão abre uma gruta. Dentro dela, quebre paredes e veios."],
 		["Explorar",("Gruta em %s e portal em %s."%[game.shaft,game.portal_tile]) if game.state.realm>=0 else "Volte pelo arco em (0, 0)."],
 		["Aldeias","Mercador e curandeira a oeste (−33, 0). Ruínas a leste (49, 0)."],
-		["Lutar","Espaço ataca. Q lança magia. Toque no bicho para mirar."],
-		["Evoluir","Colete ou lute para receber XP. Abra Talentos (K) e Bolsa (I)."],
+		["Lutar","Espaço ataca. Segure Defender ou R de frente para o golpe. Q mira."],
+		["Evoluir","Ganhe XP e abra Talentos → Magias. Toque no feitiço e mire."],
 		["Wi-Fi","O grupo divide a bolsa, a vida e o progresso. O anfitrião salva."]]
 	for i in text.size():
 		UI.label(p,text[i][0],32,85+60*i,137,54,19,UI.GOLD)
@@ -297,21 +381,28 @@ func portal():
 	if code.text!="":preview.call(code.text)
 	UI.button(p,"Atravessar",650,377,290,60,func():open_code(code.text),true)
 	UI.label(p,"Uma pedra basta para a primeira inscrição de cada destino.",33,459,912,39,18,UI.FAINT)
-	UI.label(p,"Pedras na bolsa   ·   "+("∞" if game.meta.free else str(game.state.bag.get("chave",0))),33,502,895,44,20)
+	UI.label(p,"Pedras na bolsa   ·   "+("∞" if game.meta.free else str(_keys())),33,502,895,44,20)
+
+func _keys():
+	var count=0
+	for k in game.state.bag:
+		if k.get_slice("@",0)=="chave":count+=game.state.bag[k]
+	return count
 
 func open_code(txt):
 	var code=txt.strip_edges()
 	if code=="":note("Escreva uma semente para a pedra.");return
 	var s=game.state
 	var cost=not game.meta.free and not s.maps.has("6@"+code)
-	if cost and s.bag.get("chave",0)<1:note("Fabrique uma pedra dimensional primeiro.");return
-	if cost:s.bag.chave-=1
+	var key=Book.available(s,"chave")
+	if cost and key=="":note("Fabrique uma pedra dimensional primeiro.");return
+	if cost:s.bag[key]-=1
 	var prev=s.portal
 	s.portal=code
 	game.travel(6,code)
 	if game.state.realm!=6:
 		game.state.portal=prev
-		if cost:Book.add(game.state,"chave")
+		if cost:Book.add(game.state,key)
 		game.changed()
 
 
@@ -331,11 +422,16 @@ func bag_page():
 		if n>=names.size():break
 		var key=names[n]
 		var y=82+61*i
-		var item=key.is_valid_int()
+		var item=Book.equipment(key)
 		var wearing=key in s.gear.values()
-		UI.label(p,"%dx   "%s.bag[key]+Book.title(key),30,y,397,54,17,UI.GREEN if wearing else UI.IVORY)
+		Bench.icon(p,key,28,y+4,46)
+		var parts=Book.title(key).split(" · ")
+		var line="%d×  "%s.bag[key]+parts[0]
+		UI.label(p,line,82,y,346,32 if parts.size()>1 else 54,15 if line.length()>31 else 17,UI.GREEN if wearing else UI.IVORY)
+		if parts.size()>1:UI.label(p,parts[1],82,y+27,340,25,14,UI.GOLD)
+		if key in Mat.NAMES:UI.button(p,"Construir",435,y+3,115,47,build_with.bind(key),false,15)
 		if item or key in ["pocao","carne"]:
-			UI.button(p,("Vestido" if wearing else "Equipar") if item else "Usar",435,y+3,115,47,wear.bind(key),wearing,15).disabled=game.guest
+			UI.button(p,("Retirar" if wearing else "Equipar") if item else "Usar",435,y+3,115,47,wear.bind(key,wearing),wearing,15).disabled=game.guest
 	UI.button(p,"‹",98,520,74,55,flip.bind(-1))
 	UI.label(p,"%d / %d"%[page+1,maxi(1,ceili(names.size()/7.))],175,520,166,55,20,UI.GOLD,1)
 	UI.button(p,"›",345,520,74,55,flip.bind(1))
@@ -344,12 +440,18 @@ func bag_page():
 		UI.button(p,"Recursos ilimitados",576,452,363,50,supplies,false,17).disabled=game.guest
 	for i in 5:
 		var v=s.gear.get(i,"")
-		UI.label(p,Book.SLOTS[i],580,132+i*64,357,28,16,UI.FAINT)
-		UI.label(p,Book.title(v) if v!="" else "—",580,157+i*64,375,30,16)
+		if v!="":Bench.icon(p,v,570,133+i*64,48)
+		UI.label(p,Book.SLOTS[i]+("  ·  "+Mat.NAMES[Mat.finish(v)] if v!="" else ""),625,128+i*64,325,28,15,UI.FAINT)
+		UI.label(p,Book.title(v).get_slice(" · ",0) if v!="" else "—",625,151+i*64,323,30,15)
 	UI.button(p,"Fabricar itens",576,510,363,62,craft,true)
 
+func build_with(key):
+	bench.material_id=key
+	bench.construction(self)
+
 func supplies():
-	for k in Book.RES.keys()+Book.ORES:
+	if not game.meta.free or game.guest:return
+	for k in Book.RES.keys()+Book.ORES+Mat.NAMES.keys():
 		game.state.bag[k]=maxi(game.state.bag.get(k,0),999)
 	game.changed()
 	bag_page()
@@ -359,72 +461,42 @@ func flip(by):
 	page+=by
 	bag_page()
 
-func wear(key):
+func wear(key,remove=false):
 	var s=game.state
-	if key.is_valid_int():
-		var slot=Book.SLOT[int(key)%12]
-		if s.gear.get(slot)==key:s.gear.erase(slot)
+	if game.guest or s.bag.get(key,0)<1:return
+	if Book.equipment(key):
+		var slot=Book.SLOT[Book.number(key)%12]
+		if remove:
+			if s.gear.get(slot)!=key:return
+			s.gear.erase(slot)
 		else:s.gear[slot]=key
-		game.stats=Book.stats(s)
-		s.hp=mini(s.hp,100+game.stats[5]*3)
-		note(Book.describe(key))
-	else:
+		game.equipment_changed()
+	elif key in ["pocao","carne"]:
 		s.bag[key]-=1
 		s.hp=mini(s.hp+(44 if key=="pocao" else 13),100+game.stats[5]*3)
+	else:return
 	game.changed()
 	bag_page()
-
-func selector(p,txt,key,options,x,y,w):
-	var v=get(key)
-	UI.button(p,"‹",x,y,60,51,step.bind(key,v,options.size(),-1))
-	UI.label(p,txt+"   ·   "+options[v],x+60,y,w-120,51,17,UI.IVORY,1)
-	UI.button(p,"›",x+w-60,y,60,51,step.bind(key,v,options.size(),1))
-
-func step(k,v,n,signum):
-	set(k,posmod(v+signum,n))
-	craft()
+	if Book.equipment(key):note("Guardado na bolsa." if remove else Book.describe(key))
 
 func craft():
-	var p=window("craft","Criação livre" if game.meta.free else "Oficina de viagem")
-	var s=game.state
-	var items=Book.BASIC.keys()
-	for i in 4:
-		var b=UI.button(p,Book.title(items[i]),30+231*i,86,222,49,basic.bind(i),category==i+1,16)
-	UI.button(p,"Relíquias    ·    2.304 combinações",30,146,915,51,basic.bind(-1),category==0,19)
-	var id
-	if category==0:
-		selector(p,"Forma","index",Book.ART,32,221,432)
-		selector(p,"Metal ou gema","mat",Book.NAMES,477,221,466)
-		selector(p,"Encanto","rune",Book.RUNES,32,285,432)
-		id=str(index+12*mat+144*rune)
-		UI.label(p,"Espaço   ·   "+Book.SLOTS[Book.SLOT[index]],480,285,458,51,19,UI.GREEN,1)
-	else:
-		id=items[category-1]
-		var instructions=["Recupera 44 de vida.","Grava uma palavra em um novo destino do portal.","Fibra trançada para fabricar uma sela.","Aproxime-se de um cavalo e use Montar para equipar a sela."]
-		UI.label(p,instructions[category-1],33,243,907,66,19,UI.FAINT,1)
-	UI.label(p,Book.title(id),36,349,908,54,28,UI.GOLD,1,true)
-	if category==0:UI.label(p,Book.describe(id),32,401,909,41,18,UI.GREEN,1)
-	var cost=Book.recipe(id)
-	var labels=[]
-	for k in cost:labels.append("%s %s/%s"%[Book.title(k),"∞" if game.meta.free else str(s.bag.get(k,0)),cost[k]])
-	UI.label(p,"    ·    ".join(labels),33,451,912,48,18,UI.FAINT,1)
-	var desc="Retirar do catálogo" if game.meta.free else ("Fabricar" if Book.enough(s,cost) else "Faltam recursos")
-	UI.button(p,"Ver bolsa",35,519,288,58,bag)
-	UI.button(p,desc if not game.guest else "O anfitrião fabrica",343,519,600,58,make.bind(id),true).disabled=game.guest or (not game.meta.free and not Book.enough(s,cost))
-
-func basic(i):
-	category=i+1
-	craft()
+	bench.open(self)
 
 func make(id):
+	if game.guest:return
 	var cost=Book.recipe(id)
+	if cost.is_empty():return
 	if not game.meta.free:
 		if not Book.enough(game.state,cost):return
 		Book.consume(game.state,cost)
 	Book.add(game.state,id)
+	var item=Book.equipment(id)
+	if item:
+		game.state.gear[Book.SLOT[Book.number(id)%12]]=id
+		game.equipment_changed()
 	game.changed()
 	craft()
-	note("Na bolsa  ·  "+Book.title(id))
+	note(("Equipado  ·  " if item else "Na bolsa  ·  ")+Book.title(id))
 
 func shop():
 	var p=window("shop","Darim, mercador do vale")
@@ -448,6 +520,8 @@ func trade(k,price):
 
 func skills():
 	var p=window("skills","Árvore de talentos")
+	UI.button(p,"Atlas arcano",395,17,173,51,arts.overview.bind(self),false,17)
+	UI.button(p,"Magias   ›",579,17,200,51,arts.open.bind(self),true,19)
 	var s=game.state
 	var depth=s.path.size()
 	var lv=Book.level(s.xp)

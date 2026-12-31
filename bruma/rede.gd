@@ -4,7 +4,9 @@ extends Node
 const UI=preload("ui.gd")
 const PORT=39437
 const BEACON=39438
-const SIGN="VSP1"
+# Mensagens de ação, posição, artes e guarda têm contrato próprio da VSP2.
+const SIGN="VSP2"
+const Mat=preload("materiais.gd")
 var server=false
 var peer:ENetMultiplayerPeer
 var radio:PacketPeerUDP
@@ -169,7 +171,7 @@ func _process(dt):
 			g.send_map=false
 			changed=false
 		elif not server:
-			send_packet(1,["walk",g.input_dir()],true)
+			send_packet(1,["walk",g.input_dir(),g.guard_held,g.map_key],true)
 
 func host_packet(id:int,m):
 	var g=get_parent().game
@@ -183,22 +185,34 @@ func host_packet(id:int,m):
 		var current=g.state.duplicate(false)
 		current.maps={g.map_key:g.data}
 		current.pos=g.heroes[1].position
-		send_packet(id,["welcome",g.meta,current])
+		send_packet(id,["welcome",g.meta,current,SIGN])
 		for p in known:
 			send_packet(p,["people",g.appearances()])
 		changed=true
 		return
 	if not known.has(id):return
-	if m[0]=="walk" and m[1] is Vector2 and m[1].is_finite():
+	# A guarda é renovada com o movimento. Soltar o botão não depende de
+	# um pacote específico e um comando anterior à viagem não edita o destino.
+	if m[0]=="walk" and m.size()==4 and m[3]==g.map_key:
+		if not m[1] is Vector2 or not m[1].is_finite() or not m[2] is bool:return
 		g.remote_move(id,m[1].limit_length(1.))
-	elif m[0]=="act" and m.size()==3 and m[1] is String and m[2] is Vector2i:
+		g.set_guard(id,m[2])
+	elif m[0]=="act" and m.size() in [5,6] and m[4]==g.map_key:
+		if m[1]=="magic":
+			if m.size()!=6 or m[5]!=g.state.spell:return
+		elif m.size()!=5:return
+		if not m[1] in ["use","collect","build","remove","fight","magic","dig"]:return
+		if not m[2] is Vector2i or not m[3] is String:return
+		if m[1]=="build":
+			if Mat.shape(m[3])=="" or m[3]!=Mat.piece(Mat.shape(m[3]),Mat.material(m[3])):return
+		elif not m[3].is_empty():return
 		if Time.get_ticks_msec()<next_send.get(id,0):return
 		next_send[id]=Time.get_ticks_msec()+220
-		if m[1] in ["use","build","fight","magic","dig"]:g.perform(m[1],m[2],id)
+		g.perform(m[1],m[2],id,m[3])
 
 func client_packet(m):
 	if not online:
-		if m[0]!="welcome" or m.size()!=3 or not m[1] is Dictionary or not m[2] is Dictionary:return
+		if m[0]!="welcome" or m.size()!=4 or m[3]!=SIGN or not m[1] is Dictionary or not m[2] is Dictionary:return
 		if m[1].get("version")!=1 or m[1].get("id")!=m[2].get("id"):return
 		online=true
 		joining=0
@@ -211,3 +225,9 @@ func client_packet(m):
 		"sync":g.sync_data(m[1])
 		"tick":g.sync_party(m[1])
 		"note":g.notify(m[1])
+		"gesture":
+			if m.size()==6 and m[1]==g.map_key and g.heroes.has(m[2]):
+				g.heroes[m[2]].strike(m[3],m[4],m[5])
+		"cast":
+			if m.size()==6 and m[1]==g.map_key:
+				g.flash(m[2],m[3],m[4],m[5])

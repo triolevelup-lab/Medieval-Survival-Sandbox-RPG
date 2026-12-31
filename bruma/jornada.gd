@@ -6,6 +6,10 @@ const Land=preload("terreno.gd")
 const Mark=preload("marco.gd")
 const Beast=preload("fauna.gd")
 const Book=preload("grimorio.gd")
+const Mat=preload("materiais.gd")
+const Arc=preload("arcanos.gd")
+const Cast=preload("conjuracao.gd")
+const Burst=preload("efeito_arcano.gd")
 const Hud=preload("painel.gd")
 const BIOMES=["Campinas","Bosque","Neve","Sertão","Cerejeiras","Mangue de âmbar","Campos de vidro","Mata lunar","Subsolo"]
 const REALMS=["Vale de Véspera","Fornalha","Marés de Coral","Prisma","Eclipse","Altos Ventos","Runa"]
@@ -36,7 +40,15 @@ var landmarks={}
 var data
 var hud
 var stats=[]
+var sigils={}
 var effects=[]
+var chips=[]
+var guards={}
+var ward_until=0.
+var swift_until=0.
+var guard_held=false
+var last_spell={}
+
 var elapsed=0.
 var next_action={}
 var check_time=0.
@@ -48,7 +60,7 @@ var mouse_time=0.
 var walking_to=null
 var last_area=Vector2i.MAX
 var spawn_cool=0.
-var follow_action=null
+var pending_resource=null
 var mount=-1
 var mana=100.
 var in_transition=false
@@ -60,6 +72,8 @@ var quitting=false
 func start(m,s,appearance,connection):
 	meta=m
 	state=s
+	if not state.has("spell"):state.spell=-1
+	if not state.has("arts"):state.arts={}
 	look=appearance
 	net=connection
 	guest=net!=null and not net.server
@@ -99,7 +113,8 @@ func quit_world():
 	get_parent().call_deferred("exit_world","Partida salva." if not guest else "Você saiu da equipe.")
 
 func back():
-	if hud.menu!="":hud.close()
+	if hud.aiming or hud.placing or hud.removing:hud.cancel_tools()
+	elif hud.menu!="":hud.close()
 	else:hud.pause_menu()
 
 func changed():
@@ -122,7 +137,11 @@ func tile_key(t):return "%d,%d"%[t.x,t.y]
 func here():return heroes[me].position
 func layer_name():return str(state.realm)+"@"+state.code
 func code_key(word):return ("runa/"+word).sha256_text().left(15).hex_to_int()
-func blocked(t):return protected.has(t) or ground.cell(t) not in ["floor","flower","water"]
+func blocked(t):
+	if protected.has(t):return true
+	var cell=ground.cell(t)
+	return cell not in ["floor","flower","water"] and not cell.begins_with("piso:")
+
 
 func mark(kind,t,caption="",col=Color.WHITE,broken=false):
 	var a=Mark.new()
@@ -201,6 +220,14 @@ func village(t:Vector2i,ruin:bool):
 
 func activate():
 	if guest and mount!=-1:leave_saddle()
+	for child in zone.get_children():
+		if child is Burst:child.queue_free()
+	hud.cancel_tools()
+	guards.clear()
+	guard_held=false
+	chips.clear()
+	effects.clear()
+	equipment_changed()
 	if ground:
 		zone.remove_child(ground)
 		ground.queue_free()
@@ -249,6 +276,7 @@ func activate():
 		h.position=state.pos
 		if blocked(tile(h.position)):h.position=START
 	walking_to=null
+	pending_resource=null
 	last_area=Vector2i.MAX
 	facing=Vector2.DOWN
 	mouse_time=0
@@ -301,7 +329,9 @@ func input_dir():
 	if v.length()<.08:
 		v=Vector2(int(Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT))-int(Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT)),
 			int(Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN))-int(Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP)))
-	if v.length()>.08:walking_to=null
+	if v.length()>.08:
+		walking_to=null
+		pending_resource=null
 	elif walking_to!=null:
 		if here().distance_to(walking_to)<6:walking_to=null
 		else:v=here().direction_to(walking_to)
@@ -309,9 +339,15 @@ func input_dir():
 
 func clear_path(a,b):
 	var n=ceili(a.distance_to(b)/10.)
-	for i in range(1,n):
+	var previous=tile(a)
+	var end=tile(b)
+	for i in range(1,n+1):
 		var t=tile(a.lerp(b,i/float(n)))
-		if t!=tile(b) and blocked(t):return false
+		if t==previous:continue
+		if t.x!=previous.x and t.y!=previous.y:
+			if blocked(Vector2i(previous.x,t.y)) and blocked(Vector2i(t.x,previous.y)):return false
+		if t!=end and blocked(t):return false
+		previous=t
 	return true
 
 func space(p,r=10):
@@ -332,16 +368,21 @@ func _physics_process(delta):
 	if not hud or quitting:return
 	if hud.menu!="" and net==null:return
 	elapsed+=delta
-	mana=minf(100,mana+delta*12)
+	mana=minf(100,mana+delta*(18 if 4 in sigils else 12))
 	if not guest:
 		for id in heroes:
 			var a=heroes[id]
 			var input=input_dir() if id==me else (steering.get(id,Vector2.ZERO) if elapsed-last_input.get(id,-100)<.45 else Vector2.ZERO)
-			var speed=(205+stats[2]*3)*(1.45 if id==me and (hud.running or Input.is_key_pressed(KEY_SHIFT)) else 1.)
+			var speed=(205+stats[2]*3)*((1.624 if 7 in sigils else 1.45) if id==me and (hud.running or Input.is_key_pressed(KEY_SHIFT)) else 1.)
 			if ground.cell(tile(a.position))=="water":speed*=.75
 			var old=a.position
 			var mounted=id==1 and mount!=-1
 			if mounted:speed*=1.62
+			elif elapsed<swift_until:speed*=1.25
+			if guards.get(id,false):
+				if mounted or a.swimming or (id!=me and elapsed-last_input.get(id,-100)>.45):
+					set_guard(id,false)
+				else:speed*=.82 if Book.form(state,1)==7 else .55
 			if input.length()>.04:
 				a.position=slide(old,input*speed*delta,17 if mounted else 10)
 				if id==me:
@@ -375,6 +416,20 @@ func _physics_process(delta):
 			if a.rider:a.position=a.rider.position
 			a.animate(delta)
 	center_camera()
+	if pending_resource!=null:
+		var tile_id=pending_resource[0]
+		if walking_to==null or ground.cell(tile_id)!=pending_resource[1] or elapsed>pending_resource[2]:
+			pending_resource=null
+			walking_to=null
+		elif here().distance_to(center(tile_id))<97:
+			walking_to=null
+			cursor=tile_id
+			mouse_time=elapsed+1.
+			pending_resource=null
+			request("collect")
+		elif guest and elapsed>pending_resource[2]-3.6 and here().distance_to(pending_resource[3])<1.:
+			pending_resource=null
+			walking_to=null
 	if mouse_time<elapsed:
 		cursor=tile(here()+facing*52)
 	if elapsed>check_time:
@@ -383,9 +438,13 @@ func _physics_process(delta):
 	if not effects.is_empty():
 		for e in effects.duplicate():
 			if elapsed>e[0]:effects.erase(e)
+	while not chips.is_empty() and elapsed-chips.front()[0]>.55:chips.pop_front()
 	hud.queue_redraw()
 
 func _unhandled_input(event):
+	if hud and hud.menu=="" and event is InputEventKey and event.keycode==KEY_R and not event.echo:
+		guard(event.pressed)
+		return
 	if hud and event.is_action_pressed("ui_cancel"):
 		back()
 		return
@@ -393,8 +452,8 @@ func _unhandled_input(event):
 	if event is InputEventKey and event.pressed and not event.echo:
 		match event.keycode:
 			KEY_E:request("use")
-			KEY_B:request("build")
-			KEY_Q:request("magic")
+			KEY_B:hud.toggle_build()
+			KEY_Q:hud.aim_spell()
 			KEY_F:request("dig")
 			KEY_I:hud.bag()
 			KEY_K:hud.skills()
@@ -404,7 +463,20 @@ func _unhandled_input(event):
 		if event.button_index!=MOUSE_BUTTON_LEFT and event.button_index!=MOUSE_BUTTON_RIGHT:return
 		var p=event.position-zone.position
 		cursor=tile(p)
+		pending_resource=null
 		mouse_time=elapsed+4
+		if hud.aiming:
+			hud.aiming=false
+			if hud.aimed_spell!=state.spell:
+				notify("Magia alterada. Escolha o alvo novamente.")
+				return
+			walking_to=null
+			request("magic")
+			return
+		if hud.placing or hud.removing:
+			walking_to=null
+			request("build" if hud.placing else "remove")
+			return
 		for a in creatures.values():
 			if p.distance_to(a.position-Vector2(0,20))<31:
 				if a.kind==0 and not guest and a.position.distance_to(here())<126:
@@ -417,18 +489,78 @@ func _unhandled_input(event):
 			if p.distance_to(center(t)-Vector2(0,37))<47:
 				cursor=t
 				break
+		var resource=ground.cell(cursor)
+		if resource=="floor" and cursor not in landmarks and ground.cell(cursor+Vector2i.DOWN)=="tree":
+			cursor+=Vector2i.DOWN
+			resource="tree"
+		var natural=Mat.source(resource,ground.biome(cursor),ground.grain(cursor))!=""
 		if center(cursor).distance_to(here())<=125:
 			walking_to=null
 			if event.button_index==MOUSE_BUTTON_RIGHT:request("build")
-			elif hud.placing:request("build")
-			elif cursor in landmarks or ground.cell(cursor) not in ["floor","water"]:request("use")
+			elif cursor in landmarks:request("use")
+			elif natural:request("collect")
 			else:walking_to=p
-		else:walking_to=center(cursor)
+		else:
+			walking_to=center(cursor)
+			if natural and event.button_index==MOUSE_BUTTON_LEFT:
+				pending_resource=[cursor,resource,elapsed+4.,here()]
 
 func request(action):
+	var piece=Mat.piece(hud.bench.shape,hud.bench.material_id) if action=="build" else ""
 	if guest:
-		net.send_packet(1,["act",action,cursor])
-	else:perform(action,cursor,me)
+		var msg=["act",action,cursor,piece,map_key]
+		if action=="magic":msg.append(state.spell)
+		net.send_packet(1,msg)
+	else:perform(action,cursor,me,piece)
+
+func equipment_changed():
+	stats=Book.stats(state)
+	sigils.clear()
+	for item in state.gear.values():sigils[int(Book.number(item)/144)]=true
+	state.hp=mini(state.hp,100+stats[5]*3)
+	for id in heroes:
+		heroes[id].set_weapon(state.gear.get(0,""))
+		if not state.gear.has(1):guards.erase(id)
+		heroes[id].set_shield(state.gear.get(1,""),guards.get(id,false))
+
+func guard(on:bool):
+	guard_held=on
+	set_guard(me,on)
+
+func set_guard(id:int,on:bool):
+	if not heroes.has(id):return
+	var a=heroes[id]
+	var active=on and state.gear.has(1) and not a.swimming and not a.seated
+	if guards.get(id,false)==active:return
+	if active:guards[id]=true
+	else:guards.erase(id)
+	a.set_shield(state.gear.get(1,""),active)
+
+func hit_damage(id:int,source:Vector2)->int:
+	var a=heroes[id]
+	var damage=maxi(1,9-int(stats[1]/3.))
+	if elapsed<ward_until:damage=ceili(damage*.5)
+	if guards.get(id,false) and state.gear.has(1) and not a.swimming and not a.seated:
+		var facing_dir=Vector2(sin(a.angle),cos(a.angle))
+		var large=Book.number(state.gear[1])%12==6
+		if facing_dir.dot(a.position.direction_to(source))>=(.25 if large else .6):
+			return 0
+	return damage
+
+func gesture(id,point,what):
+	var gear=state.gear.get(4 if what=="harvest_pickaxe" else 0,"")
+	var dir=heroes[id].position.direction_to(point)
+	heroes[id].strike(dir,what,gear)
+	if net and not guest:
+		for pid in net.known:net.send_packet(pid,["gesture",map_key,id,dir,what,gear])
+
+func flash(origin,target,spell,sites):
+	var fx=Burst.new()
+	zone.add_child(fx)
+	fx.cast(origin,target,spell,sites,Arc.HUES[spell/4])
+	if net and not guest:
+		for pid in net.known:net.send_packet(pid,["cast",map_key,origin,target,spell,sites])
+
 
 
 func spawn_animal(id,p:Vector2i):
@@ -442,6 +574,7 @@ func spawn_animal(id,p:Vector2i):
 	a.set_meta("fear",0.)
 	a.set_meta("think",0.)
 	a.set_meta("slow",0.)
+	a.set_meta("frozen",0.)
 	creatures[id]=a
 	return a
 
@@ -491,6 +624,10 @@ func update_beasts(delta):
 		var target=heroes[nearest].position
 		var dist=a.position.distance_to(target)
 		if dist>760:continue
+		if elapsed<a.get_meta("frozen"):
+			a.velocity=Vector2.ZERO
+			a.animate(delta)
+			continue
 		if elapsed>=a.get_meta("think"):
 			a.set_meta("think",elapsed+.22+(id%13)*.019)
 			var dir=Vector2.from_angle(float(ground.grain(Vector2i(id,floori(elapsed/2))))*.03)
@@ -506,11 +643,15 @@ func update_beasts(delta):
 		a.position=slide(old,a.velocity*delta,9)
 		a.velocity=(a.position-old)/delta
 		a.animate(delta)
-		if a.hostile and not meta.free and dist<44 and elapsed>a.get_meta("hit") and target.distance_to(START)>120 and clear_path(a.position,target):
+		if a.hostile and a.get_meta("fear")<=elapsed and not meta.free and dist<44 and elapsed>a.get_meta("hit") and target.distance_to(START)>120 and clear_path(a.position,target):
 			a.strike(a.position.direction_to(target))
 			a.set_meta("hit",elapsed+1.65)
-			state.hp-=maxi(1,9-int(stats[1]/3.))
-			effects.append([elapsed+.36,a.position,target,Color("f28557")])
+			var damage=hit_damage(nearest,a.position)
+			state.hp-=damage
+			if damage==0:
+				if 13 in sigils:mana=minf(100.,mana+3)
+				notify("Golpe bloqueado!",nearest)
+			effects.append([elapsed+.36,a.position,target,Color("f28557" if damage else "6bedff")])
 			if state.hp<=0:
 				state.hp=100+stats[5]*3
 				if mount!=-1:leave_saddle()
@@ -527,11 +668,14 @@ func earn(n:int):
 	var lv=Book.level(state.xp)
 	state.xp+=n
 	changed()
-	if Book.level(state.xp)>lv:notify("Nível %d! Abra Talentos para evoluir."%Book.level(state.xp))
+	var gained=Book.level(state.xp)-lv
+	if gained>0:hud.level_up(lv+gained,gained)
 
 func strike(p,t,magic,id):
-	var range_px=310 if magic else (216 if int(state.gear.get(0,-1))%12==2 else 108)
-	if magic and mana<19:
+	var weapon=Book.form(state)
+	var range_px=(358 if 9 in sigils else 310) if magic else {2:216,4:156,5:84}.get(weapon,108)
+	var cost_mana=17 if weapon==3 else 19
+	if magic and mana<cost_mana:
 		notify("A magia está recarregando.",id)
 		return
 	var chosen=-1
@@ -548,16 +692,18 @@ func strike(p,t,magic,id):
 	if chosen==-1:
 		notify("Chegue mais perto de uma criatura.",id)
 		return
-	if magic:mana-=19
+	if magic:mana-=cost_mana-(3 if 1 in sigils else 0)
+	elif weapon==5:next_action[id]=elapsed+.18
 	var path=state.path
 	var school=path[1] if path.size()>1 and path[0]==1 else -1
 	var power=13+stats[0]+Book.level(state.xp)
+	if 15 in sigils and weapon!=2:power+=4
 	if magic:
 		power=16+stats[3]*2+(7 if school==0 else 0)
 		if path.size()>2 and path[2]==0:power+=8
 	var hue=Color(["fe8952","93e8fa","8ef490","e0adff"][school] if school>=0 else "9feaff")
 	var impact=creatures[chosen].position
-	heroes[id].strike(p.direction_to(impact))
+	gesture(id,impact,"gesture" if magic else "attack")
 	if path.size()>5:
 		if path[5]==0:power+=maxi(1,Book.level(state.xp))
 		if path[5]==1:mana=minf(mana+4,100)
@@ -570,24 +716,45 @@ func strike(p,t,magic,id):
 	for uid in creatures.keys():
 		var a=creatures[uid]
 		if uid in data.horses:continue
-		if uid!=chosen and not (magic and (school==3 or (path.size()>2 and path[2] in [1,3])) and impact.distance_to(a.position)<reach and clear_path(impact,a.position)):continue
+		var splash=magic and (school==3 or (path.size()>2 and path[2] in [1,3]))
+		if uid!=chosen:
+			if magic:
+				if not splash or impact.distance_to(a.position)>=reach or not clear_path(impact,a.position):continue
+			else:
+				if weapon!=0 or p.distance_to(a.position)>range_px or not clear_path(p,a.position):continue
+				if p.direction_to(impact).dot(p.direction_to(a.position))<.60:continue
+		if not magic and 2 in sigils:a.set_meta("slow",elapsed+2.)
 		effects.append([elapsed+.36,p-Vector2(0,37),a.position-Vector2(0,18),hue if magic else Color("fff4a3")])
-		var hp=a.get_meta("hp")-power
 		if magic and school==1:a.set_meta("slow",elapsed+4)
-		if magic and school==2:state.hp=mini(100+stats[5]*3,state.hp+6)
-		if hp<=0:
-			data.dead[uid]=true
-			Book.add(state,"essencia")
-			Book.add(state,"carne")
-			state.coins+=4
-			earn(18)
-			creatures.erase(uid)
-			notify(a.title+"  ·  +18 XP   +1 essência",id)
-			a.queue_free()
-		else:
-			a.set_meta("hp",hp)
-			if not a.hostile:a.set_meta("fear",elapsed+2.5)
-			notify("%s   ·   %d PV"%[a.title,hp],id)
+		if magic and school==2:heal(6)
+		damage_animal(uid,power,id)
+
+func heal(amount:int):
+	state.hp=mini(100+stats[5]*3,state.hp+amount)
+	changed()
+
+func damage_animal(uid,power,id):
+	if uid in data.horses or not creatures.has(uid):return
+	var a=creatures[uid]
+	if 12 in sigils and a.get_meta("hp")<=22:power+=6
+	var hp=a.get_meta("hp")-power
+	if hp<=0:
+		data.dead[uid]=true
+		Book.add(state,"essencia")
+		Book.add(state,"carne")
+		state.coins+=4
+		var reward=21 if 11 in sigils else 18
+		earn(reward)
+		if 5 in sigils:heal(4)
+		if 6 in sigils:mana=minf(100.,mana+8)
+		creatures.erase(uid)
+		notify(a.title+"  ·  +%d XP   +1 essência"%reward,id)
+		a.queue_free()
+	else:
+		a.set_meta("hp",hp)
+		if not a.hostile:a.set_meta("fear",maxf(a.get_meta("fear"),elapsed+2.5))
+		notify("%s   ·   %d PV"%[a.title,hp],id)
+
 
 func nearest_mark(p):
 	var nearest=null
@@ -604,7 +771,8 @@ func action_caption():
 	if t!=null:
 		return {"portal":"Portal" if state.realm>=0 else "Subir","mine":"Descer","guard":"Conversar","merchant":"Trocar","healer":"Curar","chest":"Abrir"}.get(landmarks[t],"Usar")
 	var c=ground.cell(cursor)
-	if c=="tree":return "Cortar"
+	if c=="tree":return "Minerar" if ground.biome(cursor)==6 else "Cortar"
+	if Mat.shape(c)!="":return "Examinar"
 	if c=="flower":return "Colher"
 	if c=="wall" or c=="rock" or c.begins_with("ore:"):return "Minerar"
 	return "Usar"
@@ -648,17 +816,23 @@ func set_cell(t,value):
 	if net and not guest and not net.known.is_empty():edit_log[t]=value
 	changed()
 
-func perform(action,t:Vector2i,id):
-	if not heroes.has(id) or abs(t.x)>meta.side or abs(t.y)>meta.side:return
+func perform(action,t:Vector2i,id,piece:String="built"):
+	if guest or not heroes.has(id) or t.x < -meta.side or t.y < -meta.side or t.x>meta.side or t.y>meta.side:return
+	if guards.get(id,false):
+		notify("Baixe o escudo para agir.",id)
+		return
 	if elapsed<next_action.get(id,0):return
 	next_action[id]=elapsed+.25
 	var p=heroes[id].position
+	if action=="magic" and state.spell>=0:
+		Cast.use(self,id,t)
+		return
 	if action=="fight" or action=="magic":
 		strike(p,t,action=="magic",id)
 		return
 	if action=="use":
 		var m=nearest_mark(p)
-		if m!=null and (t in landmarks or ground.cell(t)=="floor" or mouse_time<=elapsed):
+		if m!=null:
 			mark_action(t if t in landmarks and center(t).distance_to(p)<=125 else m,id)
 			return
 	if center(t).distance_to(p)>126 or not clear_path(p,center(t)):
@@ -669,21 +843,45 @@ func perform(action,t:Vector2i,id):
 		notify("Não é possível modificar este lugar.",id)
 		return
 	if action=="build":
-		if c!="floor" or (not meta.free and state.bag.get("madeira",0)<1):
-			notify("Precisa de chão livre e uma madeira.",id)
+		var kind=Mat.shape(piece)
+		if kind=="":return
+		var material=Mat.material(piece)
+		if piece!=Mat.piece(kind,material):return
+		if c!="floor":
+			notify("Escolha um chão livre.",id)
 			return
-		for a in group.get_children():
-			if a.position.distance_to(center(t))<48:
-				notify("Esse espaço está ocupado.",id)
+		if not meta.free and state.bag.get(material,0)<1:
+			notify("Faltou "+Book.title(material).to_lower()+".",id)
+			return
+		if kind!="piso":
+			for a in group.get_children():
+				if a.position.distance_to(center(t))<48:
+					notify("Esse espaço está ocupado.",id)
+					return
+			if center(t).distance_to(START)<69 or center(t).distance_to(state.get("return_pos",START))<65 or center(t).distance_to(state.get("overworld_pos",START))<65:
+				notify("Deixe livre o ponto de chegada.",id)
 				return
-		if center(t).distance_to(START)<69 or center(t).distance_to(state.get("return_pos",START))<65 or center(t).distance_to(state.get("overworld_pos",START))<65:
-			notify("Deixe livre o ponto de chegada.",id)
-			return
-		if not meta.free:state.bag.madeira-=1
-		heroes[id].strike(p.direction_to(center(t)), "build")
-		set_cell(t,"built")
-		notify("Parede erguida.",id)
+		if not meta.free:state.bag[material]-=1
+		gesture(id,center(t),"build")
+		set_cell(t,piece)
+		chips.append([elapsed,center(t),Mat.color(material)])
+		notify("%s de %s   ·   %s na bolsa"%[Mat.SHAPES[kind],Book.title(material).to_lower(),"∞" if meta.free else state.bag[material]],id)
 		return
+	if Mat.shape(c)!="":
+		var material=Mat.material(c)
+		if action!="remove":
+			notify(Mat.SHAPES[Mat.shape(c)]+" de "+Book.title(material).to_lower()+". Use Construir → Desmontar.",id)
+			return
+		gesture(id,center(t),"build")
+		set_cell(t,"floor")
+		if not meta.free:Book.add(state,material)
+		chips.append([elapsed,center(t),Mat.color(material)])
+		notify("Peça desmontada." if meta.free else "+1 "+Book.title(material),id)
+		return
+	if action=="remove":
+		notify("Toque na parede, no piso ou na cerca.",id)
+		return
+	if action not in ["dig","use","collect"]:return
 	if c=="floor":
 		if action=="dig" and state.realm>=0 and id==1:
 			if center(t).distance_to(START)<69 or center(t).distance_to(p)<42:
@@ -692,23 +890,42 @@ func perform(action,t:Vector2i,id):
 			travel(-state.realm-1,state.code,t)
 		else:notify("Escolha uma parede, planta ou rocha próxima.",id)
 		return
-	var item="pedra"
-	match c:
-		"tree","built":item="madeira"
-		"flower":item={5:"ambar",6:"vidro",7:"lua"}.get(ground.biome(t),"fibra")
-		_:
-			if c.begins_with("ore:"):item=c.substr(4)
-	var count=1
-	if c!="built":
-		count=1+int(stats[4]/5)+(2 if c=="tree" else 0)
-		earn(7 if c.begins_with("ore:") else 4)
-		if c=="tree":Book.add(state,"fibra")
-		if state.path.size()>7 and state.path[7]==0:count+=2
-	Book.add(state,item,count)
-	heroes[id].strike(p.direction_to(center(t)),"harvest_axe" if c=="tree" else "harvest_pickaxe")
+	var loot=harvest(t)
+	if loot.is_empty():return
+	var tool="harvest_pickaxe"
+	if c=="tree" and ground.biome(t)!=6:tool="harvest_axe"
+	elif c=="flower":tool="gesture"
+	gesture(id,center(t),tool)
+	loot_note(loot,id)
+
+func loot_note(loot,id):
+	var parts=[]
+	for key in loot:parts.append("+%d %s"%[loot[key],Book.title(key)])
+	notify("   ·   ".join(parts),id)
+
+# Único caminho econômico para coleta à mão e feitiços. Ao ser visitada de
+# novo a célula já está vazia. Nenhuma construção é uma fonte natural.
+func harvest(t:Vector2i)->Dictionary:
+	if guest or t in protected or t in things:return {}
+	var c=ground.cell(t)
+	var item=Mat.source(c,ground.biome(t),ground.grain(t))
+	if item=="":return {}
+	var tree=c=="tree" and Mat.wood(item)
+	var count=1+int(stats[4]/5)+(2 if tree else 0)
+	if state.path.size()>7 and state.path[7]==0:count+=2
+	if c=="flower" and 0 in sigils:heal(2)
+	if tree:
+		if Book.form(state)==1:count+=1
+		if 10 in sigils:heal(1)
+	if Mat.stone(item) and 3 in sigils:count+=1
+	if c.begins_with("ore:") and Book.form(state,4)==11:count+=1
+	var loot={item:count}
+	if tree:loot.fibra=1
+	for key in loot:Book.add(state,key,loot[key])
 	set_cell(t,"floor")
-	effects.append([elapsed+.36,p-Vector2(0,40),center(t),Color("ffcd77")])
-	notify("+%d %s"%[count,Book.title(item)],id)
+	earn(7 if c.begins_with("ore:") else 4)
+	chips.append([elapsed,center(t),Mat.color(item)])
+	return loot
 
 
 # O anfitrião processa comandos e envia mudanças de blocos por canal confiável.
@@ -720,6 +937,8 @@ func link_player(id,appearance):
 	a.setup(appearance)
 	a.position=heroes[1].position if heroes.has(1) else state.pos
 	heroes[id]=a
+	a.set_weapon(state.gear.get(0,""))
+	a.set_shield(state.gear.get(1,""),false)
 
 func remote_move(id,v):
 	steering[id]=v
@@ -733,6 +952,8 @@ func unlink(id):
 	last_input.erase(id)
 	next_action.erase(id)
 	goal.erase(id)
+	guards.erase(id)
+	last_spell.erase(id)
 	if net and not guest:
 		for pid in net.known:net.send_packet(pid,["people",appearances()])
 
@@ -748,7 +969,7 @@ func sync_people(styles):
 
 func shared_data():
 	var packet={}
-	for k in ["xp","gear","bag","hp","coins","path","code","portal","realm","pos"]:
+	for k in ["xp","gear","bag","hp","coins","path","code","portal","realm","pos","spell","arts"]:
 		packet[k]=state[k]
 	packet["zone"]=map_key
 	packet["changed_tiles"]=edit_log.duplicate()
@@ -757,9 +978,15 @@ func shared_data():
 	return packet
 
 func sync_data(packet):
-	for k in ["xp","gear","bag","hp","coins","path","code","portal","realm","pos"]:
+	var prev_level=Book.level(state.xp)
+	if hud.aiming and hud.aimed_spell!=packet.spell:
+		hud.cancel_tools()
+		notify("A magia da equipe mudou. Mire novamente.")
+	for k in ["xp","gear","bag","hp","coins","path","code","portal","realm","pos","spell","arts"]:
 		state[k]=packet[k]
-	stats=Book.stats(state)
+	equipment_changed()
+	var new_level=Book.level(state.xp)
+	if new_level>prev_level:hud.level_up(new_level,new_level-prev_level)
 	if packet.zone!=map_key:
 		state.maps.clear()
 		state.maps[packet.zone]=packet.map
@@ -781,11 +1008,12 @@ func serialize_party():
 	for uid in creatures:
 		var a=creatures[uid]
 		fauna[uid]=[a.position,a.velocity,a.get_meta("spawn")]
-	return [map_key,positions,fauna,state.hp,mana,mount]
+	return [map_key,positions,fauna,state.hp,mana,mount,guards]
 
 func sync_party(p):
 	if p[0]!=map_key:return
 	goal=p[1]
+	for id in heroes:set_guard(id,p[6].get(id,false))
 	if p[5]!=mount and mount!=-1:leave_saddle()
 	var fauna=p[2]
 	state.hp=p[3]
@@ -858,11 +1086,12 @@ func saddle_action():
 		notify("Aguarde o cavalo sair da passagem.")
 		return
 	if uid not in data.horses:
-		if not meta.free and state.bag.get("sela",0)<1:
+		var saddle=Book.available(state,"sela")
+		if not meta.free and saddle=="":
 			notify("Fabrique uma sela para este cavalo.")
 			return
-		if not meta.free:state.bag.sela-=1
-		data.horses[uid]=[a.position,a.get_meta("spawn")]
+		if not meta.free:state.bag[saddle]-=1
+		data.horses[uid]=[a.position,a.get_meta("spawn"),saddle]
 	heroes[1].position=a.position
 	walking_to=null
 	seat(uid)
