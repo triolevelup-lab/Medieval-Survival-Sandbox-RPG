@@ -33,7 +33,6 @@ static func use(g,id:int,t:Vector2i)->bool:
 			g.notify("Precisa de passagem livre e espaço para pousar.",id)
 			return false
 		hero.position=dest
-		g.swift_until=maxf(g.swift_until,g.elapsed+power)
 	elif spell==31:
 		if s.hp<=10 or g.mana>=97:
 			g.notify("Precisa de mais de 10 de vida e espaço para mana.",id)
@@ -64,6 +63,10 @@ static func use(g,id:int,t:Vector2i)->bool:
 		if targets.is_empty() and (spell!=21 or s.hp>=100+g.stats[5]*3):
 			g.notify("Mire em uma criatura ao alcance.",id)
 			return false
+		# A Maré devolve mana na vitória. Debitar primeiro evita perder a
+		# recompensa quando a reserva estava cheia no instante do lançamento.
+		g.mana-=energy
+		energy=0
 		if spell==21:g.heal(roundi(14.*power))
 		for uid in targets:
 			var a=g.creatures[uid]
@@ -73,7 +76,8 @@ static func use(g,id:int,t:Vector2i)->bool:
 	g.mana=clampf(g.mana-energy+(3 if g.sigils.has(1) else 0)+(5 if Arc.has_node(s,spell,6) else 0),0.,100.)
 	if Arc.has_node(s,spell,4):g.heal(3)
 	if Arc.has_node(s,spell,11):g.heal(5)
-	if Arc.has_node(s,spell,8):g.swift_until=maxf(g.swift_until,g.elapsed+3.)
+	var haste:=(power if spell==28 else 0.)+3.*int(Arc.has_node(s,spell,8))
+	if haste>0.:g.swift_until=maxf(g.swift_until,g.elapsed+haste)
 	var ward:=3*int(Arc.has_node(s,spell,9))+4*int(Arc.has_node(s,spell,12))
 	if ward:
 		var until=g.elapsed+ward

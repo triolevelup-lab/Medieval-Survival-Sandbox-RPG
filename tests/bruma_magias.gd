@@ -123,6 +123,11 @@ func run():
 	g.set_cell(AIM+Vector2i.LEFT,"built")
 	g.perform("magic",AIM,1)
 	check(hero.position==g.center(ORIGIN) and g.mana==68,"passo interrompido por muro")
+	fixture(28)
+	for node in [1,5,2,8]:
+		check(Arc.learn(s,28,node,false),"melhora Passo "+str(node))
+	g.perform("magic",AIM,1)
+	check(is_equal_approx(g.swift_until-g.elapsed,4.45),"Passo preserva Potência e Eco ao ganhar Ímpeto")
 	fixture(0)
 	g.set_cell(AIM,"ore:ouro")
 	g.mana=0
@@ -235,3 +240,10 @@ func test_runes():
 	g.damage_animal(2303,300,1)
 	g.damage_animal(2303,300,1)
 	check(s.hp==50 and g.mana==76 and s.xp==xp+21,"Ocaso, Maré e Estrelas apenas na primeira vitória")
+	equip(6)
+	g.mana=100.
+	# A criatura anterior já morreu. Use uma nova para testar outra vitória.
+	target=g.spawn_animal(2304,AIM)
+	target.set_meta("hp",1)
+	g.perform("magic",AIM,1)
+	check(g.data.dead.has(2304) and g.mana==100-Arc.energy(s,4)+8,"Maré após débito com mana cheia")
