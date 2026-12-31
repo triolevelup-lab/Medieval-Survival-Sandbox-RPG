@@ -121,11 +121,15 @@ static func gather(g,p:Vector2,t:Vector2i,spell:int,power:float,sites:Array)->Di
 		for k in loot:result[k]=result.get(k,0)+loot[k]
 	return result
 
+static func radius(s,spell:int)->int:
+	var area={5:110,7:130,9:155,11:128,15:100,16:115,21:140,22:190,25:180,27:105,30:136}
+	return area.get(spell,100)+(24*Arc.enhancement(s,spell) if spell in Arc.AREA_SELF else 0)
+
 static func select_targets(g,p:Vector2,dest:Vector2,spell:int,reach:int)->Array:
 	var close:=[]
 	var selected:=[]
 	var axis:=p.direction_to(dest)
-	var area_bonus:=24*Arc.enhancement(g.state,spell) if spell in Arc.AREA_SELF else 0
+	var area:=radius(g.state,spell)
 	for uid in g.creatures:
 		if uid in g.data.horses:continue
 		var q:Vector2=g.creatures[uid].position
@@ -139,7 +143,7 @@ static func select_targets(g,p:Vector2,dest:Vector2,spell:int,reach:int)->Array:
 			selected.append(uid)
 		elif spell in [4,8,10,12,13,24,26,29]:
 			if dist<68:close.append([dist,uid])
-		elif dist<=area_bonus+({5:110,7:130,9:155,11:128,15:100,16:115,21:140,22:190,25:180,27:105,30:136}.get(spell,100)):
+		elif dist<=area:
 			if g.clear_path(dest,q):selected.append(uid)
 	if not close.is_empty():
 		close.sort_custom(func(a,b):return a[0]<b[0])

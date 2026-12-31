@@ -203,7 +203,8 @@ func aim_spell():
 	aimed_spell=game.state.spell
 	magic_button.text="Cancelar"
 	var i=game.state.spell
-	note(Arc.SPELLS[i]+"  ·  Toque no alvo. Custo de %d de mana."%Arc.energy(game.state,i))
+	var tip="Toque no personagem" if i in Arc.SELF or i in Arc.AREA_SELF else "Toque no alvo"
+	note(Arc.SPELLS[i]+"  ·  "+tip+"  ·  %d de mana"%Arc.energy(game.state,i))
 
 func toggle_run():
 	running=not running
@@ -240,7 +241,10 @@ func _draw():
 	if aiming:
 		var active=game.state.get("spell",-1)
 		if active>=0:
-			draw_arc(game.here()+z,Arc.reach(game.state,active),0,TAU,90,Color(Arc.HUES[active/4],.62),2)
+			var reach=Arc.reach(game.state,active)
+			if active in Arc.AREA_SELF:reach=game.Cast.radius(game.state,active)
+			elif active in Arc.SELF:reach=48.
+			draw_arc(game.here()+z,reach,0,TAU,90,Color(Arc.HUES[active/4],.62),2)
 	elif game.center(target).distance_to(game.here())<=130:
 		draw_rect(Rect2(game.center(target)+z-Vector2(22,22),Vector2(44,44)),Color("83f9e4" if placing else "ffdf86"),false,2)
 	for e in game.effects:
@@ -306,8 +310,15 @@ func close():
 		portal.tone=Color(game.COLORS[0]) if game.state.portal=="" else game.Land.realm_color(game.code_key(game.state.portal))
 	menu=""
 	dialog.visible=false
+	_release_page()
 	bar.visible=true
 	queue_redraw()
+
+func _release_page():
+	while dialog.get_child_count()>1:
+		var n=dialog.get_child(1)
+		dialog.remove_child(n)
+		n.queue_free()
 
 func window(id,title):
 	cancel_tools()
@@ -319,10 +330,7 @@ func window(id,title):
 	hud_note.visible=false
 	bar.visible=false
 	dialog.visible=true
-	while dialog.get_child_count()>1:
-		var n=dialog.get_child(1)
-		dialog.remove_child(n)
-		n.queue_free()
+	_release_page()
 	var p=UI.panel(dialog,151,42,978,603,"0a222bf9","c1a56f")
 	UI.label(p,title,32,15,720,55,34,UI.IVORY,0,true)
 	UI.button(p,"Voltar",798,17,148,51,close,false,18)
@@ -525,7 +533,7 @@ func skills():
 	var s=game.state
 	var depth=s.path.size()
 	var lv=Book.level(s.xp)
-	var pts=lv-depth
+	var pts=mini(lv,Book.LEVELS.size())-depth
 	UI.label(p,"Nível %d    ·    %d XP    ·    %s escolhas disponíveis"%[lv,s.xp,"∞" if game.meta.free else str(maxi(0,pts))],30,77,895,33,18,UI.FAINT)
 	var trail=[]
 	var offset=maxi(0,depth-4) if depth<Book.LEVELS.size() else depth-5
