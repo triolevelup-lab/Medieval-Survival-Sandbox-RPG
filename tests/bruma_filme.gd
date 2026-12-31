@@ -89,6 +89,16 @@ func run():
 	await record(37)
 	await tap(Vector2(805,593))
 	await record(12)
+	hud.bench.form=4
+	hud.bench.mineral=4
+	hud.bench.timber=3
+	hud.craft()
+	await record(13)
+	await tap(Vector2(491,590))
+	if hud.menu!="compare":quit(8);return
+	await record(65)
+	await tap(Vector2(1015,86))
+	await record(10)
 	hud.close()
 	hud.hud_note.visible=false
 	hud.stick=Vector2.DOWN
@@ -111,11 +121,17 @@ func run():
 		quit(6)
 		return
 	hud.cancel_tools()
-	Arc.learn(g.state,0,0,false)
 	hud.arts.overview(hud)
 	await record(42)
-	hud.arts.open(hud)
-	await record(40)
+	await tap(Vector2(294,224))
+	await record(26)
+	await tap(Vector2(944,474))
+	await record(21)
+	await tap(Vector2(590,360))
+	await record(17)
+	await tap(Vector2(944,474))
+	await record(31)
+	if not Arc.has_node(g.state,0,1) or Arc.points(g.state)!=0:quit(9);return
 	hud.close()
 	var rock=g.tile(g.here())+Vector2i(-2,0)
 	for j in 4:g.set_cell(rock+Vector2i.LEFT*j,"rock")
