@@ -59,7 +59,7 @@ static func source(value:String,b:int,n:int) -> String:
 
 static func shape(value:String) -> String:
 	if value=="built":return value
-	if not ":" in value:return ""
+	if value.get_slice_count(":")!=2:return ""
 	var kind:=value.get_slice(":",0)
 	return kind if kind in SHAPES and value.get_slice(":",1) in NAMES else ""
 

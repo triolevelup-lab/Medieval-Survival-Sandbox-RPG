@@ -30,7 +30,14 @@ static func defaults() -> Dictionary:
 	return {"classic":1, "body":0, "height":100, "weight":100, "skin":1, "hair":0, "hair_color":0,
 		"eyes":0, "glasses":0, "top":0, "top_color":0, "bottom":0, "bottom_color":1}
 
+const Shield = preload("res://bruma/escudo.gd")
+const Gesture = preload("res://bruma/gesto.gd")
+const Book = preload("res://bruma/grimorio.gd")
 var original
+var _shield: Shield
+var _weapon := ""
+var _held: Gesture
+var _working := false
 var swimming := false
 var look := defaults()
 var angle := 0.0
@@ -41,6 +48,7 @@ var seated := false:
 	set(value):
 		seated = value
 		if original: original.visible = not seated and look.classic == 1
+		_update_equipment(0.)
 		queue_redraw()
 var _seat := Vector2.ZERO
 var _seat_heading := 0.0
@@ -82,6 +90,8 @@ func setup(values: Dictionary) -> void:
 	if look.classic and not original:
 		original = preload("protagonista.gd").new()
 		add_child(original)
+		original.set_weapon(_weapon)
+		if _shield: move_child(_shield,-1)
 	if original:
 		original.visible = look.classic == 1 and not seated
 		if original.visible: original.update_pose(0., angle, 0., swimming, false)
@@ -95,6 +105,8 @@ func setup(values: Dictionary) -> void:
 	_pants = _dyes(trouser.lerp(INK, 0.18))
 	_flesh = _dyes(SKINS[look.skin])
 	_hair = _dyes(HAIR_COLORS[look.hair_color])
+	_refresh_hand()
+	_update_equipment(0.)
 	queue_redraw()
 
 ## A montagem não altera a origem de colisão nem o movimento no mapa.
@@ -103,11 +115,54 @@ func sync_mount(offset: Vector2, heading: Vector2) -> void:
 	_seat_heading = atan2(heading.x, heading.y)
 	queue_redraw()
 
-func strike(direction: Vector2, what := "attack") -> void:
+func set_shield(item_id: String, guarding: bool) -> void:
+	if not _shield:
+		if item_id == "": return
+		_shield = Shield.new()
+		add_child(_shield)
+	_shield.equip(item_id,guarding)
+	_update_equipment(0.)
+
+func set_weapon(item_id: String) -> void:
+	if not Book.equipment(item_id) or Book.number(item_id)%12 > 5: item_id = ""
+	if _weapon == item_id: return
+	_weapon = item_id
+	if original: original.set_weapon(_weapon)
+	_refresh_hand()
+	queue_redraw()
+
+func _refresh_hand() -> void:
+	_working = false
+	if look.classic or _weapon == "":
+		if _held: _held.prepare("gesture", "", false)
+		return
+	_prepare_hand("attack",_weapon)
+
+func _prepare_hand(what: String, id: String) -> void:
+	if not _held:
+		_held = Gesture.new()
+		add_child(_held)
+	_held.prepare(what,id,false)
+
+func _update_equipment(delta: float) -> void:
+	var on_foot := not seated and not swimming
+	if _held:
+		_held.visible = on_foot and not look.classic and _held.kind >= 0
+	if _shield:
+		_shield.visible = _shield.item != "" and on_foot and (not look.classic or original.depth == 0.)
+		if _shield.visible:
+			_shield.pose(delta,angle,original if look.classic else null,_hz,motion,stride)
+
+func strike(direction: Vector2, what := "attack", equipment := "") -> void:
 	if not direction.is_zero_approx():
 		angle = atan2(direction.x, direction.y)
-	_stroke = 0.34
-	if original and original.visible and not swimming: original.swing(what, angle)
+	_stroke = 0.35
+	if what == "attack" and equipment == "": equipment = _weapon
+	if original and original.visible and not swimming:
+		original.swing(what, angle, equipment)
+	elif not look.classic and not seated and not swimming:
+		_prepare_hand(what,equipment)
+		_working = true
 	queue_redraw()
 
 func tick(delta: float, velocity: Vector2, spin: bool = false) -> void:
@@ -122,7 +177,12 @@ func tick(delta: float, velocity: Vector2, spin: bool = false) -> void:
 		angle = lerp_angle(angle, atan2(velocity.x, velocity.y), 1.0 - exp(-18.0 * delta))
 	if original and original.visible:
 		original.update_pose(delta, angle, speed, swimming, _stroke > 0.)
+		_update_equipment(delta)
 		return
+	if _working and _stroke == 0.:
+		_refresh_hand()
+		queue_redraw()
+	_update_equipment(delta)
 	motion = move_toward(motion, 1.0 if speed > 0.01 else 0.0, delta * 6.0)
 	_run = move_toward(_run, smoothstep(145.0, 290.0, speed), delta * 5.0)
 	if motion > 0.0:
@@ -404,18 +464,30 @@ func _cape() -> void:
 			if j == length - 3:
 				_span(x - w + 1, x + w - 1, y, GOLD if _top == 15 else _cloth[4])
 
+func _grip(point: Vector2) -> void:
+	if not _held or not _held.visible: return
+	var side := -1. if _side < -.25 or (absf(_side) < .25 and _front >= 0.) else 1.
+	var shaft := Vector2(side*.71,-.71)
+	if _stroke > 0.:
+		var t := 1. - _stroke/.35
+		var tilt := lerpf(-.42,1.65 + .58*_front,smoothstep(.23,.6,t))
+		tilt = lerpf(tilt,.79,smoothstep(.68,1.,t))
+		shaft = Vector2(side*sin(tilt),-cos(tilt))
+	_held.follow(Vector2(point.x,_height(point.y)),shaft,_front < -.55 or _side < -.55)
+
 func _arm(s: int, far: bool) -> void:
-	if seated or _run > 0.26 or (_elbow > 0.01 and not far):
+	if seated or _run > 0.26 or (_elbow > 0.01 and s == -1):
 		var arm := Vector2(_x(s * (_shoulder + 0.65), 0) + _sway, 22.0 + _bob)
 		var joint := Vector2(_x(s * (_shoulder + 1.6), 4) + _sway, 32.0 + _bob)
 		var fist := Vector2(_x(s * 3.7, 15), 31 + _bob)
-		if not seated and _elbow <= 0.01:
+		if not seated and (_elbow <= 0.01 or s != -1):
 			var pump := -s * sin(stride) * motion
 			joint = Vector2(_x(s * (_shoulder + 2.6), -3.2 + 7.2 * pump) + _sway, 32 + _bob - absf(pump) * 3)
 			fist = Vector2(_x(s * (_shoulder + 2.25), 6.2 + 13.0 * pump) + _sway, 36.0 + _bob - pump * 7.4)
 		elif not seated:
 			joint = Vector2(_x(s * (_shoulder + 1.6), 13 * _elbow) + _sway, 32.0 + _bob - _elbow * 6.0)
 			fist = Vector2(_x(s * (9 - _elbow * 6), 25 * _elbow) + _sway, 43 + _bob - _elbow * (17 - _front * 3))
+		if s == -1: _grip(fist)
 		var upper := _shirt if _top in [2, 12, 17] else _cloth
 		var lower := _belt if _top in [0, 8, 12, 19] else _flesh
 		_segment(arm, joint, upper if SLEEVES[_top] else _flesh, 2.85 * _bulk)
@@ -429,6 +501,7 @@ func _arm(s: int, far: bool) -> void:
 	var c := _x(s * (_shoulder + 2.6), 1.8 + (11.0 + 4.0 * _run) * swing) + _sway
 	var start := 19 + roundi(_bob)
 	var length := 28 - roundi(swing * swing * 3.0 + maxf(0.0, swing * (2.0 + 7.0 * _run)))
+	if s == -1: _grip(Vector2(c,start + length - 3))
 	var sleeve: int = SLEEVES[_top]
 	sleeve = mini(sleeve, length - 4)
 	for j in length:

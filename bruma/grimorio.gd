@@ -27,12 +27,43 @@ const BRANCHES=[
 ]
 const BONUSES=[[0,3,2,4],[0,1,5,3],[3,0,1,4],[0,2,1,5],[3,2,5,0],[0,2,1,5],[0,1,3,2],[4,3,2,5],[0,3,4,5],[0,2,1,5]]
 const COUNT=2304
+# Uma mesma runa não acumula o efeito especial. Os atributos somam por peça.
+const SIGILS=[
+	"+2 de vida ao colher flores", "+3 de mana ao lançar magia", "Golpes físicos causam lentidão",
+	"+1 na extração de rochas", "Recuperação de mana mais rápida", "+4 de vida por vitória",
+	"+8 de mana por vitória", "+12% na corrida", "+6 de dano com fogo",
+	"+48 de alcance de magia", "+1 de vida ao cortar árvores", "+3 XP por vitória",
+	"+6 de dano contra feridos", "+3 de mana ao bloquear", "+5 de dano elétrico", "+4 de dano corpo a corpo"
+]
+const USES=[
+	"Golpe amplo em arco", "Rende mais madeira", "Atira a 216 px", "Gasta menos mana",
+	"Estocada a 156 px", "Ataque mais rápido", "Guarda ampla", "Guarda ágil",
+	"Acelera o passo", "Fortalece a magia", "Eleva a vida máxima", "Rende mais minério"
+]
+# Cada valor é um par (atributo, bônus). Mesmo a pedra sem veio pode virar
+# ferramenta cedo, com especializações próprias em lugar de imitar cobre.
+const GRAIN={
+	"carvalho":[1,2],"betula":[2,3],"nogueira":[0,2],"pinho":[4,2],
+	"cedro":[5,3],"cerejeira":[3,2],"mangue":[4,3],"lunar":[3,3],
+	"pedra":[1,1],"granito":[1,3],"xisto":[0,3],"marmore":[5,4],
+	"arenito":[2,4],"quartzito":[3,4],"basalto":[4,4]
+}
+
+static func form(s:Dictionary,slot:int=0)->int:
+	return number(s.gear[slot])%12 if s.gear.has(slot) else -1
+
+static func has_sigil(s:Dictionary,rune:int)->bool:
+	for item in s.gear.values():
+		if int(number(item)/144)==rune:return true
+	return false
 
 # Uma receita pronta tem forma + mineral + runa. O sufixo opcional identifica
 # a madeira e, em peças lapidadas, a rocha usada no lugar do metal.
 static func equipment(id:String) -> bool:
 	var base:=id.get_slice("@",0)
-	return base.is_valid_int() and int(base)>=0 and int(base)<COUNT
+	if not base.is_valid_int() or int(base)<0 or int(base)>=COUNT:return false
+	var n:=int(base)
+	return id==design(n%12,Mat.head(id),int(n/144),Mat.finish(id))
 
 static func number(id:String)->int:
 	return int(id.get_slice("@",0))
@@ -61,13 +92,13 @@ static func recipe(id:String)->Dictionary:
 	var base:=id.get_slice("@",0)
 	if base in BASIC:
 		if base==id:return BASIC[base]
+		if id.get_slice_count("@")!=2:return {}
 		var key:=Mat.finish(id)
 		if base=="sela" and Mat.wood(key):return {"corda":1,key:4}
 		if base=="chave" and Mat.stone(key):return {"essencia":3,key:4}
 		return {}
 	if not equipment(id):return {}
 	var n:=number(id)
-	if id!=design(n%12,Mat.head(id),int(n/144),Mat.finish(id)):return {}
 	var rune=int(n/144)
 	var cost={Mat.head(id):2+n%3,Mat.finish(id):1+(n%12)%4}
 	if rune:
@@ -88,6 +119,10 @@ static func props(id)->Array:
 	p[POWER[n%12]]=2+mat+(n%12)%4
 	p[(rune+1)%6]+=1+int(rune/3)
 	p[(mat+3)%6]+=1+n%2
+	for k in [Mat.finish(id),Mat.head(id)]:
+		if GRAIN.has(k):
+			var pair:Array=GRAIN[k]
+			p[pair[0]]+=pair[1]
 	return p
 
 static func describe(id):

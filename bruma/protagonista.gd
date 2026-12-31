@@ -2,6 +2,11 @@ extends AnimatedSprite2D
 ## Apresentação do player01 nos mundos por semente. Mesmos quadros, pivô
 ## dos pés e material da cena original. O corpo do mundo clássico é intocado.
 const Rider = preload("res://scripts/wildlife/rider.gd")
+const Gesture = preload("res://bruma/gesto.gd")
+var _weapon: Gesture
+var _tool: Gesture
+var _equipped := ""
+var _working := false
 var depth := 0.0
 var action := ""
 var shadow := Sprite2D.new()
@@ -17,16 +22,42 @@ func _init():
 	add_child(shadow)
 	material = ShaderMaterial.new()
 	material.shader = load("res://assets/shaders/player_swim.gdshader")
+	frame_changed.connect(_sync_layers)
+	animation_changed.connect(_sync_layers)
 	play("idle_down")
 
 static func direction(angle: float) -> String:
 	return ["down","right","up","left"][posmod(roundi(angle / (PI / 2)), 4)]
 
-func swing(what: String, angle: float):
+func set_weapon(id: String):
+	if id == _equipped: return
+	_equipped = id
+	if not _weapon:
+		_weapon = Gesture.new()
+		add_child(_weapon)
+	_weapon.prepare("attack",id,true)
+	_sync_layers()
+
+func _sync_layers():
+	if _weapon:
+		_weapon.sync(self,not _working and depth == 0.)
+	if _tool:
+		_tool.sync(self,_working and depth == 0. and animation == action)
+
+func swing(what: String, angle: float, equipment: String = ""):
 	stop()
+	_working = what != "attack" or equipment != _equipped
+	if _working:
+		if not _tool:
+			_tool = Gesture.new()
+			add_child(_tool)
+		what = _tool.prepare(what,equipment,true)
+	elif _weapon:
+		what = _weapon.prepare(what,equipment,true)
 	action = what + "_" + direction(angle)
 	play(action)
 	speed_scale = sprite_frames.get_frame_count(action) / (.35 * sprite_frames.get_animation_speed(action))
+	_sync_layers()
 
 func update_pose(delta: float, angle: float, speed: float, swimming: bool, swinging: bool):
 	var d := direction(angle)
@@ -43,7 +74,10 @@ func update_pose(delta: float, angle: float, speed: float, swimming: bool, swing
 		material.set_shader_parameter("water_line", 1000. if full or depth == 0 else roundf(30. - 14.*ease)*2.)
 	if swinging and action != "" and depth == 0:
 		return
-	action = ""
+	if action != "":
+		action = ""
+		_working = false
+		_sync_layers()
 	speed_scale = 1.
 	var pose := "run" if speed > 265. else ("walk" if moving else "idle")
 	if depth > 0:

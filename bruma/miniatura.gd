@@ -36,9 +36,9 @@ func show_item(id: String) -> void:
 		return
 	_canvas = Image.create(SIDE, SIDE, false, Image.FORMAT_RGBA8)
 	var base := id.get_slice("@", 0)
-	var finish := id.get_slice("@", 1)
-	if base.is_valid_int() and int(base) >= 0 and int(base) < Book.COUNT:
-		var n := int(base)
+	var finish := Mat.finish(id)
+	if Book.equipment(id):
+		var n := Book.number(id)
 		_metal = Mat.color(Mat.head(id))
 		_wood = Mat.color(finish if Mat.wood(finish) else "madeira")
 		_gem = Color(SPELLS[n / 144])
