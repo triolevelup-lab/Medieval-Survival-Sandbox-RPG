@@ -320,7 +320,7 @@ func _release_page():
 		dialog.remove_child(n)
 		n.queue_free()
 
-func window(id,title):
+func window(id,title,back_action=Callable()):
 	cancel_tools()
 	stick=Vector2.ZERO
 	pointer=-1
@@ -333,7 +333,7 @@ func window(id,title):
 	_release_page()
 	var p=UI.panel(dialog,151,42,978,603,"0a222bf9","c1a56f")
 	UI.label(p,title,32,15,720,55,34,UI.IVORY,0,true)
-	UI.button(p,"Voltar",798,17,148,51,close,false,18)
+	UI.button(p,"Voltar",798,17,148,51,back_action if back_action.is_valid() else close,false,18)
 	queue_redraw()
 	return p
 
@@ -432,6 +432,8 @@ func bag_page():
 		var y=82+61*i
 		var item=Book.equipment(key)
 		var wearing=key in s.gear.values()
+		if item:
+			UI.button(p,"",23,y,56,56,bench.compare.bind(self,key,true),false,17)
 		Bench.icon(p,key,28,y+4,46)
 		var parts=Book.title(key).split(" · ")
 		var line="%d×  "%s.bag[key]+parts[0]
@@ -443,12 +445,15 @@ func bag_page():
 	UI.button(p,"‹",98,520,74,55,flip.bind(-1))
 	UI.label(p,"%d / %d"%[page+1,maxi(1,ceili(names.size()/7.))],175,520,166,55,20,UI.GOLD,1)
 	UI.button(p,"›",345,520,74,55,flip.bind(1))
-	UI.label(p,"Equipamento",580,78,350,42,22,UI.GOLD)
+	UI.label(p,"Equipamento",570,78,185,42,21,UI.GOLD)
+	UI.label(p,"Toque no ícone",750,79,183,42,15,UI.FAINT,2)
 	if game.meta.free:
 		UI.button(p,"Recursos ilimitados",576,452,363,50,supplies,false,17).disabled=game.guest
 	for i in 5:
 		var v=s.gear.get(i,"")
-		if v!="":Bench.icon(p,v,570,133+i*64,48)
+		if v!="":
+			UI.button(p,"",565,128+i*64,58,58,bench.compare.bind(self,v,true))
+			Bench.icon(p,v,570,133+i*64,48)
 		UI.label(p,Book.SLOTS[i]+("  ·  "+Mat.NAMES[Mat.finish(v)] if v!="" else ""),625,128+i*64,325,28,15,UI.FAINT)
 		UI.label(p,Book.title(v).get_slice(" · ",0) if v!="" else "—",625,151+i*64,323,30,15)
 	UI.button(p,"Fabricar itens",576,510,363,62,craft,true)

@@ -144,6 +144,21 @@ func run():
 	verify(s.xp==before_xp,"não ganhou XP de coleta na fabricação")
 	await tap(1218,121)
 	await photo("bolsa")
+	var unchanged=s.duplicate(true)
+	await tap(741,201)
+	verify(hud.menu=="compare","ver peça equipada pelo ícone")
+	await tap(1015,86)
+	verify(hud.menu=="bag","volta à bolsa")
+	hud.bench.form=4
+	hud.bench.mineral=4
+	hud.bench.rune=1
+	hud.craft()
+	await tap(491,590)
+	verify(hud.menu=="compare","comparar receita sem fabricar")
+	await photo("comparar")
+	await tap(1015,86)
+	verify(hud.menu=="craft" and hud.bench.form==4 and hud.bench.mineral==4,"receita preservada")
+	verify(s==unchanged,"ver os bônus não equipa, não consome e não altera a vida")
 	hud.close()
 	await tap(1045,505)
 	verify(hud.menu=="build","abre Construir pelo martelo")
