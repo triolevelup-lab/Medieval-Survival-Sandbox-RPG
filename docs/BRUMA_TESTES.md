@@ -1,5 +1,7 @@
 # Testes de Véspera
 
+A rodada da oficina, dos materiais e das artes arcanas está no [relatório de testes dos equipamentos](BRUMA_MATERIAIS.md#validação). Os resultados abaixo são da entrega anterior.
+
 Base `77808fab09808e9fd3b9fbbe200ef131100893c4`. Código de jogo em `d17427d`. Clone novo do GitHub em `53c0f95ae24d03bc5f0d4e08903713963748e50f`. Os acréscimos subsequentes são testes e documentação. Godot 4.3 stable 77dcf97d8, Linux Debian 13, AMD EPYC 9V45, limite de CPU equivalente a dois núcleos, Xvfb 1280 × 720, OpenGL 3 Mesa 25.0.7 llvmpipe. As capturas de [título](bruma/titulo.png), [avião](bruma/acidente.png), [encosta](bruma/entrada.png) e [partida clássica](bruma/classico.png) foram feitas na Godot.
 
 | Bateria | Aprovadas | Falhas | Cobertura |

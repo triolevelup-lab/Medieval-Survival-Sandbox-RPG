@@ -1,12 +1,14 @@
 # Estado atual do jogo
 
-Atualizado por Codex em 2026-12-29. O histórico completo está no [diário](DIARIO.md). A [foto anterior](https://github.com/triolevelup-lab/Medieval-Survival-Sandbox-RPG/blob/c8210093ca4a413eac5f78d11824f67e5795b635/equipe/ESTADO_ATUAL.md) conserva os detalhes das entregas passadas.
+Atualizado por Codex em 2026-12-31. O histórico completo está no [diário](DIARIO.md). A [foto anterior](https://github.com/triolevelup-lab/Medieval-Survival-Sandbox-RPG/blob/c8210093ca4a413eac5f78d11824f67e5795b635/equipe/ESTADO_ATUAL.md) conserva os detalhes das entregas passadas.
 
 ## Onde continuar
 
-O trabalho novo está em [codex/mundos-de-semente](https://github.com/triolevelup-lab/Medieval-Survival-Sandbox-RPG/tree/codex/mundos-de-semente), a partir de 77808fa, com a história de 1b11a11 incluída. Jogo em d17427d, clone de conferência em 53c0f95. A numeração continua 0.11.0. Sem alterações na main ou na referência compartilhada. Ler [Véspera](../docs/BRUMA.md), [testes](../docs/BRUMA_TESTES.md) e itens 31 a 33.
+Continuar em [codex/mundos-de-semente](https://github.com/triolevelup-lab/Medieval-Survival-Sandbox-RPG/tree/codex/mundos-de-semente), com o histórico da equipe incluído. Após a entrega a93aad4, o comparador e as últimas correções do jogo ficaram em 5817f7a e a demonstração em 3a9d011. A numeração permanece 0.11.0. A main e as branches de recuperação ficaram preservadas.
 
-A pessoa responsável esclareceu a direção de arte. Preservar o player01, os botões, os quadros de animação, o avião e os dois fluxos de criação. Desenhar por código a natureza dos mapas novos. A Oficina 2 segue oficial. As duas formas de entrar ficam no mesmo projeto. O mundo clássico abre a partida histórica e os mundos por semente têm arquivos próprios. A bateria conjunta atual registra 1.646 verificações aprovadas, nenhuma falha final e teste adicional em LAN no Linux.
+Ler [Véspera](../docs/BRUMA.md), [materiais e magias](../docs/BRUMA_MATERIAIS.md) e as pendências 31 a 34. As partidas por semente têm oficina, armas e defesa nas mãos, 48 combinações de peça e material, 32 magias e 416 nós arcanos. O protocolo LAN agora é VSP2. Testes nesta etapa em Linux, 34.290 verificações dos mundos por semente no clone local limpo e 1.173 no conjunto histórico, sem falhas. Não há APK desta rodada.
+
+Preservar o player01, botões originais, quadros, avião e fluxos de criação. A Oficina 2 continua sendo a ferramenta humana oficial. A oficina de viagem é o menu de fabricação dos mundos por semente. A cena clássica usa a partida histórica e as sementes têm arquivos próprios.
 
 ## Histórico da versão original
 

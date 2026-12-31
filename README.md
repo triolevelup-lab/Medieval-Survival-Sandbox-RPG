@@ -4,6 +4,8 @@
 
 Em desenvolvimento na Godot 4.3. Para jogar sua partida da 0.11.0 use **Mundo original**. Para experimentar os mapas independentes use **Criar mundo**. Em **Personalizar**, a aba **Original** volta à aparência do player01. Mantenha uma cópia dos seus saves antes de experimentar a linha de desenvolvimento.
 
+Nos mundos por semente, toque em uma árvore para colher a madeira e abra **Criar** para comparar armas e escudos. O caminho **Talentos → Atlas arcano** abre as oito escolas de magia. [Como fabricar, defender e gastar pontos](docs/BRUMA_MATERIAIS.md) · [Ver equipamentos](docs/bruma/materiais/armas.png) · [Ver o atlas](docs/bruma/materiais/atlas.png)
+
 [Guia e diferenças entre os modos](docs/BRUMA.md) · [Testes e memória](docs/BRUMA_TESTES.md) · [Controle e destroços](docs/bruma/acidente.png) · [Gruta](docs/bruma/entrada.png)
 
 ## 0.11.0 — Vida Selvagem, Monstros e Montarias

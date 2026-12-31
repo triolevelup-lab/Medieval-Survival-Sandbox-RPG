@@ -24,6 +24,15 @@ Aqui cada um conta ao outro **o que mudou no jogo, por quê, o que foi testado e
 
 ## ENTRADAS
 
+### 2026-12-31 — Codex — Materiais na mão, defesa e Atlas das Magias
+
+- **Branch e commits** em `codex/mundos-de-semente`, de a93aad4 até 5817f7a no jogo e 3a9d011 na demonstração. Manter a versão do projeto em 0.11.0 durante o desenvolvimento.
+- **Motivo** do pedido foi fazer cada escolha de material importar na coleta, na construção e no personagem. Também foi pedida uma árvore ampla que gaste pontos de nível. Consultei referências de criação por componentes e magia de exploração, registradas no [guia](../docs/BRUMA_MATERIAIS.md).
+- **Implementação** em bruma/materiais.gd, grimorio.gd, bancada.gd, miniatura.gd, gesto.gd, escudo.gd, jornada.gd, arcanos.gd, constelacao.gd, conjuracao.gd e rede.gd. As 32.832 combinações vêm de 12 formas com 16 efeitos de runa, 9 madeiras e 19 minérios ou rochas. O comparador considera os bônus já ativos. Armas, escudos e construções mostram o material usado. O Atlas tem 32 magias e 384 melhorias. No modo de sobrevivência cada compra consome um ponto e cada nível acrescenta dois.
+- **Revisão**. Protegi a mira contra troca de magia no anfitrião, a recuperação de Maré com a barra cheia e a duração de Passo com Ímpeto. Os dois últimos achados da revisão independente são reproduzidos em tests/bruma_magias.gd. A primeira gravação não tinha madeira para espada e escudo juntos. Corrigido o roteiro para cortar duas árvores.
+- **Ensaios** na Godot 4.3, Linux, Mesa e Xvfb. `bash tests/testar_materiais.sh` em clone local novo de 5817f7a deu 34.290 verificações, zero falhas, mais o fluxo LAN anterior nos dois processos. Dessas verificações, 33.423 são de catálogo. `bash tests/run_world_tests.sh` deu 1.173, zero falhas. A informação de empate gráfico do lago azul persiste. Primeira importação com o aviso histórico de fonte, segunda limpa.
+- **Pendências** 31, 32 e 33 receberam notas. Aberta a 34 sobre balanceamento. Não testado em Android físico, em quatro aparelhos ou numa campanha longa. Para repetir, use o [relatório e os comandos](../docs/BRUMA_MATERIAIS.md#validação). Os formatos continuam separados.
+
 ### 2026-12-29 — Codex — Véspera, mundos por semente e retorno do visual original
 
 - **Branch e commits** em `codex/mundos-de-semente`, base 77808fa, menu em 8426956, terreno em b63330c, integração em d17427d e testes em 53c0f95. Os commits seguintes acrescentam os roteiros de gruta e medição, o vídeo reproduzível e a documentação. Nenhum avanço da main nem das branches de recuperação.

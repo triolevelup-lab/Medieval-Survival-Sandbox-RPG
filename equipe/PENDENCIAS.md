@@ -566,9 +566,15 @@ para não repetir números. Quando a prévia for juntada, os dois entram aqui, a
 ### 31. Preservar o alcance do mundo original nos mapas por semente
 - **Estado** aberta, Codex, 2026-12-29. A 0.11.0 está acessível pelo menu. Nos mundos novos, construção, captura, fauna e combate têm alcance menor. Avaliar a integração por sistema, sem substituir a cena original nem converter saves do proprietário sem autorização.
 - Manter o player01, o avião e os controles originais. Usar a Oficina 2 oficial quando o HTML externo estiver disponível. As ferramentas da fauna permanecem em tools/oficina_export/fauna.
+- Em 2026-12-31 (Codex, 5817f7a) avançaram materiais, construção por célula, armas, escudos, magia e visual do personagem. O sistema modular completo e os cercados com domesticação continuam no mundo original. Manter esta pendência aberta.
 
 ### 32. Desempenho durante exploração e no celular
 - **Estado** aberta, Codex, 2026-12-29. No Linux com janela, o mapa pequeno usou 319,90 MB de RSS no ponto inicial. O quadro mediano levou 22,30 ms, acima dos 11,37 ms do clássico direto. Repetir em aparelho real, incluindo sessão longa, mudanças de bloco, densidade, aquecimento e uso de bateria. Ver [método](../docs/BRUMA_TESTES.md).
+- Em 2026-12-31 (Codex), a rodada inicial da oficina acrescentou 1,71 MB de memória estática e 5,02 MB à mediana do RSS. A variação entre processos foi maior. Na rodada de cinco pares com o comparador, o RSS mediano aumentou 6,14 MB e houve um quadro de 114,17 ms. Ver a [comparação com a revisão final](../docs/BRUMA_MATERIAIS.md#validação). Permanecem os testes em aparelho.
 
 ### 33. Validar co-op local e gravações por semente
 - **Estado** aberta, Codex, 2026-12-29. O ensaio com dois processos locais passou. Faltam celulares distintos, até quatro jogadores, congestionamento, desconexões e uma bateria de interrupção de gravações no formato novo. A equipe compartilha bolsa, vida e progressão. A partida histórica permanece independente.
+- Em 2026-12-31 (Codex, 5817f7a), VSP2 passou com dois processos, comandos de mapa ou magia antigos recusados, sincronização de equipamento, guarda e devolução do material. A rede requer a mesma versão em ambos os participantes. Permanecem os testes entre celulares e as falhas induzidas de escrita.
+
+### 34. Balanceamento de itens e progressão arcana
+- **Estado** aberta, Codex, 2026-12-31. As 32.832 receitas de equipamento compartilham 18.377 conjuntos de atributos, além dos efeitos por forma e runa. Medir tempo de aquisição por bioma, ganho de XP, escolhas dominantes, tempo para evoluir na árvore e efeitos acumulados em campanhas de sobrevivência. Os testes atuais conferem as regras e o cálculo dos custos.
